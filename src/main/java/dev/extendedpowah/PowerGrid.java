@@ -8,6 +8,7 @@ import static java.math.BigInteger.*;
 final class PowerGrid {
     static final int TANK_SIZE = 64;
     private static final BigInteger FE_LIMIT = valueOf(Integer.MAX_VALUE);
+    static final BigInteger HIGGS_BOOST = TEN.pow(12);
     private Flux stored;
     private BigInteger multiplier;
     private int coolant;
@@ -33,11 +34,15 @@ final class PowerGrid {
     }
 
     boolean harvest(PowerGrid press, boolean overdrive, boolean selfCooled) {
+        return harvest(press, overdrive, selfCooled, false);
+    }
+
+    boolean harvest(PowerGrid press, boolean overdrive, boolean selfCooled, boolean higgs) {
         int cost = selfCooled ? 0 : (overdrive ? 4 : 1);
         if (coolant < cost) return false;
         coolant -= cost;
         var pulse = overdrive ? Flux.OVERDRIVE : Flux.NORMAL;
-        press.stored = press.stored.plus(pulse.times(multiplier));
+        press.stored = press.stored.plus(pulse.times(higgs ? multiplier.multiply(HIGGS_BOOST) : multiplier));
         return true;
     }
 

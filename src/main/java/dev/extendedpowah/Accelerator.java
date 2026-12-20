@@ -3,6 +3,7 @@ package dev.extendedpowah;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEventPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Block;
@@ -15,14 +16,19 @@ final class Accelerator {
             case COIL -> ExtendedPowah.COIL.get();
             case PIPE -> ExtendedPowah.PIPE.get();
             case CORE -> ExtendedPowah.QUARK_CORE.get();
+            case TACHYON -> ExtendedPowah.TACHYON_CORE.get();
         };
     }
 
     static Inspection inspect(ServerLevel level, BlockPos center) {
+        return inspect(level, center, false);
+    }
+
+    private static Inspection inspect(ServerLevel level, BlockPos center, boolean giant) {
         int missing = 0;
         BlockPos first = null;
         Block expected = null;
-        for (var part : AcceleratorLayout.PARTS) {
+        for (var part : giant ? AcceleratorLayout.GIANT : AcceleratorLayout.PARTS) {
             var pos = center.offset(part.x(), part.y(), part.z());
             if (level.isLoaded(pos) && level.getBlockState(pos).is(block(part.kind()))) continue;
             if (first == null) {
@@ -34,11 +40,12 @@ final class Accelerator {
         return new Inspection(missing, first, expected);
     }
 
-    static void report(ServerLevel level, BlockPos center, ServerPlayer player) {
-        var result = inspect(level, center);
+    static void report(ServerLevel level, BlockPos center, ServerPlayer player, boolean giant) {
+        var result = inspect(level, center, giant);
         var pos = result.first();
         if (result.missing() == 0) {
-            player.sendSystemMessage(Component.translatable("message.extendedpowah.assembled"));
+            player.sendSystemMessage(Component.translatable(giant
+                    ? "message.extendedpowah.giant" : "message.extendedpowah.assembled"));
         } else if (!level.isLoaded(pos)) {
             player.sendSystemMessage(Component.translatable("message.extendedpowah.unloaded", pos.getX(), pos.getZ()));
         } else {
@@ -53,6 +60,16 @@ final class Accelerator {
         var center = machine.getBlockPos();
         if (inspect(level, center).missing() != 0 || !machine.grid.spend(Flux.GAI)) return false;
         machine.signal(level, QuantumShow.COLLISION);
+        return true;
+    }
+
+    static boolean formHiggs(ServerLevel level, MachineEntity machine) {
+        var center = machine.getBlockPos();
+        if (inspect(level, center, true).missing() != 0 || !machine.grid.spend(Flux.HIGGS)) return false;
+        var packet = new ClientboundBlockEventPacket(center, machine.getBlockState().getBlock(), QuantumShow.COLLISION.ordinal(), 1);
+        for (var player : level.players()) {
+            if (player.blockPosition().closerThan(center, 176)) player.connection.send(packet);
+        }
         return true;
     }
 }

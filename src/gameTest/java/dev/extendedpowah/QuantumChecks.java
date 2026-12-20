@@ -166,7 +166,20 @@ final class QuantumChecks {
         helper.assertTrue(Accelerator.formTachyon(level, machine), "Intact accelerator failed");
         helper.assertTrue(Flux.EMPTY.equals(machine.grid.stored()), "Wrong tachyon cost");
         helper.assertTrue(!Accelerator.formTachyon(level, machine), "Accelerator spent the same quarks twice");
-        for (var part : AcceleratorLayout.PARTS) {
+        machine.grid = new PowerGrid(Flux.HIGGS, BigInteger.ONE, 0);
+        helper.assertTrue(!Accelerator.formHiggs(level, machine), "Higgs core must need the outer rings");
+        helper.assertTrue(Flux.HIGGS.equals(machine.grid.stored()), "Missing outer rings must cost nothing");
+        for (var part : AcceleratorLayout.GIANT) {
+            var target = center.offset(part.x(), part.y(), part.z());
+            level.setBlockAndUpdate(target, Accelerator.block(part.kind()).defaultBlockState());
+        }
+        var outer = center.offset(-52, 0, 52);
+        level.setBlockAndUpdate(outer, ExtendedPowah.QUARK_CORE.get().defaultBlockState());
+        helper.assertTrue(!Accelerator.formHiggs(level, machine), "Outer pillars must use tachyon cores");
+        level.setBlockAndUpdate(outer, ExtendedPowah.TACHYON_CORE.get().defaultBlockState());
+        helper.assertTrue(Accelerator.formHiggs(level, machine), "Outer rings did not unlock the Higgs core");
+        helper.assertTrue(Flux.EMPTY.equals(machine.grid.stored()), "Wrong Higgs cost");
+        for (var part : AcceleratorLayout.GIANT) {
             level.setBlockAndUpdate(center.offset(part.x(), part.y(), part.z()), Blocks.AIR.defaultBlockState());
         }
         level.setBlockAndUpdate(center, Blocks.AIR.defaultBlockState());

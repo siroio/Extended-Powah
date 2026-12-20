@@ -56,7 +56,7 @@ class AssetsTest {
         var ja = json("lang/ja_jp");
         assertEquals(en.keySet(), ja.keySet());
         for (var id : List.of("quantum_key", "quantum_ore", "quantum_alloy", "cryogel", "photon_capsule",
-                "particle_accelerator", "photon_collector", "quantum_pipe", "magnetic_coil", "quark_core",
+                "particle_accelerator", "photon_collector", "quantum_pipe", "magnetic_coil", "quark_core", "higgs_core",
                 "tachyon_particle", "tachyon_core")) {
             var model = json("models/item/" + id);
             boolean block = model.get("parent").getAsString().startsWith("extendedpowah:block/");

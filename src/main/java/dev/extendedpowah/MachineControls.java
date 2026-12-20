@@ -19,7 +19,8 @@ final class MachineControls {
         if (!(level.getBlockState(event.getPos()).getBlock() instanceof MachineBlock)) return;
         var item = event.getItemStack();
         if (!item.isEmpty() && !item.is(ALLOY.get()) && !item.is(CRYOGEL.get()) && !item.is(Blcks.DRY_ICE.get().asItem())
-                && !item.is(QUANTUM_ORE.get().asItem()) && !item.is(QUARK_CORE.get().asItem())) return;
+                && !item.is(QUANTUM_ORE.get().asItem()) && !item.is(QUARK_CORE.get().asItem())
+                && !item.is(TACHYON_CORE.get().asItem()) && !item.is(TACHYON.get())) return;
         if (event.getEntity().isShiftKeyDown() && !item.isEmpty()) return;
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
@@ -54,6 +55,19 @@ final class MachineControls {
     }
 
     private static boolean press(ServerLevel level, MachineEntity machine, ServerPlayer player, ItemStack item) {
+        if (item.is(TACHYON.get())) {
+            Accelerator.report(level, machine.getBlockPos(), player, true);
+            return false;
+        }
+        if (item.is(TACHYON_CORE.get().asItem())) {
+            if (!Accelerator.formHiggs(level, machine)) {
+                Accelerator.report(level, machine.getBlockPos(), player, true);
+                cost(player, Flux.HIGGS);
+                return false;
+            }
+            player.getInventory().placeItemBackInInventory(new ItemStack(HIGGS_CORE.get()));
+            return true;
+        }
         boolean makeQuarkCore = item.is(QUANTUM_ORE.get().asItem());
         if (!makeQuarkCore && !item.is(QUARK_CORE.get().asItem())) return false;
         if (makeQuarkCore) {
@@ -63,7 +77,7 @@ final class MachineControls {
             }
             machine.signal(level, QuantumShow.CONDENSE);
         } else if (!Accelerator.formTachyon(level, machine)) {
-            Accelerator.report(level, machine.getBlockPos(), player);
+            Accelerator.report(level, machine.getBlockPos(), player, false);
             cost(player, Flux.GAI);
             return false;
         }
@@ -86,7 +100,7 @@ final class MachineControls {
             player.sendSystemMessage(Component.translatable("message.extendedpowah.press", compact(balance.energy()),
                     compact(balance.particles()), label(powered ? "export" : "store")), true);
             if (player.isShiftKeyDown()) {
-                Accelerator.report(level, pos, player);
+                Accelerator.report(level, pos, player, false);
                 player.sendSystemMessage(Component.translatable("message.extendedpowah.exact",
                         balance.energy().toString(), balance.particles().toString()));
             }
@@ -96,6 +110,7 @@ final class MachineControls {
         var base = level.getBlockState(pos.below());
         String state;
         if (machine.findPress(level) == null) state = "disconnected";
+        else if (base.is(HIGGS_CORE.get())) state = "higgs";
         else if (base.is(TACHYON_CORE.get())) state = "perpetual";
         else if (!level.dimension().equals(QuantumKey.DESTINATION)) state = "outside";
         else if (!PhotonPulse.openSky(level, pos)) state = "covered";

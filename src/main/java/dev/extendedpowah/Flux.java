@@ -10,6 +10,7 @@ record Flux(BigInteger energy, BigInteger particles) {
     static final Flux OVERDRIVE = NORMAL.times(valueOf(4));
     static final Flux KEI = new Flux(TEN.pow(20), TEN.pow(16));
     static final Flux GAI = new Flux(TEN.pow(24), TEN.pow(20));
+    static final Flux HIGGS = new Flux(TEN.pow(36), TEN.pow(32));
 
     Flux {
         if (energy.signum() < 0 || particles.signum() < 0) throw new IllegalArgumentException("Negative balance");

@@ -44,6 +44,8 @@ public final class ExtendedPowah {
             p -> new Block(p.strength(8, 1200).requiresCorrectToolForDrops().lightLevel(state -> 12)));
     static final DeferredBlock<Block> TACHYON_CORE = BLOCKS.registerBlock("tachyon_core",
             p -> new Block(p.strength(10, 1200).requiresCorrectToolForDrops().lightLevel(state -> 15)));
+    static final DeferredBlock<Block> HIGGS_CORE = BLOCKS.registerBlock("higgs_core",
+            p -> new Block(p.strength(12, 1200).requiresCorrectToolForDrops().lightLevel(state -> 15)));
     static final DeferredBlock<Block> COIL = BLOCKS.registerBlock("magnetic_coil",
             p -> new Block(p.strength(6, 100).requiresCorrectToolForDrops().lightLevel(state -> 8)));
     static final DeferredItem<Item> PHOTON = ITEMS.registerSimpleItem("photon_capsule");
@@ -56,7 +58,7 @@ public final class ExtendedPowah {
 
     public ExtendedPowah(IEventBus bus) {
         ITEMS.registerItem("quantum_key", QuantumKey::new);
-        for (var block : List.of(QUANTUM_ORE, COLLECTOR, PRESS, PIPE, COIL, QUARK_CORE, TACHYON_CORE)) {
+        for (var block : List.of(QUANTUM_ORE, COLLECTOR, PRESS, PIPE, COIL, QUARK_CORE, TACHYON_CORE, HIGGS_CORE)) {
             ITEMS.registerSimpleBlockItem(block);
         }
         BLOCKS.register(bus);

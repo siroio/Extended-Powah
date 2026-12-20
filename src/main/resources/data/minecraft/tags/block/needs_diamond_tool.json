@@ -6,6 +6,7 @@
     "extendedpowah:quantum_pipe",
     "extendedpowah:quark_core",
     "extendedpowah:tachyon_core",
+    "extendedpowah:higgs_core",
     "extendedpowah:magnetic_coil"
   ]
 }

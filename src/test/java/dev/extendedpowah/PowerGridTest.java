@@ -9,6 +9,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class PowerGridTest {
     @Test
+    void higgsCoreMultipliesOverdriveAndDoesNotReduceUpgradeCosts() {
+        var collector = new PowerGrid(Flux.EMPTY, TEN.pow(36), 0);
+        var press = new PowerGrid();
+        assertTrue(collector.harvest(press, true, true, true));
+        assertEquals(Flux.OVERDRIVE.times(TEN.pow(48)), press.stored());
+        assertEquals(Flux.OVERDRIVE.times(TEN.pow(36)), collector.upgradeCost());
+        assertEquals(new Flux(TEN.pow(36), TEN.pow(32)), Flux.HIGGS);
+    }
+
+    @Test
     void fourNormalStrikesPayForOneTenfoldUpgrade() {
         var collector = new PowerGrid();
         var press = new PowerGrid();

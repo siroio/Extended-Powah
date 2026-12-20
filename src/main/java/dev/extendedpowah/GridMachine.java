@@ -45,14 +45,15 @@ abstract class GridMachine extends BlockEntity {
 
     void collect(ServerLevel level, long tick) {
         var base = level.getBlockState(worldPosition.below());
-        boolean unlimited = base.is(ExtendedPowah.TACHYON_CORE.get());
+        boolean higgs = base.is(ExtendedPowah.HIGGS_CORE.get());
+        boolean unlimited = higgs || base.is(ExtendedPowah.TACHYON_CORE.get());
         if (!unlimited && (!PhotonCycle.strikes(tick) || !level.dimension().equals(QuantumKey.DESTINATION)
                 || !PhotonPulse.openSky(level, worldPosition))) return;
 
         boolean cooled = unlimited || base.is(ExtendedPowah.QUARK_CORE.get());
         if (!cooled && grid.coolant() == 0) return;
         var press = findPress(level);
-        if (press == null || !grid.harvest(press.grid, level.hasNeighborSignal(worldPosition), cooled)) return;
+        if (press == null || !grid.harvest(press.grid, level.hasNeighborSignal(worldPosition), cooled, higgs)) return;
         if (!cooled) setChanged();
         press.setChanged();
         signal(level, QuantumShow.HARVEST);

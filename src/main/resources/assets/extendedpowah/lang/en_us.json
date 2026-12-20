@@ -44,10 +44,14 @@
   "block.extendedpowah.particle_accelerator.hint": "Sneak-use empty-handed to check the rings. Redstone enables FE and Orb output.",
   "block.extendedpowah.magnetic_coil.hint": "Build eight supports between the accelerator rings.",
   "block.extendedpowah.quark_core.hint": "Place below a collector for passive cooling. Feed the complete accelerator to make a tachyon.",
-  "item.extendedpowah.tachyon_particle.hint": "Energize with a photon capsule and a quark condensate to forge a core.",
-  "block.extendedpowah.tachyon_core.hint": "Place below a collector for a pulse every second in any dimension, without coolant.",
+  "item.extendedpowah.tachyon_particle.hint": "Inspect the outer rings by using this on an accelerator. Energize into a core.",
+  "block.extendedpowah.tachyon_core.hint": "Powers collectors every second. Feed one to the giant collider for a Higgs field core.",
   "subtitles.extendedpowah.acceleration": "Particle beams accelerate",
-  "subtitles.extendedpowah.impact": "Beams collide and release a tachyon",
+  "subtitles.extendedpowah.impact": "Particle beams collide",
   "subtitles.extendedpowah.transit": "Quantum gate resonates",
-  "subtitles.extendedpowah.pulse": "A photon pulse sweeps through"
+  "subtitles.extendedpowah.pulse": "A photon pulse sweeps through",
+  "block.extendedpowah.higgs_core": "Higgs Field Core",
+  "block.extendedpowah.higgs_core.hint": "Place under a collector for perpetual generation at ×10¹² output.",
+  "message.extendedpowah.giant": "Outer rings online. Insert a Tachyon Core to create a Higgs Field Core.",
+  "message.extendedpowah.higgs": "Higgs field ×10¹²"
 }

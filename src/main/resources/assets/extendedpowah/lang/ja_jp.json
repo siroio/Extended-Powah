@@ -44,10 +44,14 @@
   "block.extendedpowah.particle_accelerator.hint": "スニーク＋素手で構造を確認。動力で隣の蓄電器やオーブに出力。",
   "block.extendedpowah.magnetic_coil.hint": "大型加速器の上下リングをつなぐ8本の支柱に使用。",
   "block.extendedpowah.quark_core.hint": "集光器の下で冷却を自動化。大型加速器に投入してタキオン粒子を生成。",
-  "item.extendedpowah.tachyon_particle.hint": "光子カプセルやクォーク凝縮核と一緒にオーブでコアに加工。",
-  "block.extendedpowah.tachyon_core.hint": "集光器の下に置くと全次元で毎秒稼働。冷却材は不要。",
+  "item.extendedpowah.tachyon_particle.hint": "加速器に使うと超大型構造を検査。オーブでタキオンコアに加工。",
+  "block.extendedpowah.tachyon_core.hint": "集光器の下で全次元毎秒発電。超大型加速器に投入してヒッグス場コアを生成。",
   "subtitles.extendedpowah.acceleration": "粒子ビームが加速する",
-  "subtitles.extendedpowah.impact": "粒子が衝突し、タキオンが生まれる",
+  "subtitles.extendedpowah.impact": "粒子ビームが衝突する",
   "subtitles.extendedpowah.transit": "量子転移ゲートが共鳴する",
-  "subtitles.extendedpowah.pulse": "光子パルスが通過する"
+  "subtitles.extendedpowah.pulse": "光子パルスが通過する",
+  "block.extendedpowah.higgs_core": "ヒッグス場コア",
+  "block.extendedpowah.higgs_core.hint": "集光器の下に置くと全次元で毎秒稼働し、出力をさらに1兆倍に。",
+  "message.extendedpowah.giant": "超大型加速器の外周が完成しました。タキオンコアを投入するとヒッグス場コアを生成します。",
+  "message.extendedpowah.higgs": "ヒッグス場 ×1兆"
 }
