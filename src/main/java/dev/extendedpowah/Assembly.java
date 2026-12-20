@@ -71,7 +71,7 @@ final class Assembly {
             if (interval) poll(level, machine);
             return;
         }
-        if (!job.advance(machine.grid, grade(level, center), machine.crafter.tuning)) return;
+        if (!job.powered(machine.grid) || !job.advance(machine.grid, grade(level, center), machine.crafter.tuning)) return;
         machine.setChanged();
         if (job.ready()) {
             machine.signal(level, QuantumShow.CONDENSE);
@@ -82,20 +82,22 @@ final class Assembly {
     static void poll(ServerLevel level, MachineEntity machine) {
         var center = machine.getBlockPos();
         var job = machine.crafter.job;
-        if (job == null && !level.hasNeighborSignal(center) || job != null && !job.ready()) return;
+        if (job != null && !job.ready()) return;
+        boolean automatic = level.hasNeighborSignal(center);
+        if (job == null && !automatic) return;
         var destination = barrel(level, center.above());
         int slot = freeSlot(destination);
         if (slot < 0) return;
-        if (job == null) {
-            var source = barrel(level, center.below());
-            if (source == null || source.getItem(0).isEmpty()) return;
-            int grade = grade(level, center);
-            if (grade >= 0) craft(level, machine, null, grade, source.getItem(0), source.getItem(1), source);
-        } else {
+        if (job != null) {
             destination.setItem(slot, machine.crafter.collect());
             destination.setChanged();
             machine.setChanged();
+            if (!automatic || freeSlot(destination) < 0) return;
         }
+        var source = barrel(level, center.below());
+        if (source == null || source.getItem(0).isEmpty()) return;
+        int grade = grade(level, center);
+        if (grade >= 0) craft(level, machine, null, grade, source.getItem(0), source.getItem(1), source);
     }
 
     static void operate(ServerLevel level, MachineEntity machine, ServerPlayer player) {
@@ -121,11 +123,15 @@ final class Assembly {
                 player.getInventory().placeItemBackInInventory(crafter.collect());
                 machine.setChanged();
             } else {
-                if (input.isEmpty() && player.isShiftKeyDown() && job.missing().signum() > 0) {
-                    var delivery = AssemblyFeed.plan(barrel(level, center.below()), job, false);
-                    if (delivery.take()) machine.setChanged();
+                if (!input.isEmpty() && input.getComponentsPatch().isEmpty() && job.missing().signum() > 0) {
+                    var id = BuiltInRegistries.ITEM.getKey(input.getItem()).toString();
+                    int added = job.accept(id, java.math.BigInteger.valueOf(input.getCount())).intValueExact();
+                    if (added > 0) {
+                        input.consume(added, player);
+                        machine.setChanged();
+                    }
                 }
-                AssemblyDisplay.progress(player, job, grade, crafter.tuning);
+                AssemblyDisplay.progress(player, job, machine.grid, grade, crafter.tuning);
             }
         } else {
             craft(level, machine, player, grade, input, player.getOffhandItem(), barrel(level, center.below()));
@@ -172,7 +178,7 @@ final class Assembly {
             input.consume(spec.inputCount(), player);
             catalyst.consume(spec.catalystCount(), player);
             if (job == null) player.getInventory().placeItemBackInInventory(product(spec));
-            else AssemblyDisplay.progress(player, job, grade, machine.crafter.tuning);
+            else AssemblyDisplay.progress(player, job, machine.grid, grade, machine.crafter.tuning);
         }
         machine.setChanged();
         machine.signal(level, job == null ? QuantumShow.CONDENSE : QuantumShow.HARVEST);

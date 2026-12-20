@@ -32,6 +32,32 @@ class FabricationTest {
     }
 
     @Test
+    void minimumFramesTakeTwoToThirtyTwoMinutesAndFullTuningAlwaysTakesTwoTicks() {
+        for (var spec : Technology.ASSEMBLY) {
+            if (!spec.manufactured()) continue;
+            var job = new Fabrication(spec);
+            for (var part : job.parts()) job.accept(part.item(), valueOf(part.seed()));
+            assertEquals(1200 << spec.tier(), job.ticksLeft(job.minimumCoil(), 0), spec.id());
+            assertEquals(2, job.ticksLeft(5, Fabrication.MAX_TUNING), spec.id());
+            assertEquals(31 << (spec.tier() - 1), job.parts().stream().mapToInt(Fabrication.Part::seed).sum());
+        }
+    }
+
+    @Test
+    void aRestartInTheMiddleOfAssemblyOnlyNeedsTheRemainingTicks() {
+        var job = new Fabrication(Technology.byId("battery_photon"));
+        for (var part : job.parts()) job.accept(part.item(), part.amount());
+        var empty = new PowerGrid();
+        job.restoreWork(1199);
+        assertTrue(job.powered(empty));
+        assertEquals(1, job.ticksLeft(0, 0));
+        assertEquals(99, job.percent());
+        assertTrue(job.advance(empty, 0, 0));
+        assertEquals(100, job.percent());
+        assertTrue(job.ready());
+    }
+
+    @Test
     void fullPhysicalDeliverySkipsReplicationButNeverSkipsTheAssemblyClock() {
         var job = new Fabrication(Technology.byId("reactor_graviton"));
         assertTrue(job.missing().compareTo(valueOf(Long.MAX_VALUE)) > 0);

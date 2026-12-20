@@ -61,6 +61,7 @@
   "message.extendedpowah.tuning": "次の強化は量子合金1個を持って使用 ｜ %1$s FE ＋ %2$s Q で速度2倍",
   "message.extendedpowah.barrel": "真下の樽に各素材を最低数以上入れてください。残りは炉内で合成します。",
   "message.extendedpowah.material": "%1$s ｜ %2$s / %3$s 個 ｜ 実物は最低 %4$s 個",
+  "message.extendedpowah.paused": "%1$s ｜ 一時停止 ｜ 全体の %2$s%%",
   "message.extendedpowah.finished": "%1$s 完成 ｜ 主手を空にして受取、または上の樽に空きを用意",
   "message.extendedpowah.replication": "%1$s ｜ 素材合成中 ｜ 全体の %2$s%%",
   "message.extendedpowah.fabrication": "%1$s ｜ 組立中 ｜ 全体の %2$s%%",

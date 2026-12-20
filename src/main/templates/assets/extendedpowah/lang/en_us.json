@@ -61,6 +61,7 @@
   "message.extendedpowah.tuning": "Use one quantum alloy with %1$s FE and %2$s Q to double speed.",
   "message.extendedpowah.barrel": "Supply at least the minimum of each material in the barrel below. The matrix synthesizes the rest.",
   "message.extendedpowah.material": "%1$s | %2$s / %3$s items | Minimum delivery %4$s",
+  "message.extendedpowah.paused": "%1$s | Paused | %2$s%% overall",
   "message.extendedpowah.finished": "%1$s complete. Empty your main hand to collect or free a slot in the barrel above.",
   "message.extendedpowah.replication": "%1$s | Synthesizing materials | %2$s%% overall",
   "message.extendedpowah.fabrication": "%1$s | Assembling | %2$s%% overall",

@@ -88,6 +88,17 @@ final class AssemblyChecks {
         var job = machine.crafter.job;
         helper.assertTrue(job != null && job.seeded() && barrel.getItem(2).isEmpty() && barrel.getItem(26).is(Items.DIRT),
                 "Only matching ingredients should be removed");
+        barrel.setItem(2, new ItemStack(Items.REDSTONE, 32));
+        player.setShiftKeyDown(true);
+        Assembly.operate(level, machine, player);
+        player.setShiftKeyDown(false);
+        helper.assertTrue(barrel.getItem(2).getCount() == 32, "Inspecting totals must not consume the next batch");
+        var extra = new ItemStack(Items.REDSTONE, 64);
+        player.setItemInHand(InteractionHand.MAIN_HAND, extra);
+        var before = job.replicationCost();
+        Assembly.operate(level, machine, player);
+        helper.assertTrue(extra.isEmpty() && before.minus(job.replicationCost()).equals(
+                new Flux(TEN.pow(9), TEN.pow(5)).times(valueOf(64))), "Extra raw material must replace paid synthesis one for one");
         var amount = job.missing();
         Assembly.tick(level, machine);
         helper.assertTrue(amount.equals(job.missing()), "Unpowered replication must pause");
@@ -154,6 +165,27 @@ final class AssemblyChecks {
         Assembly.poll(level, machine);
         helper.assertTrue(output.countItem(MachineEntity.item("extendedpowah:" + spec.id())) == 1 && machine.crafter.job == null,
                 "Automatic collection must deliver exactly one product");
+        output.clearContent();
+        for (int batch = 0; batch < 2; batch++) {
+            load(barrel, spec);
+            barrel.setItem(0, new ItemStack(MachineEntity.item(spec.input())));
+            barrel.setItem(1, new ItemStack(MachineEntity.item(spec.catalyst())));
+            machine.grid.credit(spec.cost());
+            if (batch == 0) {
+                Assembly.poll(level, machine);
+                machine.grid.credit(machine.crafter.job.replicationCost());
+            }
+        }
+        var ticker = machine.block().getTicker(level, machine.getBlockState(), ExtendedPowah.MACHINE.get());
+        ticker.tick(level, pos, machine.getBlockState(), machine);
+        ticker.tick(level, pos, machine.getBlockState(), machine);
+        helper.assertTrue(machine.crafter.job != null && !machine.crafter.job.ready() && barrel.getItem(0).isEmpty(),
+                "A stocked automatic matrix starts its next batch on the completion tick");
+        machine.grid.credit(machine.crafter.job.replicationCost());
+        ticker.tick(level, pos, machine.getBlockState(), machine);
+        ticker.tick(level, pos, machine.getBlockState(), machine);
+        helper.assertTrue(output.countItem(MachineEntity.item("extendedpowah:" + spec.id())) == 2
+                && machine.crafter.job == null && machine.grid.stored().equals(Flux.EMPTY), "Two continuous batches need four ticks");
         output.clearContent();
         level.setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
         level.setBlockAndUpdate(pos.east(), Blocks.AIR.defaultBlockState());

@@ -23,14 +23,11 @@ record AssemblyFeed(BarrelBlockEntity source, int[] counts) {
         return new AssemblyFeed(source, counts);
     }
 
-    boolean take() {
-        boolean changed = false;
+    void take() {
         for (int slot = 0; slot < counts.length; slot++) {
             if (counts[slot] == 0) continue;
             source.removeItem(slot, counts[slot]);
-            changed = true;
         }
-        if (changed) source.setChanged();
-        return changed;
+        source.setChanged();
     }
 }

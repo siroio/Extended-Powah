@@ -49,6 +49,7 @@ final class Fabrication {
     BigInteger missing() { return missing; }
     BigInteger stored(String item) { return stock.getOrDefault(item, ZERO); }
     Flux replicationCost() { return perItem.times(missing); }
+    boolean powered(PowerGrid grid) { return missing.signum() == 0 || grid.stored().covers(perItem); }
     boolean seeded() { return parts.stream().allMatch(p -> stored(p.item()).compareTo(valueOf(p.seed())) >= 0); }
 
     static Flux tuningCost(int level) {

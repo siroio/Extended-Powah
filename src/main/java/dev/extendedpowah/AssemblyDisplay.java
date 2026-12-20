@@ -33,13 +33,14 @@ final class AssemblyDisplay {
         estimate(player, job, grade, tuning);
     }
 
-    static void progress(ServerPlayer player, Fabrication job, int grade, int tuning) {
+    static void progress(ServerPlayer player, Fabrication job, PowerGrid grid, int grade, int tuning) {
         var name = Assembly.product(job.spec()).getHoverName();
         if (job.ready()) {
             show(player, "finished", name);
             return;
         }
-        show(player, job.missing().signum() > 0 ? "replication" : "fabrication", name, job.percent());
+        String phase = job.missing().signum() > 0 ? "replication" : "fabrication";
+        show(player, !job.powered(grid) || grade < job.minimumCoil() ? "paused" : phase, name, job.percent());
         if (player.isShiftKeyDown()) materials(player, job);
         estimate(player, job, grade, tuning);
     }
