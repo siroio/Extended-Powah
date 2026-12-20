@@ -46,11 +46,16 @@ tasks.register('recipeHtml') {
                     h2('手持ちクラフトと量子組立炉の配置')
                     image('crafting/fluids.png', '無限水生成機と無限溶岩生成機の2×2レシピ')
                     image('crafting/assembly.png', '量子組立炉の層別配置図')
+                    image('crafting/phase.png', 'タキオン以上の64配合で使う位相同期の配置と計算例')
+                    p('炉の側面の樽は信号の設定専用です。材料と副材料は手に持つか、自動運転時は炉の真下の樽の先頭2枠に入れます。')
+                    p('設定が外れると納入と加工が止まります。正しい値に戻せば、納入済みの素材と進捗を引き継いで再開します。')
+                    image('crafting/field-manual.png', '1.21.1 で Patchouli 導入時に使える粒子工学実験ノート')
                     h2('通常加工機の作業台レシピ')
                     recipes.findAll { it[2].startsWith('作業台') }.each { item ->
                         image("recipes/${item[0]}.png", "${item[1]}　${item[4]}")
                     }
                     h2('光子から重力子までの加工機')
+                    p('各機種の光子型は、図の主手の道具を同じ機種のニトロ型に替えても作れます。この経路では蓄電と仕掛品を引き継げます。')
                     data.stages.eachWithIndex { stage, i ->
                         image("crafting/factory-${i + 1}.png", "T${i + 1} ${stage.ja}の加工機")
                     }

@@ -1,4 +1,8 @@
-# Extended Powah! 0.8.0 アイテム図鑑
+# Extended Powah! 0.9.0 アイテム図鑑
+
+[四方向の位相同期](crafting/phase.png) ・ [手引きの作り方](crafting/field-manual.png) ・ [計算例と自動化](../../README.md#四方向の位相同期)
+
+タキオン以上で実物納入が必要な64配合は、支払い前に四方向の信号を合わせます。炉に更新元を使うと、設定品、現在の値、目標が表示されます。
 
 クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全223種を検索できます。英語表示は「Ext. Powah!」です。 [「ウェハー」で検索](creative-search.png)すると、光子ウェハーとレーザー加工機5段階が並びます。
 
@@ -10,7 +14,7 @@
 
 [全223種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
 
-[手持ちの2×2配置](crafting/fluids.png) ・ [組立炉の制御ブロック](recipes/assembly_matrix.png) ・ [組立炉の層別配置図](crafting/assembly.png) ・ [加工機25台の作り方](#加工機のクラフト)
+[手持ちの2×2配置](crafting/fluids.png) ・ [組立炉の制御ブロック](recipes/assembly_matrix.png) ・ [組立炉の層別配置図](crafting/assembly.png) ・ [加工機60台の作り方](#加工機のクラフト)
 
 [無限生成と貯蔵](#無限生成と貯蔵) ・ [冷却液の性能表](coolant.png) ・ [冷却液の色見本](../coolants.png) ・ [プラズマ熱源の性能表](heat.png) ・ [熱源の設置例](../heat-sources.png) ・ [エンダーセルとエンダーゲートの一覧](ender.png) ・ [組立炉の建て方](../../README.md#量子組立炉) ・ [アイコンの原寸画像](items) ・ [レシピと採掘の画像](recipes)
 
