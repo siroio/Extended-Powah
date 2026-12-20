@@ -74,13 +74,35 @@ def viewer = providers.gradleProperty('viewer').getOrElse('jei')
 def withIntegrationMods = providers.gradleProperty('integrations').getOrElse('false').toBoolean()
 def clientExtras = gradle.startParameter.taskNames.any { it.endsWith('runClient') } &&
         providers.gradleProperty('extras').getOrElse('true').toBoolean()
+def insaneAeJar = providers.gradleProperty('insaneAeJar').map { file(it) }
+if (insaneAeJar.isPresent() && (!withIntegrationMods || mc != '1.21.1' || !insaneAeJar.get().isFile()))
+    throw new GradleException('insaneAeJar needs an existing 1.21.1 jar and -Pintegrations=true')
+if (!(viewer in (mc == '1.21.1' ? ['jei','rei','emi','none'] : ['jei','none'])))
+    throw new GradleException("Unsupported viewer $viewer for Minecraft $mc")
+
+def packFiles = configurations.create('packFiles') {
+    canBeConsumed = false
+    transitive = false
+}
+def requiredMods = [ae2:target.ae, powah:target.powah, 'cloth-config':target.cloth, guideme:target.guide]
+if (target.mek) requiredMods.mekanism = target.mek
+def selectedMods = [:]
+if (mc == '1.21.1' && withIntegrationMods) {
+    selectedMods.putAll(integrations.findAll { name, id -> !(name in ['emi','rei']) || name == viewer })
+    if (viewer == 'jei') selectedMods.putAll([jei:target.jei, mezzconfig:target.config])
+}
 
 dependencies {
-    implementation "maven.modrinth:ae2:${target.ae}"
-    if (target.mek) implementation "maven.modrinth:mekanism:${target.mek}"
-    implementation "maven.modrinth:powah:${target.powah}"
-    runtimeOnly "maven.modrinth:cloth-config:${target.cloth}"
-    runtimeOnly "maven.modrinth:guideme:${target.guide}"
+    requiredMods.each { name, id ->
+        def library = "maven.modrinth:$name:$id"
+        if (name in ['guideme', 'cloth-config']) runtimeOnly library
+        else implementation library
+    }
+    (requiredMods + selectedMods).each { name, id -> add('packFiles', "maven.modrinth:$name:$id") }
+    if (insaneAeJar.isPresent()) {
+        runtimeOnly files(insaneAeJar)
+        add('packFiles', files(insaneAeJar))
+    }
     if (mc == '1.21.1') {
         compileOnly "maven.modrinth:cloth-config:${target.cloth}"
         compileOnly "maven.modrinth:jei:${target.jei}"
@@ -105,6 +127,19 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.11.0'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.register('modsZip', Zip) {
+    group = 'distribution'
+    description = 'Build a local mods folder with the selected dependencies.'
+    def profile = selectedMods ? "-$viewer" + (insaneAeJar.isPresent() ? '-insaneae' : '-integrations') : ''
+    archiveFileName = "Extended-Powah-$mc-NeoForge-$version${profile}-mods.zip"
+    destinationDirectory = file('build')
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    into('mods') {
+        from(tasks.named('jar'))
+        from(packFiles)
+    }
 }
 
 test { useJUnitPlatform() }
@@ -145,7 +180,7 @@ apply from: 'gradle/technology.gradle'
 apply from: 'gradle/recipe-html.gradle'
 
 processResources {
-    from('src/main/energizing.json') { into 'assets/extendedpowah/guide' }
+    if (mc == '1.21.1') from('src/main/energizing.json') { into 'assets/extendedpowah/guide' }
     def kernel = file('src/main/shaders/refraction.glsl')
     inputs.file kernel
     filesMatching('assets/extendedpowah/shaders/**/refraction.fsh') { expand refraction: kernel.text }
