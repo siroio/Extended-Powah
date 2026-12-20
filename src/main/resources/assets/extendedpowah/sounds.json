@@ -1,0 +1,26 @@
+{
+  "acceleration": {
+    "subtitle": "subtitles.extendedpowah.acceleration",
+    "sounds": [
+      "extendedpowah:acceleration"
+    ]
+  },
+  "impact": {
+    "subtitle": "subtitles.extendedpowah.impact",
+    "sounds": [
+      "extendedpowah:impact"
+    ]
+  },
+  "transit": {
+    "subtitle": "subtitles.extendedpowah.transit",
+    "sounds": [
+      "extendedpowah:transit"
+    ]
+  },
+  "pulse": {
+    "subtitle": "subtitles.extendedpowah.pulse",
+    "sounds": [
+      "extendedpowah:pulse"
+    ]
+  }
+}

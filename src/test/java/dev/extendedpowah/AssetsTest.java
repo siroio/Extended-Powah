@@ -23,6 +23,23 @@ class AssetsTest {
     }
 
     @Test
+    void eachSoundHasItsOwnVorbisRecordingAndLocalizedSubtitle() throws IOException {
+        var sounds = json("sounds");
+        for (var id : List.of("acceleration", "impact", "transit", "pulse")) {
+            var event = sounds.getAsJsonObject(id);
+            String key = event.get("subtitle").getAsString();
+            assertTrue(json("lang/en_us").has(key));
+            assertTrue(json("lang/ja_jp").has(key));
+            assertEquals("extendedpowah:" + id, event.getAsJsonArray("sounds").get(0).getAsString());
+            try (var stream = getClass().getResourceAsStream(ASSETS + "sounds/" + id + ".ogg")) {
+                assertNotNull(stream);
+                var header = new String(stream.readNBytes(64), StandardCharsets.ISO_8859_1);
+                assertTrue(header.startsWith("OggS") && header.contains("vorbis"));
+            }
+        }
+    }
+
+    @Test
     void portableLightsMatchRealItemsAndTachyonsGiveFullLight() throws IOException {
         for (String id : List.of("photon_capsule", "quantum_key", "tachyon_particle", "tachyon_core", "quark_core")) {
             var light = json("dynamiclights/item/" + id);

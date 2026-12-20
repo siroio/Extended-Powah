@@ -4,6 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -26,6 +27,11 @@ public final class ExtendedPowah {
 
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
+    private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, ID);
+    static final Supplier<SoundEvent> ACCELERATION = SOUNDS.register("acceleration", SoundEvent::createVariableRangeEvent);
+    static final Supplier<SoundEvent> IMPACT = SOUNDS.register("impact", SoundEvent::createVariableRangeEvent);
+    static final Supplier<SoundEvent> TRANSIT = SOUNDS.register("transit", SoundEvent::createVariableRangeEvent);
+    static final Supplier<SoundEvent> PULSE = SOUNDS.register("pulse", SoundEvent::createVariableRangeEvent);
 
     static final DeferredBlock<Block> QUANTUM_ORE = BLOCKS.registerBlock("quantum_ore",
             p -> new Block(p.strength(5, 6).requiresCorrectToolForDrops().lightLevel(state -> 9)));
@@ -56,6 +62,7 @@ public final class ExtendedPowah {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         MACHINES.register(bus);
+        SOUNDS.register(bus);
         NeoForge.EVENT_BUS.addListener(MachineControls::use);
         bus.addListener(ExtendedPowah::creativeTab);
         NeoForge.EVENT_BUS.addListener(QuantumTravel::registerCommands);
