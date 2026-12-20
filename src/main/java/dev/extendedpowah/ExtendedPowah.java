@@ -37,6 +37,7 @@ public final class ExtendedPowah {
             p -> new Block(p.strength(5, 6).requiresCorrectToolForDrops().lightLevel(state -> 9)));
 
     static final DeferredBlock<MachineBlock> COLLECTOR = BLOCKS.registerBlock("photon_collector", MachineBlock::new);
+    static final DeferredBlock<MachineBlock> MATRIX = BLOCKS.registerBlock("assembly_matrix", MachineBlock::new);
     static final DeferredBlock<MachineBlock> PRESS = BLOCKS.registerBlock("particle_accelerator", MachineBlock::new);
     static final DeferredBlock<Block> PIPE = BLOCKS.registerBlock("quantum_pipe",
             p -> new Block(p.strength(3, 8).requiresCorrectToolForDrops().lightLevel(state -> 5)));
@@ -58,8 +59,17 @@ public final class ExtendedPowah {
 
     public ExtendedPowah(IEventBus bus) {
         ITEMS.registerItem("quantum_key", QuantumKey::new);
-        for (var block : List.of(QUANTUM_ORE, COLLECTOR, PRESS, PIPE, COIL, QUARK_CORE, TACHYON_CORE, HIGGS_CORE)) {
+        for (var block : List.of(QUANTUM_ORE, COLLECTOR, PRESS, MATRIX, PIPE, COIL, QUARK_CORE, TACHYON_CORE, HIGGS_CORE)) {
             ITEMS.registerSimpleBlockItem(block);
+        }
+        for (var spec : Technology.ALL) {
+            switch (spec.kind()) {
+                case "item" -> ITEMS.registerSimpleItem(spec.id());
+                case "portable" -> ITEMS.registerItem(spec.id(), props -> new Item(props.stacksTo(1)));
+                case "solid" -> ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(spec.id(),
+                        props -> new Block(props.strength(8, 1200).requiresCorrectToolForDrops().lightLevel(state -> 12))));
+                default -> ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(spec.id(), props -> new MachineBlock(props, spec)));
+            }
         }
         BLOCKS.register(bus);
         ITEMS.register(bus);
@@ -70,6 +80,21 @@ public final class ExtendedPowah {
         NeoForge.EVENT_BUS.addListener(QuantumTravel::registerCommands);
         NeoForge.EVENT_BUS.addListener(PhotonPulse::playerTick);
         NeoForge.EVENT_BUS.addListener(ExtendedPowah::itemHint);
+    }
+
+    static Block[] machineBlocks() {
+        return BLOCKS.getEntries().stream().map(Supplier::get).filter(MachineBlock.class::isInstance).toArray(Block[]::new);
+    }
+
+    static Technology.Spec spec(Block block) {
+        if (block instanceof MachineBlock machine) return machine.spec;
+        var key = BuiltInRegistries.BLOCK.getKey(block);
+        return ID.equals(key.getNamespace()) ? Technology.byId(key.getPath()) : null;
+    }
+
+    static Technology.Spec spec(Item item) {
+        var key = BuiltInRegistries.ITEM.getKey(item);
+        return ID.equals(key.getNamespace()) ? Technology.byId(key.getPath()) : null;
     }
 
     private static void itemHint(ItemTooltipEvent event) {

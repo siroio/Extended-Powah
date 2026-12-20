@@ -23,13 +23,16 @@ abstract class GridMachine extends BlockEntity {
         if (casingStage >= 0 && (level.getGameTime() + worldPosition.asLong()) % 20 != 0) return;
         casingStage = AcceleratorLayout.stage(part -> {
             var pos = worldPosition.offset(part.x(), part.y(), part.z());
-            return level.isLoaded(pos) && level.getBlockState(pos).is(Accelerator.block(part.kind()));
+            return level.isLoaded(pos) && Accelerator.matches(level.getBlockState(pos), part.kind());
         });
     }
 
     GridMachine(BlockPos pos, BlockState state) {
         super(ExtendedPowah.MACHINE.get(), pos, state);
     }
+
+    MachineBlock block() { return (MachineBlock) getBlockState().getBlock(); }
+    Technology.Spec spec() { return block().spec; }
 
     MachineEntity findPress(ServerLevel level) {
         var queue = new ArrayDeque<BlockPos>();
@@ -44,7 +47,7 @@ abstract class GridMachine extends BlockEntity {
                 var state = level.getBlockState(next);
                 if (state.is(ExtendedPowah.PIPE.get())) {
                     if (seen.add(next)) queue.add(next);
-                } else if (!current.equals(worldPosition) && state.is(ExtendedPowah.PRESS.get())
+                } else if (!current.equals(worldPosition) && state.getBlock() instanceof MachineBlock machine && (machine.isPress() || machine == ExtendedPowah.MATRIX.get())
                         && level.getBlockEntity(next) instanceof MachineEntity press) {
                     return press;
                 }

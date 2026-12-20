@@ -19,8 +19,16 @@ final class MachineEntity extends GridMachine {
     }
 
     static BlockEntityType<MachineEntity> createType() {
-        return BlockEntityType.Builder.of(MachineEntity::new, ExtendedPowah.COLLECTOR.get(),
-                ExtendedPowah.PRESS.get()).build(null);
+        return BlockEntityType.Builder.of(MachineEntity::new, ExtendedPowah.machineBlocks()).build(null);
+    }
+
+    static net.minecraft.world.item.Item item(String key) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse(key)).orElseThrow();
+    }
+
+    static boolean charged(net.minecraft.world.item.ItemStack stack) {
+        var storage = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+        return storage != null && storage.getEnergyStored() > 0;
     }
 
     static int send(ServerLevel level, BlockPos target, Direction side, int offer) {
@@ -55,7 +63,7 @@ final class MachineEntity extends GridMachine {
                 amount(data, "multiplier"), data.getInt("coolant"));
     }
 
-    private static BigInteger amount(CompoundTag data, String name) {
+    static BigInteger amount(CompoundTag data, String name) {
         return PowerGrid.readAmount(data.getByteArray(name));
     }
 }

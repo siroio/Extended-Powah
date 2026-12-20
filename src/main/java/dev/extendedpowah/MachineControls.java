@@ -16,7 +16,18 @@ import static dev.extendedpowah.PowerGrid.compact;
 final class MachineControls {
     static void use(PlayerInteractEvent.RightClickBlock event) {
         var level = event.getLevel();
-        if (!(level.getBlockState(event.getPos()).getBlock() instanceof MachineBlock)) return;
+        if (!(level.getBlockState(event.getPos()).getBlock() instanceof MachineBlock block)) return;
+        if (block == MATRIX.get()) {
+            if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND || event.getEntity().isShiftKeyDown()
+                    && !event.getItemStack().isEmpty()) return;
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            if (level instanceof ServerLevel server && event.getEntity() instanceof ServerPlayer player
+                    && !player.isSpectator() && server.getBlockEntity(event.getPos()) instanceof MachineEntity machine)
+                Assembly.operate(server, machine, player);
+            return;
+        }
+        if (!block.isCollector() && !block.isPress()) return;
         var item = event.getItemStack();
         if (!item.isEmpty() && !item.is(ALLOY.get()) && !item.is(CRYOGEL.get()) && !item.is(Blcks.DRY_ICE.get().asItem())
                 && !item.is(QUANTUM_ORE.get().asItem()) && !item.is(QUARK_CORE.get().asItem())
@@ -27,7 +38,7 @@ final class MachineControls {
         if (!(level instanceof ServerLevel server) || !(event.getEntity() instanceof ServerPlayer player)
                 || player.isSpectator() || !(server.getBlockEntity(event.getPos()) instanceof MachineEntity machine)) return;
 
-        boolean changed = machine.getBlockState().is(COLLECTOR.get())
+        boolean changed = block.isCollector()
                 ? collector(server, machine, player, item)
                 : press(server, machine, player, item);
         if (changed) {
@@ -86,7 +97,7 @@ final class MachineControls {
         return true;
     }
 
-    private static void cost(ServerPlayer player, Flux required) {
+    static void cost(ServerPlayer player, Flux required) {
         player.sendSystemMessage(Component.translatable("message.extendedpowah.cost",
                 compact(required.energy()), compact(required.particles())));
     }
@@ -95,7 +106,7 @@ final class MachineControls {
         var pos = machine.getBlockPos();
         var grid = machine.grid;
         boolean powered = level.hasNeighborSignal(pos);
-        if (machine.getBlockState().is(PRESS.get())) {
+        if (machine.block().isPress()) {
             var balance = grid.stored();
             player.sendSystemMessage(Component.translatable("message.extendedpowah.press", compact(balance.energy()),
                     compact(balance.particles()), label(powered ? "export" : "store")), true);

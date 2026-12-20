@@ -25,12 +25,13 @@ final class QuantumChecks {
         helper.assertTrue(level.getBlockState(landing).isAir() && level.getBlockState(landing.above()).isAir(),
                 "Landing needs two clear blocks");
         for (String name : new String[]{"quantum_key", "quantum_alloy", "cryogel", "photon_collector", "quantum_pipe",
-                "particle_accelerator", "photon_capsule", "magnetic_coil", "tachyon_core"}) {
+                "particle_accelerator", "photon_capsule", "magnetic_coil", "tachyon_core", "assembly_matrix"}) {
             helper.assertTrue(GameTests.hasRecipe(helper, name), "Missing recipe " + name);
         }
         helper.assertTrue(PowahAPI.getHeatSource(ExtendedPowah.QUARK_CORE.get()) == 12000, "Missing powered heat source");
         var coolant = PowahAPI.getSolidCoolant(ExtendedPowah.CRYOGEL.get());
         helper.assertTrue(coolant != null && coolant.temperature() == -96, "Missing reactor coolant");
+        TechnologyChecks.verify(helper);
         verifyGrid(helper);
         verifyAccelerator(helper);
         verifyTravel(helper);

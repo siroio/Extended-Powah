@@ -11,9 +11,19 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 final class MachineBlock extends Block implements EntityBlock {
+    final Technology.Spec spec;
+
     MachineBlock(Properties properties) {
-        super(properties.strength(6, 1200).requiresCorrectToolForDrops().lightLevel(state -> 7));
+        this(properties, null);
     }
+
+    MachineBlock(Properties properties, Technology.Spec spec) {
+        super(properties.strength(6, 1200).requiresCorrectToolForDrops().lightLevel(state -> spec == null ? 7 : 5 + 2 * spec.tier()));
+        this.spec = spec;
+    }
+
+    boolean isPress() { return spec == null ? this == ExtendedPowah.PRESS.get() : spec.kind().equals("press"); }
+    boolean isCollector() { return spec == null ? this == ExtendedPowah.COLLECTOR.get() : spec.kind().equals("collector"); }
 
     @Override
     protected boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int data) {
@@ -30,14 +40,15 @@ final class MachineBlock extends Block implements EntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (type != ExtendedPowah.MACHINE.get()) return null;
-        if (level.isClientSide() && state.is(ExtendedPowah.PRESS.get()))
+        if (level.isClientSide() && isPress())
             return (world, pos, block, entity) -> ((MachineEntity) entity).checkCasing(world);
         if (!(level instanceof ServerLevel server)) return null;
-        if (state.is(ExtendedPowah.COLLECTOR.get())) {
+        if (isCollector()) {
             return (world, pos, block, entity) -> {
                 if (server.getGameTime() % 20 == 0) ((MachineEntity) entity).collect(server, server.getGameTime());
             };
         }
+        if (!isPress()) return null;
         return (world, pos, block, entity) -> ((MachineEntity) entity).export(server);
     }
 }
