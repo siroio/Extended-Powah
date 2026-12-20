@@ -14,6 +14,28 @@ import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import static java.math.BigInteger.*;
 
 final class AssemblyChecks {
+    static void synchronize(ServerLevel level, BlockPos center, Technology.Spec spec) {
+        var previous = PhaseControl.Signal.ZERO;
+        int slot = 0;
+        for (var layer : PhaseControl.program(spec, MachineEntity::hasItem)) {
+            var t = layer.target();
+            int w = Math.floorMod(t.west() - 7 * t.north(), 16);
+            int s = Math.floorMod(t.south() - 5 * w, 16);
+            int e = Math.floorMod(t.east() - 3 * s, 16);
+            int n = Math.floorMod(t.north() - 2 * e, 16);
+            previous = new PhaseControl.Signal((n - previous.east()) & 15, (e - previous.south()) & 15,
+                    (s - previous.west()) & 15, (w - previous.north()) & 15);
+            var values = new int[]{previous.north(), previous.east(), previous.south(), previous.west()};
+            int i = 0;
+            for (var pos : java.util.List.of(center.north(2), center.east(2), center.south(2), center.west(2))) {
+                level.setBlockAndUpdate(pos, Blocks.BARREL.defaultBlockState());
+                var port = (BarrelBlockEntity) level.getBlockEntity(pos);
+                port.setItem(slot, new ItemStack(MachineEntity.item(layer.item()), 1 + values[i++]));
+            }
+            slot++;
+        }
+    }
+
     static void load(BarrelBlockEntity barrel, Technology.Spec spec) {
         barrel.clearContent();
         int slot = 2;
@@ -152,10 +174,23 @@ final class AssemblyChecks {
         Assembly.poll(level, machine);
         helper.assertTrue(machine.crafter.job == null, "Automatic input requires a redstone signal");
         level.setBlockAndUpdate(pos.east(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        synchronize(level, pos, spec);
+        var control = (BarrelBlockEntity) level.getBlockEntity(pos.west(2));
+        var setting = control.removeItemNoUpdate(0);
+        Assembly.poll(level, machine);
+        helper.assertTrue(machine.crafter.job == null && !barrel.getItem(0).isEmpty()
+                && !barrel.getItem(1).isEmpty() && machine.grid.stored().equals(spec.cost()),
+                "Automation must not spend resources without the west control");
+        control.setItem(0, setting);
         Assembly.poll(level, machine);
         helper.assertTrue(machine.crafter.job != null && barrel.getItem(0).isEmpty() && barrel.getItem(1).isEmpty()
                 && barrel.getItem(26).isEmpty() && machine.crafter.job.stored("minecraft:glass").equals(valueOf(20)), "Count each barrel slot once");
         supply(machine.crafter.job);
+        control.setItem(0, setting.copyWithCount(17));
+        Assembly.tick(level, machine);
+        helper.assertTrue(machine.crafter.job.work() == 0 && machine.crafter.job.missing().signum() == 0,
+                "A signal above 16 must pause work while retaining delivered materials");
+        control.setItem(0, setting);
         for (int i = 0; i < output.getContainerSize(); i++) output.setItem(i, new ItemStack(Items.STONE, 64));
         Assembly.tick(level, machine);
         Assembly.tick(level, machine);

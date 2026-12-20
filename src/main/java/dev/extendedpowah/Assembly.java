@@ -72,7 +72,7 @@ final class Assembly {
             return;
         }
         int grade = grade(level, center);
-        if (grade < job.minimumCoil()) return;
+        if (grade < job.minimumCoil() || !PhaseStation.locked(level, center, job.spec(), null)) return;
         if (job.missing().signum() != 0) {
             boolean changed = AssemblyFeed.barrel(barrel(level, center.below()), job, 0);
             changed |= AssemblyFeed.network(level, center, job);
@@ -130,6 +130,10 @@ final class Assembly {
                 player.getInventory().placeItemBackInInventory(crafter.collect());
                 machine.setChanged();
             } else {
+                if (!job.ready() && !PhaseStation.locked(level, center, job.spec(), player)) {
+                    player.sendSystemMessage(Component.translatable("message.extendedpowah.phase_wait"));
+                    return;
+                }
                 if (!input.isEmpty() && input.getComponentsPatch().isEmpty() && job.missing().signum() > 0) {
                     var id = BuiltInRegistries.ITEM.getKey(input.getItem()).toString();
                     int added = job.accept(id, java.math.BigInteger.valueOf(input.getCount())).intValueExact();
@@ -155,6 +159,10 @@ final class Assembly {
             return;
         }
         if (automatic && !spec.manufactured()) return;
+        if (!PhaseStation.locked(level, machine.getBlockPos(), spec, player)) {
+            if (!automatic) player.sendSystemMessage(Component.translatable("message.extendedpowah.phase_wait"));
+            return;
+        }
         var reagent = MachineEntity.item(spec.catalyst());
         var job = spec.manufactured() ? new Fabrication(spec) : null;
         if (input.getCount() < spec.inputCount() || !catalyst.is(reagent) || catalyst.getCount() < spec.catalystCount()

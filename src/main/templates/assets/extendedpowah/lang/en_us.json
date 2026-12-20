@@ -83,5 +83,8 @@
   "message.extendedpowah.orb": "Orb inputs %1$s/6 • %2$s",
   "message.extendedpowah.charge": "Charge %1$s FE",
   "message.extendedpowah.unlimited": "No internal transfer limit",
-  "message.extendedpowah.transfer": "Transfer up to %1$s per operation"
+  "message.extendedpowah.transfer": "Transfer up to %1$s per operation",
+  "message.extendedpowah.phase_ports": "Phase lock | Place barrels 2 blocks N/E/S/W from the matrix on the same level. Fill from top left. Input = count (1–16) minus 1. × is invalid.",
+  "message.extendedpowah.phase_row": "Slot %1$s %2$s | Input %3$s | Reading %4$s → target %5$s",
+  "message.extendedpowah.phase_wait": "Out of phase. Consumption paused. Readings are N+2E, E+3S, S+5W, W+7 measured N modulo 16. Add the preceding row’s clockwise neighbor input before mixing."
 }

@@ -28,6 +28,10 @@ final class MachineEntity extends GridMachine {
         return new BlockEntityType<>(MachineEntity::new, ExtendedPowah.machineBlocks());
     }
 
+    static boolean hasItem(String key) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(net.minecraft.resources.Identifier.parse(key));
+    }
+
     static net.minecraft.world.item.Item item(String key) {
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.Identifier.parse(key)).orElseThrow();
     }

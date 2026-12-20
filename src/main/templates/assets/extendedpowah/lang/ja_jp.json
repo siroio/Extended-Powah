@@ -83,5 +83,8 @@
   "message.extendedpowah.orb": "オーブの素材 %1$s/6 ｜ %2$s",
   "message.extendedpowah.charge": "充電量 %1$s FE",
   "message.extendedpowah.unlimited": "専用設備間の転送上限なし",
-  "message.extendedpowah.transfer": "1回の転送上限 %1$s"
+  "message.extendedpowah.transfer": "1回の転送上限 %1$s",
+  "message.extendedpowah.phase_ports": "位相同期 ｜ 炉と同じ高さで北・東・南・西に各2ブロック離して樽を設置。左上から指定品を1～16個。入力値は個数−1、×は無効。",
+  "message.extendedpowah.phase_row": "枠%1$s %2$s ｜ 入力 %3$s ｜ 測定 %4$s → 目標 %5$s",
+  "message.extendedpowah.phase_wait": "未同期。調整中は消費を停止します。各段の混合は北+2東、東+3南、南+5西、西+7測定北を16で割った余り。次段は各入力に前段の時計回り隣の入力を加算。"
 }

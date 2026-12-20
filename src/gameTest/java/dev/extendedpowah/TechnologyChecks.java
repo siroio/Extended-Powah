@@ -11,6 +11,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import owmii.powah.api.PowahAPI;
@@ -41,7 +42,7 @@ final class TechnologyChecks {
             level.setBlockAndUpdate(pos.offset(part.x(), part.y(), part.z()), Accelerator.block(part.kind()).defaultBlockState());
         var corner = pos.offset(3, 0, 3);
         level.setBlockAndUpdate(pos.below(), Blocks.BARREL.defaultBlockState());
-        var barrel = (net.minecraft.world.level.block.entity.BarrelBlockEntity) level.getBlockEntity(pos.below());
+        var barrel = (BarrelBlockEntity) level.getBlockEntity(pos.below());
         machine = AssemblyChecks.prepare(helper, machine, player, barrel);
         for (var spec : Technology.ASSEMBLY) {
             if (spec.manufactured()) AssemblyChecks.load(barrel, spec);
@@ -60,6 +61,16 @@ final class TechnologyChecks {
             Assembly.operate(level, machine, player);
             helper.assertTrue(machine.grid.stored().equals(spec.cost()) && !catalyst.isEmpty(), "Broken assembly spent resources");
             level.setBlockAndUpdate(corner, ExtendedPowah.QUARK_CORE.get().defaultBlockState());
+            if (spec.manufactured() && spec.tier() >= 3) {
+                AssemblyChecks.synchronize(level, pos, spec);
+                var north = (BarrelBlockEntity) level.getBlockEntity(pos.north(2));
+                var setting = north.getItem(0).copy();
+                north.setItem(0, setting.copyWithCount(setting.getCount() % 16 + 1));
+                Assembly.operate(level, machine, player);
+                helper.assertTrue(machine.crafter.job == null && machine.grid.stored().equals(spec.cost()) && !input.isEmpty()
+                        && !catalyst.isEmpty() && barrel.getItem(2).getCount() == 16, "Unsynchronized input " + spec.id());
+                north.setItem(0, setting);
+            }
             Assembly.operate(level, machine, player);
             if (spec.manufactured()) AssemblyChecks.finish(helper, machine, player);
             var output = MachineEntity.item("extendedpowah:" + spec.id());
