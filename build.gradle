@@ -7,8 +7,10 @@ plugins {
 }
 
 def targets = [
-    '1.21.1': [java: 21, neo: '21.1.268', powah: '1prWLuga', cloth: 'hKRoaPL6', guide: 'QeYKsstN', range: '[6.2.10,6.3)'],
-    '26.1.2': [java: 25, neo: '26.1.2.130', powah: 'bymXTkIP', cloth: 'EacS3VTc', guide: 'OTeLaTlN', range: '[7.0.4-alpha,8)']
+    '1.21.1': [java: 21, neo: '21.1.268', powah: '1prWLuga', cloth: 'hKRoaPL6', guide: 'QeYKsstN',
+               range: '[6.2.10,6.3)', jei: 'Eynzc0hl', config: 'SRjy4ICI', lights: 'bOIG2u1l'],
+    '26.1.2': [java: 25, neo: '26.1.2.130', powah: 'bymXTkIP', cloth: 'EacS3VTc', guide: 'OTeLaTlN',
+               range: '[7.0.4-alpha,8)', jei: 'dptdI3yM', config: 'lAPeodig', lights: 'N0qXWn6w']
 ]
 def mc = providers.gradleProperty('mc').getOrElse('1.21.1')
 def target = targets[mc]
@@ -68,6 +70,11 @@ dependencies {
     implementation "maven.modrinth:powah:${target.powah}"
     runtimeOnly "maven.modrinth:cloth-config:${target.cloth}"
     runtimeOnly "maven.modrinth:guideme:${target.guide}"
+    if (gradle.startParameter.taskNames.any { it.endsWith('runClient') } && providers.gradleProperty('extras').getOrElse('true').toBoolean()) {
+        runtimeOnly "maven.modrinth:jei:${target.jei}"
+        runtimeOnly "maven.modrinth:mezzconfig:${target.config}"
+        runtimeOnly "maven.modrinth:lambdynamiclights:${target.lights}"
+    }
     testImplementation platform('org.junit:junit-bom:5.12.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.11.0'

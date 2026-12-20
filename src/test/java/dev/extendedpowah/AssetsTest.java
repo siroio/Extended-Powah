@@ -23,6 +23,17 @@ class AssetsTest {
     }
 
     @Test
+    void portableLightsMatchRealItemsAndTachyonsGiveFullLight() throws IOException {
+        for (String id : List.of("photon_capsule", "quantum_key", "tachyon_particle", "tachyon_core", "quark_core")) {
+            var light = json("dynamiclights/item/" + id);
+            assertEquals("extendedpowah:" + id, light.getAsJsonObject("match").get("items").getAsString());
+            assertTrue(light.get("luminance").getAsInt() >= 8);
+            assertTrue(light.get("luminance").getAsInt() <= 15);
+            if (id.startsWith("tachyon")) assertEquals(15, light.get("luminance").getAsInt());
+        }
+    }
+
+    @Test
     void allItemsHaveTranslatedInstructionsAndResolvablePixelArt() throws IOException {
         var en = json("lang/en_us");
         var ja = json("lang/ja_jp");
