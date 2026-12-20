@@ -49,7 +49,8 @@ tasks.register('recipeHtml') {
                     image('crafting/phase.png', 'タキオン以上の64配合で使う位相同期の配置と計算例')
                     p('炉の側面の樽は信号の設定専用です。材料と副材料は手に持つか、自動運転時は炉の真下の樽の先頭2枠に入れます。')
                     p('設定が外れると納入と加工が止まります。正しい値に戻せば、納入済みの素材と進捗を引き継いで再開します。')
-                    image('crafting/field-manual.png', '1.21.1 で Patchouli 導入時に使える粒子工学実験ノート')
+                    p('真空共振器の組立では、四方の4ブロック先に置いた重力子・エネルギーセルの残量も目標に影響します。副手を空けて、主手の反陽子トラップで炉を操作すると確認できます。')
+                    image('crafting/field-manual.png', 'Patchouli 導入時に使える粒子工学実験ノート')
                     h2('通常加工機の作業台レシピ')
                     recipes.findAll { it[2].startsWith('作業台') }.each { item ->
                         image("recipes/${item[0]}.png", "${item[1]}　${item[4]}")

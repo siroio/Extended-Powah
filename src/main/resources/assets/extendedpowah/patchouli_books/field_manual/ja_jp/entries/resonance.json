@@ -1,0 +1,39 @@
+{
+  "name": "真空共振器",
+  "icon": "extendedpowah:vacuum_resonator",
+  "category": "extendedpowah:engineering",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:positron_trap",
+      "text": "重力子キャパシタ、光子ウェハー、超伝導材、タキオン粒子、AE2の特異点、ニトロクリスタルをオーブに入れる。基本消費は20億FE。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:antiproton_trap",
+      "text": "重力子・粒子加速器を中心に129×129×49の超大型構造を建設。重力子・結晶ブロックを中心に使う。$(br2)1パルスは10^72 FEと10^68 Q。捕獲に1パルスを使う。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:vacuum_resonator",
+      "text": "量子組立炉は調整Lv.13、重力子コイル8基。炉と同じ高さで北東南西の各2ブロック先に位相同期用の樽、各4ブロック先に重力子・エネルギーセルを置く。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "炉と各セルに1パルスずつ以上を投入。主手に反陽子トラップを持ち、副手を空けて操作すると5段の目標を読める。$(br2)すべて合わせてから副手に陽電子トラップを持って再操作。成功時のみ炉と4台のセルが各1パルスを消費する。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "各セルの補正値はFEを10^72で、Qを10^68で割り、それぞれ切り捨ててから前者と後者の3倍を足した値を16で割った余り。$(br2)初段は北東南西、次段は東南西北と順にずれる。毎回同じ残量に戻せば、樽の設定を使い回せる。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "重力子機器に使用。発電機と集光器は出力10^24倍、エンダーゲートは毎tick転送、加工機は電力と倉庫が許せば毎tick最大16回の一括処理。$(br2)主手を空にしてShift＋右クリックで取り外せる。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "自動化には炉の真下と真上に樽を置く。下の先頭2枠に反陽子、陽電子の順でトラップを入れ、炉にレッドストーン信号を送る。$(br2)上の樽に空き枠があるときだけ合成する。残量と設定が合えば再び生産できる。"
+    }
+  ]
+}

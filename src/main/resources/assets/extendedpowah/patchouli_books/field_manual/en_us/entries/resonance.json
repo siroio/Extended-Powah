@@ -1,0 +1,39 @@
+{
+  "name": "Vacuum Resonator",
+  "icon": "extendedpowah:vacuum_resonator",
+  "category": "extendedpowah:engineering",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:positron_trap",
+      "text": "Energize a Graviton Capacitor, Photonic Wafer, Superconductor, Tachyon Particle, AE2 Singularity and Nitro Crystal. Base cost is 2 billion FE."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:antiproton_trap",
+      "text": "Build the 129 × 129 × 49 collider around a Graviton accelerator. Use a Graviton Crystal Block on its core. One pulse costs 10^72 FE and 10^68 Q."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:vacuum_resonator",
+      "text": "Tune the matrix to level 13 with eight Graviton coils. Keep four phase barrels at distance 2. Place four Graviton Energy Cells at distance 4, on the same axes and level."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Charge the matrix and each cell with at least one pulse. Hold the Antiproton Trap in your main hand and leave your off hand empty to read all five phase targets.$(br2)Place the Positron Trap in the off hand and use the matrix to commit. Each site spends one pulse."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Each cell offsets one target. Add whole 10^72 FE units to three times the whole 10^68 Q units. Take the remainder modulo 16. Read N/E/S/W first, then E/S/W/N and so on. Restore the same charge before each run to reuse the settings."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use on a Graviton generator or collector for ×10^24 yield. Ender Gates pull every tick. Processors run up to 16 full transfers per tick if the store and energy permit.$(br2)Sneak and use with an empty main hand to detach."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Place barrels directly above and below the matrix. Put the Antiproton Trap in the first slot below and the Positron Trap in the second. Apply redstone to the matrix.$(br2)Production requires a free slot above. Refill all sites to repeat the batch."
+    }
+  ]
+}

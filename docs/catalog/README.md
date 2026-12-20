@@ -1,10 +1,10 @@
-# Extended Powah! 0.9.0 アイテム図鑑
+# Extended Powah! 0.10.0 アイテム図鑑
 
 [四方向の位相同期](crafting/phase.png) ・ [手引きの作り方](crafting/field-manual.png) ・ [計算例と自動化](../../README.md#四方向の位相同期)
 
 タキオン以上で実物納入が必要な64配合は、支払い前に四方向の信号を合わせます。炉に更新元を使うと、設定品、現在の値、目標が表示されます。
 
-クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全223種を検索できます。英語表示は「Ext. Powah!」です。 [「ウェハー」で検索](creative-search.png)すると、光子ウェハーとレーザー加工機5段階が並びます。
+クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全226種を検索できます。英語表示は「Ext. Powah!」です。 [「ウェハー」で検索](creative-search.png)すると、光子ウェハーとレーザー加工機5段階が並びます。
 
 [工業素材6種のアニメーション](materials.gif) では、183〜188の16×16ドット絵を8倍で見比べられます。
 
@@ -12,13 +12,23 @@
 
 [上位機器の設置例](../equipment.png) では Powah! の機器モデル、接続方向に伸びる配管、各段階の発光部を確認できます。
 
-[全223種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
+[全226種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
 
 [手持ちの2×2配置](crafting/fluids.png) ・ [組立炉の制御ブロック](recipes/assembly_matrix.png) ・ [組立炉の層別配置図](crafting/assembly.png) ・ [加工機60台の作り方](#加工機のクラフト)
 
 [無限生成と貯蔵](#無限生成と貯蔵) ・ [冷却液の性能表](coolant.png) ・ [冷却液の色見本](../coolants.png) ・ [プラズマ熱源の性能表](heat.png) ・ [熱源の設置例](../heat-sources.png) ・ [エンダーセルとエンダーゲートの一覧](ender.png) ・ [組立炉の建て方](../../README.md#量子組立炉) ・ [アイコンの原寸画像](items) ・ [レシピと採掘の画像](recipes)
 
 鉄インゴット3個でバケツを作ったら、[無限水生成機](recipes/infinite_water_generator.png)と[無限溶岩生成機](recipes/infinite_lava_generator.png)を手持ちの2×2欄で作れます。
+
+## 真空共振器の製造
+
+| 番号 | アイコン | 製造方法 | 画像 |
+| --- | --- | --- | --- |
+| 224 | [陽電子トラップ](items/positron_trap.png) | 6種の素材をオーブで加工 | [配合](recipes/positron_trap.png) |
+| 225 | [反陽子トラップ](items/antiproton_trap.png) | 超大型加速器で重力子・結晶ブロックを衝突させる | [捕獲](recipes/antiproton_trap.png) |
+| 226 | [真空共振器](items/vacuum_resonator.png) | 2種のトラップと、位相を合わせた量子組立炉・重力子セル4台で合成 | [配置と手順](recipes/vacuum_resonator.png) |
+
+[充填量による目標の変化と装着効果](../../README.md#真空共振器)
 
 ## 基礎設備と素材
 
