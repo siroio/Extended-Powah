@@ -83,7 +83,7 @@ public final class ExtendedPowah {
         TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.extendedpowah"))
                 .icon(TACHYON::toStack)
-                .withSearchBar(78)
+                .withSearchBar()
                 .displayItems(ITEMS.getEntries())
                 .build());
         BLOCKS.register(bus);
