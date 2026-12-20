@@ -18,7 +18,6 @@ final class QuantumTravel {
 
     static void registerCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("quantumreturn")
-                .requires(source -> source.getLevel().dimension().equals(QuantumKey.DESTINATION))
                 .executes(context -> leave(context.getSource().getPlayerOrException()) ? 1 : 0));
     }
 
@@ -42,7 +41,10 @@ final class QuantumTravel {
     }
 
     private static boolean leave(ServerPlayer player) {
-        if (!player.level().dimension().equals(QuantumKey.DESTINATION)) return false;
+        if (!player.level().dimension().equals(QuantumKey.DESTINATION)) {
+            player.sendSystemMessage(Component.translatable("message.extendedpowah.wrong_world"), true);
+            return false;
+        }
         var overworld = player.level().getServer().overworld();
         var data = player.getPersistentData();
         var home = data.contains(HOME) ? BlockPos.of(QuantumKey.readLong(data, HOME)) : QuantumKey.spawn(overworld);

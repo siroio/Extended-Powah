@@ -51,6 +51,13 @@ final class QuantumChecks {
         QuantumTravel.useKey(player);
         helper.assertTrue(player.level().dimension().equals(overworld.dimension()), "Key did not return to overworld");
         helper.assertTrue(player.blockPosition().equals(home), "Return anchor was lost");
+        var commands = overworld.getServer().getCommands();
+        var command = commands.getDispatcher().getRoot().getChild("quantumreturn");
+        helper.assertTrue(command.canUse(player.createCommandSourceStack()), "Return command missing at login");
+        QuantumTravel.useKey(player);
+        commands.performPrefixedCommand(player.createCommandSourceStack(), "quantumreturn");
+        helper.assertTrue(player.level().dimension().equals(overworld.dimension())
+                && player.blockPosition().equals(home), "Emergency return failed");
     }
 
     private static void verifyAdjacentLoop(GameTestHelper helper) {
