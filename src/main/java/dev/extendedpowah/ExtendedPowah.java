@@ -77,6 +77,7 @@ public final class ExtendedPowah {
         SOUNDS.register(bus);
         NeoForge.EVENT_BUS.addListener(MachineControls::use);
         bus.addListener(ExtendedPowah::creativeTab);
+        bus.addListener(Transfer::register);
         NeoForge.EVENT_BUS.addListener(QuantumTravel::registerCommands);
         NeoForge.EVENT_BUS.addListener(PhotonPulse::playerTick);
         NeoForge.EVENT_BUS.addListener(ExtendedPowah::itemHint);
@@ -100,6 +101,22 @@ public final class ExtendedPowah {
     private static void itemHint(ItemTooltipEvent event) {
         var item = event.getItemStack().getItem();
         if (ID.equals(BuiltInRegistries.ITEM.getKey(item).getNamespace())) {
+            var spec = spec(item);
+            if (spec != null && spec.kind().equals("portable"))
+                event.getToolTip().add(Component.translatable("message.extendedpowah.charge", PowerGrid.compact(Battery.read(event.getItemStack()))));
+            if (spec != null && spec.kind().equals("pipe")) {
+                String key = spec.tier() == 5 ? "unlimited" : "transfer";
+                var limits = new java.util.ArrayList<String>();
+                for (var medium : Technology.Medium.values()) if (spec.carries(medium)) {
+                    limits.add(switch (medium) {
+                        case POWER -> PowerGrid.compact(spec.stage().limit(java.math.BigInteger.TEN.pow(100))) + " FE";
+                        case QUARKS -> PowerGrid.compact(spec.stage().limit(java.math.BigInteger.TEN.pow(100))) + " Q";
+                        case ITEM -> "×" + spec.batch(medium);
+                        case FLUID -> spec.batch(medium) + " mB";
+                    });
+                }
+                event.getToolTip().add(Component.translatable("message.extendedpowah." + key, String.join(" / ", limits)));
+            }
             event.getToolTip().add(Component.translatable(item.getDescriptionId() + ".hint").withStyle(ChatFormatting.AQUA));
         }
     }

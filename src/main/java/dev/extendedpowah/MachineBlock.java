@@ -48,6 +48,7 @@ final class MachineBlock extends Block implements EntityBlock {
                 if (server.getGameTime() % 20 == 0) ((MachineEntity) entity).collect(server, server.getGameTime());
             };
         }
+        if (spec != null && !isPress()) return (world, pos, block, entity) -> ((MachineEntity) entity).tick(server);
         if (!isPress()) return null;
         return (world, pos, block, entity) -> ((MachineEntity) entity).export(server);
     }

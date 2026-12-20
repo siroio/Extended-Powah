@@ -27,6 +27,10 @@ final class PowerGrid {
     BigInteger multiplier() { return multiplier; }
     int coolant() { return coolant; }
 
+    void setEnergy(BigInteger energy) {
+        stored = new Flux(energy, stored.particles());
+    }
+
     void credit(Flux incoming) {
         stored = stored.plus(incoming);
     }
@@ -50,10 +54,14 @@ final class PowerGrid {
     }
 
     boolean harvest(PowerGrid press, boolean overdrive, boolean selfCooled, boolean higgs) {
+        return harvest(press, overdrive, selfCooled, higgs, ONE);
+    }
+
+    boolean harvest(PowerGrid press, boolean overdrive, boolean selfCooled, boolean higgs, BigInteger boost) {
         int cost = selfCooled ? 0 : (overdrive ? 4 : 1);
         if (coolant < cost) return false;
         coolant -= cost;
-        var pulse = overdrive ? Flux.OVERDRIVE : Flux.NORMAL;
+        var pulse = (overdrive ? Flux.OVERDRIVE : Flux.NORMAL).times(boost);
         press.stored = press.stored.plus(pulse.times(higgs ? multiplier.multiply(HIGGS_BOOST) : multiplier));
         return true;
     }

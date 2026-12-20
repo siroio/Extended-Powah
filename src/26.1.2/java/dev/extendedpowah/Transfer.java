@@ -1,0 +1,91 @@
+package dev.extendedpowah;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil;
+import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+
+import java.math.BigInteger;
+import static java.math.BigInteger.*;
+
+final class Transfer extends SnapshotJournal<BigInteger> implements EnergyHandler {
+    private final MachineEntity machine;
+    private final ItemAccess access;
+
+    private Transfer(MachineEntity machine, ItemAccess access) {
+        this.machine = machine;
+        this.access = access;
+    }
+
+    static void register(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ExtendedPowah.MACHINE.get(),
+                (entity, side) -> entity.block().isCollector() || entity.isPipe() ? null : new Transfer(entity, null));
+        for (var spec : Technology.ALL) if (spec.kind().equals("portable"))
+            event.registerItem(Capabilities.Energy.ITEM, (stack, context) -> new Transfer(null, context),
+                    MachineEntity.item("extendedpowah:" + spec.id()));
+    }
+
+    private BigInteger balance() {
+        return machine == null ? Battery.read(access.getResource().toStack()) : machine.grid.stored().energy();
+    }
+
+    @Override protected BigInteger createSnapshot() { return balance(); }
+    @Override protected void revertToSnapshot(BigInteger snapshot) { machine.grid.setEnergy(snapshot); }
+    @Override protected void onRootCommit(BigInteger originalState) { machine.setChanged(); }
+    @Override public long getAmountAsLong() { return balance().min(valueOf(Long.MAX_VALUE)).longValue(); }
+    @Override public long getCapacityAsLong() { return Long.MAX_VALUE; }
+
+    private boolean set(BigInteger amount, TransactionContext tx) {
+        if (machine == null) {
+            var item = access.getResource();
+            return access.exchange(item.with(DataComponents.CUSTOM_DATA, Battery.write(item.toStack(), amount)), 1, tx) == 1;
+        }
+        updateSnapshots(tx);
+        machine.grid.setEnergy(amount);
+        return true;
+    }
+
+    @Override
+    public int insert(int amount, TransactionContext tx) {
+        if (amount <= 0 || machine != null && machine.emitting()) return 0;
+        return set(balance().add(valueOf(amount)), tx) ? amount : 0;
+    }
+
+    @Override
+    public int extract(int amount, TransactionContext tx) {
+        if (amount <= 0 || machine != null && !machine.emitting()) return 0;
+        int used = (int) Math.min(getAmountAsLong(), amount);
+        return used > 0 && set(balance().subtract(valueOf(used)), tx) ? used : 0;
+    }
+
+    static int exchange(ItemStack stack, boolean discharge, int limit) {
+        if (stack.isEmpty() || limit == 0) return 0;
+        var item = ItemAccess.forStack(stack).getCapability(Capabilities.Energy.ITEM);
+        if (item == null) return 0;
+        try (var tx = Transaction.openRoot()) {
+            int moved = discharge ? item.extract(limit, tx) : item.insert(limit, tx);
+            tx.commit();
+            return moved;
+        }
+    }
+
+    static int move(ServerLevel level, PipeNetwork.Port from, PipeNetwork.Port to, Technology.Medium medium, int amount) {
+        return switch (medium) {
+            case ITEM -> ResourceHandlerUtil.move(level.getCapability(Capabilities.Item.BLOCK, from.pos(), from.face()),
+                    level.getCapability(Capabilities.Item.BLOCK, to.pos(), to.face()), any -> true, amount, null);
+            case FLUID -> ResourceHandlerUtil.move(level.getCapability(Capabilities.Fluid.BLOCK, from.pos(), from.face()),
+                    level.getCapability(Capabilities.Fluid.BLOCK, to.pos(), to.face()), any -> true, amount, null);
+            case POWER -> EnergyHandlerUtil.move(level.getCapability(Capabilities.Energy.BLOCK, from.pos(), from.face()),
+                    level.getCapability(Capabilities.Energy.BLOCK, to.pos(), to.face()), amount, null);
+            case QUARKS -> 0;
+        };
+    }
+}

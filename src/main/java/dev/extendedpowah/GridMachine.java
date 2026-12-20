@@ -11,8 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.ArrayDeque;
-import java.util.HashSet;
+import java.math.BigInteger;
 
 abstract class GridMachine extends BlockEntity {
     private static final Direction[] SIDES = Direction.values();
@@ -34,26 +33,28 @@ abstract class GridMachine extends BlockEntity {
     MachineBlock block() { return (MachineBlock) getBlockState().getBlock(); }
     Technology.Spec spec() { return block().spec; }
 
+    boolean isPipe() { return spec() != null && spec().kind().equals("pipe"); }
+
+    boolean emitting() {
+        if (spec() != null && (spec().kind().equals("generator") || spec().family().equals("ender_gate")
+                || spec().family().equals("energy_discharger"))) return true;
+        return (block().isPress() || spec() != null && spec().kind().equals("storage"))
+                && level != null && level.hasNeighborSignal(worldPosition);
+    }
+
+    boolean accepts(ServerLevel level, Technology.Medium medium) {
+        if (block().isPress() || block() == ExtendedPowah.MATRIX.get()) return true;
+        if (spec() == null) return false;
+        return switch (spec().kind()) {
+            case "storage" -> !level.hasNeighborSignal(worldPosition);
+            case "charger", "processor", "wireless" -> medium == Technology.Medium.POWER
+                    && !spec().family().equals("energy_discharger") && !spec().family().equals("ender_gate");
+            default -> false;
+        };
+    }
+
     MachineEntity findPress(ServerLevel level) {
-        var queue = new ArrayDeque<BlockPos>();
-        var seen = new HashSet<BlockPos>();
-        queue.add(worldPosition);
-        seen.add(worldPosition);
-        while (!queue.isEmpty()) {
-            BlockPos current = queue.remove();
-            for (Direction side : SIDES) {
-                var next = current.relative(side);
-                if (!level.isLoaded(next)) continue;
-                var state = level.getBlockState(next);
-                if (state.is(ExtendedPowah.PIPE.get())) {
-                    if (seen.add(next)) queue.add(next);
-                } else if (!current.equals(worldPosition) && state.getBlock() instanceof MachineBlock machine && (machine.isPress() || machine == ExtendedPowah.MATRIX.get())
-                        && level.getBlockEntity(next) instanceof MachineEntity press) {
-                    return press;
-                }
-            }
-        }
-        return null;
+        return PipeNetwork.firstSink(level, worldPosition);
     }
 
     void collect(ServerLevel level, long tick) {
@@ -65,10 +66,11 @@ abstract class GridMachine extends BlockEntity {
 
         boolean cooled = unlimited || base.is(ExtendedPowah.QUARK_CORE.get());
         if (!cooled && grid.coolant() == 0) return;
-        var press = findPress(level);
-        if (press == null || !grid.harvest(press.grid, level.hasNeighborSignal(worldPosition), cooled, higgs)) return;
-        if (!cooled) setChanged();
-        press.setChanged();
+        if (findPress(level) == null) return;
+        var boost = spec() == null ? BigInteger.ONE : spec().stage().rate();
+        if (!grid.harvest(grid, level.hasNeighborSignal(worldPosition), cooled, higgs, boost)) return;
+        setChanged();
+        PipeNetwork.push(level, this);
         signal(level, QuantumShow.HARVEST);
     }
 
@@ -76,11 +78,30 @@ abstract class GridMachine extends BlockEntity {
         level.blockEvent(worldPosition, getBlockState().getBlock(), show.ordinal(), 0);
     }
 
+    void tick(ServerLevel level) {
+        if (isPipe()) {
+            if (level.getGameTime() % 4 == 0) PipeNetwork.pump(level, this);
+            return;
+        }
+        if (spec().kind().equals("storage") && level.hasNeighborSignal(worldPosition)) output(level);
+    }
+
+    void output(ServerLevel level) {
+        if (grid.stored().equals(Flux.EMPTY)) return;
+        PipeNetwork.push(level, this);
+        PipeNetwork.exportPower(level, this);
+        adjacent(level);
+    }
+
     void export(ServerLevel level) {
         if (grid.stored().energy().signum() == 0 || !level.hasNeighborSignal(worldPosition)) return;
+        adjacent(level);
+    }
+
+    private void adjacent(ServerLevel level) {
         for (Direction side : SIDES) {
             var target = worldPosition.relative(side);
-            if (!level.isLoaded(target)) continue;
+            if (!level.isLoaded(target) || level.getBlockEntity(target) instanceof GridMachine) continue;
             int sent = grid.export(amount -> MachineEntity.send(level, target, side.getOpposite(), amount));
             if (sent > 0) setChanged();
         }
