@@ -1,33 +1,39 @@
 package dev.extendedpowah;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 
 import java.math.BigInteger;
 
-record AssemblyFeed(BarrelBlockEntity source, int[] counts) {
-    static AssemblyFeed plan(BarrelBlockEntity source, Fabrication job, boolean automatic) {
-        int[] counts = new int[source == null ? 0 : source.getContainerSize()];
-        for (int slot = automatic ? 2 : 0; slot < counts.length; slot++) {
+final class AssemblyFeed {
+    static boolean barrel(BarrelBlockEntity source, Fabrication job, int firstSlot) {
+        if (source == null) return false;
+        boolean changed = false;
+        for (int slot = firstSlot; slot < source.getContainerSize(); slot++) {
             var stack = source.getItem(slot);
             if (stack.isEmpty() || !stack.getComponentsPatch().isEmpty()) continue;
             String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-            var offer = BigInteger.valueOf(stack.getCount());
-            if (automatic) {
-                for (var part : job.parts()) {
-                    if (id.equals(part.item())) offer = offer.min(BigInteger.valueOf(part.seed()).subtract(job.stored(id)));
-                }
-            }
-            counts[slot] = job.accept(id, offer).intValueExact();
+            var accepted = job.accept(id, BigInteger.valueOf(stack.getCount()));
+            if (accepted.signum() == 0) continue;
+            source.removeItem(slot, accepted.intValueExact());
+            changed = true;
         }
-        return new AssemblyFeed(source, counts);
+        if (changed) source.setChanged();
+        return changed;
     }
 
-    void take() {
-        for (int slot = 0; slot < counts.length; slot++) {
-            if (counts[slot] == 0) continue;
-            source.removeItem(slot, counts[slot]);
+    static boolean network(ServerLevel level, BlockPos pos, Fabrication job) {
+        if (!level.hasNeighborSignal(pos)) return false;
+        boolean changed = false;
+        for (var side : Direction.Plane.HORIZONTAL) {
+            if (job.missing().signum() == 0) break;
+            var store = MaterialStorage.at(level, pos.relative(side), side.getOpposite());
+            if (store != null) changed |= job.withdraw((id, requested) ->
+                    store.extract(MachineEntity.item(id).getDefaultInstance(), requested, false));
         }
-        source.setChanged();
+        return changed;
     }
 }

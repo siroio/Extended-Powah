@@ -23,7 +23,7 @@ final class AssemblyDisplay {
     private static void materials(ServerPlayer player, Fabrication job) {
         for (var part : job.parts()) {
             var name = new ItemStack(MachineEntity.item(part.item())).getHoverName();
-            show(player, "material", name, job.stored(part.item()).toString(), part.amount().toString(), part.seed());
+            show(player, "material", name, job.stored(part.item()).toString(), part.amount().toString());
         }
     }
 
@@ -33,15 +33,15 @@ final class AssemblyDisplay {
         estimate(player, job, grade, tuning);
     }
 
-    static void progress(ServerPlayer player, Fabrication job, PowerGrid grid, int grade, int tuning) {
+    static void progress(ServerPlayer player, Fabrication job, int grade, int tuning) {
         var name = Assembly.product(job.spec()).getHoverName();
         if (job.ready()) {
             show(player, "finished", name);
             return;
         }
-        String phase = job.missing().signum() > 0 ? "replication" : "fabrication";
-        show(player, !job.powered(grid) || grade < job.minimumCoil() ? "paused" : phase, name, job.percent());
-        if (player.isShiftKeyDown()) materials(player, job);
+        String phase = job.missing().signum() > 0 ? "delivery" : "fabrication";
+        show(player, grade < job.minimumCoil() ? "paused" : phase, name, job.percent());
+        if (player.isShiftKeyDown() || job.missing().signum() > 0) materials(player, job);
         estimate(player, job, grade, tuning);
     }
 
@@ -50,12 +50,6 @@ final class AssemblyDisplay {
             show(player, "coil", job.minimumCoil(), grade);
         } else {
             show(player, "duration", Fabrication.speed(grade, tuning), job.ticksLeft(grade, tuning));
-        }
-        var cost = job.replicationCost();
-        if (!cost.equals(Flux.EMPTY)) {
-            boolean exact = player.isShiftKeyDown();
-            show(player, "synthesis", exact ? cost.energy().toString() : compact(cost.energy()),
-                    exact ? cost.particles().toString() : compact(cost.particles()));
         }
     }
 }

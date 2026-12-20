@@ -22,8 +22,8 @@ class TechnologyTest {
             assertNotEquals("extendedpowah:" + key, spec.catalyst());
             assertTrue(spec.count() > 0);
         }
-        assertEquals(141, seen.size());
-        assertEquals(143, Technology.ALL.size());
+        assertEquals(166, seen.size());
+        assertEquals(168, Technology.ALL.size());
         assertEquals(5, Technology.STAGES.size());
     }
 

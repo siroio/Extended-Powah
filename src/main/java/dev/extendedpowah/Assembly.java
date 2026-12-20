@@ -71,7 +71,14 @@ final class Assembly {
             if (interval) poll(level, machine);
             return;
         }
-        if (!job.powered(machine.grid) || !job.advance(machine.grid, grade(level, center), machine.crafter.tuning)) return;
+        int grade = grade(level, center);
+        if (grade < job.minimumCoil()) return;
+        if (job.missing().signum() != 0) {
+            boolean changed = AssemblyFeed.barrel(barrel(level, center.below()), job, 0);
+            changed |= AssemblyFeed.network(level, center, job);
+            if (changed) machine.setChanged();
+        }
+        if (!job.advance(grade, machine.crafter.tuning)) return;
         machine.setChanged();
         if (job.ready()) {
             machine.signal(level, QuantumShow.CONDENSE);
@@ -131,7 +138,7 @@ final class Assembly {
                         machine.setChanged();
                     }
                 }
-                AssemblyDisplay.progress(player, job, machine.grid, grade, crafter.tuning);
+                AssemblyDisplay.progress(player, job, grade, crafter.tuning);
             }
         } else {
             craft(level, machine, player, grade, input, player.getOffhandItem(), barrel(level, center.below()));
@@ -150,9 +157,8 @@ final class Assembly {
         if (automatic && !spec.manufactured()) return;
         var reagent = MachineEntity.item(spec.catalyst());
         var job = spec.manufactured() ? new Fabrication(spec) : null;
-        var delivery = job == null ? null : AssemblyFeed.plan(source, job, automatic);
         if (input.getCount() < spec.inputCount() || !catalyst.is(reagent) || catalyst.getCount() < spec.catalystCount()
-                || job != null && (grade < job.minimumCoil() || !job.seeded()) || !machine.grid.stored().covers(spec.cost())) {
+                || job != null && grade < job.minimumCoil() || !machine.grid.stored().covers(spec.cost())) {
             if (!automatic) {
                 player.sendSystemMessage(Component.translatable("message.extendedpowah.formula", product(spec).getHoverName(),
                         spec.count(), spec.inputCount(), new ItemStack(reagent).getHoverName(), spec.catalystCount()));
@@ -168,7 +174,7 @@ final class Assembly {
         if (!machine.grid.spend(spec.cost())) return;
         if (job != null) {
             machine.crafter.start(job, input);
-            delivery.take();
+            AssemblyFeed.barrel(source, job, automatic ? 2 : 0);
         }
         if (automatic) {
             source.removeItem(0, spec.inputCount());
@@ -178,7 +184,7 @@ final class Assembly {
             input.consume(spec.inputCount(), player);
             catalyst.consume(spec.catalystCount(), player);
             if (job == null) player.getInventory().placeItemBackInInventory(product(spec));
-            else AssemblyDisplay.progress(player, job, machine.grid, grade, machine.crafter.tuning);
+            else AssemblyDisplay.progress(player, job, grade, machine.crafter.tuning);
         }
         machine.setChanged();
         machine.signal(level, job == null ? QuantumShow.CONDENSE : QuantumShow.HARVEST);

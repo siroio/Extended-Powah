@@ -10,108 +10,85 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class FabricationTest {
     @Test
-    void fiveDistinctBulkMaterialsAreRequiredOnEveryMachineButNeverOnBootstrapParts() {
+    void everyUpperMachineNeedsSixRealItemsInTrillionsButBasicFactoriesCanBootstrap() {
         var profiles = new HashSet<String>();
         int count = 0;
         for (var spec : Technology.ALL) {
-            boolean machine = Set.of("generator", "storage", "wireless", "charger", "processor",
-                    "collector", "press", "portable").contains(spec.kind()) || spec.id().equals("quantum_fluid_tank");
-            assertEquals(machine, spec.manufactured(), spec.id());
-            if (!machine) continue;
+            boolean bulk = Set.of("generator", "storage", "wireless", "charger", "processor", "collector", "press",
+                    "portable").contains(spec.kind()) || spec.id().equals("quantum_fluid_tank")
+                    || spec.kind().equals("factory") && spec.tier() > 1;
+            assertEquals(bulk, spec.manufactured(), spec.id());
+            if (!bulk) continue;
             var job = new Fabrication(spec);
-            assertEquals(5, job.parts().size());
-            assertEquals(5, job.parts().stream().map(Fabrication.Part::item).distinct().count());
+            assertEquals(6, job.parts().size());
+            assertEquals(6, job.parts().stream().map(Fabrication.Part::item).distinct().count());
             assertTrue(job.parts().stream().allMatch(p -> p.amount().compareTo(TEN.pow(12)) >= 0));
-            assertEquals(TEN.pow(10 + spec.tier() * 2).multiply(valueOf(31)), job.missing());
+            assertEquals(TEN.pow(10 + spec.tier() * 2).multiply(valueOf(32)), job.missing());
             assertEquals(spec.tier() - 1, job.minimumCoil());
+            assertEquals(1200 << (spec.tier() - 1), job.ticksLeft(job.minimumCoil(), 0));
+            assertEquals(1, job.ticksLeft(5, Fabrication.MAX_TUNING));
             if (spec.tier() == 1) profiles.add(job.parts().toString());
             count++;
         }
-        assertEquals(81, count);
+        assertEquals(101, count);
         assertEquals(16, profiles.size());
     }
 
     @Test
-    void minimumFramesTakeTwoToThirtyTwoMinutesAndFullTuningAlwaysTakesTwoTicks() {
-        for (var spec : Technology.ASSEMBLY) {
-            if (!spec.manufactured()) continue;
-            var job = new Fabrication(spec);
-            for (var part : job.parts()) job.accept(part.item(), valueOf(part.seed()));
-            assertEquals(1200 << spec.tier(), job.ticksLeft(job.minimumCoil(), 0), spec.id());
-            assertEquals(2, job.ticksLeft(5, Fabrication.MAX_TUNING), spec.id());
-            assertEquals(31 << (spec.tier() - 1), job.parts().stream().mapToInt(Fabrication.Part::seed).sum());
-        }
+    void oneMissingItemCannotBeReplacedByAnyAmountOfEnergyTimeOrOtherMaterial() {
+        var fresh = new Fabrication(Technology.byId("battery_photon"));
+        for (var p : fresh.parts()) fresh.accept(p.item(), p.amount().subtract(ONE));
+        for (var p : fresh.parts().subList(1, 6)) assertEquals(ONE, fresh.accept(p.item(), TEN.pow(70)));
+        assertEquals(ONE, fresh.missing());
+        for (int i = 0; i < 5000; i++) assertFalse(fresh.advance(5, 13));
+        assertFalse(fresh.ready());
+        assertEquals(0, fresh.work());
+        assertEquals(ZERO, fresh.accept("minecraft:dirt", TEN.pow(70)));
+        assertEquals(ONE, fresh.accept(fresh.parts().getFirst().item(), TEN.pow(70)));
+        assertTrue(fresh.advance(0, 0));
+        assertFalse(fresh.ready());
+        assertEquals(1199, fresh.ticksLeft(0, 0));
+        assertTrue(fresh.advance(5, 13));
+        assertTrue(fresh.ready());
     }
 
     @Test
-    void aRestartInTheMiddleOfAssemblyOnlyNeedsTheRemainingTicks() {
-        var job = new Fabrication(Technology.byId("battery_photon"));
-        for (var part : job.parts()) job.accept(part.item(), part.amount());
-        var empty = new PowerGrid();
-        job.restoreWork(1199);
-        assertTrue(job.powered(empty));
-        assertEquals(1, job.ticksLeft(0, 0));
-        assertEquals(99, job.percent());
-        assertTrue(job.advance(empty, 0, 0));
-        assertEquals(100, job.percent());
-        assertTrue(job.ready());
-    }
-
-    @Test
-    void fullPhysicalDeliverySkipsReplicationButNeverSkipsTheAssemblyClock() {
+    void aNetworkOnlyPaysWhatItActuallyReturnedAndLargeBillsResumeAcrossLongSizedTransfers() {
         var job = new Fabrication(Technology.byId("reactor_graviton"));
-        assertTrue(job.missing().compareTo(valueOf(Long.MAX_VALUE)) > 0);
-        for (var part : job.parts()) {
-            assertEquals(part.amount(), job.accept(part.item(), TEN.pow(80)));
-            assertEquals(ZERO, job.accept(part.item(), ONE));
-        }
-        assertEquals(ZERO, job.accept("minecraft:dirt", TEN.pow(40)));
-        var grid = new PowerGrid();
-        assertFalse(job.advance(grid, 3, 13));
-        assertFalse(job.ready());
-        assertTrue(job.advance(grid, 5, 13));
-        assertTrue(job.ready());
-        assertFalse(job.advance(grid, 5, 13));
-        assertTrue(job.parts().stream().allMatch(p -> job.stored(p.item()).signum() == 0));
-    }
-
-    @Test
-    void noFreeMatterWithoutAllSeedsEvenWithPlentyOfPower() {
-        var job = new Fabrication(Technology.byId("battery_photon"));
-        var grid = new PowerGrid(Flux.HIGGS, ONE, 0);
-        for (var part : job.parts()) job.accept(part.item(), valueOf(part.seed() - 1));
-        assertFalse(job.advance(grid, 0, 0));
-        assertEquals(Flux.HIGGS, grid.stored());
-        for (var part : job.parts()) job.accept(part.item(), ONE);
-        assertTrue(job.seeded());
-        var cost = job.replicationCost();
-        grid = new PowerGrid(cost.minus(new Flux(ZERO, ONE)), ONE, 0);
-        for (int i = 0; i < 1200; i++) job.advance(grid, 0, 0);
-        assertEquals(ONE, job.missing());
-        assertFalse(job.advance(grid, 0, 0));
-        grid.credit(new Flux(ZERO, ONE));
-        assertTrue(job.advance(grid, 0, 0));
-        assertEquals(Flux.EMPTY, grid.stored());
+        var first = job.parts().getFirst();
+        assertTrue(first.amount().compareTo(valueOf(Long.MAX_VALUE)) > 0);
+        assertFalse(job.withdraw((item, requested) -> 0));
+        assertTrue(job.withdraw((item, requested) -> {
+            assertEquals(Long.MAX_VALUE, requested);
+            return item.equals(first.item()) ? 17 : 0;
+        }));
+        assertEquals(valueOf(17), job.stored(first.item()));
+        var paid = new java.util.HashMap<String, java.math.BigInteger>();
+        for (int i = 0; i < 180; i++) job.withdraw((item, requested) -> {
+            paid.merge(item, valueOf(requested), java.math.BigInteger::add);
+            return requested;
+        });
         assertEquals(ZERO, job.missing());
-        assertEquals(1200, job.ticksLeft(0, 0));
-        for (int i = 0; i < 1199; i++) assertTrue(job.advance(grid, 0, 0));
+        assertEquals(first.amount().subtract(valueOf(17)), paid.get(first.item()));
+        assertFalse(job.advance(3, 13));
+        assertTrue(job.advance(4, 0));
         assertFalse(job.ready());
-        assertTrue(job.advance(grid, 0, 0));
+        assertTrue(job.advance(5, 13));
         assertTrue(job.ready());
+        assertTrue(job.parts().stream().allMatch(p -> job.stored(p.item()).signum() == 0));
+        assertFalse(job.withdraw((item, requested) -> fail("Already complete")));
     }
 
     @Test
-    void bothKindsOfUpgradeSpeedUpWorkAlreadyInProgressWithoutChangingTheBill() {
-        var job = new Fabrication(Technology.byId("solar_panel_tachyon"));
-        for (var part : job.parts()) job.accept(part.item(), valueOf(part.seed()));
-        var grid = new PowerGrid(job.replicationCost(), ONE, 0);
-        assertTrue(job.advance(grid, 2, 0));
-        assertTrue(job.ticksLeft(3, 0) < job.ticksLeft(2, 0));
-        assertTrue(job.ticksLeft(3, 1) < job.ticksLeft(3, 0));
-        int ticks = job.ticksLeft(3, 1);
-        for (int i = 0; i < ticks; i++) assertTrue(job.advance(grid, 3, 1));
-        assertTrue(job.ready());
-        assertEquals(Flux.EMPTY, grid.stored());
-        assertEquals(0, job.ticksLeft(3, 1));
+    void incompleteInventoryCannotBeFinishedByRestoringWork() {
+        var job = new Fabrication(Technology.byId("battery_photon"));
+        job.restoreWork(Long.MAX_VALUE);
+        assertFalse(job.ready());
+        assertEquals(0, job.work());
+        for (var part : job.parts()) job.accept(part.item(), part.amount());
+        job.restoreWork(1199);
+        assertEquals(99, job.percent());
+        assertTrue(job.advance(0, 0));
+        assertEquals(100, job.percent());
     }
 }

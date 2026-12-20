@@ -18,26 +18,27 @@ final class AssemblyChecks {
         barrel.clearContent();
         int slot = 2;
         for (var part : new Fabrication(spec).parts()) {
-            var item = MachineEntity.item(part.item());
-            int left = part.seed();
-            while (left > 0) {
-                int n = Math.min(left, new ItemStack(item).getMaxStackSize());
-                barrel.setItem(slot++, new ItemStack(item, n));
-                left -= n;
-            }
+            barrel.setItem(slot++, new ItemStack(MachineEntity.item(part.item()), 16));
         }
+    }
+
+    static void supply(Fabrication job) {
+        for (var part : job.parts()) job.accept(part.item(), part.amount().subtract(job.stored(part.item())));
     }
 
     static void finish(GameTestHelper helper, MachineEntity machine, ServerPlayer player) {
         var job = machine.crafter.job;
         var level = helper.getLevel();
-        helper.assertTrue(job != null && job.seeded() && !job.ready() && machine.grid.stored().equals(Flux.EMPTY)
+        helper.assertTrue(job != null && !job.ready() && machine.grid.stored().equals(Flux.EMPTY)
                 && player.getMainHandItem().isEmpty(), "The initial payment starts the job but cannot finish it");
-        machine.grid.credit(job.replicationCost());
+        for (var part : job.parts()) helper.assertTrue(job.stored(part.item()).equals(valueOf(16)), "Missing delivery " + part.item());
+        machine.grid.credit(Flux.HIGGS);
         Assembly.tick(level, machine);
-        helper.assertTrue(job.missing().signum() == 0 && !job.ready(), "Replication and assembly need distinct ticks");
+        helper.assertTrue(job.work() == 0 && !job.ready() && machine.grid.stored().equals(Flux.HIGGS),
+                "No FE or quark supply can replace missing items");
+        supply(job);
         Assembly.tick(level, machine);
-        helper.assertTrue(job.ready() && machine.grid.stored().equals(Flux.EMPTY), "Fully accelerated job took more than two ticks");
+        helper.assertTrue(job.ready() && machine.grid.spend(Flux.HIGGS), "Maximum tuning takes one tick after delivery");
         Assembly.operate(level, machine, player);
         helper.assertTrue(machine.crafter.job == null, "Manual collection must clear the output");
     }
@@ -75,18 +76,13 @@ final class AssemblyChecks {
         var corner = pos.offset(-3, 1, -3);
         level.setBlockAndUpdate(corner, ExtendedPowah.COIL.get().defaultBlockState());
         Assembly.operate(level, machine, player);
-        helper.assertTrue(machine.crafter.job == null && barrel.getItem(2).getCount() == 32,
+        helper.assertTrue(machine.crafter.job == null && barrel.getItem(2).getCount() == 16,
                 "All eight coils must reach the required tier");
         coils(level, pos, "magnetic_coil_photon");
-        var missing = barrel.removeItem(2, 1);
-        Assembly.operate(level, machine, player);
-        helper.assertTrue(machine.crafter.job == null && barrel.getItem(2).getCount() == 31 && !battery.isEmpty()
-                && !catalyst.isEmpty() && machine.grid.stored().equals(spec.cost()), "One missing seed must leave every input intact");
-        barrel.getItem(2).grow(missing.getCount());
         barrel.setItem(26, new ItemStack(Items.DIRT));
         Assembly.operate(level, machine, player);
         var job = machine.crafter.job;
-        helper.assertTrue(job != null && job.seeded() && barrel.getItem(2).isEmpty() && barrel.getItem(26).is(Items.DIRT),
+        helper.assertTrue(job != null && job.missing().signum() > 0 && barrel.getItem(2).isEmpty() && barrel.getItem(26).is(Items.DIRT),
                 "Only matching ingredients should be removed");
         barrel.setItem(2, new ItemStack(Items.REDSTONE, 32));
         player.setShiftKeyDown(true);
@@ -95,30 +91,34 @@ final class AssemblyChecks {
         helper.assertTrue(barrel.getItem(2).getCount() == 32, "Inspecting totals must not consume the next batch");
         var extra = new ItemStack(Items.REDSTONE, 64);
         player.setItemInHand(InteractionHand.MAIN_HAND, extra);
-        var before = job.replicationCost();
+        var before = job.missing();
         Assembly.operate(level, machine, player);
-        helper.assertTrue(extra.isEmpty() && before.minus(job.replicationCost()).equals(
-                new Flux(TEN.pow(9), TEN.pow(5)).times(valueOf(64))), "Extra raw material must replace paid synthesis one for one");
+        helper.assertTrue(extra.isEmpty() && before.subtract(job.missing()).equals(valueOf(64)), "Hand feed must count actual items");
         var amount = job.missing();
-        Assembly.tick(level, machine);
-        helper.assertTrue(amount.equals(job.missing()), "Unpowered replication must pause");
-        machine.grid.credit(job.replicationCost());
         level.setBlockAndUpdate(corner, Blocks.AIR.defaultBlockState());
         Assembly.tick(level, machine);
-        helper.assertTrue(amount.equals(job.missing()) && machine.grid.stored().equals(job.replicationCost()), "Broken frame must pause");
+        helper.assertTrue(amount.equals(job.missing()), "Broken frame must pause");
         coils(level, pos, "magnetic_coil_photon");
         Assembly.tick(level, machine);
-        helper.assertTrue(job.missing().compareTo(amount) < 0, "Restoring the frame must restart the job");
+        helper.assertTrue(amount.subtract(job.missing()).equals(valueOf(32)) && barrel.getItem(2).isEmpty(),
+                "Restoring the frame must consume only the barrel contents");
         machine = reload(level, machine);
-        helper.assertTrue(job.missing().equals(machine.crafter.job.missing())
-                && machine.grid.stored().equals(job.replicationCost()), "Rebuilding the matrix must preserve material progress and power");
+        helper.assertTrue(job.missing().equals(machine.crafter.job.missing()), "Rebuilding the matrix must preserve material progress");
+        var legacy = machine.contents();
+        legacy.remove("matrixDelivered");
+        legacy.putByteArray("matrix.minecraft:redstone", TEN.pow(15).toByteArray());
+        var old = new AssemblyCrafter();
+        old.load(legacy);
+        helper.assertTrue(old.job.stored("minecraft:redstone").equals(valueOf(32)) && !old.job.ready(),
+                "Only the guaranteed real inputs from pre-0.7 saves count");
         job = machine.crafter.job;
+        supply(job);
         var alloy = new ItemStack(ExtendedPowah.ALLOY.get(), Fabrication.MAX_TUNING + 1);
         player.setItemInHand(InteractionHand.MAIN_HAND, alloy);
         for (int i = 0; i < Fabrication.MAX_TUNING; i++) {
             machine.grid.credit(Fabrication.tuningCost(i));
             Assembly.operate(level, machine, player);
-            helper.assertTrue(machine.crafter.tuning == i + 1 && machine.grid.stored().equals(job.replicationCost()),
+            helper.assertTrue(machine.crafter.tuning == i + 1 && machine.grid.stored().equals(Flux.EMPTY),
                     "Each upgrade has a separate price and must preserve the active job");
         }
         Assembly.operate(level, machine, player);
@@ -154,8 +154,8 @@ final class AssemblyChecks {
         level.setBlockAndUpdate(pos.east(), Blocks.REDSTONE_BLOCK.defaultBlockState());
         Assembly.poll(level, machine);
         helper.assertTrue(machine.crafter.job != null && barrel.getItem(0).isEmpty() && barrel.getItem(1).isEmpty()
-                && barrel.getItem(26).getCount() == 4, "Automatic input must only take one batch");
-        machine.grid.credit(machine.crafter.job.replicationCost());
+                && barrel.getItem(26).isEmpty() && machine.crafter.job.stored("minecraft:glass").equals(valueOf(20)), "Count each barrel slot once");
+        supply(machine.crafter.job);
         for (int i = 0; i < output.getContainerSize(); i++) output.setItem(i, new ItemStack(Items.STONE, 64));
         Assembly.tick(level, machine);
         Assembly.tick(level, machine);
@@ -173,19 +173,17 @@ final class AssemblyChecks {
             machine.grid.credit(spec.cost());
             if (batch == 0) {
                 Assembly.poll(level, machine);
-                machine.grid.credit(machine.crafter.job.replicationCost());
+                supply(machine.crafter.job);
             }
         }
         var ticker = machine.block().getTicker(level, machine.getBlockState(), ExtendedPowah.MACHINE.get());
         ticker.tick(level, pos, machine.getBlockState(), machine);
-        ticker.tick(level, pos, machine.getBlockState(), machine);
         helper.assertTrue(machine.crafter.job != null && !machine.crafter.job.ready() && barrel.getItem(0).isEmpty(),
                 "A stocked automatic matrix starts its next batch on the completion tick");
-        machine.grid.credit(machine.crafter.job.replicationCost());
-        ticker.tick(level, pos, machine.getBlockState(), machine);
+        supply(machine.crafter.job);
         ticker.tick(level, pos, machine.getBlockState(), machine);
         helper.assertTrue(output.countItem(MachineEntity.item("extendedpowah:" + spec.id())) == 2
-                && machine.crafter.job == null && machine.grid.stored().equals(Flux.EMPTY), "Two continuous batches need four ticks");
+                && machine.crafter.job == null && machine.grid.stored().equals(Flux.EMPTY), "Two fully stocked batches need two ticks");
         output.clearContent();
         level.setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
         level.setBlockAndUpdate(pos.east(), Blocks.AIR.defaultBlockState());

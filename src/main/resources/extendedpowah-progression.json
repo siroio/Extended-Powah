@@ -96,6 +96,7 @@
     },
     {
       "id": "solar_panel",
+      "component": "extendedpowah:photonic_wafer",
       "materials": ["minecraft:glass", "minecraft:quartz", "minecraft:copper_ingot", "minecraft:redstone"],
       "ja": "ソーラーパネル",
       "en": "Solar Panel",
@@ -106,6 +107,7 @@
     },
     {
       "id": "furnator",
+      "component": "extendedpowah:superconductor",
       "materials": ["minecraft:brick", "minecraft:iron_ingot", "minecraft:coal", "minecraft:redstone"],
       "ja": "ファーネター",
       "en": "Furnator",
@@ -116,6 +118,7 @@
     },
     {
       "id": "magmator",
+      "component": "extendedpowah:superconductor",
       "materials": ["minecraft:obsidian", "minecraft:gold_ingot", "minecraft:magma_block", "minecraft:blaze_powder"],
       "ja": "マグマター",
       "en": "Magmator",
@@ -126,6 +129,7 @@
     },
     {
       "id": "thermo_generator",
+      "component": "extendedpowah:superconductor",
       "materials": ["minecraft:copper_ingot", "minecraft:iron_ingot", "minecraft:quartz", "minecraft:blue_ice"],
       "ja": "熱発電機",
       "en": "Thermo Generator",
@@ -136,6 +140,7 @@
     },
     {
       "id": "reactor",
+      "component": "extendedpowah:superconductor",
       "materials": ["minecraft:iron_ingot", "minecraft:obsidian", "minecraft:diamond", "minecraft:netherite_scrap"],
       "ja": "リアクター",
       "en": "Reactor",
@@ -146,6 +151,7 @@
     },
     {
       "id": "energy_cell",
+      "component": "extendedpowah:copper_foil",
       "materials": ["minecraft:redstone", "minecraft:copper_ingot", "minecraft:gold_ingot", "minecraft:diamond"],
       "ja": "エネルギーセル",
       "en": "Energy Cell",
@@ -156,6 +162,7 @@
     },
     {
       "id": "ender_cell",
+      "component": "extendedpowah:photonic_wafer",
       "materials": ["minecraft:obsidian", "minecraft:redstone", "minecraft:ender_pearl", "minecraft:diamond"],
       "ja": "エンダーセル",
       "en": "Ender Cell",
@@ -166,6 +173,7 @@
     },
     {
       "id": "ender_gate",
+      "component": "extendedpowah:photonic_wafer",
       "materials": ["minecraft:quartz", "minecraft:gold_ingot", "minecraft:ender_pearl", "minecraft:amethyst_shard"],
       "ja": "エンダーゲート",
       "en": "Ender Gate",
@@ -176,6 +184,7 @@
     },
     {
       "id": "player_transmitter",
+      "component": "extendedpowah:photonic_wafer",
       "materials": ["minecraft:copper_ingot", "minecraft:gold_ingot", "minecraft:amethyst_shard", "minecraft:ender_pearl"],
       "ja": "プレイヤートランスミッター",
       "en": "Player Transmitter",
@@ -186,6 +195,7 @@
     },
     {
       "id": "battery",
+      "component": "extendedpowah:copper_foil",
       "materials": ["minecraft:redstone", "minecraft:copper_ingot", "minecraft:quartz", "minecraft:gold_ingot"],
       "ja": "バッテリー",
       "en": "Battery",
@@ -196,6 +206,7 @@
     },
     {
       "id": "energy_hopper",
+      "component": "extendedpowah:copper_foil",
       "materials": ["minecraft:iron_ingot", "minecraft:copper_ingot", "minecraft:redstone", "minecraft:quartz"],
       "ja": "エネルギーホッパー",
       "en": "Energy Hopper",
@@ -206,6 +217,7 @@
     },
     {
       "id": "energy_discharger",
+      "component": "extendedpowah:copper_foil",
       "materials": ["minecraft:iron_ingot", "minecraft:redstone", "minecraft:quartz", "minecraft:amethyst_shard"],
       "ja": "エネルギーディスチャージャー",
       "en": "Energy Discharger",
@@ -216,6 +228,7 @@
     },
     {
       "id": "energizing_rod",
+      "component": "extendedpowah:superconductor",
       "materials": ["minecraft:quartz", "minecraft:gold_ingot", "minecraft:blaze_rod", "minecraft:diamond"],
       "ja": "エナジャイジングロッド",
       "en": "Energizing Rod",
@@ -226,6 +239,7 @@
     },
     {
       "id": "energizing_orb",
+      "component": "extendedpowah:photonic_wafer",
       "materials": ["minecraft:glass", "minecraft:obsidian", "minecraft:amethyst_shard", "minecraft:diamond"],
       "ja": "エナジャイジングオーブ",
       "en": "Energizing Orb",
@@ -236,6 +250,7 @@
     },
     {
       "id": "photon_collector",
+      "component": "extendedpowah:photonic_wafer",
       "materials": ["minecraft:glass", "minecraft:quartz", "minecraft:gold_ingot", "minecraft:amethyst_shard"],
       "ja": "光子集光器",
       "en": "Photon Collector",
@@ -246,6 +261,7 @@
     },
     {
       "id": "particle_accelerator",
+      "component": "extendedpowah:superconductor",
       "materials": ["minecraft:iron_ingot", "minecraft:copper_ingot", "minecraft:diamond", "minecraft:netherite_scrap"],
       "ja": "粒子加速器",
       "en": "Particle Accelerator",
@@ -358,7 +374,88 @@
       "enHint": "Supplies up to 9,223,372,036,854,775,807 mB of lava per tick. Right-click with an empty bucket."
     },
     {
+      "id": "electric_smelter",
+      "materials": [
+        "minecraft:iron_ingot",
+        "minecraft:copper_ingot",
+        "minecraft:brick",
+        "minecraft:redstone"
+      ],
+      "component": "extendedpowah:superconductor",
+      "ja": "電気精錬炉",
+      "en": "Electric Smelter",
+      "start": "minecraft:furnace",
+      "kind": "factory",
+      "hint": "かまどレシピや金属粉を電力で精錬",
+      "enHint": "Smelts furnace inputs and metal dusts using FE."
+    },
+    {
+      "id": "impact_crusher",
+      "materials": [
+        "minecraft:iron_ingot",
+        "minecraft:obsidian",
+        "minecraft:diamond",
+        "minecraft:redstone"
+      ],
+      "component": "extendedpowah:superconductor",
+      "ja": "衝撃粉砕機",
+      "en": "Impact Crusher",
+      "start": "minecraft:grindstone",
+      "kind": "factory",
+      "hint": "原石を金属粉2個に粉砕。石材にも対応",
+      "enHint": "Crush raw metals into two dusts or pulverize stone."
+    },
+    {
+      "id": "rolling_mill",
+      "materials": [
+        "minecraft:copper_ingot",
+        "minecraft:iron_ingot",
+        "minecraft:gold_ingot",
+        "minecraft:redstone"
+      ],
+      "component": "extendedpowah:copper_foil",
+      "ja": "精密圧延機",
+      "en": "Precision Rolling Mill",
+      "start": "minecraft:smithing_table",
+      "kind": "factory",
+      "hint": "銅から銅箔を圧延。量子合金の加工にも対応",
+      "enHint": "Roll copper into foil or shape quantum alloy."
+    },
+    {
+      "id": "centrifuge",
+      "materials": [
+        "minecraft:iron_ingot",
+        "minecraft:quartz",
+        "minecraft:gold_ingot",
+        "minecraft:blaze_rod"
+      ],
+      "component": "extendedpowah:superconductor",
+      "ja": "遠心分離機",
+      "en": "Centrifuge",
+      "start": "minecraft:blast_furnace",
+      "kind": "factory",
+      "hint": "金属粉や複合材料を分離・精製",
+      "enHint": "Separate dusts and refine composite materials."
+    },
+    {
+      "id": "laser_etcher",
+      "materials": [
+        "minecraft:glass",
+        "minecraft:quartz",
+        "minecraft:diamond",
+        "minecraft:amethyst_shard"
+      ],
+      "component": "extendedpowah:photonic_wafer",
+      "ja": "レーザー加工機",
+      "en": "Laser Etcher",
+      "start": "minecraft:stonecutter",
+      "kind": "factory",
+      "hint": "光子ウェハーの露光と結晶加工",
+      "enHint": "Etch photonic wafers and cut crystals."
+    },
+    {
       "id": "quantum_fluid_tank",
+      "component": "extendedpowah:copper_foil",
       "materials": ["minecraft:glass", "minecraft:iron_ingot", "minecraft:obsidian", "minecraft:ender_pearl"],
       "ja": "量子流体タンク",
       "en": "Quantum Fluid Tank",

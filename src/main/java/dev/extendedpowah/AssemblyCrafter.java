@@ -30,6 +30,7 @@ final class AssemblyCrafter {
         if (job == null) return;
         tag.putString("matrixRecipe", job.spec().id());
         tag.putLong("matrixWork", job.work());
+        tag.putLong("matrixDelivered", job.ready() ? 2 : 1);
         for (var part : job.parts()) tag.putByteArray("matrix." + part.item(), job.stored(part.item()).toByteArray());
         if (payload != null) tag.put("matrixPayload", payload.copyTag());
     }
@@ -41,8 +42,20 @@ final class AssemblyCrafter {
         var spec = Technology.byId(MachineEntity.text(tag, "matrixRecipe"));
         if (spec == null || !spec.manufactured()) return;
         job = new Fabrication(spec);
-        for (var part : job.parts()) job.accept(part.item(), MachineEntity.amount(tag, "matrix." + part.item()));
-        job.restoreWork(QuantumKey.readLong(tag, "matrixWork"));
+        long status = QuantumKey.readLong(tag, "matrixDelivered");
+        long work = QuantumKey.readLong(tag, "matrixWork");
+        if (status == 2 || status == 0 && job.legacyFinished(work)) {
+            job.restoreProduct();
+        } else if (status == 1) {
+            for (var part : job.parts()) job.accept(part.item(), MachineEntity.amount(tag, "matrix." + part.item()));
+            job.restoreWork(work);
+        } else {
+            for (int i = 0; i < 5; i++) {
+                var part = job.parts().get(i);
+                var minimum = java.math.BigInteger.valueOf((16 >> i) << (spec.tier() - 1));
+                job.accept(part.item(), MachineEntity.amount(tag, "matrix." + part.item()).min(minimum));
+            }
+        }
         if (tag.contains("matrixPayload")) payload = CustomData.of(MachineEntity.compound(tag, "matrixPayload"));
     }
 }

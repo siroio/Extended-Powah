@@ -10,14 +10,16 @@ import static java.math.BigInteger.*;
 
 final class Fabrication {
     static final int MAX_TUNING = 13;
-    record Part(String item, BigInteger amount, int seed) {}
+    record Part(String item, BigInteger amount) {}
+    interface Source {
+        long extract(String item, long requested);
+    }
 
     private final Technology.Spec spec;
     private final List<Part> parts;
     private final Map<String, BigInteger> stock = new HashMap<>();
     private final int duration;
     private final BigInteger total;
-    private final Flux perItem;
     private BigInteger missing;
     private int work;
 
@@ -26,19 +28,18 @@ final class Fabrication {
         this.spec = spec;
         var inputs = new ArrayList<>(spec.line().materials());
         inputs.add(spec.stage().material());
+        inputs.add(spec.line().component());
         int exponent = 10 + spec.tier() * 2;
         var unit = TEN.pow(exponent);
         var bill = new ArrayList<Part>();
         for (int i = 0; i < inputs.size(); i++) {
-            int weight = 16 >> i;
-            bill.add(new Part(inputs.get(i), unit.multiply(valueOf(weight)), weight << (spec.tier() - 1)));
+            int weight = Math.max(1, 16 >> i);
+            bill.add(new Part(inputs.get(i), unit.multiply(valueOf(weight))));
         }
         parts = List.copyOf(bill);
         total = parts.stream().map(Part::amount).reduce(ZERO, BigInteger::add);
         missing = total;
         duration = 1200 << (3 * (spec.tier() - 1));
-        int energy = spec.stage().exponent() - exponent - 1;
-        perItem = new Flux(TEN.pow(energy), TEN.pow(energy - 4));
     }
 
     Technology.Spec spec() { return spec; }
@@ -48,9 +49,18 @@ final class Fabrication {
     int work() { return work; }
     BigInteger missing() { return missing; }
     BigInteger stored(String item) { return stock.getOrDefault(item, ZERO); }
-    Flux replicationCost() { return perItem.times(missing); }
-    boolean powered(PowerGrid grid) { return missing.signum() == 0 || grid.stored().covers(perItem); }
-    boolean seeded() { return parts.stream().allMatch(p -> stored(p.item()).compareTo(valueOf(p.seed())) >= 0); }
+    boolean withdraw(Source source) {
+        if (missing.signum() == 0) return false;
+        var before = missing;
+        for (var part : parts) {
+            var outstanding = part.amount().subtract(stored(part.item()));
+            if (outstanding.signum() == 0) continue;
+            long request = outstanding.min(valueOf(Long.MAX_VALUE)).longValueExact();
+            long received = source.extract(part.item(), request);
+            if (received > 0) accept(part.item(), valueOf(received));
+        }
+        return !before.equals(missing);
+    }
 
     static Flux tuningCost(int level) {
         return new Flux(TEN.pow(18 + 3 * level), TEN.pow(14 + 3 * level));
@@ -60,15 +70,8 @@ final class Fabrication {
         return 1 << (2 * coil + tuning);
     }
 
-    private BigInteger batch(int speed) {
-        return total.multiply(valueOf(speed)).add(valueOf(duration - 1)).divide(valueOf(duration));
-    }
-
     int ticksLeft(int coil, int tuning) {
-        int speed = speed(coil, tuning);
-        var batch = batch(speed);
-        int replication = missing.add(batch).subtract(ONE).divide(batch).intValueExact();
-        return replication + Math.ceilDiv(duration - work, speed);
+        return Math.ceilDiv(duration - work, speed(coil, tuning));
     }
 
     int percent() {
@@ -90,33 +93,21 @@ final class Fabrication {
     }
 
     void restoreWork(long saved) {
-        if (saved >= duration) {
-            work = duration;
-            stock.clear();
-            missing = ZERO;
-        } else if (missing.signum() == 0) {
-            work = Math.clamp(saved, 0, duration);
-        }
+        if (missing.signum() == 0) work = Math.clamp(saved, 0, duration);
     }
 
-    boolean advance(PowerGrid grid, int coil, int tuning) {
-        if (ready() || coil < minimumCoil()) return false;
-        int speed = speed(coil, tuning);
-        if (missing.signum() > 0) {
-            if (!seeded()) return false;
-            var available = grid.stored();
-            var count = batch(speed).min(missing)
-                    .min(available.energy().divide(perItem.energy()))
-                    .min(available.particles().divide(perItem.particles()));
-            if (count.signum() == 0 || !grid.spend(perItem.times(count))) return false;
-            for (var part : parts) {
-                count = count.subtract(accept(part.item(), count));
-                if (count.signum() == 0) break;
-            }
-        } else {
-            work = Math.min(duration, work + speed);
-            if (ready()) stock.clear();
-        }
+    void restoreProduct() {
+        work = duration;
+        stock.clear();
+        missing = ZERO;
+    }
+
+    boolean legacyFinished(long saved) { return saved == duration; }
+
+    boolean advance(int coil, int tuning) {
+        if (ready() || coil < minimumCoil() || missing.signum() > 0) return false;
+        work = Math.min(duration, work + speed(coil, tuning));
+        if (ready()) stock.clear();
         return true;
     }
 }
