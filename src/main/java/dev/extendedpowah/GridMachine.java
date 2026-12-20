@@ -7,6 +7,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -18,7 +19,7 @@ abstract class GridMachine extends BlockEntity {
     PowerGrid grid = new PowerGrid();
     int casingStage = -1;
 
-    void checkCasing(net.minecraft.world.level.Level level) {
+    void checkCasing(Level level) {
         if (casingStage >= 0 && (level.getGameTime() + worldPosition.asLong()) % 20 != 0) return;
         casingStage = AcceleratorLayout.stage(part -> {
             var pos = worldPosition.offset(part.x(), part.y(), part.z());

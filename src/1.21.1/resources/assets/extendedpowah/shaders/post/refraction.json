@@ -1,0 +1,23 @@
+{
+  "targets": [
+    "bent"
+  ],
+  "passes": [
+    {
+      "name": "extendedpowah:refraction",
+      "intarget": "minecraft:main",
+      "outtarget": "bent",
+      "auxtargets": [
+        {
+          "name": "SceneDepth",
+          "id": "minecraft:main:depth"
+        }
+      ]
+    },
+    {
+      "name": "blit",
+      "intarget": "bent",
+      "outtarget": "minecraft:main"
+    }
+  ]
+}

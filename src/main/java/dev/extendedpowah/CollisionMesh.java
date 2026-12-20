@@ -124,10 +124,10 @@ final class CollisionMesh {
         double amount = strength(tick);
         double y = focus(giant);
         double pulse = exp(-pow((tick - QuantumShow.IMPACT) / 4, 2));
-        double w = scale * (0.08 + amount * 0.93 + pulse * 0.52);
+        double w = scale * (0.08 + amount * 0.51 + pulse * 0.29);
         flash(0, y, 0, w * 4, w * 2.5, BLUE, 0.32);
-        flash(0, y, 0, w * 1.9, w * 1.9, ICE, 0.68);
-        flash(0, y, 0, w, w, WHITE, 1);
+        flash(0, y, 0, w * 2.4, w * 1.26, ICE, 0.68);
+        flash(0, y, 0, w * 1.42, w * 0.63, WHITE, 1);
         flash(0, y, 0, w * 0.52, w * 0.52, WHITE, 1);
         flash(0, y, 0, w * 6, w * 0.09, ICE, 0.63);
     }

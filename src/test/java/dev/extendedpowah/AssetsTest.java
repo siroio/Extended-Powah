@@ -23,6 +23,24 @@ class AssetsTest {
     }
 
     @Test
+    void shaderIsPackagedWithTheSharedRefractionFunctionOnEitherRenderer() throws IOException {
+        var legacy = getClass().getResource(ASSETS + "shaders/post/refraction.json") != null;
+        String path = ASSETS + "shaders/" + (legacy ? "program" : "core") + "/refraction.fsh";
+        try (var input = getClass().getResourceAsStream(path)) {
+            assertNotNull(input);
+            var source = new String(input.readAllBytes(), StandardCharsets.UTF_8);
+            assertFalse(source.contains("${refraction}"));
+            assertTrue(source.contains("void main()"));
+            assertTrue(source.contains("SceneDepth"));
+            if (legacy) {
+                var program = json("shaders/program/refraction");
+                assertEquals("extendedpowah:refraction", program.get("fragment").getAsString());
+                assertEquals(2, json("shaders/post/refraction").getAsJsonArray("passes").size());
+            }
+        }
+    }
+
+    @Test
     void eachSoundHasItsOwnVorbisRecordingAndLocalizedSubtitle() throws IOException {
         var sounds = json("sounds");
         for (var id : List.of("acceleration", "impact", "transit", "pulse")) {
