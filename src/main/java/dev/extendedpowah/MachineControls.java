@@ -28,7 +28,7 @@ final class MachineControls {
 
         boolean changed = machine.getBlockState().is(COLLECTOR.get())
                 ? collector(server, machine, player, item)
-                : press(machine, player, item);
+                : press(server, machine, player, item);
         if (changed) {
             item.consume(1, player);
             machine.setChanged();
@@ -52,15 +52,21 @@ final class MachineControls {
         return true;
     }
 
-    private static boolean press(MachineEntity machine, ServerPlayer player, ItemStack item) {
+    private static boolean press(ServerLevel level, MachineEntity machine, ServerPlayer player, ItemStack item) {
         boolean makeQuarkCore = item.is(QUANTUM_ORE.get().asItem());
         if (!makeQuarkCore && !item.is(QUARK_CORE.get().asItem())) return false;
-        var cost = makeQuarkCore ? Flux.KEI : Flux.GAI;
-        if (!machine.grid.spend(cost)) {
-            cost(player, cost);
+        if (makeQuarkCore) {
+            if (!machine.grid.spend(Flux.KEI)) {
+                cost(player, Flux.KEI);
+                return false;
+            }
+        } else if (!Accelerator.formTachyon(level, machine)) {
+            Accelerator.report(level, machine.getBlockPos(), player);
+            cost(player, Flux.GAI);
             return false;
         }
-        player.getInventory().placeItemBackInInventory(new ItemStack(makeQuarkCore ? QUARK_CORE.get() : TACHYON_CORE.get()));
+        player.getInventory().placeItemBackInInventory(makeQuarkCore
+                ? new ItemStack(QUARK_CORE.get()) : new ItemStack(TACHYON.get()));
         return true;
     }
 
@@ -78,6 +84,7 @@ final class MachineControls {
             player.sendSystemMessage(Component.translatable("message.extendedpowah.press", compact(balance.energy()),
                     compact(balance.particles()), label(powered ? "export" : "store")), true);
             if (player.isShiftKeyDown()) {
+                Accelerator.report(level, pos, player);
                 player.sendSystemMessage(Component.translatable("message.extendedpowah.exact",
                         balance.energy().toString(), balance.particles().toString()));
             }

@@ -7,7 +7,7 @@
   "message.extendedpowah.unavailable": "量子真空が見つかりません。データパックを確認してください。",
   "message.extendedpowah.wrong_world": "この鍵はオーバーワールドと量子真空を結びます。",
   "message.extendedpowah.no_landing": "安全な足場が見つからないため転移を中止しました。",
-  "message.extendedpowah.incoming": "⚡ 光子パルスまであと%s秒。屋根の下へ！",
+  "message.extendedpowah.incoming": "✦ 光子パルスまであと%s秒。屋根の下へ！",
   "message.extendedpowah.sheltered": "◆ 光子パルスまであと%s秒。遮蔽中",
   "item.extendedpowah.quantum_alloy": "量子合金",
   "item.extendedpowah.cryogel": "極低温ゲル",
@@ -27,5 +27,11 @@
   "message.extendedpowah.outside": "量子真空でのみ稼働",
   "message.extendedpowah.covered": "上空に障害物あり",
   "message.extendedpowah.dry": "冷却不足で停止中",
-  "message.extendedpowah.ready": "光子パルス待機中"
+  "message.extendedpowah.ready": "光子パルス待機中",
+  "block.extendedpowah.magnetic_coil": "超伝導コイル",
+  "item.extendedpowah.photon_capsule": "光子カプセル",
+  "item.extendedpowah.tachyon_particle": "タキオン粒子",
+  "message.extendedpowah.assembled": "大型加速器が完成しました。クォーク凝縮核を投入するとタキオン粒子を生成します。",
+  "message.extendedpowah.missing": "不足部品は残り%s個です。次は%sを X %s、Y %s、Z %s に設置してください。",
+  "message.extendedpowah.unloaded": "X %s、Z %s のチャンクが未読み込みです。"
 }

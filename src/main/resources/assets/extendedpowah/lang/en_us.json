@@ -7,7 +7,7 @@
   "message.extendedpowah.unavailable": "Quantum Vacuum is missing. Check the world's data packs.",
   "message.extendedpowah.wrong_world": "The key links the Overworld to Quantum Vacuum.",
   "message.extendedpowah.no_landing": "Travel stopped. No safe landing found.",
-  "message.extendedpowah.incoming": "⚡ Photon pulse in %s s • Take cover!",
+  "message.extendedpowah.incoming": "✦ Photon pulse in %s s • Take cover!",
   "message.extendedpowah.sheltered": "◆ Photon pulse in %s s • Sheltered",
   "item.extendedpowah.quantum_alloy": "Quantum Alloy",
   "item.extendedpowah.cryogel": "Cryogel",
@@ -27,5 +27,11 @@
   "message.extendedpowah.outside": "Requires the Quantum Vacuum",
   "message.extendedpowah.covered": "Sky obstructed",
   "message.extendedpowah.dry": "Cooling insufficient",
-  "message.extendedpowah.ready": "Awaiting photons"
+  "message.extendedpowah.ready": "Awaiting photons",
+  "block.extendedpowah.magnetic_coil": "Superconducting Coil",
+  "item.extendedpowah.photon_capsule": "Photon Capsule",
+  "item.extendedpowah.tachyon_particle": "Tachyon Particle",
+  "message.extendedpowah.assembled": "Accelerator assembled. Use a Quark Condensate to produce a tachyon.",
+  "message.extendedpowah.missing": "Missing %s parts. Next place %s at X %s, Y %s, Z %s.",
+  "message.extendedpowah.unloaded": "Move closer to load the chunk at X %s, Z %s."
 }

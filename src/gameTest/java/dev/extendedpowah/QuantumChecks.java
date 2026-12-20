@@ -7,7 +7,14 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import owmii.powah.api.PowahAPI;
 
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import owmii.powah.block.Blcks;
+import owmii.powah.item.Itms;
+import owmii.powah.lib.block.IInventoryHolder;
+
 import java.math.BigInteger;
+import java.util.List;
 
 final class QuantumChecks {
     static void verify(GameTestHelper helper) {
@@ -17,13 +24,15 @@ final class QuantumChecks {
         helper.assertTrue(landing != null && landing.getY() > 0, "No entry on the central island");
         helper.assertTrue(level.getBlockState(landing).isAir() && level.getBlockState(landing.above()).isAir(),
                 "Landing needs two clear blocks");
-        for (String name : new String[]{"quantum_key", "quantum_alloy", "cryogel", "photon_collector", "quantum_pipe", "particle_accelerator"}) {
+        for (String name : new String[]{"quantum_key", "quantum_alloy", "cryogel", "photon_collector", "quantum_pipe",
+                "particle_accelerator", "photon_capsule", "magnetic_coil", "tachyon_core"}) {
             helper.assertTrue(GameTests.hasRecipe(helper, name), "Missing recipe " + name);
         }
         helper.assertTrue(PowahAPI.getHeatSource(ExtendedPowah.QUARK_CORE.get()) == 12000, "Missing powered heat source");
         var coolant = PowahAPI.getSolidCoolant(ExtendedPowah.CRYOGEL.get());
         helper.assertTrue(coolant != null && coolant.temperature() == -96, "Missing reactor coolant");
         verifyGrid(helper);
+        verifyAccelerator(helper);
         var ore = BlockPos.betweenClosedStream(-16, 20, -16, 15, 96, 15)
                 .anyMatch(pos -> level.getBlockState(pos).is(ExtendedPowah.QUANTUM_ORE.get()));
         helper.assertTrue(ore, "No mineable ore close to the landing");
@@ -59,5 +68,46 @@ final class QuantumChecks {
         collector.grid.refill(1);
         collector.collect(level, 600);
         helper.assertTrue(collector.grid.coolant() == 1, "Unpowered collector outside the Quantum Vacuum consumed coolant");
+        verifyOrb(helper, press);
+    }
+
+    private static void verifyOrb(GameTestHelper helper, MachineEntity press) {
+        var level = helper.getLevel();
+        var pos = press.getBlockPos().above();
+        level.setBlockAndUpdate(pos, Blcks.ENERGIZING_ORB.get().defaultBlockState());
+        var orb = (IInventoryHolder) level.getBlockEntity(pos);
+        var input = List.of(ExtendedPowah.TACHYON.get(), ExtendedPowah.PHOTON.get(),
+                ExtendedPowah.QUARK_CORE.get().asItem(), ExtendedPowah.ALLOY.get(), Itms.CAPACITOR_NITRO.get(), Items.NETHER_STAR);
+        for (int slot = 0; slot < input.size(); slot++) orb.setStackInSlot(slot + 1, new ItemStack(input.get(slot)));
+        level.setBlockAndUpdate(press.getBlockPos().below(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        var before = press.grid.stored();
+        press.export(level);
+        helper.assertTrue(orb.getStack(0).is(ExtendedPowah.TACHYON_CORE.get().asItem()), "Orb did not create tachyon core");
+        helper.assertTrue(press.grid.stored().equals(before.minus(new Flux(BigInteger.valueOf(2_000_000_000), BigInteger.ZERO))),
+                "Orb energy debit does not match recipe");
+    }
+
+    private static void verifyAccelerator(GameTestHelper helper) {
+        var level = helper.getLevel().getServer().getLevel(QuantumKey.DESTINATION);
+        var center = new BlockPos(0, 128, 0);
+        level.setBlockAndUpdate(center, ExtendedPowah.PRESS.get().defaultBlockState());
+        var machine = (MachineEntity) level.getBlockEntity(center);
+        machine.grid = new PowerGrid(Flux.GAI, BigInteger.ONE, 0);
+        helper.assertTrue(!Accelerator.formTachyon(level, machine), "Empty site produced a tachyon");
+        helper.assertTrue(Flux.GAI.equals(machine.grid.stored()), "Construction failure consumed resources");
+        for (var part : AcceleratorLayout.PARTS) {
+            var target = center.offset(part.x(), part.y(), part.z());
+            level.setBlockAndUpdate(target, Accelerator.block(part.kind()).defaultBlockState());
+        }
+        helper.assertTrue(Accelerator.inspect(level, center).missing() == 0, "Complete ring not recognized");
+        var corner = center.offset(8, 0, -8);
+        level.setBlockAndUpdate(corner, Blocks.AIR.defaultBlockState());
+        var failure = Accelerator.inspect(level, center);
+        helper.assertTrue(failure.missing() == 1 && corner.equals(failure.first()), "Wrong repair target");
+        helper.assertTrue(!Accelerator.formTachyon(level, machine), "Damaged ring still produced a tachyon");
+        level.setBlockAndUpdate(corner, ExtendedPowah.QUARK_CORE.get().defaultBlockState());
+        helper.assertTrue(Accelerator.formTachyon(level, machine), "Intact accelerator failed");
+        helper.assertTrue(Flux.EMPTY.equals(machine.grid.stored()), "Wrong tachyon cost");
+        helper.assertTrue(!Accelerator.formTachyon(level, machine), "Accelerator spent the same quarks twice");
     }
 }

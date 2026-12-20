@@ -53,7 +53,7 @@
       "powah:energizing_rod_nitro",
       "minecraft:nether_star",
       "powah:nitro_crystal_block",
-      "minecraft:dragon_breath"
+      "extendedpowah:photon_capsule"
     ]
   },
   "particle_accelerator": {
@@ -66,6 +66,41 @@
       "minecraft:netherite_block",
       "minecraft:beacon",
       "powah:capacitor_nitro"
+    ]
+  },
+  "photon_capsule": {
+    "energy": 32000000,
+    "count": 2,
+    "ingredients": [
+      "extendedpowah:quantum_ore",
+      "minecraft:glowstone",
+      "minecraft:ender_eye",
+      "minecraft:amethyst_shard",
+      "powah:crystal_niotic"
+    ]
+  },
+  "magnetic_coil": {
+    "energy": 200000000,
+    "count": 4,
+    "ingredients": [
+      "extendedpowah:quantum_alloy",
+      "extendedpowah:photon_capsule",
+      "minecraft:copper_block",
+      "minecraft:copper_block",
+      "powah:capacitor_nitro",
+      "powah:steel_energized"
+    ]
+  },
+  "tachyon_core": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:tachyon_particle",
+      "extendedpowah:photon_capsule",
+      "extendedpowah:quark_core",
+      "extendedpowah:quantum_alloy",
+      "powah:capacitor_nitro",
+      "minecraft:nether_star"
     ]
   }
 }
