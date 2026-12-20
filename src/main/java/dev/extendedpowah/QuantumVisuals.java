@@ -1,5 +1,7 @@
 package dev.extendedpowah;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -7,6 +9,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -29,13 +32,34 @@ public final class QuantumVisuals {
     private static Playback arrival;
     private static int budget;
 
-    static void start(Level level, BlockPos pos, QuantumShow show) {
+    record Frame(float time, boolean giant) {
+        void render(PoseStack.Pose pose, VertexConsumer buffer) {
+            CollisionMesh.draw(time, giant, (x, y, z, color, alpha) ->
+                    buffer.addVertex(pose, (float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F)
+                            .setColor(color | ((int) (255 * alpha) << 24)));
+        }
+    }
+
+    static AABB bounds(BlockPos pos) {
+        var playback = machines.get(pos);
+        var block = new AABB(pos);
+        return playback != null && playback.show == COLLISION ? block.inflate(160, 240, 160) : block;
+    }
+
+    static Frame frame(BlockPos pos, float partial) {
+        var playback = machines.get(pos);
+        if (playback == null || playback.show != COLLISION) return null;
+        return new Frame(Math.max(0, playback.tick - 1 + partial), playback.giant);
+    }
+
+    static void start(Level level, BlockPos pos, QuantumShow show, boolean giant) {
         var player = Minecraft.getInstance().player;
-        if (level != world || player == null || !player.blockPosition().closerThan(pos, 48)) return;
+        int distance = show == COLLISION ? 176 : 48;
+        if (level != world || player == null || !player.blockPosition().closerThan(pos, distance)) return;
         var current = machines.get(pos);
         if (current != null && current.show.ordinal() <= show.ordinal()) return;
         if (show == HARVEST && machines.size() >= 12) return;
-        machines.put(pos.immutable(), new Playback(show, Vec3.atCenterOf(pos)));
+        machines.put(pos.immutable(), new Playback(show, Vec3.atCenterOf(pos), giant));
     }
 
     @SubscribeEvent
@@ -47,7 +71,7 @@ public final class QuantumVisuals {
             boolean returning = world != null && world.dimension().equals(QuantumKey.DESTINATION);
             world = level;
             arrival = level != null && (returning || level.dimension().equals(QuantumKey.DESTINATION))
-                    ? new Playback(TRANSIT, null) : null;
+                    ? new Playback(TRANSIT, null, false) : null;
         }
         var player = mc.player;
         if (mc.isPaused() || level == null || player == null) return;
@@ -58,7 +82,7 @@ public final class QuantumVisuals {
         }
         if (level.dimension().equals(QuantumKey.DESTINATION)) sky(player.position(), level.getGameTime());
         if (!machines.isEmpty()) machines.entrySet().removeIf(entry ->
-                !player.blockPosition().closerThan(entry.getKey(), 52)
+                !player.blockPosition().closerThan(entry.getKey(), entry.getValue().show == COLLISION ? 192 : 52)
                         || !(level.getBlockState(entry.getKey()).getBlock() instanceof MachineBlock)
                         || entry.getValue().advance());
     }
@@ -111,7 +135,10 @@ public final class QuantumVisuals {
         Vec3 origin;
         int tick;
 
-        Playback(QuantumShow show, Vec3 origin) {
+        final boolean giant;
+
+        Playback(QuantumShow show, Vec3 origin, boolean giant) {
+            this.giant = giant;
             this.show = show;
             this.origin = origin;
         }
@@ -128,7 +155,7 @@ public final class QuantumVisuals {
             if (show == COLLISION) {
                 if (tick == 0 || tick == IMPACT) {
                     var sound = tick == 0 ? ExtendedPowah.ACCELERATION : ExtendedPowah.IMPACT;
-                    world.playLocalSound(BlockPos.containing(origin), sound.get(), SoundSource.BLOCKS, 1.6F, 1, false);
+                    world.playLocalSound(BlockPos.containing(origin), sound.get(), SoundSource.BLOCKS, giant ? 9 : 3, 1, false);
                 }
                 if (tick == 18 || tick == 40 || tick == 56 || tick == 68 || tick == 78 || tick == 86 || tick == 92) {
                     world.playLocalSound(BlockPos.containing(origin), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS,
