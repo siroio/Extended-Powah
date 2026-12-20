@@ -7,9 +7,9 @@ plugins {
 }
 
 def targets = [
-    '1.21.1': [java: 21, neo: '21.1.268', powah: '1prWLuga', cloth: 'hKRoaPL6', guide: 'QeYKsstN',
+    '1.21.1': [java: 21, neo: '21.1.268', powah: '1prWLuga', ae: '7Ac6mXbf', mek: '5KzzycBT', cloth: 'hKRoaPL6', guide: 'QeYKsstN',
                range: '[6.2.10,6.3)', jei: 'Eynzc0hl', config: 'SRjy4ICI', lights: 'bOIG2u1l'],
-    '26.1.2': [java: 25, neo: '26.1.2.130', powah: 'bymXTkIP', cloth: 'EacS3VTc', guide: 'OTeLaTlN',
+    '26.1.2': [java: 25, neo: '26.1.2.130', powah: 'bymXTkIP', ae: 'tKmqRaSn', cloth: 'EacS3VTc', guide: 'OTeLaTlN',
                range: '[7.0.4-alpha,8)', jei: 'dptdI3yM', config: 'lAPeodig', lights: 'N0qXWn6w']
 ]
 def mc = providers.gradleProperty('mc').getOrElse('1.21.1')
@@ -17,7 +17,7 @@ def target = targets[mc]
 if (!target) throw new GradleException("Unsupported Minecraft version: $mc")
 
 group = 'dev.extendedpowah'
-version = '0.6.0'
+version = '0.7.0'
 base.archivesName = "extended-powah-$mc"
 layout.buildDirectory = file("build/$mc")
 java.toolchain.languageVersion = JavaLanguageVersion.of(target.java)
@@ -67,6 +67,8 @@ neoForge {
 }
 
 dependencies {
+    implementation "maven.modrinth:ae2:${target.ae}"
+    if (target.mek) implementation "maven.modrinth:mekanism:${target.mek}"
     implementation "maven.modrinth:powah:${target.powah}"
     runtimeOnly "maven.modrinth:cloth-config:${target.cloth}"
     runtimeOnly "maven.modrinth:guideme:${target.guide}"
@@ -121,7 +123,14 @@ processResources {
     def kernel = file('src/main/shaders/refraction.glsl')
     inputs.file kernel
     filesMatching('assets/extendedpowah/shaders/**/refraction.fsh') { expand refraction: kernel.text }
-    def props = [modVersion: version, minecraft: mc, powahRange: target.range]
+    def props = [modVersion: version, minecraft: mc, powahRange: target.range,
+                 aeRange: target.mek ? '[19.2.20,20)' : '[26.1.15-beta,26.2)',
+                 mekDependency: target.mek ? '''[[dependencies.extendedpowah]]
+modId="mekanism"
+type="required"
+versionRange="[10.7.19,11)"
+ordering="AFTER"
+side="BOTH"''' : '']
     inputs.properties props
     filesMatching('META-INF/neoforge.mods.toml') { expand props }
 }

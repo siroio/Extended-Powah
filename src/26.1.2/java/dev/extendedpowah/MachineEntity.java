@@ -1,5 +1,8 @@
 package dev.extendedpowah;
 
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentGetter;
@@ -27,6 +30,16 @@ final class MachineEntity extends GridMachine {
 
     static net.minecraft.world.item.Item item(String key) {
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.Identifier.parse(key)).orElseThrow();
+    }
+
+    static MaterialStorage qio(ServerLevel level, BlockPos pos, String id) {
+        return null;
+    }
+
+    static ItemStack smelt(ServerLevel level, ItemStack stack) {
+        var input = new SingleRecipeInput(stack.copyWithCount(1));
+        return level.recipeAccess().getRecipeFor(RecipeType.SMELTING, input, level)
+                .map(holder -> holder.value().assemble(input)).orElse(ItemStack.EMPTY);
     }
 
     static String dimension(ServerLevel level) {

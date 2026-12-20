@@ -21,3 +21,12 @@ type="required"
 versionRange="${powahRange}"
 ordering="AFTER"
 side="BOTH"
+
+[[dependencies.extendedpowah]]
+modId="ae2"
+type="required"
+versionRange="${aeRange}"
+ordering="AFTER"
+side="BOTH"
+
+${mekDependency}

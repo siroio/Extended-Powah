@@ -1,5 +1,13 @@
 package dev.extendedpowah;
 
+import mekanism.api.Action;
+import mekanism.api.inventory.qio.IQIOComponent;
+import mekanism.api.inventory.qio.IQIOFrequency;
+import mekanism.api.security.IBlockSecurityUtils;
+import mekanism.api.security.SecurityMode;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -24,6 +32,32 @@ final class MachineEntity extends GridMachine {
 
     static net.minecraft.world.item.Item item(String key) {
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse(key)).orElseThrow();
+    }
+
+    static MaterialStorage qio(ServerLevel level, BlockPos pos, String id) {
+        if (!id.equals("mekanism:qio_dashboard") || !(level.getBlockEntity(pos) instanceof IQIOComponent component)
+                || IBlockSecurityUtils.INSTANCE.getSecurityMode(level, pos) != SecurityMode.PUBLIC) return null;
+        var frequency = component.getQIOFrequency();
+        return frequency != null && frequency.isValid() && frequency.getSecurity() == SecurityMode.PUBLIC
+                ? qioStorage(frequency) : null;
+    }
+
+    static MaterialStorage qioStorage(IQIOFrequency frequency) {
+        return new MaterialStorage() {
+            public long extract(ItemStack item, long count, boolean simulate) {
+                return frequency.massExtract(item, count, simulate ? Action.SIMULATE : Action.EXECUTE);
+            }
+
+            public long insert(ItemStack item, long count, boolean simulate) {
+                return frequency.massInsert(item, count, simulate ? Action.SIMULATE : Action.EXECUTE);
+            }
+        };
+    }
+
+    static ItemStack smelt(ServerLevel level, ItemStack stack) {
+        var input = new SingleRecipeInput(stack.copyWithCount(1));
+        return level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, input, level)
+                .map(holder -> holder.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
     }
 
     static String dimension(ServerLevel level) {
