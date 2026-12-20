@@ -29,11 +29,14 @@ final class PhaseControl {
         if (!spec.manufactured() || spec.tier() < 3) return List.of();
         var items = new ArrayList<String>();
         items.add("ae2:logic_processor");
-        if (spec.tier() >= 4)
+        if (spec.tier() >= 4) {
             items.add(available.test("mekanism:alloy_atomic") ? "mekanism:alloy_atomic" : "ae2:engineering_processor");
-        if (spec.tier() == 5) items.add("extendedpowah:photonic_wafer");
-        if (spec.tier() >= 4 && available.test("megacells:accumulation_processor")) items.add("megacells:accumulation_processor");
-        if (spec.tier() == 5 && available.test("insaneae:insane_processor")) items.add("insaneae:insane_processor");
+            items.add("extendedpowah:photonic_wafer");
+        }
+        if (spec.tier() == 5) {
+            items.add("extendedpowah:superconductor");
+            items.add("extendedpowah:copper_foil");
+        }
 
         int recipe = Technology.ASSEMBLY.indexOf(spec) + 1;
         var layers = new ArrayList<Layer>();

@@ -13,7 +13,7 @@ class PhaseControlTest {
         var codes = new HashSet<String>();
         for (var spec : Technology.ASSEMBLY) {
             var program = PhaseControl.program(spec, id -> false);
-            int rows = spec.manufactured() ? Math.max(0, spec.tier() - 2) : 0;
+            int rows = spec.manufactured() ? Math.max(0, spec.tier() * 2 - 5) : 0;
             assertEquals(rows, program.size(), spec.id());
             if (!program.isEmpty()) assertTrue(codes.add(program.getFirst().target().toString()), spec.id());
         }
@@ -21,16 +21,19 @@ class PhaseControlTest {
     }
 
     @Test
-    void optionalProcessorLinesIncreaseDifficultyWithoutMakingMissingItemsMandatory() {
+    void factoriesUseTheSameFiveDialsWithOrWithoutExtraStorageMods() {
         var spec = Technology.byId("laser_etcher_graviton");
+        var expected = List.of("ae2:logic_processor", "mekanism:alloy_atomic", "extendedpowah:photonic_wafer",
+                "extendedpowah:superconductor", "extendedpowah:copper_foil");
         var full = PhaseControl.program(spec, id -> true);
-        assertEquals(List.of("ae2:logic_processor", "mekanism:alloy_atomic", "extendedpowah:photonic_wafer",
-                        "megacells:accumulation_processor", "insaneae:insane_processor"),
-                full.stream().map(PhaseControl.Layer::item).toList());
+        assertEquals(expected, full.stream().map(PhaseControl.Layer::item).toList());
+        assertEquals(full, PhaseControl.program(spec, "mekanism:alloy_atomic"::equals));
         var base = PhaseControl.program(spec, id -> false);
         assertEquals("ae2:engineering_processor", base.get(1).item());
-        assertEquals(3, base.size());
-        assertEquals(4, PhaseControl.program(spec, "insaneae:insane_processor"::equals).size());
+        assertEquals(full.stream().map(PhaseControl.Layer::target).toList(),
+                base.stream().map(PhaseControl.Layer::target).toList());
+        assertEquals(expected.subList(0, 3), PhaseControl.program(Technology.byId("reactor_higgs"), id -> true)
+                .stream().map(PhaseControl.Layer::item).toList());
         assertEquals(1, PhaseControl.program(Technology.byId("reactor_tachyon"), id -> true).size());
     }
 

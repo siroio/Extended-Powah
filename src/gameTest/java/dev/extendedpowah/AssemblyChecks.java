@@ -176,10 +176,9 @@ final class AssemblyChecks {
         level.setBlockAndUpdate(pos.east(), Blocks.REDSTONE_BLOCK.defaultBlockState());
         synchronize(level, pos, spec);
         var control = (BarrelBlockEntity) level.getBlockEntity(pos.west(2));
-        var mods = net.neoforged.fml.ModList.get();
-        int layers = 3 + (mods.isLoaded("megacells") ? 1 : 0) + (mods.isLoaded("insaneae") ? 1 : 0);
+        int layers = 5;
         helper.assertTrue(PhaseControl.program(spec, MachineEntity::hasItem).size() == layers,
-                "Each installed processor mod must contribute its own Graviton dial");
+                "All five Graviton dials must be checked on every installation");
         for (int slot = 0; slot < layers; slot++) {
             var dial = control.removeItemNoUpdate(slot);
             Assembly.poll(level, machine);
