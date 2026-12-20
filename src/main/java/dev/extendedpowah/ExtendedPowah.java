@@ -5,6 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -27,6 +28,7 @@ public final class ExtendedPowah {
 
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
+    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, ID);
     static final Supplier<SoundEvent> ACCELERATION = SOUNDS.register("acceleration", SoundEvent::createVariableRangeEvent);
     static final Supplier<SoundEvent> IMPACT = SOUNDS.register("impact", SoundEvent::createVariableRangeEvent);
@@ -78,8 +80,15 @@ public final class ExtendedPowah {
                 default -> ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(spec.id(), props -> MachineBlock.equipment(props, spec)));
             }
         }
+        TABS.register("main", () -> CreativeModeTab.builder()
+                .title(Component.translatable("itemGroup.extendedpowah"))
+                .icon(TACHYON::toStack)
+                .withSearchBar(78)
+                .displayItems(ITEMS.getEntries())
+                .build());
         BLOCKS.register(bus);
         ITEMS.register(bus);
+        TABS.register(bus);
         MACHINES.register(bus);
         SOUNDS.register(bus);
         NeoForge.EVENT_BUS.addListener(MachineControls::use);

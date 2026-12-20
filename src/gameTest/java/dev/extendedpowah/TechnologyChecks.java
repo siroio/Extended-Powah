@@ -2,11 +2,13 @@ package dev.extendedpowah;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -28,6 +30,7 @@ final class TechnologyChecks {
         var machine = place(level, pos, "assembly_matrix");
         var player = GameTests.player(helper);
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        verifyCreativeTab(helper, level);
         verifyModels(helper, level, pos.east(5).above(45));
         verifyPipes(helper, level, pos.above(8));
         FluidMachineChecks.verify(helper, level, pos.north(5).above(55), player);
@@ -87,6 +90,22 @@ final class TechnologyChecks {
         upgraded.applyComponentsFromItemStack(player.getMainHandItem());
         helper.assertTrue(upgraded.fuel == original.fuel && upgraded.grid.stored().equals(Flux.GAI)
                 && upgraded.grid.multiplier().equals(original.grid.multiplier()), "An upgraded generator must retain its state");
+    }
+
+    private static void verifyCreativeTab(GameTestHelper helper, ServerLevel level) {
+        var tabs = BuiltInRegistries.CREATIVE_MODE_TAB;
+        var own = tabs.stream().filter(tab -> ExtendedPowah.ID.equals(tabs.getKey(tab).getNamespace())).toList();
+        helper.assertTrue(own.size() == 1, "Extended Powah needs a dedicated creative tab");
+        var tab = own.getFirst();
+        helper.assertTrue(tab.hasSearchBar() && !tab.getIconItem().isEmpty(), "The tab needs an icon and a search bar");
+        tab.buildContents(new CreativeModeTab.ItemDisplayParameters(level.enabledFeatures(), false, level.registryAccess()));
+        var registry = BuiltInRegistries.ITEM;
+        var expected = registry.stream().filter(item -> ExtendedPowah.ID.equals(registry.getKey(item).getNamespace())).toList();
+        var visible = tab.getDisplayItems().stream().map(ItemStack::getItem).toList();
+        helper.assertTrue(visible.size() == 188 && visible.size() == expected.size() && visible.containsAll(expected),
+                "Each registered item must be available once without operator permissions");
+        var searchable = tab.getSearchTabDisplayItems().stream().map(ItemStack::getItem).toList();
+        helper.assertTrue(searchable.containsAll(expected), "All Extended Powah items must be searchable");
     }
 
     private static void verifyModels(GameTestHelper helper, ServerLevel level, BlockPos pos) {
