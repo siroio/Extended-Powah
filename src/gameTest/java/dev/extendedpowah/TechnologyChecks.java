@@ -26,7 +26,7 @@ final class TechnologyChecks {
         var level = helper.getLevel();
         var pos = helper.absolutePos(new BlockPos(3, 24, 3));
         var machine = place(level, pos, "assembly_matrix");
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = GameTests.player(helper);
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         verifyModels(helper, level, pos.east(5).above(45));
         verifyPipes(helper, level, pos.above(8));

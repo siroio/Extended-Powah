@@ -33,6 +33,15 @@ public final class GameTests {
                 new TestData<>(environment, empty, 200, 0, true)));
     }
 
+    static net.minecraft.server.level.ServerPlayer player(GameTestHelper helper) {
+        return helper.makeMockServerPlayerInLevel();
+    }
+
+    static void verifyStorage(GameTestHelper helper, net.minecraft.core.BlockPos pos) {
+        helper.assertTrue(MachineEntity.qio(helper.getLevel(), pos, "mekanism:qio_dashboard") == null,
+                "Absent QIO must never supply any material");
+    }
+
     static ItemStack assemble(GameTestHelper helper, CraftingRecipe recipe, CraftingInput input) {
         return recipe.assemble(input);
     }

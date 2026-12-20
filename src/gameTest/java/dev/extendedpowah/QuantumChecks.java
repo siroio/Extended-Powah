@@ -42,7 +42,7 @@ final class QuantumChecks {
     }
 
     private static void verifyTravel(GameTestHelper helper) {
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = GameTests.player(helper);
         var home = helper.absolutePos(new BlockPos(2, 2, 3));
         var overworld = helper.getLevel();
         overworld.setBlockAndUpdate(home.below(), Blocks.STONE.defaultBlockState());
@@ -137,7 +137,10 @@ final class QuantumChecks {
                 "Orb energy debit does not match recipe");
         var remaining = press.grid.stored();
         level.setBlockAndUpdate(pos, Blcks.ENERGY_CELL.get(Tier.NITRO).defaultBlockState());
-        helper.runAfterDelay(5, () -> {
+        var factory = helper.absolutePos(new BlockPos(3, 118, 3));
+        FactoryChecks.verify(helper, factory);
+        helper.runAfterDelay(30, () -> {
+            FactoryChecks.network(helper, factory);
             helper.assertTrue(remaining.energy().compareTo(press.grid.stored().energy()) > 0, "Nitro cell did not accept FE");
             helper.assertTrue(remaining.particles().equals(press.grid.stored().particles()), "FE export spent quarks");
             helper.succeed();
