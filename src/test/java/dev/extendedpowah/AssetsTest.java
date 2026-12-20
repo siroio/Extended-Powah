@@ -8,6 +8,8 @@ import javax.imageio.ImageIO;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.BitSet;
+import java.util.HashSet;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -107,6 +109,38 @@ class AssetsTest {
                     }
                     assertTrue(changed, file);
                 }
+            }
+        }
+    }
+
+    @Test
+    void industrialMaterialsHaveDistinctPixelArtWithFixedEdgesDuringHighlights() throws IOException {
+        var silhouettes = new HashSet<BitSet>();
+        for (var product : Industry.PRODUCTS) {
+            var file = ASSETS + "textures/item/" + product.id() + ".png";
+            try (var stream = getClass().getResourceAsStream(file)) {
+                assertNotNull(stream, file);
+                var image = ImageIO.read(stream);
+                assertEquals(16, image.getWidth(), file);
+                assertEquals(16 * 16, image.getHeight(), file);
+                var mask = new BitSet(256);
+                var palette = new HashSet<Integer>();
+                boolean animated = false;
+                for (int y = 0; y < image.getHeight(); y++) {
+                    for (int x = 0; x < 16; x++) {
+                        int base = image.getRGB(x, y % 16);
+                        int pixel = image.getRGB(x, y);
+                        assertEquals(base >>> 24, pixel >>> 24, file);
+                        if ((pixel >>> 24) == 0) continue;
+                        assertEquals(255, pixel >>> 24, file);
+                        mask.set((y % 16) * 16 + x);
+                        palette.add(base);
+                        animated |= pixel != base;
+                    }
+                }
+                assertTrue(silhouettes.add(mask), "Reused outline in " + file);
+                assertTrue(palette.size() >= 8, "Missing material shading in " + file);
+                assertTrue(animated, file);
             }
         }
     }
