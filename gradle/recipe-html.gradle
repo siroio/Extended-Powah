@@ -10,7 +10,8 @@ tasks.register('recipeHtml') {
     def progression = file('src/main/resources/extendedpowah-progression.json')
     def pageTitle = "Extended Powah! ${version} レシピ一覧"
     def output = file("build/ExtendedPowah-Recipes-${version}.html")
-    inputs.files(index, progression)
+    def powah = fileTree(catalog) { include 'powah/*.png' }
+    inputs.files(index, progression, powah)
     inputs.files(fileTree(catalog) { include 'crafting/*.png', 'recipes/*.png', 'process-*.png' })
     inputs.property 'pageTitle', pageTitle
     outputs.file output
@@ -45,17 +46,25 @@ tasks.register('recipeHtml') {
                     h2('手持ちクラフトと量子組立炉の配置')
                     image('crafting/fluids.png', '無限水生成機と無限溶岩生成機の2×2レシピ')
                     image('crafting/assembly.png', '量子組立炉の層別配置図')
-                    h2('加工機の製作と強化')
+                    h2('通常加工機の作業台レシピ')
+                    recipes.findAll { it[2].startsWith('作業台') }.each { item ->
+                        image("recipes/${item[0]}.png", "${item[1]}　${item[4]}")
+                    }
+                    h2('光子から重力子までの加工機')
                     data.stages.eachWithIndex { stage, i ->
                         image("crafting/factory-${i + 1}.png", "T${i + 1} ${stage.ja}の加工機")
                     }
                     h2('個別レシピと採掘')
-                    recipes.each { item ->
+                    recipes.findAll { !it[2].startsWith('作業台') }.each { item ->
                         image("recipes/${item[0]}.png", "${item[1]} ×${item[6]}　${item[2]}　${item[4]}　${item[5]}")
                     }
                     h2('機種別の加工レシピ')
                     machines.each { machine ->
                         image("process-${machine.id}.png", "${machine.ja}の加工レシピ")
+                    }
+                    h2('Powah! 6.2.10 の通常機器（Minecraft 1.21.1）')
+                    powah.files.sort { it.name }.each { file ->
+                        image("powah/${file.name}", file.name - '.png')
                     }
                 }
             }

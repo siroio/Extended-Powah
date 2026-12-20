@@ -1,6 +1,6 @@
-# Extended Powah! 0.7.2 アイテム図鑑
+# Extended Powah! 0.8.0 アイテム図鑑
 
-クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全188種を検索できます。英語表示は「Ext. Powah!」です。 [「ウェハー」で検索](creative-search.png)すると、光子ウェハーとレーザー加工機5段階が並びます。
+クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全223種を検索できます。英語表示は「Ext. Powah!」です。 [「ウェハー」で検索](creative-search.png)すると、光子ウェハーとレーザー加工機5段階が並びます。
 
 [工業素材6種のアニメーション](materials.gif) では、183〜188の16×16ドット絵を8倍で見比べられます。
 
@@ -8,7 +8,7 @@
 
 [上位機器の設置例](../equipment.png) では Powah! の機器モデル、接続方向に伸びる配管、各段階の発光部を確認できます。
 
-[全188種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
+[全223種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
 
 [手持ちの2×2配置](crafting/fluids.png) ・ [組立炉の制御ブロック](recipes/assembly_matrix.png) ・ [組立炉の層別配置図](crafting/assembly.png) ・ [加工機25台の作り方](#加工機のクラフト)
 
@@ -104,6 +104,21 @@
 生成機は配置自由で、空バケツが1個戻ります。設置後はそのバケツで右クリックしてくめます。木のツルハシで回収できます。[配置例](../infinite-fluids.png) のように隣の大釜へ自動供給でき、終盤には量子流体タンクと接続できます。
 
 ## 加工機のクラフト
+
+作業台の中央には元の道具を置き、次の段階からは同じ機種の前段階を置きます。四隅は鉄インゴット、左右は各段階のキャパシタ、上はレッドストーンダスト、下は誘電体ケーシングです。強化すると蓄電量と排出待ちの製品が引き継がれます。
+
+| 加工機 | スターター | ベーシック | ハーデンド | ブレイジング | ニオティック | スピリテッド | ニトロ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 電気精錬炉 | [189](recipes/electric_smelter_starter.png) | [190](recipes/electric_smelter_basic.png) | [191](recipes/electric_smelter_hardened.png) | [192](recipes/electric_smelter_blazing.png) | [193](recipes/electric_smelter_niotic.png) | [194](recipes/electric_smelter_spirited.png) | [195](recipes/electric_smelter_nitro.png) |
+| 衝撃粉砕機 | [196](recipes/impact_crusher_starter.png) | [197](recipes/impact_crusher_basic.png) | [198](recipes/impact_crusher_hardened.png) | [199](recipes/impact_crusher_blazing.png) | [200](recipes/impact_crusher_niotic.png) | [201](recipes/impact_crusher_spirited.png) | [202](recipes/impact_crusher_nitro.png) |
+| 精密圧延機 | [203](recipes/rolling_mill_starter.png) | [204](recipes/rolling_mill_basic.png) | [205](recipes/rolling_mill_hardened.png) | [206](recipes/rolling_mill_blazing.png) | [207](recipes/rolling_mill_niotic.png) | [208](recipes/rolling_mill_spirited.png) | [209](recipes/rolling_mill_nitro.png) |
+| 遠心分離機 | [210](recipes/centrifuge_starter.png) | [211](recipes/centrifuge_basic.png) | [212](recipes/centrifuge_hardened.png) | [213](recipes/centrifuge_blazing.png) | [214](recipes/centrifuge_niotic.png) | [215](recipes/centrifuge_spirited.png) | [216](recipes/centrifuge_nitro.png) |
+| レーザー加工機 | [217](recipes/laser_etcher_starter.png) | [218](recipes/laser_etcher_basic.png) | [219](recipes/laser_etcher_hardened.png) | [220](recipes/laser_etcher_blazing.png) | [221](recipes/laser_etcher_niotic.png) | [222](recipes/laser_etcher_spirited.png) | [223](recipes/laser_etcher_nitro.png) |
+| 原料の上限（個/t） | 1 | 4 | 16 | 64 | 256 | 1,024 | 4,096 |
+
+[Powah! 本体の106配合](powah/README.md) ・ [通常ランク35台の画像](index.html#workshop)
+
+光子への更新時は元の道具と同じ機種のニトロ型のどちらも主手に使えます。
 
 [T1 光子](crafting/factory-1.png) ・ [T2 グルーオン](crafting/factory-2.png) ・ [T3 タキオン](crafting/factory-3.png) ・ [T4 ヒッグス](crafting/factory-4.png) ・ [T5 重力子](crafting/factory-5.png)
 

@@ -1,14 +1,16 @@
 # Extended Powah!
 
-[全188種のレシピ・採掘画像](docs/catalog/README.md) ・ [加工機25台の作り方](docs/catalog/README.md#加工機のクラフト) ・ [手持ちの2×2配置](docs/catalog/crafting/fluids.png) ・ [量子組立炉の層別配置図](docs/catalog/crafting/assembly.png)
+[全223種のレシピ・採掘画像](docs/catalog/README.md) ・ [加工機60台の作り方](docs/catalog/README.md#加工機のクラフト) ・ [手持ちの2×2配置](docs/catalog/crafting/fluids.png) ・ [量子組立炉の層別配置図](docs/catalog/crafting/assembly.png)
+
+**0.8.0** で作業台から始められる通常7段階の加工機35台を追加しました。ニトロ型は量子組立炉で光子型に更新できます。従来の道具から直接作るレシピも使えます。[通常ランクの配合表](docs/catalog/README.md#加工機のクラフト) ・ [Powah! 本体の機器](docs/catalog/powah/README.md)
 
 **0.7.2** では、電気精錬炉、衝撃粉砕機、精密圧延機、遠心分離機、レーザー加工機の全5段階を立体化しました。[5機種を比較](docs/catalog/factories.png) ・ [設置例](docs/catalog/factory-floor.png) ・ [稼働中](docs/catalog/factory-running.png)
 
-**0.7.1** で[工業素材6種](docs/catalog/materials.gif)のドット絵を16×16で描き直しました。クリエイティブでは紫色のタキオン粒子が目印の「Powah! 拡張」タブ（英語表示は「Ext. Powah!」）で全188種を検索できます。従来の「材料」タブからも取り出せます。
+**0.7.1** で[工業素材6種](docs/catalog/materials.gif)のドット絵を16×16で描き直しました。クリエイティブでは紫色のタキオン粒子が目印の「Powah! 拡張」タブ（英語表示は「Ext. Powah!」）で全223種を検索できます。従来の「材料」タブからも取り出せます。
 
 Powah! に序盤の流体供給とニトロ到達後の発電・加工設備を追加する NeoForge アドオンです。Powah! 本体のレシピはそのままです。新次元「量子真空」で光子パルスを捕まえ、発電した電力とクォークを再投資し、大型粒子加速器でタキオン粒子を生成します。さらに外周を増設すると、超大型加速器でヒッグス場コアを合成できます。
 
-**0.7.0** では[量子組立炉](#量子組立炉)の上位101レシピに6種類、合計32兆〜32垓個の実物が必要です。[工業ライン](#工業ライン)の加工機25台を使い、AE2やMekanismの倉庫から原料を供給できます。[上位レシピ一覧](docs/catalog/index.html#bulk) ・ [組立時間の計算](docs/catalog/index.html#matrix)
+**0.7.0** では[量子組立炉](#量子組立炉)の上位101レシピに6種類、合計32兆〜32垓個の実物が必要です。[工業ライン](#工業ライン)の加工機60台を使い、AE2やMekanismの倉庫から原料を供給できます。[上位レシピ一覧](docs/catalog/index.html#bulk) ・ [組立時間の計算](docs/catalog/index.html#matrix)
 
 [無限水生成機と無限溶岩生成機](#無限水生成機と無限溶岩生成機)を手持ちの2×2欄で作れます。材料は水入りバケツか溶岩入りバケツ1個と丸石3個です。空バケツは戻ります。
 
@@ -26,7 +28,7 @@ Powah! の素材に付ける光のアニメーションは、クライアント�
 
 配管の継ぎ手は運ぶ資源ごとに形が異なり、隣接する接続先に向かって伸びます。オーブ、ロッド、エンダーゲートは設置した面に沿って向きが変わります。プレイヤートランスミッターは上に空間があるとアンテナを展開します。
 
-[全188種の画像とレシピ](docs/catalog/README.md) ・ [検索できるローカル図鑑](docs/catalog/index.html) ・ [量子組立炉](#量子組立炉) ・ [加速器の建設図](docs/accelerator.svg) ・ [開発とビルド](#開発とビルド)
+[全223種の画像とレシピ](docs/catalog/README.md) ・ [検索できるローカル図鑑](docs/catalog/index.html) ・ [量子組立炉](#量子組立炉) ・ [加速器の建設図](docs/accelerator.svg) ・ [開発とビルド](#開発とビルド)
 
 | [大型粒子加速器の動画](docs/particle-accelerator.mp4) | [超大型加速器の動画](docs/giant-collider.mp4) |
 | --- | --- |
@@ -223,7 +225,7 @@ P は量子パイプ、C は超伝導コイル、Q はクォーク凝縮核、M 
 
 各設備の光子型は下表の道具を主手、光子キャパシタを副手に持って量子組立炉を使うと作れます。グルーオン以降は旧型と同段階のキャパシタを起動材料にして6種を納入します。
 
-| 加工機と加工レシピ画像 | 光子型の更新元 | 原料1個の消費FE | 加工例 |
+| 加工機と加工レシピ画像 | 光子型の更新元（ニトロ型も可） | 原料1個の消費FE | 加工例 |
 | --- | --- | ---: | --- |
 | [電気精錬炉](docs/catalog/process-electric_smelter.png) | かまど | 2,000 | かまどの通常レシピ、鉄粉・金粉・銅粉からインゴット |
 | [衝撃粉砕機](docs/catalog/process-impact_crusher.png) | 砥石 | 4,000 | 鉄の原石1個から鉄粉2個、古代の残骸からネザライトの欠片2個 |
@@ -351,7 +353,7 @@ IntelliJ IDEA でこのフォルダーを開き、Gradle プロジェクトと�
 
 [共有実行構成](.run) から対象版の `build`、`runClient`、`runGameTestServer` を実行できます。開発環境の Powah!、Cloth Config、GuideME は Gradle が取得します。Gradle の `runClient` は上記の任意 MOD も導入します。追加分を外して起動するときは `-Pextras=false` を指定します。初回は Minecraft の依存ファイルの取得とコンパイルに時間がかかります。
 
-配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.7.2.html` に出力できます。画像を埋め込んでいるので、この1ファイルだけでオフラインでも閲覧できます。
+配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.8.0.html` に出力できます。画像を埋め込んでいるので、この1ファイルだけでオフラインでも閲覧できます。
 
 PowerShell でも同じタスクを実行できます。
 
