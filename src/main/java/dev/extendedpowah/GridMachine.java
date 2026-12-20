@@ -51,7 +51,8 @@ abstract class GridMachine extends BlockEntity {
     }
 
     boolean accepts(ServerLevel level, Technology.Medium medium) {
-        if (block().isPress() || block() == ExtendedPowah.MATRIX.get()) return true;
+        if (block().isPress()) return !emitting();
+        if (block() == ExtendedPowah.MATRIX.get()) return true;
         if (spec() == null) return false;
         return switch (spec().kind()) {
             case "storage" -> !level.hasNeighborSignal(worldPosition);
@@ -66,6 +67,7 @@ abstract class GridMachine extends BlockEntity {
     }
 
     void collect(ServerLevel level, long tick) {
+        if (!grid.stored().equals(Flux.EMPTY)) PipeNetwork.push(level, this);
         var base = level.getBlockState(worldPosition.below());
         boolean higgs = base.is(ExtendedPowah.HIGGS_CORE.get());
         boolean unlimited = higgs || base.is(ExtendedPowah.TACHYON_CORE.get());
@@ -102,8 +104,7 @@ abstract class GridMachine extends BlockEntity {
     }
 
     void export(ServerLevel level) {
-        if (grid.stored().energy().signum() == 0 || !level.hasNeighborSignal(worldPosition)) return;
-        adjacent(level);
+        if (!grid.stored().equals(Flux.EMPTY) && level.hasNeighborSignal(worldPosition)) output(level);
     }
 
     private void adjacent(ServerLevel level) {

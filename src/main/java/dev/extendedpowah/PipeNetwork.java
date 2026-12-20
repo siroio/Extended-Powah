@@ -46,7 +46,7 @@ final class PipeNetwork {
                         best.put(next, via);
                         queue.add(next);
                     }
-                } else if (outlet && state.hasBlockEntity()) {
+                } else if (outlet && (state.hasBlockEntity() || external && !state.isAir())) {
                     if (state.getBlock() instanceof MachineBlock block && block.spec != null && block.spec.kind().equals("pipe")) continue;
                     if (!external && (!(level.getBlockEntity(next) instanceof MachineEntity target) || !target.accepts(level, medium))) continue;
                     var old = exits.get(next);
@@ -61,6 +61,15 @@ final class PipeNetwork {
         for (var medium : List.of(Medium.POWER, Medium.QUARKS)) {
             var ports = routes(level, origin, medium, false);
             if (!ports.isEmpty()) return (MachineEntity) level.getBlockEntity(ports.getFirst().pos());
+        }
+        return null;
+    }
+
+    static MachineEntity funding(ServerLevel level, BlockPos origin, Flux cost) {
+        var quarks = routes(level, origin, Medium.QUARKS, false).stream().map(Port::pos).collect(java.util.stream.Collectors.toSet());
+        for (var port : routes(level, origin, Medium.POWER, false)) {
+            if (quarks.contains(port.pos()) && level.getBlockEntity(port.pos()) instanceof MachineEntity target
+                    && target.grid.stored().covers(cost)) return target;
         }
         return null;
     }
@@ -105,7 +114,7 @@ final class PipeNetwork {
             var outputs = routes(level, origin, medium, true);
             for (var dir : SIDES) {
                 var pos = origin.relative(dir);
-                if (!level.isLoaded(pos) || !level.getBlockState(pos).hasBlockEntity()) continue;
+                if (!level.isLoaded(pos) || level.getBlockState(pos).isAir()) continue;
                 if (level.getBlockEntity(pos) instanceof MachineEntity) continue;
                 var from = new Port(pos, dir.getOpposite(), source.spec().tier());
                 int remaining = source.spec().batch(medium);

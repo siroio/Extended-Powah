@@ -21,7 +21,13 @@ final class Equipment {
                 && (spec.kind().equals("wireless") || spec.family().equals("ender_cell"))) {
             if (!Wireless.bind(level, machine, player)) player.sendSystemMessage(Component.translatable("message.extendedpowah.rejected"));
         } else if (spec.kind().equals("generator")) {
-            Generator.fuel(machine, held, player);
+            if (held.is(ExtendedPowah.ALLOY.get())) {
+                if (MachineControls.overclock(level, machine, player)) {
+                    held.consume(1, player);
+                    machine.setChanged();
+                }
+            } else Generator.fuel(machine, held, player);
+            if (player.isShiftKeyDown()) MachineControls.cost(player, machine.grid.upgradeCost());
         } else if (spec.kind().equals("storage") || spec.kind().equals("charger") || spec.family().equals("ender_gate")) {
             exchange(machine, held, spec.family().equals("energy_discharger") || player.isShiftKeyDown());
         }

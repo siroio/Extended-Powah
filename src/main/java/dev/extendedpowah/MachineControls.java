@@ -56,9 +56,13 @@ final class MachineControls {
         if (item.is(Blcks.DRY_ICE.get().asItem())) return grid.refill(1);
         if (item.is(CRYOGEL.get())) return grid.refill(8);
         if (!item.is(ALLOY.get())) return false;
-        var press = machine.findPress(level);
-        if (press == null) return false;
-        if (!grid.upgrade(press.grid)) {
+        return overclock(level, machine, player);
+    }
+
+    static boolean overclock(ServerLevel level, MachineEntity machine, ServerPlayer player) {
+        var grid = machine.grid;
+        var press = PipeNetwork.funding(level, machine.getBlockPos(), grid.upgradeCost());
+        if (press == null || !grid.upgrade(press.grid)) {
             cost(player, grid.upgradeCost());
             return false;
         }

@@ -84,6 +84,17 @@ final class TechnologyChecks {
         helper.assertTrue(Transfer.exchange(battery, false, 7654) == 7654 && Transfer.exchange(battery, true, 9999) == 7654,
                 "Battery is missing its NeoForge item capability");
 
+        var water = pos.north(4);
+        level.setBlockAndUpdate(water, Blocks.WATER_CAULDRON.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL, 3));
+        level.setBlockAndUpdate(water.east(3), Blocks.CAULDRON.defaultBlockState());
+        var liquid = place(level, water.east(), "fluid_pipe_graviton");
+        place(level, water.east(2), "universal_pipe_graviton");
+        level.setBlockAndUpdate(water.east().above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        PipeNetwork.pump(level, liquid);
+        helper.assertTrue(level.getBlockState(water).is(Blocks.CAULDRON) && level.getBlockState(water.east(3)).is(Blocks.WATER_CAULDRON),
+                "A fluid route must empty the source and fill the destination");
+
         var start = pos.above(4);
         level.setBlockAndUpdate(start, Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(start.east(3), Blocks.BARREL.defaultBlockState());
@@ -126,6 +137,14 @@ final class TechnologyChecks {
         Generator.produce(level, generator);
         helper.assertTrue(generator.fuel == 1599 && generator.grid.stored().energy().equals(BigInteger.TEN.pow(14).multiply(BigInteger.valueOf(4))),
                 "Unexpected gluon furnace rate");
+        place(level, pos.above(4).east(), "phase_pipe_photon");
+        var supply = place(level, pos.above(4).east(2), "assembly_matrix");
+        supply.grid.credit(Flux.OVERDRIVE);
+        helper.assertTrue(MachineControls.overclock(level, generator, player) && supply.grid.stored().equals(Flux.EMPTY),
+                "Reinvestment must consume both balances");
+        var before = generator.grid.stored().energy();
+        Generator.produce(level, generator);
+        helper.assertTrue(generator.grid.stored().energy().equals(before.multiply(BigInteger.valueOf(11))), "Generator upgrade did not scale");
         var reactorPos = pos.above(6);
         var reactor = place(level, reactorPos, "reactor_higgs");
         Generator.fuel(reactor, new ItemStack(owmii.powah.item.Itms.URANINITE.get()), player);

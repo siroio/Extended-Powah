@@ -45,7 +45,7 @@ final class Generator {
         };
         if (factor == 0) return;
         if (machine.fuel > 0) machine.fuel--;
-        var rate = machine.spec().stage().rate().multiply(BigInteger.valueOf(factor));
+        var rate = machine.spec().stage().rate().multiply(machine.grid.multiplier()).multiply(BigInteger.valueOf(factor));
         machine.grid.credit(new Flux(rate, BigInteger.ZERO));
         machine.setChanged();
     }
