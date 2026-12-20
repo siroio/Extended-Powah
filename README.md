@@ -1,5 +1,7 @@
 # Extended Powah!
 
+[全188種のレシピ・採掘画像](docs/catalog/README.md) ・ [加工機25台の作り方](docs/catalog/README.md#加工機のクラフト) ・ [手持ちの2×2配置](docs/catalog/crafting/fluids.png) ・ [量子組立炉の層別配置図](docs/catalog/crafting/assembly.png)
+
 **0.7.2** では、電気精錬炉、衝撃粉砕機、精密圧延機、遠心分離機、レーザー加工機の全5段階を立体化しました。[5機種を比較](docs/catalog/factories.png) ・ [設置例](docs/catalog/factory-floor.png) ・ [稼働中](docs/catalog/factory-running.png)
 
 **0.7.1** で[工業素材6種](docs/catalog/materials.gif)のドット絵を16×16で描き直しました。クリエイティブでは紫色のタキオン粒子が目印の「Powah! 拡張」タブ（英語表示は「Ext. Powah!」）で全188種を検索できます。従来の「材料」タブからも取り出せます。
@@ -151,7 +153,7 @@ Minecraft の版に対応する Extended Powah の JAR を1個選び、下表の
 
 ![量子真空で稼働する量子組立炉。左右の柱から中心の加工点にビームが集まる](docs/assembly-frame.png)
 
-[制御ブロックのレシピ](docs/catalog/recipes/assembly_matrix.png) ・ [合成時の拡大画像](docs/assembly.png) ・ [機種別の全レシピ](docs/catalog/README.md)
+[制御ブロックのレシピ](docs/catalog/recipes/assembly_matrix.png) ・ [層別配置図](docs/catalog/crafting/assembly.png) ・ [合成時の拡大画像](docs/assembly.png) ・ [機種別の全レシピ](docs/catalog/README.md)
 
 1. オーブで量子組立炉を1個作り、作業空間の中央に置きます。装置の寸法は幅7、奥行き7、高さ5です。
 2. 中央から上下に2ブロック離れた高さに、量子パイプで一辺7ブロックの正方形の外周を作ります。上に24個、下に24個使います。

@@ -27,6 +27,9 @@ summary{color:var(--accent);cursor:pointer}
 #materials img{display:block;width:min(100%,780px);height:auto;margin:14px auto;image-rendering:pixelated}
 nav,.controls,.actions{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center}
 nav{padding:8px 0}
+#crafting img{width:100%;height:auto;display:block;margin:10px 0 20px}
+#crafting>details{border-top:1px solid var(--line);padding:5px 0}
+#crafting>details[open]>summary{color:var(--text)}
 .controls{position:sticky;top:0;z-index:1;background:#08111efa;padding:16px 0;border-bottom:1px solid var(--line)}
 input,select,button{color:inherit;font:inherit;background:#122338;border:1px solid #385673;border-radius:7px;padding:8px 14px}
 input{min-width:175px;flex:1}
@@ -58,11 +61,28 @@ article>a:hover img{filter:brightness(1.12)}
 <div><small>EXTENDED POWAH!　 /　 0.7.2</small>
 <h1>アイテムとレシピの図鑑</h1>
 <p>手持ちクラフト 2 件、オーブ加工 10 件、加速器での合成 3 件、量子組立炉での実物搬入 101 件と基本加工 65 件、工業素材 6 件、採掘 1 件</p>
+<nav><a href="#recipes" id="all-recipes">全188種のレシピ・採掘画像</a><a href="#crafting">加工機25台の作り方</a><a href="crafting/fluids.png">無限水・溶岩の2×2配置</a><a href="crafting/assembly.png">組立炉の配置図</a></nav>
 <nav><a href="index-1.png">基礎設備と素材</a><a href="index-2.png">発電・無線・電池</a><a href="index-3.png">充放電・加工・配管・熱源・冷却液</a><a href="index-4.png">無限生成と貯蔵</a><a href="#industry">工業ライン</a><a href="#bulk">実物搬入101種</a><a href="../infinite-fluids.png">流体設備の設置例</a><a href="../equipment.png">上位機器の設置例</a><a href="../assembly-frame.png">組立炉の完成形</a><a href="ender.png">エンダー機器</a><a href="heat.png">熱源の性能表</a><a href="../heat-sources.png">熱源の設置例</a><a href="coolant.png">冷却液の性能表</a><a href="../coolants.png">冷却液の色見本</a></nav>
 <details><summary>序盤に無限水・無限溶岩を作る</summary><p><a href="recipes/infinite_water_generator.png">水入りバケツ</a>か<a href="recipes/infinite_lava_generator.png">溶岩入りバケツ</a>を1個、丸石を3個、手持ちの2×2欄に好きな順で入れます。完成後に戻る空バケツで、設置した生成機を右クリックするとくめます。木のツルハシで回収できます。</p><p>電力と燃料は不要です。隣の大釜にも自動で供給します。終盤は量子流体タンクに隣接させるか、重力子の流体管または万能管で接続できます。</p></details>
 <details><summary>超流動冷却液の使い方</summary><p>上位熱発電機の真下に熱源を置き、冷却液バケツで発電機を右クリックします。流体管や万能管でも補給できます。写真の手前は色見本です。冷却液を隣に置いてもタンクには入りません。</p><p>タンクは4,000 mBです。1杯で標準速度なら16分40秒稼働します。使い切ると発電機の横の水源に切り替わり、水源がなければ停止します。</p></details>
 </div>
 </header>
+<details id="crafting">
+<summary>加工機を作る　/　5機種 × 5段階のレシピ画像</summary>
+<p>最初に<a href="recipes/assembly_matrix.png">量子組立炉の制御ブロック</a>を作り、<a href="crafting/assembly.png">層ごとの配置図</a>に沿って組み立てます。次に<a href="recipes/crystal_photon.png">光子・結晶</a>から<a href="recipes/capacitor_photon.png">光子・キャパシタ</a>を用意します。</p>
+<p>各行が加工機1台分です。主手と副手に材料を持ち、中央の制御ブロックを右クリックします。T2以降は各行の下にある6種類の現物も必要です。</p>
+<details name="factory-tier" open><summary>T1　光子　最初の5台</summary>
+<a href="crafting/factory-1.png"><img loading="lazy" width="1720" height="995" src="crafting/factory-1.png" alt="光子の加工機5台。かまど、砥石、鍛冶台、溶鉱炉、石切台にそれぞれ光子キャパシタを1個使用。"></a></details>
+<details name="factory-tier"><summary>T2　グルーオン　T1から強化</summary>
+<a href="crafting/factory-2.png"><img loading="lazy" width="1720" height="1830" src="crafting/factory-2.png" alt="グルーオンの加工機5台。光子の各加工機とグルーオンキャパシタに加えて1台あたり3200兆個の現物を搬入。"></a></details>
+<details name="factory-tier"><summary>T3　タキオン　T2から強化</summary>
+<a href="crafting/factory-3.png"><img loading="lazy" width="1720" height="1830" src="crafting/factory-3.png" alt="タキオンの加工機5台。グルーオンの各加工機とタキオンキャパシタに加えて1台あたり32京個の現物を搬入。"></a></details>
+<details name="factory-tier"><summary>T4　ヒッグス　T3から強化</summary>
+<a href="crafting/factory-4.png"><img loading="lazy" width="1720" height="1830" src="crafting/factory-4.png" alt="ヒッグスの加工機5台。タキオンの各加工機とヒッグスキャパシタに加えて1台あたり3200京個の現物を搬入。"></a></details>
+<details name="factory-tier"><summary>T5　重力子　T4から強化</summary>
+<a href="crafting/factory-5.png"><img loading="lazy" width="1720" height="1830" src="crafting/factory-5.png" alt="重力子の加工機5台。ヒッグスの各加工機と重力子キャパシタに加えて1台あたり32垓個の現物を搬入。"></a></details>
+<p><a href="#matrix">組立時間と費用を計算</a> ・ <a href="#industry">完成した加工機で使える52件の加工レシピ</a></p>
+</details>
 <details>
 <summary>5段階の発光アニメーションを見比べる（30種）</summary>
 <figure class="spectrum">
@@ -90,6 +110,7 @@ article>a:hover img{filter:brightness(1.12)}
 </details>
 <details id="matrix">
 <summary>量子組立炉の組み方・強化と製造時間の計算</summary>
+<p><a href="recipes/assembly_matrix.png">制御ブロックのレシピ</a> ・ <a href="crafting/assembly.png">層ごとの配置図</a> ・ <a href="#crafting">加工機25台の作り方</a></p>
 <p>中央の上下 2 ブロックに、量子パイプで 7×7 の正方形の外周を作ります。上下の四隅は超伝導コイル、クォーク凝縮核、超伝導コイルの順でつなぎます。合計でパイプ 48 個、コイル 8 個、凝縮核 4 個を使います。</p>
 <p>中央の量子組立炉に電力とクォーク（Q）を配管で供給します。主手に更新元だけを持って右クリックすると必要量を確認できます。副手に副材料も持つと起動費を支払い、搬入を開始します。</p>
 <p>実物搬入101種は、真下の樽から渡すか、側面にMEインターフェースまたは公開QIOダッシュボードを置いて炉にレッドストーン信号を送ります。6種類が全量そろうまで組立は始まりません。上の樽で完成品を受け取るか、主手を空にして右クリックします。</p>
@@ -107,30 +128,31 @@ article>a:hover img{filter:brightness(1.12)}
 <p>実物搬入レシピ1台分です。倉庫からの搬入時間は含みません。10^20 は 1 の後ろに 0 が 20 個続く数です。</p>
 </div>
 </details>
-<div class="controls">
+<div id="bulk"></div>
+<div class="controls" id="recipes">
 <input type="search" id="q" placeholder="名前・材料・ID で検索" aria-label="名前・材料・ID">
 <select id="tier" aria-label="段階"><option value="">すべての段階</option><option value="0">基礎・序盤</option><option value="1">1　光子</option><option value="2">2　グルーオン</option><option value="3">3　タキオン</option><option value="4">4　ヒッグス</option><option value="5">5　重力子</option></select>
-<button type="button" id="view-items">アイテム</button><button type="button" id="view-recipes">レシピ</button>
+<button type="button" id="view-items">アイテム</button><button type="button" id="view-recipes">レシピ画像</button>
 <output id="count" aria-live="polite"></output>
 </div>
 <section id="library" aria-label="収録内容"></section>
 </main>
 <script>
 const entries = [
-  ["quantum_key","量子転移鍵","Energizing Orb",0,"ニトロ結晶ブロック ×1、ニトロキャパシタ ×1、エンダーコア ×1、ネザースター ×1、ネザライトインゴット ×1、残響の欠片 ×1","120,000,000 FE",1,"57dbf9","素材をオーブに投入して通電。重複している素材は表示された個数だけ必要。"],
+  ["quantum_key","量子転移鍵","Energizing Orb",0,"ニトロ結晶ブロック ×1、ニトロキャパシタ ×1、エンダーコア ×1、ネザースター ×1、ネザライトインゴット ×1、残響の欠片 ×1","120,000,000 FE",1,"57dbf9","すべての材料をオーブに入れ、Energizing Rod から給電します。"],
   ["quantum_ore","量子鉱石","採掘",0,"ダイヤのツルハシ以上","消費電力なし",1,"57dbf9","量子真空の浮島を探索。ダイヤ以上のツルハシで採掘。"],
-  ["quantum_alloy","量子合金","Energizing Orb",0,"量子鉱石 ×1、量子鉱石 ×1、ニトロ結晶 ×1、エンダーコア ×1、ネザライトの欠片 ×1、アメジストの欠片 ×1","80,000,000 FE",2,"57dbf9","素材をオーブに投入して通電。重複している素材は表示された個数だけ必要。"],
-  ["photon_capsule","光子カプセル","Energizing Orb",0,"量子鉱石 ×1、グロウストーン ×1、エンダーアイ ×1、アメジストの欠片 ×1、ニオティック結晶 ×1","32,000,000 FE",2,"57dbf9","素材をオーブに投入して通電。重複している素材は表示された個数だけ必要。"],
-  ["cryogel","極低温ゲル","Energizing Orb",0,"量子鉱石 ×1、ドライアイス ×1、ドライアイス ×1、帯電した雪玉 ×1、青氷 ×1","4,000,000 FE",4,"57dbf9","素材をオーブに投入して通電。重複している素材は表示された個数だけ必要。"],
-  ["quantum_pipe","量子パイプ","Energizing Orb",0,"量子合金 ×1、ニトロケーブル ×1、ニトロケーブル ×1、銅ブロック ×1","20,000,000 FE",8,"57dbf9","素材をオーブに投入して通電。重複している素材は表示された個数だけ必要。"],
-  ["photon_collector","光子集光器","Energizing Orb",0,"量子合金 ×1、ニトロエネルギーセル ×1、ニトロロッド ×1、ネザースター ×1、ニトロ結晶ブロック ×1、光子カプセル ×1","500,000,000 FE",1,"57dbf9","素材をオーブに投入して通電。重複している素材は表示された個数だけ必要。"],
-  ["particle_accelerator","粒子加速器","Energizing Orb",0,"量子合金 ×1、量子合金 ×1、ニトロエンダーセル ×1、ネザライトブロック ×1、ビーコン ×1、ニトロキャパシタ ×1","800,000,000 FE",1,"57dbf9","素材をオーブに投入して通電。重複している素材は表示された個数だけ必要。"],
-  ["magnetic_coil","超伝導コイル","Energizing Orb",0,"量子合金 ×1、光子カプセル ×1、銅ブロック ×1、銅ブロック ×1、ニトロキャパシタ ×1、エナジャイズド鋼 ×1","200,000,000 FE",4,"57dbf9","素材をオーブに投入して通電。重複している素材は表示された個数だけ必要。"],
+  ["quantum_alloy","量子合金","Energizing Orb",0,"量子鉱石 ×2、ニトロ結晶 ×1、エンダーコア ×1、ネザライトの欠片 ×1、アメジストの欠片 ×1","80,000,000 FE",2,"57dbf9","すべての材料をオーブに入れ、Energizing Rod から給電します。"],
+  ["photon_capsule","光子カプセル","Energizing Orb",0,"量子鉱石 ×1、グロウストーン ×1、エンダーアイ ×1、アメジストの欠片 ×1、ニオティック結晶 ×1","32,000,000 FE",2,"57dbf9","すべての材料をオーブに入れ、Energizing Rod から給電します。"],
+  ["cryogel","極低温ゲル","Energizing Orb",0,"量子鉱石 ×1、ドライアイス ×2、帯電した雪玉 ×1、青氷 ×1","4,000,000 FE",4,"57dbf9","すべての材料をオーブに入れ、Energizing Rod から給電します。"],
+  ["quantum_pipe","量子パイプ","Energizing Orb",0,"量子合金 ×1、ニトロケーブル ×2、銅ブロック ×1","20,000,000 FE",8,"57dbf9","すべての材料をオーブに入れ、Energizing Rod から給電します。"],
+  ["photon_collector","光子集光器","Energizing Orb",0,"量子合金 ×1、ニトロエネルギーセル ×1、ニトロロッド ×1、ネザースター ×1、ニトロ結晶ブロック ×1、光子カプセル ×1","500,000,000 FE",1,"57dbf9","すべての材料をオーブに入れ、Energizing Rod から給電します。"],
+  ["particle_accelerator","粒子加速器","Energizing Orb",0,"量子合金 ×2、ニトロエンダーセル ×1、ネザライトブロック ×1、ビーコン ×1、ニトロキャパシタ ×1","800,000,000 FE",1,"57dbf9","すべての材料をオーブに入れ、Energizing Rod から給電します。"],
+  ["magnetic_coil","超伝導コイル","Energizing Orb",0,"量子合金 ×1、光子カプセル ×1、銅ブロック ×2、ニトロキャパシタ ×1、エナジャイズド鋼 ×1","200,000,000 FE",4,"57dbf9","すべての材料をオーブに入れ、Energizing Rod から給電します。"],
   ["quark_core","クォーク凝縮核","粒子加速器",0,"量子鉱石 ×1","10^20 FE   +   10^16 Q",1,"57dbf9","加速器の制御ブロックに投入。外周の組み立ては不要。"],
   ["tachyon_particle","タキオン粒子","粒子加速器",0,"クォーク凝縮核 ×1","10^24 FE   +   10^20 Q",1,"57dbf9","21 × 21 × 9 の加速器で合成。"],
-  ["tachyon_core","タキオンコア","Energizing Orb",0,"タキオン粒子 ×1、光子カプセル ×1、クォーク凝縮核 ×1、量子合金 ×1、ニトロキャパシタ ×1、ネザースター ×1","2,000,000,000 FE",1,"57dbf9","素材をオーブに投入して通電。重複している素材は表示された個数だけ必要。"],
+  ["tachyon_core","タキオンコア","Energizing Orb",0,"タキオン粒子 ×1、光子カプセル ×1、クォーク凝縮核 ×1、量子合金 ×1、ニトロキャパシタ ×1、ネザースター ×1","2,000,000,000 FE",1,"57dbf9","すべての材料をオーブに入れ、Energizing Rod から給電します。"],
   ["higgs_core","ヒッグス場コア","粒子加速器",0,"タキオンコア ×1","10^36 FE   +   10^32 Q",1,"57dbf9","129 × 129 × 49 の加速器で合成。"],
-  ["assembly_matrix","量子組立炉","Energizing Orb",0,"量子合金 ×1、超伝導コイル ×1、光子カプセル ×1、ニトロキャパシタ ×1、ネザライトインゴット ×1、作業台 ×1","1,600,000,000 FE",1,"57dbf9","素材をオーブに投入して通電。重複している素材は表示された個数だけ必要。"],
+  ["assembly_matrix","量子組立炉","Energizing Orb",0,"量子合金 ×1、超伝導コイル ×1、光子カプセル ×1、ニトロキャパシタ ×1、ネザライトインゴット ×1、作業台 ×1","1,600,000,000 FE",1,"57dbf9","すべての材料をオーブに入れ、Energizing Rod から給電します。"],
   ["crystal_photon","光子・結晶","量子組立炉",1,"主手 ニトロ結晶 ×1、副手 量子合金 ×1","10^20 FE   +   10^16 Q",1,"24d9ff","量子組立炉で上位素材に加工"],
   ["crystal_gluon","グルーオン・結晶","量子組立炉",2,"主手 光子・結晶 ×1、副手 クォーク凝縮核 ×1","10^24 FE   +   10^20 Q",1,"76ee61","量子組立炉で上位素材に加工"],
   ["crystal_tachyon","タキオン・結晶","量子組立炉",3,"主手 グルーオン・結晶 ×1、副手 タキオン粒子 ×1","10^32 FE   +   10^28 Q",1,"c581ff","量子組立炉で上位素材に加工"],
@@ -345,10 +367,12 @@ function display(){
     card.style.setProperty('--tone','#'+color)
     const image = 'items/'+id+'.png'
     const recipe = 'recipes/'+id+'.png'
+    const method = tool === '採掘' ? '採掘方法' : 'レシピ画像'
+    const size = recipes ? 'width="1720" height="'+(tool.includes('実物搬入')?768:450)+'"' : 'width="256" height="256"'
     card.innerHTML = '<div class="num">'+String(i+1).padStart(3,'0')+'</div>'+
-      '<a href="'+recipe+'"><img loading="lazy" src="'+(recipes?recipe:image)+'" alt="'+(recipes?label:'')+'"><strong class="title">'+title+'</strong></a>'+
+      '<a href="'+recipe+'"><img loading="lazy" '+size+' src="'+(recipes?recipe:image)+'" alt="'+(recipes?label:'')+'"><strong class="title">'+title+'</strong></a>'+
       (recipes?'<details class="notes"><summary>材料と使い方を読む</summary><p>'+label+'</p></details>':'')+
-      '<div class="actions"><a href="'+image+'">アイコン</a><a href="'+recipe+'">入手方法</a></div>'
+      '<div class="actions"><a href="'+image+'">アイコン</a><a href="'+recipe+'">'+method+'</a></div>'
     library.append(card)
   })
   const n = library.childElementCount
@@ -357,12 +381,19 @@ function display(){
 }
 find('q').oninput = display
 find('tier').onchange = display
+find('all-recipes').onclick = ()=>{
+  find('tier').value = ''
+  find('q').value = ''
+  recipes = true
+  display()
+}
 for (const id of ['items','recipes']) find('view-'+id).onclick = ()=>{
   recipes = id === 'recipes'
   location.hash = id
   display()
 }
 window.onhashchange = ()=>{
+  if(location.hash === '#crafting') find('crafting').open = true
   if(location.hash === '#materials') find('materials').open = true
   if(location.hash === '#industry') find('industry').open = true
   if(location.hash === '#matrix') find('matrix').open = true

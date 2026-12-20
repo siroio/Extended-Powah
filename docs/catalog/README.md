@@ -8,7 +8,9 @@
 
 [上位機器の設置例](../equipment.png) では Powah! の機器モデル、接続方向に伸びる配管、各段階の発光部を確認できます。
 
-[全アイテムの検索ページ](index.html) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では以下の表の名前から個別の画像を開けます。各画像の左側が完成品、右側が材料です。Q はクォーク、`10^20` は 10 の 20 乗です。
+[全188種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
+
+[手持ちの2×2配置](crafting/fluids.png) ・ [組立炉の制御ブロック](recipes/assembly_matrix.png) ・ [組立炉の層別配置図](crafting/assembly.png) ・ [加工機25台の作り方](#加工機のクラフト)
 
 [無限生成と貯蔵](#無限生成と貯蔵) ・ [冷却液の性能表](coolant.png) ・ [冷却液の色見本](../coolants.png) ・ [プラズマ熱源の性能表](heat.png) ・ [熱源の設置例](../heat-sources.png) ・ [エンダーセルとエンダーゲートの一覧](ender.png) ・ [組立炉の建て方](../../README.md#量子組立炉) ・ [アイコンの原寸画像](items) ・ [レシピと採掘の画像](recipes)
 
@@ -100,6 +102,14 @@
 | [157　量子流体タンク](recipes/quantum_fluid_tank.png) | 量子組立炉 | 大釜 ×1、重力子・流体管 ×8、素材6種で32垓個、起動時に10⁶⁴ FE と10⁶⁰ Q |
 
 生成機は配置自由で、空バケツが1個戻ります。設置後はそのバケツで右クリックしてくめます。木のツルハシで回収できます。[配置例](../infinite-fluids.png) のように隣の大釜へ自動供給でき、終盤には量子流体タンクと接続できます。
+
+## 加工機のクラフト
+
+[T1 光子](crafting/factory-1.png) ・ [T2 グルーオン](crafting/factory-2.png) ・ [T3 タキオン](crafting/factory-3.png) ・ [T4 ヒッグス](crafting/factory-4.png) ・ [T5 重力子](crafting/factory-5.png)
+
+[光子・結晶](recipes/crystal_photon.png)を使って[光子・キャパシタ](recipes/capacitor_photon.png)を作ります。両手に図の材料を持ち、完成した[量子組立炉](crafting/assembly.png)の中央を右クリックします。T2以降は各行の下段にある6種類の現物も搬入します。
+
+![光子の加工機5台で使う主手と副手の材料、完成品と用途](crafting/factory-1.png)
 
 ## 工業ライン
 
