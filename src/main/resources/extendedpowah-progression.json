@@ -1,0 +1,285 @@
+{
+  "stages": [
+    {
+      "id": "photon",
+      "ja": "光子",
+      "en": "Photon",
+      "color": "24d9ff",
+      "material": "extendedpowah:quantum_alloy",
+      "exponent": 20,
+      "power": 8
+    },
+    {
+      "id": "gluon",
+      "ja": "グルーオン",
+      "en": "Gluon",
+      "color": "76ee61",
+      "material": "extendedpowah:quark_core",
+      "exponent": 24,
+      "power": 14
+    },
+    {
+      "id": "tachyon",
+      "ja": "タキオン",
+      "en": "Tachyon",
+      "color": "c581ff",
+      "material": "extendedpowah:tachyon_particle",
+      "exponent": 32,
+      "power": 22
+    },
+    {
+      "id": "higgs",
+      "ja": "ヒッグス",
+      "en": "Higgs",
+      "color": "ffb042",
+      "material": "extendedpowah:higgs_core",
+      "exponent": 44,
+      "power": 32
+    },
+    {
+      "id": "graviton",
+      "ja": "重力子",
+      "en": "Graviton",
+      "color": "ff4f83",
+      "material": "extendedpowah:higgs_core",
+      "exponent": 64,
+      "power": 48
+    }
+  ],
+  "families": [
+    {
+      "id": "crystal",
+      "ja": "結晶",
+      "en": "Crystal",
+      "start": "powah:crystal_nitro",
+      "kind": "item",
+      "hint": "量子組立炉で上位素材に加工",
+      "enHint": "Synthesis material for the matching capacitor."
+    },
+    {
+      "id": "capacitor",
+      "ja": "キャパシタ",
+      "en": "Capacitor",
+      "start": "powah:capacitor_nitro",
+      "kind": "item",
+      "hint": "同じ段階の上位機器を合成",
+      "enHint": "Used to upgrade devices of this grade."
+    },
+    {
+      "id": "crystal_block",
+      "ja": "結晶ブロック",
+      "en": "Crystal Block",
+      "start": "powah:nitro_crystal_block",
+      "kind": "solid",
+      "hint": "熱発電機の直下に配置して加熱",
+      "enHint": "Put under a thermal generator as a heat source."
+    },
+    {
+      "id": "solar_panel",
+      "ja": "ソーラーパネル",
+      "en": "Solar Panel",
+      "start": "powah:solar_panel_nitro",
+      "kind": "generator",
+      "hint": "地上の日光で発電",
+      "enHint": "Generates in direct daylight."
+    },
+    {
+      "id": "furnator",
+      "ja": "ファーネター",
+      "en": "Furnator",
+      "start": "powah:furnator_nitro",
+      "kind": "generator",
+      "hint": "石炭・木炭・石炭ブロックを投入して発電",
+      "enHint": "Burn coal, charcoal or blocks of coal."
+    },
+    {
+      "id": "magmator",
+      "ja": "マグマター",
+      "en": "Magmator",
+      "start": "powah:magmator_nitro",
+      "kind": "generator",
+      "hint": "溶岩入りバケツを投入して発電",
+      "enHint": "Feed a lava bucket."
+    },
+    {
+      "id": "thermo_generator",
+      "ja": "熱発電機",
+      "en": "Thermo Generator",
+      "start": "powah:thermo_generator_nitro",
+      "kind": "generator",
+      "hint": "直下の熱源と隣接する水源で発電",
+      "enHint": "Needs heat below and a water source beside it."
+    },
+    {
+      "id": "reactor",
+      "ja": "リアクター",
+      "en": "Reactor",
+      "start": "powah:reactor_nitro",
+      "kind": "generator",
+      "hint": "ウラニナイトと冷却材で発電。四方にコイルが必要",
+      "enHint": "Needs uraninite, coolant and four surrounding coils."
+    },
+    {
+      "id": "energy_cell",
+      "ja": "エネルギーセル",
+      "en": "Energy Cell",
+      "start": "powah:energy_cell_nitro",
+      "kind": "storage",
+      "hint": "電力とクォークを蓄積。レッドストーンで出力",
+      "enHint": "Stores energy and quarks. Redstone enables output."
+    },
+    {
+      "id": "ender_cell",
+      "ja": "エンダーセル",
+      "en": "Ender Cell",
+      "start": "powah:ender_cell_nitro",
+      "kind": "storage",
+      "hint": "空の手で無線送信先の起点として記録",
+      "enHint": "Use an empty hand to select this wireless source."
+    },
+    {
+      "id": "ender_gate",
+      "ja": "エンダーゲート",
+      "en": "Ender Gate",
+      "start": "powah:ender_gate_nitro",
+      "kind": "wireless",
+      "hint": "エンダーセルを記録してから空の手で接続",
+      "enHint": "Select an Ender Cell, then use an empty hand to link."
+    },
+    {
+      "id": "player_transmitter",
+      "ja": "プレイヤートランスミッター",
+      "en": "Player Transmitter",
+      "start": "powah:player_transmitter_nitro",
+      "kind": "wireless",
+      "hint": "空の手で自分を登録。持ち物を遠隔充電",
+      "enHint": "Use an empty hand to pair. Remotely charges your equipment."
+    },
+    {
+      "id": "battery",
+      "ja": "バッテリー",
+      "en": "Battery",
+      "start": "powah:battery_nitro",
+      "kind": "portable",
+      "hint": "セル・充電器・放電器に使って電力を移動",
+      "enHint": "Use on a cell, hopper or discharger to move energy."
+    },
+    {
+      "id": "energy_hopper",
+      "ja": "エネルギーホッパー",
+      "en": "Energy Hopper",
+      "start": "powah:energy_hopper_nitro",
+      "kind": "charger",
+      "hint": "手持ちと隣接コンテナのアイテムを充電",
+      "enHint": "Charges held items and adjacent inventories."
+    },
+    {
+      "id": "energy_discharger",
+      "ja": "エネルギーディスチャージャー",
+      "en": "Energy Discharger",
+      "start": "powah:energy_discharger_nitro",
+      "kind": "charger",
+      "hint": "手持ちと隣接コンテナから電力を回収",
+      "enHint": "Discharges held items and adjacent inventories."
+    },
+    {
+      "id": "energizing_rod",
+      "ja": "エナジャイジングロッド",
+      "en": "Energizing Rod",
+      "start": "powah:energizing_rod_nitro",
+      "kind": "processor",
+      "hint": "近くのオーブへワイヤレス送電",
+      "enHint": "Wirelessly powers nearby Energizing Orbs."
+    },
+    {
+      "id": "energizing_orb",
+      "ja": "エナジャイジングオーブ",
+      "en": "Energizing Orb",
+      "start": "powah:energizing_orb",
+      "kind": "processor",
+      "hint": "材料を順に投入して蓄電分で加工。スニーク＋素手で返却",
+      "enHint": "Insert ingredients individually. Sneak with an empty hand to retrieve."
+    },
+    {
+      "id": "photon_collector",
+      "ja": "光子集光器",
+      "en": "Photon Collector",
+      "start": "extendedpowah:photon_collector",
+      "kind": "collector",
+      "hint": "光子パルスを受け取って発電。量子合金で追加強化",
+      "enHint": "Converts photon pulses to energy and quarks. Upgrade with alloy."
+    },
+    {
+      "id": "particle_accelerator",
+      "ja": "粒子加速器",
+      "en": "Particle Accelerator",
+      "start": "extendedpowah:particle_accelerator",
+      "kind": "press",
+      "hint": "電力とクォークを蓄積し、粒子を合成",
+      "enHint": "Stores both resources and synthesizes particles."
+    },
+    {
+      "id": "magnetic_coil",
+      "ja": "超伝導コイル",
+      "en": "Superconducting Coil",
+      "start": "extendedpowah:magnetic_coil",
+      "kind": "solid",
+      "hint": "加速器・組立炉・リアクターの磁場を強化",
+      "enHint": "Improves reactors, assembly matrices and accelerators."
+    },
+    {
+      "id": "energy_cable",
+      "ja": "エネルギーケーブル",
+      "en": "Energy Cable",
+      "start": "powah:energy_cable_nitro",
+      "kind": "pipe",
+      "hint": "電力を輸送",
+      "enHint": "Moves energy."
+    },
+    {
+      "id": "quark_pipe",
+      "ja": "クォーク管",
+      "en": "Quark Pipe",
+      "start": "extendedpowah:quark_core",
+      "kind": "pipe",
+      "hint": "クォークを輸送",
+      "enHint": "Moves quarks."
+    },
+    {
+      "id": "phase_pipe",
+      "ja": "量子複合管",
+      "en": "Quantum Conduit",
+      "start": "extendedpowah:quantum_pipe",
+      "kind": "pipe",
+      "hint": "電力とクォークを輸送",
+      "enHint": "Moves energy and quarks."
+    },
+    {
+      "id": "item_pipe",
+      "ja": "アイテム管",
+      "en": "Item Pipe",
+      "start": "minecraft:hopper",
+      "kind": "pipe",
+      "hint": "アイテムを輸送",
+      "enHint": "Transfers items."
+    },
+    {
+      "id": "fluid_pipe",
+      "ja": "流体管",
+      "en": "Fluid Pipe",
+      "start": "minecraft:bucket",
+      "kind": "pipe",
+      "hint": "液体を輸送",
+      "enHint": "Transfers fluids."
+    },
+    {
+      "id": "universal_pipe",
+      "ja": "万能管",
+      "en": "Universal Pipe",
+      "start": "extendedpowah:tachyon_core",
+      "kind": "pipe",
+      "hint": "電力・クォーク・アイテム・液体を輸送",
+      "enHint": "Moves energy, quarks, items and fluids."
+    }
+  ]
+}

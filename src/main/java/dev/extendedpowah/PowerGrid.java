@@ -27,6 +27,18 @@ final class PowerGrid {
     BigInteger multiplier() { return multiplier; }
     int coolant() { return coolant; }
 
+    void credit(Flux incoming) {
+        stored = stored.plus(incoming);
+    }
+
+    Flux transfer(PowerGrid destination, Flux request) {
+        if (destination == this) return Flux.EMPTY;
+        var moved = new Flux(stored.energy().min(request.energy()), stored.particles().min(request.particles()));
+        stored = stored.minus(moved);
+        destination.credit(moved);
+        return moved;
+    }
+
     boolean refill(int amount) {
         if (amount <= 0 || amount > TANK_SIZE - coolant) return false;
         coolant += amount;
