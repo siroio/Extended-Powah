@@ -48,6 +48,7 @@ final class ConduitBlock extends NeighborMachine {
         if (other.is(ExtendedPowah.PIPE.get())) return spec.carries(POWER) || spec.carries(QUARKS);
         if (other.getBlock() instanceof MachineBlock machine) {
             if (spec.carries(POWER)) return true;
+            if (spec.carries(FLUID) && machine.spec != null && machine.spec.family().equals("thermo_generator")) return true;
             return spec.carries(QUARKS) && (machine.spec == null || machine.isCollector() || machine.isPress()
                     || machine.spec.kind().equals("storage") || machine.spec.family().equals("ender_gate"));
         }

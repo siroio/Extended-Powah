@@ -22,6 +22,9 @@ final class Transfer implements IEnergyStorage {
     }
 
     static void register(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ExtendedPowah.MACHINE.get(),
+                (entity, side) -> entity.spec() != null && entity.spec().family().equals("thermo_generator")
+                        ? new CoolantPort(entity) : null);
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ExtendedPowah.MACHINE.get(),
                 (entity, side) -> entity.block().isCollector() || entity.isPipe() ? null : new Transfer(entity, null));
         for (var spec : Technology.ALL) if (spec.kind().equals("portable"))

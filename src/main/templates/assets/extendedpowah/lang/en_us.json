@@ -58,6 +58,8 @@
   "block.extendedpowah.assembly_matrix.hint": "7×7×5 frame. Use the precursor in your main hand and catalyst in your off hand.",
   "message.extendedpowah.assembly": "Frame online. Hold the precursor in your main hand and catalyst in your off hand.",
   "message.extendedpowah.formula": "%1$s ×%2$s • main hand ×%3$s + off hand %4$s ×%5$s",
+  "message.extendedpowah.empty": "Empty tank",
+  "message.extendedpowah.thermo": "%1$s FE • %2$s %3$s/%4$s mB • overclock ×%5$s",
   "message.extendedpowah.balance": "%1$s FE • %2$s Q • fuel %3$s ticks • coolant %4$s • ×%5$s",
   "message.extendedpowah.link": "Link saved at %1$s, %2$s, %3$s",
   "message.extendedpowah.rejected": "Check owner, loaded chunks and selected cell.",

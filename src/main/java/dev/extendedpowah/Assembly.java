@@ -70,6 +70,15 @@ final class Assembly {
     static void balance(MachineEntity machine, ServerPlayer player) {
         var balance = machine.grid.stored();
         boolean exact = player.isShiftKeyDown();
+        if (machine.spec() != null && machine.spec().family().equals("thermo_generator")) {
+            var tank = machine.tank;
+            var name = tank.tier() == 0 ? Component.translatable("message.extendedpowah.empty")
+                    : Component.translatable("fluid.extendedpowah." + QuantumCoolant.ALL.get(tank.tier() - 1).id);
+            player.sendSystemMessage(Component.translatable("message.extendedpowah.thermo",
+                    exact ? balance.energy().toString() : compact(balance.energy()), name, tank.amount(),
+                    CoolantTank.CAPACITY, compact(machine.grid.multiplier())), !exact);
+            return;
+        }
         player.sendSystemMessage(Component.translatable("message.extendedpowah.balance",
                 exact ? balance.energy().toString() : compact(balance.energy()),
                 exact ? balance.particles().toString() : compact(balance.particles()),

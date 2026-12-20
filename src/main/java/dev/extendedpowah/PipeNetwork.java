@@ -115,7 +115,7 @@ final class PipeNetwork {
             for (var dir : SIDES) {
                 var pos = origin.relative(dir);
                 if (!level.isLoaded(pos) || level.getBlockState(pos).isAir()) continue;
-                if (level.getBlockEntity(pos) instanceof MachineEntity) continue;
+                if (medium != Medium.FLUID && level.getBlockEntity(pos) instanceof MachineEntity) continue;
                 var from = new Port(pos, dir.getOpposite(), source.spec().tier());
                 int remaining = source.spec().batch(medium);
                 for (var to : outputs) {

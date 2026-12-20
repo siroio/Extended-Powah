@@ -58,6 +58,8 @@
   "block.extendedpowah.assembly_matrix.hint": "7×7×5の専用構造。主手に更新元、副手に副材料を持って使用",
   "message.extendedpowah.assembly": "組立炉の構造を確認。主手に更新元、副手に副材料を持って使用",
   "message.extendedpowah.formula": "%1$s ×%2$s ｜ 主手 ×%3$s ＋ 副手 %4$s ×%5$s",
+  "message.extendedpowah.empty": "冷却液なし",
+  "message.extendedpowah.thermo": "%1$s FE ｜ %2$s %3$s/%4$s mB ｜ 強化 ×%5$s",
   "message.extendedpowah.balance": "%1$s FE ｜ %2$s Q ｜ 燃料 %3$s tick ｜ 冷却材 %4$s ｜ ×%5$s",
   "message.extendedpowah.link": "接続を記録しました（%1$s, %2$s, %3$s）",
   "message.extendedpowah.rejected": "所有者とセルの選択、接続元のチャンク読み込みを確認してください",

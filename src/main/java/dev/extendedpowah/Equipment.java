@@ -21,7 +21,9 @@ final class Equipment {
                 && (spec.kind().equals("wireless") || spec.family().equals("ender_cell"))) {
             if (!Wireless.bind(level, machine, player)) player.sendSystemMessage(Component.translatable("message.extendedpowah.rejected"));
         } else if (spec.kind().equals("generator")) {
-            if (held.is(ExtendedPowah.ALLOY.get())) {
+            if (spec.family().equals("thermo_generator") && QuantumCoolant.exchange(machine, player)) {
+                machine.setChanged();
+            } else if (held.is(ExtendedPowah.ALLOY.get())) {
                 if (MachineControls.overclock(level, machine, player)) {
                     held.consume(1, player);
                     machine.setChanged();

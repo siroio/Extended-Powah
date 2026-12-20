@@ -26,6 +26,9 @@ final class Transfer extends SnapshotJournal<BigInteger> implements EnergyHandle
     }
 
     static void register(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.Fluid.BLOCK, ExtendedPowah.MACHINE.get(),
+                (entity, side) -> entity.spec() != null && entity.spec().family().equals("thermo_generator")
+                        ? new CoolantPort(entity) : null);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ExtendedPowah.MACHINE.get(),
                 (entity, side) -> entity.block().isCollector() || entity.isPipe() ? null : new Transfer(entity, null));
         for (var spec : Technology.ALL) if (spec.kind().equals("portable"))
