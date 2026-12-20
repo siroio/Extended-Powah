@@ -9,6 +9,7 @@ final class AcceleratorShell {
     record Vertex(float x, float y, float z, int color) {}
     private record Section(double offset, double height, int color) {}
 
+    static final int ASSEMBLY_STAGE = 3;
     static final int LIGHT = 0x8ffaff;
     private static final int TRIM = 0x217da2;
     private static final int GOLD = 0xffb352;
@@ -17,6 +18,7 @@ final class AcceleratorShell {
     private static final int EDGE = 0x758ead;
     private static final int PLATE = 0xaabbd1;
     private static final int DARK = 0x1a283d;
+    static final AcceleratorShell MATRIX = new AcceleratorShell(3, 2, 3, 0.70);
     static final AcceleratorShell INNER = new AcceleratorShell(10, 4, 8, 1);
     static final AcceleratorShell OUTER = new AcceleratorShell(64, 24, 52, 2.3);
 
@@ -31,6 +33,10 @@ final class AcceleratorShell {
         this.scale = scale;
         ring(height);
         ring(-height);
+        if (radius == 3) {
+            assembly();
+            return;
+        }
         for (int i = 0; i < 8; i++) {
             double angle = i * PI / 4;
             double distance = i % 2 == 0 ? radius : diagonal * sqrt(2);
@@ -166,6 +172,28 @@ final class AcceleratorShell {
     private void spoke(double angle, double r, double a, double width, int color) {
         double d = width * cos(a);
         vertex(r * cos(angle) - d * sin(angle), width * sin(a), r * sin(angle) + d * cos(angle), color);
+    }
+
+    private void assembly() {
+        for (int x : new int[]{-3, 3}) for (int z : new int[]{-3, 3}) {
+            lathe(x, z, 8, new Section(0.79, -2.49, STEEL), new Section(0.79, 2.49, STEEL));
+            for (int sign : new int[]{-1, 1}) {
+                lathe(x, z, 8, new Section(0.85, 0, BLACK), new Section(0.85, sign * 0.12, LIGHT),
+                        new Section(0.85, sign * 0.18, DARK), new Section(0.93, sign * 0.32, STEEL),
+                        new Section(0.93, sign * 0.68, GOLD), new Section(0.93, sign * 0.72, DARK),
+                        new Section(0.83, sign, EDGE), new Section(0.83, sign * 1.32, BLACK),
+                        new Section(1.06, sign * 1.48, TRIM), new Section(1.06, sign * 1.56, STEEL),
+                        new Section(1.06, sign * 2.32, EDGE), new Section(0.88, sign * 2.61, PLATE),
+                        new Section(0.57, sign * 2.61, DARK), new Section(0.47, sign * 2.57, LIGHT),
+                        new Section(0, sign * 2.57, BLACK));
+            }
+        }
+        lathe(0, 0, 12, new Section(0, -0.64, DARK), new Section(0.9, -0.64, TRIM),
+                new Section(0.9, -0.51, EDGE), new Section(1.01, -0.42, DARK),
+                new Section(1.01, -0.13, LIGHT), new Section(1.01, -0.05, TRIM),
+                new Section(0.89, 0.10, STEEL), new Section(0.89, 0.43, EDGE),
+                new Section(0.70, 0.61, BLACK), new Section(0.50, 0.61, LIGHT),
+                new Section(0.40, 0.61, TRIM), new Section(0, 0.61, BLACK));
     }
 
     private void chamber() {

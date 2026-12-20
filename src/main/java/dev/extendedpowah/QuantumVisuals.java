@@ -36,7 +36,8 @@ public final class QuantumVisuals {
 
     record Frame(int stage, float time, boolean giant, double xCamera, double yCamera, double zCamera) {
         void casing(PoseStack.Pose pose, VertexConsumer buffer) {
-            if (stage >= 1) shell(AcceleratorShell.INNER, pose, buffer);
+            if (stage == AcceleratorShell.ASSEMBLY_STAGE) shell(AcceleratorShell.MATRIX, pose, buffer);
+            else if (stage >= 1) shell(AcceleratorShell.INNER, pose, buffer);
             if (stage == 2) shell(AcceleratorShell.OUTER, pose, buffer);
         }
 
@@ -47,9 +48,11 @@ public final class QuantumVisuals {
         }
 
         void glow(PoseStack.Pose pose, VertexConsumer buffer) {
-            CollisionMesh.draw(time, giant, xCamera, yCamera, zCamera, (x, y, z, color, alpha) ->
+            CollisionMesh.Vertex draw = (x, y, z, color, alpha) ->
                     buffer.addVertex(pose, (float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F)
-                            .setColor(color | ((int) (255 * alpha) << 24)));
+                            .setColor(color | ((int) (255 * alpha) << 24));
+            if (stage == AcceleratorShell.ASSEMBLY_STAGE) CollisionMesh.assemble(time, xCamera, yCamera, zCamera, draw);
+            else CollisionMesh.draw(time, giant, xCamera, yCamera, zCamera, draw);
         }
     }
 
@@ -57,13 +60,14 @@ public final class QuantumVisuals {
         int stage = machine.casingStage;
         var block = new AABB(machine.getBlockPos());
         if (stage == 2) return block.inflate(70);
+        if (stage == AcceleratorShell.ASSEMBLY_STAGE) return block.inflate(5);
         return stage == 1 || machines.containsKey(machine.getBlockPos()) ? block.inflate(16) : block;
     }
 
     static Frame frame(MachineEntity machine, float partial, Vec3 camera) {
         var playback = machines.get(machine.getBlockPos());
         int stage = machine.casingStage;
-        if (playback == null || playback.show != COLLISION)
+        if (playback == null || playback.show != COLLISION && !(stage == AcceleratorShell.ASSEMBLY_STAGE && playback.show == CONDENSE))
             return stage > 0 ? new Frame(stage, -1, false, 0, 0, 0) : null;
         var view = camera.subtract(playback.origin);
         return new Frame(stage, Math.max(0, playback.tick - 1 + partial), playback.giant, view.x, view.y, view.z);
@@ -206,7 +210,10 @@ public final class QuantumVisuals {
                             0.7F, 0.55F + tick / 74F, false);
                 }
             }
-            if (budget > 0 && show != COLLISION) show.draw(tick, this);
+            if (show == CONDENSE && world.getBlockState(BlockPos.containing(origin)).is(ExtendedPowah.MATRIX.get())) {
+                if (tick == 0 || tick == 25) world.playLocalSound(BlockPos.containing(origin),
+                        tick == 0 ? ExtendedPowah.PULSE.get() : ExtendedPowah.IMPACT.get(), SoundSource.BLOCKS, 0.7F, 1.55F, false);
+            } else if (budget > 0 && show != COLLISION) show.draw(tick, this);
             return ++tick >= show.duration;
         }
     }

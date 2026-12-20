@@ -40,7 +40,7 @@ final class MachineBlock extends Block implements EntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (type != ExtendedPowah.MACHINE.get()) return null;
-        if (level.isClientSide() && isPress())
+        if (level.isClientSide() && (isPress() || this == ExtendedPowah.MATRIX.get()))
             return (world, pos, block, entity) -> ((MachineEntity) entity).checkCasing(world);
         if (!(level instanceof ServerLevel server)) return null;
         if (isCollector()) {

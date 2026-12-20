@@ -50,6 +50,27 @@ final class CollisionMesh {
         up = eye.cross(right).unit();
     }
 
+    static void assemble(double time, double x, double y, double z, Vertex out) {
+        if (time < 0 || time >= QuantumShow.CONDENSE.duration) return;
+        var mesh = new CollisionMesh(out, time, false, x, y + focus(false) - 1.12, z);
+        double converge = min(1, time / 25);
+        double fade = min(1, (QuantumShow.CONDENSE.duration - time) / 10);
+        double offset = 1.52 * (1 - converge * converge);
+        double pulse = exp(-abs(time - 25) / 3) * fade;
+        for (int i = 0; i < 4; i++) {
+            double a = PI * (0.25 + i / 2.0);
+            double twist = a + 2.4 * converge;
+            var source = new Point(cos(a) * 3.5, 0.15, sin(a) * 3.5);
+            var target = new Point(cos(twist) * offset, 1.12 + offset * 0.33 * sin(2 * twist), sin(twist) * offset);
+            mesh.strand(source, target, (0.019 + pulse * 0.022) * fade, 0x48ffdd);
+            mesh.flash(target.x, target.y, target.z, 0.24, 0.24, ICE, fade * 0.62);
+            mesh.flash(source.x, source.y, source.z, 0.34, 0.24, ICE, fade * 0.74);
+        }
+        mesh.flash(0, 1.12, 0, 2.7, 0.09, WHITE, pulse);
+        mesh.flash(0, 1.12, 0, 1.35, 1.35, ICE, pulse * 0.82);
+        mesh.flash(0, 1.12, 0, 0.43, 0.43, WHITE, pulse);
+    }
+
     static double phase(double tick) {
         double t = tick / QuantumShow.IMPACT;
         return TAU * (t + 3 * t * t);

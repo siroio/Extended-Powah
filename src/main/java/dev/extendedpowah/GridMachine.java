@@ -25,10 +25,13 @@ abstract class GridMachine extends BlockEntity {
 
     void checkCasing(Level level) {
         if (casingStage >= 0 && (level.getGameTime() + worldPosition.asLong()) % 20 != 0) return;
-        casingStage = AcceleratorLayout.stage(part -> {
+        java.util.function.Predicate<AcceleratorLayout.Part> present = part -> {
             var pos = worldPosition.offset(part.x(), part.y(), part.z());
             return level.isLoaded(pos) && Accelerator.matches(level.getBlockState(pos), part.kind());
-        });
+        };
+        casingStage = block() == ExtendedPowah.MATRIX.get()
+                ? (Assembly.FRAME.stream().allMatch(present) ? AcceleratorShell.ASSEMBLY_STAGE : 0)
+                : AcceleratorLayout.stage(present);
     }
 
     GridMachine(BlockPos pos, BlockState state) {
