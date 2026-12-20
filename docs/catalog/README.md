@@ -1,4 +1,4 @@
-# Extended Powah! 0.6.0 アイテム図鑑
+# Extended Powah! 0.7.0 アイテム図鑑
 
 [5段階の発光アニメーションを見る](spectrum.gif)　左から光子、グルーオン、タキオン、ヒッグス、重力子の順です。上から結晶、キャパシタ、バッテリー、エンダーゲート、超流動冷却液バケツ、エネルギーセルを並べています。
 
@@ -35,18 +35,17 @@
 
 前段階のアイテムを主手に持ち、副材料を副手に持って、完成した量子組立炉の中央を右クリックします。上位機器用のキャパシタは、同じ段階の結晶から作れます。表の番号は一覧画像の番号と対応しています。
 
-[大量合成の81レシピ](index.html#bulk) ・ [炉の強化と製造時間を計算](index.html#matrix)
+[実物搬入の101レシピ](index.html#bulk) ・ [炉の強化と組立時間を計算](index.html#matrix) ・ [工業ライン](#工業ライン)
 
-上位機械16系統と量子流体タンクは、量子組立炉の真下の樽に5種の実物を入れて製造します。画像下段に素材ごとの必要量と、樽に入れる実物の最低数を記載しています。起動費に加え、不足1個ごとに画像の合成費がかかります。上の樽に出力するか、主手を空にして右クリックすると回収できます。
+上位機器と量子流体タンクの製造には、画像下段の6種類を全量搬入します。真下の樽へ入れるか、MEインターフェースまたは公開QIOダッシュボードを炉の側面に置いてレッドストーン信号を送ります。炉内での補充はありません。完成品は上の樽、または主手を空にして右クリックで回収します。
 
 | 段階 | 光子 | グルーオン | タキオン | ヒッグス | 重力子 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1台の素材合計 | 31兆 | 3,100兆 | 31京 | 3,100京 | 31垓 |
-| 実物の最低数の合計 | 31 | 62 | 124 | 248 | 496 |
+| 1台の素材合計 | 32兆 | 3,200兆 | 32京 | 3,200京 | 32垓 |
 | コイル8本の最低段階 | T0 通常 | T1 光子 | T2 グルーオン | T3 タキオン | T4 ヒッグス |
-| 最低構成での時間 | 2分 | 4分 | 8分 | 16分 | 32分 |
+| 納入後の組立時間 | 1分 | 2分 | 4分 | 8分 | 16分 |
 
-コイル8本の最低段階が上がるごとに速度が4倍になります。さらに炉を量子合金で強化すると毎回2倍、最大13回です。結晶、キャパシタ、結晶ブロック、コイル、配管、熱源、冷却液は従来の2素材で即時加工できます。
+コイル8本の最低段階が上がるごとに速度が4倍になります。炉本体は量子合金で強化すると毎回2倍、最大13回です。結晶、キャパシタ、結晶ブロック、コイル、配管、熱源、冷却液、光子型の工業機械5台は起動材料だけで即時加工できます。
 
 ![上位素材・発電・蓄電・無線・電池](index-2.png)
 
@@ -94,8 +93,24 @@
 | --- | --- | --- |
 | [155　無限水生成機](recipes/infinite_water_generator.png) | 手持ちクラフト | 水入りバケツ ×1、丸石 ×3 |
 | [156　無限溶岩生成機](recipes/infinite_lava_generator.png) | 手持ちクラフト | 溶岩入りバケツ ×1、丸石 ×3 |
-| [157　量子流体タンク](recipes/quantum_fluid_tank.png) | 量子組立炉 | 大釜 ×1、重力子・流体管 ×8、素材5種で31垓個、起動時に10⁶⁴ FE と10⁶⁰ Q |
+| [157　量子流体タンク](recipes/quantum_fluid_tank.png) | 量子組立炉 | 大釜 ×1、重力子・流体管 ×8、素材6種で32垓個、起動時に10⁶⁴ FE と10⁶⁰ Q |
 
 生成機は配置自由で、空バケツが1個戻ります。設置後はそのバケツで右クリックしてくめます。木のツルハシで回収できます。[配置例](../infinite-fluids.png) のように隣の大釜へ自動供給でき、終盤には量子流体タンクと接続できます。
+
+## 工業ライン
+
+![工業設備と中間素材](index-5.png)
+
+加工機は下の樽に原料、上の樽に完成品を入れます。倉庫内加工は下の樽の先頭枠に見本を置き、側面にMEインターフェースまたは公開QIOダッシュボードを1台設置して信号を送ります。QIOとMek印の加工レシピ4件は1.21.1版で使用できます。
+
+| 52件の加工レシピ | 光子 | グルーオン | タキオン | ヒッグス | 重力子 |
+| --- | --- | --- | --- | --- | --- |
+| [電気精錬炉の加工表](process-electric_smelter.png) | [158](recipes/electric_smelter_photon.png) | [159](recipes/electric_smelter_gluon.png) | [160](recipes/electric_smelter_tachyon.png) | [161](recipes/electric_smelter_higgs.png) | [162](recipes/electric_smelter_graviton.png) |
+| [衝撃粉砕機の加工表](process-impact_crusher.png) | [163](recipes/impact_crusher_photon.png) | [164](recipes/impact_crusher_gluon.png) | [165](recipes/impact_crusher_tachyon.png) | [166](recipes/impact_crusher_higgs.png) | [167](recipes/impact_crusher_graviton.png) |
+| [精密圧延機の加工表](process-rolling_mill.png) | [168](recipes/rolling_mill_photon.png) | [169](recipes/rolling_mill_gluon.png) | [170](recipes/rolling_mill_tachyon.png) | [171](recipes/rolling_mill_higgs.png) | [172](recipes/rolling_mill_graviton.png) |
+| [遠心分離機の加工表](process-centrifuge.png) | [173](recipes/centrifuge_photon.png) | [174](recipes/centrifuge_gluon.png) | [175](recipes/centrifuge_tachyon.png) | [176](recipes/centrifuge_higgs.png) | [177](recipes/centrifuge_graviton.png) |
+| [レーザー加工機の加工表](process-laser_etcher.png) | [178](recipes/laser_etcher_photon.png) | [179](recipes/laser_etcher_gluon.png) | [180](recipes/laser_etcher_tachyon.png) | [181](recipes/laser_etcher_higgs.png) | [182](recipes/laser_etcher_graviton.png) |
+
+[183 鉄粉](recipes/iron_dust.png) ・ [184 金粉](recipes/gold_dust.png) ・ [185 銅粉](recipes/copper_dust.png) ・ [186 精密銅箔](recipes/copper_foil.png) ・ [187 超伝導材](recipes/superconductor.png) ・ [188 光子ウェハー](recipes/photonic_wafer.png)
 
 画像は Minecraft 1.21.1 版のゲーム内アイテム描画を使った説明図です。基礎レシピは標準設定の消費量で、上位オーブと上位加速器の割引適用前です。採掘はツルハシを素材として消費しません。
