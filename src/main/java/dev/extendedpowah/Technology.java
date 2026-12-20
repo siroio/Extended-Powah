@@ -22,7 +22,8 @@ final class Technology {
         }
         BigInteger rate() { return TEN.pow(power); }
     }
-    record Family(String id, String start, String kind) {
+    record CraftingMaterial(String item, int count) {}
+    record Family(String id, String start, String kind, CraftingMaterial crafting) {
         boolean bulkFluid() { return kind.equals("bulk_fluid"); }
     }
     private record Catalog(List<Stage> stages, List<Family> families) {}
@@ -31,8 +32,9 @@ final class Technology {
     private static final List<BigInteger> THERMAL_FACTORS = STAGES.stream().map(s -> TEN.pow(s.thermalExponent())).toList();
     static final List<Spec> ALL = CATALOG.families().stream().flatMap(f ->
             IntStream.rangeClosed(f.bulkFluid() ? STAGES.size() : 1, STAGES.size()).mapToObj(t -> new Spec(f, t))).toList();
+    static final List<Spec> ASSEMBLY = ALL.stream().filter(spec -> spec.line().crafting() == null).toList();
     private static final Map<String, Spec> BY_ID = ALL.stream().collect(Collectors.toUnmodifiableMap(Spec::id, Function.identity()));
-    private static final Map<String, Spec> BY_INPUT = ALL.stream().collect(Collectors.toUnmodifiableMap(Spec::input, Function.identity()));
+    private static final Map<String, Spec> BY_INPUT = ASSEMBLY.stream().collect(Collectors.toUnmodifiableMap(Spec::input, Function.identity()));
 
     private static Catalog load() {
         try (var input = new InputStreamReader(Technology.class.getResourceAsStream("/extendedpowah-progression.json"), StandardCharsets.UTF_8)) {
@@ -58,6 +60,7 @@ final class Technology {
             return tier == 1 || line.bulkFluid() ? line.start() : "extendedpowah:" + family() + "_" + STAGES.get(tier - 2).id();
         }
         String catalyst() {
+            if (line.crafting() != null) return line.crafting().item();
             if (line.bulkFluid()) return "extendedpowah:fluid_pipe_graviton";
             return switch (family()) {
                 case "crystal" -> stage().material();
@@ -67,6 +70,7 @@ final class Technology {
             };
         }
         int catalystCount() {
+            if (line.crafting() != null) return line.crafting().count();
             if (line.bulkFluid()) return 8;
             return switch (family()) {
                 case "plasma_source", "coolant_bucket" -> 4;
@@ -76,7 +80,10 @@ final class Technology {
         }
         int count() { return kind().equals("pipe") ? 8 : family().equals("magnetic_coil") ? 4 : 1; }
         int inputCount() { return tier == 1 ? 1 : count(); }
-        Flux cost() { return new Flux(TEN.pow(stage().exponent()), TEN.pow(stage().exponent() - 4)); }
+        Flux cost() {
+            if (line.crafting() != null) return Flux.EMPTY;
+            return new Flux(TEN.pow(stage().exponent()), TEN.pow(stage().exponent() - 4));
+        }
         boolean carries(Medium medium) {
             return switch (family()) {
                 case "universal_pipe" -> true;

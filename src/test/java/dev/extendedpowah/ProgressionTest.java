@@ -32,6 +32,30 @@ class ProgressionTest {
     }
 
     @Test
+    void filledBucketsUnlockInventoryRecipesUsingOnlyThreeCobblestone() throws IOException {
+        for (var fluid : new String[]{"water", "lava"}) {
+            var id = "infinite_" + fluid + "_generator";
+            var bucket = "minecraft:" + fluid + "_bucket";
+            var recipe = resource("recipe/" + id);
+            assertEquals("minecraft:crafting_shapeless", recipe.get("type").getAsString());
+            var ingredients = recipe.getAsJsonArray("ingredients").asList().stream()
+                    .map(i -> i.isJsonObject() ? i.getAsJsonObject().get("item").getAsString() : i.getAsString()).toList();
+            assertEquals(4, ingredients.size());
+            assertEquals(1, java.util.Collections.frequency(ingredients, bucket));
+            assertEquals(3, java.util.Collections.frequency(ingredients, "minecraft:cobblestone"));
+            var result = recipe.getAsJsonObject("result");
+            assertEquals("extendedpowah:" + id, result.get("id").getAsString());
+            assertEquals(1, result.get("count").getAsInt());
+            var unlock = resource("advancement/recipes/misc/" + id);
+            var criterion = unlock.getAsJsonObject("criteria").getAsJsonObject("has_bucket");
+            assertEquals("minecraft:inventory_changed", criterion.get("trigger").getAsString());
+            assertEquals(bucket, criterion.getAsJsonObject("conditions").getAsJsonArray("items")
+                    .get(0).getAsJsonObject().get("items").getAsString());
+            assertEquals("extendedpowah:" + id, unlock.getAsJsonObject("rewards").getAsJsonArray("recipes").get(0).getAsString());
+        }
+    }
+
+    @Test
     void quantumIslandsGenerateOreAndSpires() throws IOException {
         var generator = resource("dimension/quantum_vacuum").getAsJsonObject("generator");
         assertEquals("minecraft:end", generator.get("settings").getAsString());

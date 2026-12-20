@@ -37,7 +37,7 @@ final class TechnologyChecks {
         for (var part : frame)
             level.setBlockAndUpdate(pos.offset(part.x(), part.y(), part.z()), Accelerator.block(part.kind()).defaultBlockState());
         var corner = pos.offset(3, 0, 3);
-        for (var spec : Technology.ALL) {
+        for (var spec : Technology.ASSEMBLY) {
             player.getInventory().clearContent();
             var input = new ItemStack(MachineEntity.item(spec.input()), spec.inputCount());
             var catalyst = new ItemStack(MachineEntity.item(spec.catalyst()), spec.catalystCount());

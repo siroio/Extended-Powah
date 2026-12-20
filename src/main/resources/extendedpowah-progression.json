@@ -324,20 +324,22 @@
       "ja": "無限水生成機",
       "en": "Infinite Water Generator",
       "kind": "bulk_fluid",
-      "start": "extendedpowah:coolant_bucket_graviton",
+      "start": "minecraft:water_bucket",
+      "crafting": { "item": "minecraft:cobblestone", "count": 3 },
       "color": "32bfff",
-      "hint": "水を毎tick 9,223,372,036,854,775,807 mB 生成",
-      "enHint": "Generates 9,223,372,036,854,775,807 mB of water per tick."
+      "hint": "水を毎tick 最大9,223,372,036,854,775,807 mB 供給。空バケツで右クリック",
+      "enHint": "Supplies up to 9,223,372,036,854,775,807 mB of water per tick. Right-click with an empty bucket."
     },
     {
       "id": "infinite_lava_generator",
       "ja": "無限溶岩生成機",
       "en": "Infinite Lava Generator",
       "kind": "bulk_fluid",
-      "start": "extendedpowah:plasma_source_graviton",
+      "start": "minecraft:lava_bucket",
+      "crafting": { "item": "minecraft:cobblestone", "count": 3 },
       "color": "ff691b",
-      "hint": "溶岩を毎tick 9,223,372,036,854,775,807 mB 生成",
-      "enHint": "Generates 9,223,372,036,854,775,807 mB of lava per tick."
+      "hint": "溶岩を毎tick 最大9,223,372,036,854,775,807 mB 供給。空バケツで右クリック",
+      "enHint": "Supplies up to 9,223,372,036,854,775,807 mB of lava per tick. Right-click with an empty bucket."
     },
     {
       "id": "quantum_fluid_tank",

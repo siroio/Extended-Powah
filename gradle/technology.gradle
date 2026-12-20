@@ -61,7 +61,26 @@ def generateTechnology = tasks.register('generateTechnology') {
             ImageIO.write(pixels, 'png', dest)
             new File(dest.path + '.mcmeta').setText('{"animation":{"frametime":2,"interpolate":true}}', 'UTF-8')
         }
-        def register = { String id, String family, int tier, String color, String kind ->
+        def bucketRecipe = { family ->
+            String id = family.id
+            String result = "extendedpowah:$id"
+            def materials = [family.start] + Collections.nCopies(family.crafting.count, family.crafting.item)
+            write("data/extendedpowah/recipe/$id", [
+                type:'minecraft:crafting_shapeless', category:'misc',
+                ingredients:materials.collect { mc == '1.21.1' ? [item:it] : it },
+                result:[id:result, count:1]
+            ])
+            write("data/extendedpowah/advancement/recipes/misc/$id", [
+                parent:'minecraft:recipes/root',
+                criteria:[
+                    has_bucket:[trigger:'minecraft:inventory_changed', conditions:[items:[[items:family.start]]]],
+                    has_the_recipe:[trigger:'minecraft:recipe_unlocked', conditions:[recipe:result]]
+                ],
+                requirements:[['has_bucket', 'has_the_recipe']],
+                rewards:[recipes:[result]]
+            ])
+        }
+        def register = { String id, String family, int tier, String color, String kind, boolean needsDiamond = true ->
             boolean block = !(kind in ['item', 'portable', 'bucket'])
             def path = (block ? 'block/' : 'item/') + id
             if (glyphs.containsKey(family)) {
@@ -78,7 +97,8 @@ def generateTechnology = tasks.register('generateTechnology') {
                 }
                 write("data/extendedpowah/loot_table/blocks/$id", [type:'minecraft:block', pools:[[rolls:1,
                     entries:[drop], conditions:[[condition:'minecraft:survives_explosion']]]]])
-                files.each { k, data -> if (k.startsWith('data/minecraft/tags/')) data.values.add("extendedpowah:$id") }
+                files['data/minecraft/tags/block/mineable/pickaxe'].values.add("extendedpowah:$id")
+                if (needsDiamond) files['data/minecraft/tags/block/needs_diamond_tool'].values.add("extendedpowah:$id")
             }
             if (mc != '1.21.1') write("$assets/items/$id", [model:[type:'minecraft:model', model:"extendedpowah:item/$id"]])
             return block ? 'block' : 'item'
@@ -86,7 +106,8 @@ def generateTechnology = tasks.register('generateTechnology') {
         register('assembly_matrix', 'assembly_matrix', 5, '48ffce', 'assembly')
         catalogData.families.each { family ->
             if (family.kind == 'bulk_fluid') {
-                register(family.id, family.id, 5, family.color, family.kind)
+                register(family.id, family.id, 5, family.color, family.kind, family.crafting == null)
+                if (family.crafting) bucketRecipe(family)
                 def key = 'block.extendedpowah.' + family.id
                 def ja = files["$assets/lang/ja_jp".toString()]
                 def en = files["$assets/lang/en_us".toString()]

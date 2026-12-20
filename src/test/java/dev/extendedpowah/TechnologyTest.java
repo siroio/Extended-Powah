@@ -12,7 +12,7 @@ class TechnologyTest {
     void assemblyInputsAreUniqueAndTieredMachinesUpgradeFromTheirPreviousStage() {
         var seen = new HashSet<String>();
         var inputs = new HashSet<String>();
-        for (var spec : Technology.ALL) {
+        for (var spec : Technology.ASSEMBLY) {
             var key = spec.id();
             assertTrue(seen.add(key), key);
             assertTrue(inputs.add(spec.input()), spec.input());
@@ -22,23 +22,33 @@ class TechnologyTest {
             assertNotEquals("extendedpowah:" + key, spec.catalyst());
             assertTrue(spec.count() > 0);
         }
-        assertEquals(143, seen.size());
+        assertEquals(141, seen.size());
+        assertEquals(143, Technology.ALL.size());
         assertEquals(5, Technology.STAGES.size());
     }
 
     @Test
-    void fluidMachinesAreSingleEndgameRecipesUsingEightGravitonFluidPipes() {
-        var inputs = java.util.Map.of("extendedpowah:coolant_bucket_graviton", "infinite_water_generator",
-                "extendedpowah:plasma_source_graviton", "infinite_lava_generator", "minecraft:cauldron", "quantum_fluid_tank");
-        inputs.forEach((input, id) -> {
-            var spec = Technology.upgrade(input);
-            assertNotNull(spec, input);
-            assertEquals(id, spec.id());
-            assertEquals(5, spec.tier());
-            assertEquals("extendedpowah:fluid_pipe_graviton", spec.catalyst());
-            assertEquals(8, spec.catalystCount());
-            assertEquals(new Flux(TEN.pow(64), TEN.pow(60)), spec.cost());
-        });
+    void generatorsNeedNoAssemblyResourcesAndLeaveWaterBucketUpgradesForCoolant() {
+        for (var fluid : java.util.List.of("water", "lava")) {
+            var spec = Technology.byId("infinite_" + fluid + "_generator");
+            assertEquals("minecraft:" + fluid + "_bucket", spec.input());
+            assertEquals("minecraft:cobblestone", spec.catalyst());
+            assertEquals(3, spec.catalystCount());
+            assertEquals(Flux.EMPTY, spec.cost());
+        }
+        assertNull(Technology.upgrade("extendedpowah:coolant_bucket_graviton"));
+        assertNull(Technology.upgrade("extendedpowah:plasma_source_graviton"));
+        assertEquals("coolant_bucket_photon", Technology.upgrade("minecraft:water_bucket").id());
+    }
+
+    @Test
+    void theQuantumTankStillNeedsEightGravitonFluidPipesAndTheFullAssemblyCost() {
+        var spec = Technology.upgrade("minecraft:cauldron");
+        assertEquals("quantum_fluid_tank", spec.id());
+        assertEquals(5, spec.tier());
+        assertEquals("extendedpowah:fluid_pipe_graviton", spec.catalyst());
+        assertEquals(8, spec.catalystCount());
+        assertEquals(new Flux(TEN.pow(64), TEN.pow(60)), spec.cost());
     }
 
     @Test
