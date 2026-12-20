@@ -1,0 +1,68 @@
+# Extended Powah! 0.2.0 アイテム図鑑
+
+[全アイテムの検索ページ](index.html) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では以下の表の名前から個別の画像を開けます。各画像の左側が完成品、右側が材料です。Q はクォーク、`10^20` は 10 の 20 乗です。
+
+[組立炉の建て方](../../README.md#量子組立炉) ・ [アイコンの原寸画像](items) ・ [レシピと採掘の画像](recipes)
+
+## 基礎設備と素材
+
+![基礎の14種](index-1.png)
+
+| 完成品 | 入手方法 | 基本消費量 |
+| --- | --- | ---: |
+| [量子転移鍵 ×1](recipes/quantum_key.png) | Energizing Orb | 120,000,000 FE |
+| [量子鉱石 ×1](recipes/quantum_ore.png) | 採掘 | 消費電力なし |
+| [量子合金 ×2](recipes/quantum_alloy.png) | Energizing Orb | 80,000,000 FE |
+| [光子カプセル ×2](recipes/photon_capsule.png) | Energizing Orb | 32,000,000 FE |
+| [極低温ゲル ×4](recipes/cryogel.png) | Energizing Orb | 4,000,000 FE |
+| [量子パイプ ×8](recipes/quantum_pipe.png) | Energizing Orb | 20,000,000 FE |
+| [光子集光器 ×1](recipes/photon_collector.png) | Energizing Orb | 500,000,000 FE |
+| [粒子加速器 ×1](recipes/particle_accelerator.png) | Energizing Orb | 800,000,000 FE |
+| [超伝導コイル ×4](recipes/magnetic_coil.png) | Energizing Orb | 200,000,000 FE |
+| [クォーク凝縮核 ×1](recipes/quark_core.png) | 粒子加速器 | 10^20 FE   +   10^16 Q |
+| [タキオン粒子 ×1](recipes/tachyon_particle.png) | 粒子加速器 | 10^24 FE   +   10^20 Q |
+| [タキオンコア ×1](recipes/tachyon_core.png) | Energizing Orb | 2,000,000,000 FE |
+| [ヒッグス場コア ×1](recipes/higgs_core.png) | 粒子加速器 | 10^36 FE   +   10^32 Q |
+| [量子組立炉 ×1](recipes/assembly_matrix.png) | Energizing Orb | 1,600,000,000 FE |
+
+## 上位機器と配管
+
+前段階のアイテムを主手に持ち、副材料を副手に持って、完成した量子組立炉の中央を右クリックします。上位機器用のキャパシタは、同じ段階の結晶から作れます。表の番号は一覧画像の番号と対応しています。
+
+![上位素材・発電・蓄電・無線・電池](index-2.png)
+
+| 系統 | 光子 | グルーオン | タキオン | ヒッグス | 重力子 |
+| --- | --- | --- | --- | --- | --- |
+| 結晶 | [015](recipes/crystal_photon.png) | [016](recipes/crystal_gluon.png) | [017](recipes/crystal_tachyon.png) | [018](recipes/crystal_higgs.png) | [019](recipes/crystal_graviton.png) |
+| キャパシタ | [020](recipes/capacitor_photon.png) | [021](recipes/capacitor_gluon.png) | [022](recipes/capacitor_tachyon.png) | [023](recipes/capacitor_higgs.png) | [024](recipes/capacitor_graviton.png) |
+| 結晶ブロック | [025](recipes/crystal_block_photon.png) | [026](recipes/crystal_block_gluon.png) | [027](recipes/crystal_block_tachyon.png) | [028](recipes/crystal_block_higgs.png) | [029](recipes/crystal_block_graviton.png) |
+| ソーラーパネル | [030](recipes/solar_panel_photon.png) | [031](recipes/solar_panel_gluon.png) | [032](recipes/solar_panel_tachyon.png) | [033](recipes/solar_panel_higgs.png) | [034](recipes/solar_panel_graviton.png) |
+| ファーネター | [035](recipes/furnator_photon.png) | [036](recipes/furnator_gluon.png) | [037](recipes/furnator_tachyon.png) | [038](recipes/furnator_higgs.png) | [039](recipes/furnator_graviton.png) |
+| マグマター | [040](recipes/magmator_photon.png) | [041](recipes/magmator_gluon.png) | [042](recipes/magmator_tachyon.png) | [043](recipes/magmator_higgs.png) | [044](recipes/magmator_graviton.png) |
+| 熱発電機 | [045](recipes/thermo_generator_photon.png) | [046](recipes/thermo_generator_gluon.png) | [047](recipes/thermo_generator_tachyon.png) | [048](recipes/thermo_generator_higgs.png) | [049](recipes/thermo_generator_graviton.png) |
+| リアクター | [050](recipes/reactor_photon.png) | [051](recipes/reactor_gluon.png) | [052](recipes/reactor_tachyon.png) | [053](recipes/reactor_higgs.png) | [054](recipes/reactor_graviton.png) |
+| エネルギーセル | [055](recipes/energy_cell_photon.png) | [056](recipes/energy_cell_gluon.png) | [057](recipes/energy_cell_tachyon.png) | [058](recipes/energy_cell_higgs.png) | [059](recipes/energy_cell_graviton.png) |
+| エンダーセル | [060](recipes/ender_cell_photon.png) | [061](recipes/ender_cell_gluon.png) | [062](recipes/ender_cell_tachyon.png) | [063](recipes/ender_cell_higgs.png) | [064](recipes/ender_cell_graviton.png) |
+| エンダーゲート | [065](recipes/ender_gate_photon.png) | [066](recipes/ender_gate_gluon.png) | [067](recipes/ender_gate_tachyon.png) | [068](recipes/ender_gate_higgs.png) | [069](recipes/ender_gate_graviton.png) |
+| プレイヤートランスミッター | [070](recipes/player_transmitter_photon.png) | [071](recipes/player_transmitter_gluon.png) | [072](recipes/player_transmitter_tachyon.png) | [073](recipes/player_transmitter_higgs.png) | [074](recipes/player_transmitter_graviton.png) |
+| バッテリー | [075](recipes/battery_photon.png) | [076](recipes/battery_gluon.png) | [077](recipes/battery_tachyon.png) | [078](recipes/battery_higgs.png) | [079](recipes/battery_graviton.png) |
+
+![上位充放電・加工・配管](index-3.png)
+
+| 系統 | 光子 | グルーオン | タキオン | ヒッグス | 重力子 |
+| --- | --- | --- | --- | --- | --- |
+| エネルギーホッパー | [080](recipes/energy_hopper_photon.png) | [081](recipes/energy_hopper_gluon.png) | [082](recipes/energy_hopper_tachyon.png) | [083](recipes/energy_hopper_higgs.png) | [084](recipes/energy_hopper_graviton.png) |
+| エネルギーディスチャージャー | [085](recipes/energy_discharger_photon.png) | [086](recipes/energy_discharger_gluon.png) | [087](recipes/energy_discharger_tachyon.png) | [088](recipes/energy_discharger_higgs.png) | [089](recipes/energy_discharger_graviton.png) |
+| エナジャイジングロッド | [090](recipes/energizing_rod_photon.png) | [091](recipes/energizing_rod_gluon.png) | [092](recipes/energizing_rod_tachyon.png) | [093](recipes/energizing_rod_higgs.png) | [094](recipes/energizing_rod_graviton.png) |
+| エナジャイジングオーブ | [095](recipes/energizing_orb_photon.png) | [096](recipes/energizing_orb_gluon.png) | [097](recipes/energizing_orb_tachyon.png) | [098](recipes/energizing_orb_higgs.png) | [099](recipes/energizing_orb_graviton.png) |
+| 光子集光器 | [100](recipes/photon_collector_photon.png) | [101](recipes/photon_collector_gluon.png) | [102](recipes/photon_collector_tachyon.png) | [103](recipes/photon_collector_higgs.png) | [104](recipes/photon_collector_graviton.png) |
+| 粒子加速器 | [105](recipes/particle_accelerator_photon.png) | [106](recipes/particle_accelerator_gluon.png) | [107](recipes/particle_accelerator_tachyon.png) | [108](recipes/particle_accelerator_higgs.png) | [109](recipes/particle_accelerator_graviton.png) |
+| 超伝導コイル | [110](recipes/magnetic_coil_photon.png) | [111](recipes/magnetic_coil_gluon.png) | [112](recipes/magnetic_coil_tachyon.png) | [113](recipes/magnetic_coil_higgs.png) | [114](recipes/magnetic_coil_graviton.png) |
+| エネルギーケーブル | [115](recipes/energy_cable_photon.png) | [116](recipes/energy_cable_gluon.png) | [117](recipes/energy_cable_tachyon.png) | [118](recipes/energy_cable_higgs.png) | [119](recipes/energy_cable_graviton.png) |
+| クォーク管 | [120](recipes/quark_pipe_photon.png) | [121](recipes/quark_pipe_gluon.png) | [122](recipes/quark_pipe_tachyon.png) | [123](recipes/quark_pipe_higgs.png) | [124](recipes/quark_pipe_graviton.png) |
+| 量子複合管 | [125](recipes/phase_pipe_photon.png) | [126](recipes/phase_pipe_gluon.png) | [127](recipes/phase_pipe_tachyon.png) | [128](recipes/phase_pipe_higgs.png) | [129](recipes/phase_pipe_graviton.png) |
+| アイテム管 | [130](recipes/item_pipe_photon.png) | [131](recipes/item_pipe_gluon.png) | [132](recipes/item_pipe_tachyon.png) | [133](recipes/item_pipe_higgs.png) | [134](recipes/item_pipe_graviton.png) |
+| 流体管 | [135](recipes/fluid_pipe_photon.png) | [136](recipes/fluid_pipe_gluon.png) | [137](recipes/fluid_pipe_tachyon.png) | [138](recipes/fluid_pipe_higgs.png) | [139](recipes/fluid_pipe_graviton.png) |
+| 万能管 | [140](recipes/universal_pipe_photon.png) | [141](recipes/universal_pipe_gluon.png) | [142](recipes/universal_pipe_tachyon.png) | [143](recipes/universal_pipe_higgs.png) | [144](recipes/universal_pipe_graviton.png) |
+
+画像は Minecraft 1.21.1 版のゲーム内アイテム描画を使った説明図です。基礎レシピは標準設定の消費量で、上位オーブと上位加速器の割引適用前です。採掘はツルハシを素材として消費しません。
