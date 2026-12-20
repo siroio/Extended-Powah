@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Extended Powah! 0.7.0 | 全188種の図鑑</title>
+<title>Extended Powah! 0.7.1 | 全188種の図鑑</title>
 <style>
 :root{color-scheme:dark;--text:#ebf5ff;--hint:#a2bbd4;--line:#233f56;--accent:#61ece1}
 *{box-sizing:border-box}
@@ -24,6 +24,7 @@ summary{color:var(--accent);cursor:pointer}
 .spectrum{width:min(100%,600px);margin:14px auto;background:#091322}
 .spectrum figcaption{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:clamp(11px,2.8vw,16px);font-weight:700;padding:12px 0 4px}
 .spectrum img{display:block;width:100%;height:auto}
+#materials img{display:block;width:min(100%,780px);height:auto;margin:14px auto;image-rendering:pixelated}
 nav,.controls,.actions{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center}
 nav{padding:8px 0}
 .controls{position:sticky;top:0;z-index:1;background:#08111efa;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -54,7 +55,7 @@ article>a:hover img{filter:brightness(1.12)}
 <main>
 <header>
 <img src="items/assembly_matrix.png" alt="">
-<div><small>EXTENDED POWAH!　 /　 0.7.0</small>
+<div><small>EXTENDED POWAH!　 /　 0.7.1</small>
 <h1>アイテムとレシピの図鑑</h1>
 <p>手持ちクラフト 2 件、オーブ加工 10 件、加速器での合成 3 件、量子組立炉での実物搬入 101 件と基本加工 65 件、工業素材 6 件、採掘 1 件</p>
 <nav><a href="index-1.png">基礎設備と素材</a><a href="index-2.png">発電・無線・電池</a><a href="index-3.png">充放電・加工・配管・熱源・冷却液</a><a href="index-4.png">無限生成と貯蔵</a><a href="#industry">工業ライン</a><a href="#bulk">実物搬入101種</a><a href="../infinite-fluids.png">流体設備の設置例</a><a href="../equipment.png">上位機器の設置例</a><a href="../assembly-frame.png">組立炉の完成形</a><a href="ender.png">エンダー機器</a><a href="heat.png">熱源の性能表</a><a href="../heat-sources.png">熱源の設置例</a><a href="coolant.png">冷却液の性能表</a><a href="../coolants.png">冷却液の色見本</a></nav>
@@ -69,6 +70,12 @@ article>a:hover img{filter:brightness(1.12)}
 <img src="spectrum.gif" width="600" height="720" loading="lazy" alt="水色の斜めの光、緑の交差光、紫の残光、橙の広がる光、紅色の中心へ集まる光。バケツは液体部分が光る。">
 </figure>
 <p>上から結晶、キャパシタ、バッテリー、エンダーゲート、超流動冷却液バケツ、エネルギーセルの順です。Minecraft 1.21.1 で撮影しました。</p>
+</details>
+<details id="materials">
+<summary>工業素材 183〜188 のドット絵とクリエイティブタブ</summary>
+<p>クリエイティブでは紫色のタキオン粒子が目印の<a href="creative.png">「Powah! 拡張」タブ</a>で全188種を検索できます。英語表示は「Ext. Powah!」です。<a href="creative-search.png">「ウェハー」の検索結果</a>には光子ウェハーとレーザー加工機5段階が並びます。</p>
+<img src="materials.gif" width="780" height="436" loading="lazy" alt="上段は183 鉄粉、184 金粉、185 銅粉。下段は186 精密銅箔、187 超伝導材、188 光子ウェハー。">
+<p>16×16のドット絵を8倍で表示しています。金属粉は粒の反射、銅箔は巻き口と帯の照り、超伝導材は芯線を走る光、ウェハーは格子の干渉色が変わります。</p>
 </details>
 <details id="industry">
 <summary>加工機25台と素材6種を使う　/　加工レシピ52件</summary>
@@ -353,6 +360,7 @@ for (const id of ['items','recipes']) find('view-'+id).onclick = ()=>{
   display()
 }
 window.onhashchange = ()=>{
+  if(location.hash === '#materials') find('materials').open = true
   if(location.hash === '#industry') find('industry').open = true
   if(location.hash === '#matrix') find('matrix').open = true
   if(location.hash === '#bulk'){
