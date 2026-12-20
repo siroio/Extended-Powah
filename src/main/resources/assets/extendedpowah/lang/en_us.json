@@ -3,8 +3,10 @@
   "block.extendedpowah.storm_ore": "Storm Ore",
   "biome.extendedpowah.storm_rift": "Stormrift",
   "dimension.extendedpowah.storm_rift": "Stormrift",
-  "message.extendedpowah.arrival": "Stormrift • Mine the glowing spires. Use the key again or /stormreturn to go home.",
+  "message.extendedpowah.arrival": "Stormrift • Shelter under a solid roof every 30 seconds. Use the key or /stormreturn to leave.",
   "message.extendedpowah.unavailable": "Stormrift is missing. Check the world's data packs.",
   "message.extendedpowah.wrong_world": "The key links the Overworld to Stormrift.",
-  "message.extendedpowah.no_landing": "Travel stopped. No safe landing found."
+  "message.extendedpowah.no_landing": "Travel stopped. No safe landing found.",
+  "message.extendedpowah.incoming": "⚡ Surge in %s s • Take cover!",
+  "message.extendedpowah.sheltered": "◆ Surge in %s s • Sheltered"
 }

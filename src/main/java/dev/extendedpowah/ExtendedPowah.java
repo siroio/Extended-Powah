@@ -26,6 +26,7 @@ public final class ExtendedPowah {
         ITEMS.register(bus);
         bus.addListener(ExtendedPowah::creativeTab);
         NeoForge.EVENT_BUS.addListener(RiftTravel::registerCommands);
+        NeoForge.EVENT_BUS.addListener(RiftStorm::playerTick);
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
