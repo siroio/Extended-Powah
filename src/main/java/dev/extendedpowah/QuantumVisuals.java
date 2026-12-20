@@ -32,9 +32,17 @@ public final class QuantumVisuals {
     private static Playback arrival;
     private static int budget;
 
-    record Frame(float time, boolean giant) {
-        void render(PoseStack.Pose pose, VertexConsumer buffer) {
-            CollisionMesh.draw(time, giant, (x, y, z, color, alpha) ->
+    record Frame(float time, boolean giant, double xCamera, double yCamera, double zCamera) {
+        void shadow(PoseStack.Pose pose, VertexConsumer buffer) {
+            render(pose, buffer, true);
+        }
+
+        void glow(PoseStack.Pose pose, VertexConsumer buffer) {
+            render(pose, buffer, false);
+        }
+
+        private void render(PoseStack.Pose pose, VertexConsumer buffer, boolean shadow) {
+            CollisionMesh.draw(time, giant, xCamera, yCamera, zCamera, shadow, (x, y, z, color, alpha) ->
                     buffer.addVertex(pose, (float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F)
                             .setColor(color | ((int) (255 * alpha) << 24)));
         }
@@ -46,10 +54,11 @@ public final class QuantumVisuals {
         return playback != null && playback.show == COLLISION ? block.inflate(160, 240, 160) : block;
     }
 
-    static Frame frame(BlockPos pos, float partial) {
+    static Frame frame(BlockPos pos, float partial, Vec3 camera) {
         var playback = machines.get(pos);
         if (playback == null || playback.show != COLLISION) return null;
-        return new Frame(Math.max(0, playback.tick - 1 + partial), playback.giant);
+        var view = camera.subtract(playback.origin);
+        return new Frame(Math.max(0, playback.tick - 1 + partial), playback.giant, view.x, view.y, view.z);
     }
 
     static void start(Level level, BlockPos pos, QuantumShow show, boolean giant) {
@@ -162,7 +171,7 @@ public final class QuantumVisuals {
                             0.7F, 0.55F + tick / 74F, false);
                 }
             }
-            if (budget > 0) show.draw(tick, this);
+            if (budget > 0 && show != COLLISION) show.draw(tick, this);
             return ++tick >= show.duration;
         }
     }

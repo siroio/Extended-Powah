@@ -1,6 +1,10 @@
 package dev.extendedpowah;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.renderer.RenderStateShard;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -12,6 +16,14 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 @EventBusSubscriber(modid = ExtendedPowah.ID, value = Dist.CLIENT)
 public final class CollisionRenderer implements BlockEntityRenderer<MachineEntity> {
+    private static final RenderType PLASMA = RenderType.create("extendedpowah_plasma", DefaultVertexFormat.POSITION_COLOR,
+            VertexFormat.Mode.QUADS, 524288, false, false, RenderType.CompositeState.builder()
+                    .setShaderState(RenderStateShard.RENDERTYPE_LIGHTNING_SHADER)
+                    .setTransparencyState(RenderStateShard.LIGHTNING_TRANSPARENCY)
+                    .setWriteMaskState(RenderStateShard.COLOR_WRITE)
+                    .setCullState(RenderStateShard.NO_CULL)
+                    .createCompositeState(false));
+
     @SubscribeEvent
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ExtendedPowah.MACHINE.get(), context -> new CollisionRenderer());
@@ -29,7 +41,10 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
 
     @Override
     public void render(MachineEntity machine, float partial, PoseStack poses, MultiBufferSource buffers, int light, int overlay) {
-        var frame = QuantumVisuals.frame(machine.getBlockPos(), partial);
-        if (frame != null) frame.render(poses.last(), buffers.getBuffer(RenderType.lightning()));
+        var camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+        var frame = QuantumVisuals.frame(machine.getBlockPos(), partial, camera.getPosition());
+        if (frame == null) return;
+        frame.shadow(poses.last(), buffers.getBuffer(RenderType.debugQuads()));
+        frame.glow(poses.last(), buffers.getBuffer(PLASMA));
     }
 }
