@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Extended Powah! 0.2.1 | 全144種の図鑑</title>
+<title>Extended Powah! 0.3.0 | 全149種の図鑑</title>
 <style>
 :root{color-scheme:dark;--text:#ebf5ff;--hint:#a2bbd4;--line:#233f56;--accent:#61ece1}
 *{box-sizing:border-box}
@@ -45,10 +45,10 @@ article>a:hover img{filter:brightness(1.12)}
 <main>
 <header>
 <img src="items/assembly_matrix.png" alt="">
-<div><small>EXTENDED POWAH!　 /　 0.2.1</small>
+<div><small>EXTENDED POWAH!　 /　 0.3.0</small>
 <h1>アイテムとレシピの図鑑</h1>
-<p>オーブ加工 10 件、加速器での合成 3 件、量子組立炉での更新 130 件、採掘 1 件</p>
-<nav><a href="index-1.png">基礎設備と素材</a><a href="index-2.png">発電・無線・電池</a><a href="index-3.png">充放電・加工・配管</a><a href="../equipment.png">上位機器の設置例</a><a href="../assembly-frame.png">組立炉の完成形</a></nav>
+<p>オーブ加工 10 件、加速器での合成 3 件、量子組立炉での更新 135 件、採掘 1 件</p>
+<nav><a href="index-1.png">基礎設備と素材</a><a href="index-2.png">発電・無線・電池</a><a href="index-3.png">充放電・加工・配管・熱源</a><a href="../equipment.png">上位機器の設置例</a><a href="../assembly-frame.png">組立炉の完成形</a><a href="ender.png">エンダー機器</a><a href="heat.png">熱源の性能表</a><a href="../heat-sources.png">熱源の設置例</a></nav>
 </div>
 </header>
 <details><summary>量子組立炉の組み方と操作</summary>
@@ -207,7 +207,12 @@ const entries = [
   ["universal_pipe_gluon","グルーオン・万能管","量子組立炉",2,"主手 光子・万能管 ×8、副手 グルーオン・キャパシタ ×1","10^24 FE   +   10^20 Q",8,"76ee61","電力・クォーク・アイテム・液体を輸送"],
   ["universal_pipe_tachyon","タキオン・万能管","量子組立炉",3,"主手 グルーオン・万能管 ×8、副手 タキオン・キャパシタ ×1","10^32 FE   +   10^28 Q",8,"c581ff","電力・クォーク・アイテム・液体を輸送"],
   ["universal_pipe_higgs","ヒッグス・万能管","量子組立炉",4,"主手 タキオン・万能管 ×8、副手 ヒッグス・キャパシタ ×1","10^44 FE   +   10^40 Q",8,"ffb042","電力・クォーク・アイテム・液体を輸送"],
-  ["universal_pipe_graviton","重力子・万能管","量子組立炉",5,"主手 ヒッグス・万能管 ×8、副手 重力子・キャパシタ ×1","10^64 FE   +   10^60 Q",8,"ff4f83","電力・クォーク・アイテム・液体を輸送"]
+  ["universal_pipe_graviton","重力子・万能管","量子組立炉",5,"主手 ヒッグス・万能管 ×8、副手 重力子・キャパシタ ×1","10^64 FE   +   10^60 Q",8,"ff4f83","電力・クォーク・アイテム・液体を輸送"],
+  ["plasma_source_photon","光子・プラズマ熱源","量子組立炉",1,"主手 マグマブロック ×1、副手 光子・結晶ブロック ×4","10^20 FE   +   10^16 Q",1,"24d9ff","熱発電機の直下で10^6倍。発電機の横に水源"],
+  ["plasma_source_gluon","グルーオン・プラズマ熱源","量子組立炉",2,"主手 光子・プラズマ熱源 ×1、副手 グルーオン・結晶ブロック ×4","10^24 FE   +   10^20 Q",1,"76ee61","熱発電機の直下で10^12倍。発電機の横に水源"],
+  ["plasma_source_tachyon","タキオン・プラズマ熱源","量子組立炉",3,"主手 グルーオン・プラズマ熱源 ×1、副手 タキオン・結晶ブロック ×4","10^32 FE   +   10^28 Q",1,"c581ff","熱発電機の直下で10^24倍。発電機の横に水源"],
+  ["plasma_source_higgs","ヒッグス・プラズマ熱源","量子組立炉",4,"主手 タキオン・プラズマ熱源 ×1、副手 ヒッグス・結晶ブロック ×4","10^44 FE   +   10^40 Q",1,"ffb042","熱発電機の直下で10^40倍。発電機の横に水源"],
+  ["plasma_source_graviton","重力子・プラズマ熱源","量子組立炉",5,"主手 ヒッグス・プラズマ熱源 ×1、副手 重力子・結晶ブロック ×4","10^64 FE   +   10^60 Q",1,"ff4f83","熱発電機の直下で10^64倍。発電機の横に水源"]
 ]
 const find = id => document.getElementById(id)
 const library = find('library')

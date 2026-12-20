@@ -1,10 +1,10 @@
-# Extended Powah! 0.2.1 アイテム図鑑
+# Extended Powah! 0.3.0 アイテム図鑑
 
 [上位機器の設置例](../equipment.png) では Powah! の機器モデル、接続方向に伸びる配管、各段階の発光部を確認できます。
 
 [全アイテムの検索ページ](index.html) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では以下の表の名前から個別の画像を開けます。各画像の左側が完成品、右側が材料です。Q はクォーク、`10^20` は 10 の 20 乗です。
 
-[組立炉の建て方](../../README.md#量子組立炉) ・ [アイコンの原寸画像](items) ・ [レシピと採掘の画像](recipes)
+[プラズマ熱源の性能表](heat.png) ・ [熱源の設置例](../heat-sources.png) ・ [エンダーセルとエンダーゲートの一覧](ender.png) ・ [組立炉の建て方](../../README.md#量子組立炉) ・ [アイコンの原寸画像](items) ・ [レシピと採掘の画像](recipes)
 
 ## 基礎設備と素材
 
@@ -66,5 +66,6 @@
 | アイテム管 | [130](recipes/item_pipe_photon.png) | [131](recipes/item_pipe_gluon.png) | [132](recipes/item_pipe_tachyon.png) | [133](recipes/item_pipe_higgs.png) | [134](recipes/item_pipe_graviton.png) |
 | 流体管 | [135](recipes/fluid_pipe_photon.png) | [136](recipes/fluid_pipe_gluon.png) | [137](recipes/fluid_pipe_tachyon.png) | [138](recipes/fluid_pipe_higgs.png) | [139](recipes/fluid_pipe_graviton.png) |
 | 万能管 | [140](recipes/universal_pipe_photon.png) | [141](recipes/universal_pipe_gluon.png) | [142](recipes/universal_pipe_tachyon.png) | [143](recipes/universal_pipe_higgs.png) | [144](recipes/universal_pipe_graviton.png) |
+| プラズマ熱源 | [145](recipes/plasma_source_photon.png) | [146](recipes/plasma_source_gluon.png) | [147](recipes/plasma_source_tachyon.png) | [148](recipes/plasma_source_higgs.png) | [149](recipes/plasma_source_graviton.png) |
 
 画像は Minecraft 1.21.1 版のゲーム内アイテム描画を使った説明図です。基礎レシピは標準設定の消費量で、上位オーブと上位加速器の割引適用前です。採掘はツルハシを素材として消費しません。
