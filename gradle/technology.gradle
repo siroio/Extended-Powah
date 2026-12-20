@@ -1,0 +1,101 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import java.awt.image.BufferedImage
+import javax.imageio.ImageIO
+
+def generateTechnology = tasks.register('generateTechnology') {
+    def catalog = file('src/main/resources/extendedpowah-progression.json')
+    def atlas = file('src/main/tech-glyphs.json')
+    def templates = file('src/main/templates')
+    def mc = providers.gradleProperty('mc').getOrElse('1.21.1')
+    def output = layout.buildDirectory.dir('generated/equipment')
+    inputs.files(catalog, atlas)
+    inputs.dir templates
+    inputs.property 'minecraft', mc
+    outputs.dir output
+    doLast {
+        def root = output.get().asFile
+        delete root
+        def parse = { File path -> new JsonSlurper().parse(path, 'UTF-8') }
+        def write = { String path, payload ->
+            def dest = new File(root, path + '.json')
+            dest.parentFile.mkdirs()
+            dest.setText(JsonOutput.toJson(payload), 'UTF-8')
+        }
+        def assets = 'assets/extendedpowah'
+        def files = [:]
+        templates.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+            def path = templates.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+            files[path - '.json'] = parse(f)
+        }
+        def catalogData = parse(catalog)
+        def glyphs = parse(atlas)
+        def render = { String path, String family, int tier, String color, boolean block ->
+            int tint = Integer.parseInt(color, 16)
+            def palette = ['#':0x080f1d, '.':0x172338, 's':0x687c94, 'w':0xe4ffff, '+':tint, d:(tint & 0xfefefe) >> 1]
+            def pixels = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB)
+            def paint = { int x, int y, String ink ->
+                if (ink != ' ') pixels.setRGB(x, y, (int) (0xff000000L | palette[ink]))
+            }
+            def glyph = glyphs[family]
+            for (int y = 0; y < 16; y++) {
+                for (int x = 0; x < 16; x++) {
+                    if (!block) {
+                        paint(x, y, glyph[y][x])
+                        continue
+                    }
+                    int dx = Math.min(x, 15 - x)
+                    int dy = Math.min(y, 15 - y)
+                    int ring = Math.min(dx, dy)
+                    def ink = ring == 0 ? '#' : ring == 1 ? (x == 1 || y == 1 ? 's' : '.') : ring == 2 ? 'd' : '.'
+                    if (ring < 3 && Math.max(dx, dy) < 3) ink = ring == 1 ? 'w' : 's'
+                    if (ring == 1 && ((dx >= 5 && dy == 1) || (dy >= 5 && dx == 1))) ink = '+'
+                    if (y == 13 && x >= 3 && x < 3 + 2 * tier && x % 2 == 1) ink = 'w'
+                    if (ring >= 3) ink = glyph[((y - 3) * 7).intdiv(10)][((x - 3) * 7).intdiv(10)]
+                    paint(x, y, ink)
+                }
+            }
+            def dest = new File(root, "$assets/textures/${path}.png")
+            dest.parentFile.mkdirs()
+            ImageIO.write(pixels, 'png', dest)
+        }
+        def register = { String id, String family, int tier, String color, String kind ->
+            boolean block = !(kind in ['item', 'portable'])
+            def path = (block ? 'block/' : 'item/') + id
+            render(path, family, tier, color, block)
+            if (block) {
+                def model = "extendedpowah:$path"
+                write("$assets/blockstates/$id", [variants:['':[model:model]]])
+                write("$assets/models/$path", [parent:'minecraft:block/cube_all', textures:[all:model]])
+                write("$assets/models/item/$id", [parent:model])
+                def drop = [type:'minecraft:item', name:"extendedpowah:$id"]
+                if (!(kind in ['solid', 'pipe'])) {
+                    drop.functions = [[function:'minecraft:copy_components', source:'block_entity', include:['minecraft:custom_data']]]
+                }
+                write("data/extendedpowah/loot_table/blocks/$id", [type:'minecraft:block', pools:[[rolls:1,
+                    entries:[drop], conditions:[[condition:'minecraft:survives_explosion']]]]])
+                files.each { k, data -> if (k.startsWith('data/minecraft/tags/')) data.values.add("extendedpowah:$id") }
+            } else {
+                write("$assets/models/$path", [parent:'minecraft:item/generated', textures:[layer0:"extendedpowah:$path"]])
+            }
+            if (mc != '1.21.1') write("$assets/items/$id", [model:[type:'minecraft:model', model:"extendedpowah:item/$id"]])
+            return block ? 'block' : 'item'
+        }
+        register('assembly_matrix', 'assembly_matrix', 5, '48ffce', 'assembly')
+        catalogData.families.each { family ->
+            catalogData.stages.eachWithIndex { stage, index ->
+                def id = family.id + '_' + stage.id
+                def type = register(id, family.id, index + 1, stage.color, family.kind)
+                def key = type + '.extendedpowah.' + id
+                def ja = files["$assets/lang/ja_jp".toString()]
+                def en = files["$assets/lang/en_us".toString()]
+                ja[key] = stage.ja + '・' + family.ja
+                ja[key + '.hint'] = family.hint
+                en[key] = stage.en + ' ' + family.en
+                en[key + '.hint'] = family.enHint
+            }
+        }
+        files.each { path, data -> write(path, data) }
+    }
+}
+sourceSets.main.resources.srcDir generateTechnology

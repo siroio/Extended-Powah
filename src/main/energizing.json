@@ -102,5 +102,17 @@
       "powah:capacitor_nitro",
       "minecraft:nether_star"
     ]
+  },
+  "assembly_matrix": {
+    "energy": 1600000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:quantum_alloy",
+      "extendedpowah:magnetic_coil",
+      "extendedpowah:photon_capsule",
+      "powah:capacitor_nitro",
+      "minecraft:netherite_ingot",
+      "minecraft:crafting_table"
+    ]
   }
 }

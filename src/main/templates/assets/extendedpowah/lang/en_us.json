@@ -53,5 +53,17 @@
   "block.extendedpowah.higgs_core": "Higgs Field Core",
   "block.extendedpowah.higgs_core.hint": "Place under a collector for perpetual generation at ×10¹² output.",
   "message.extendedpowah.giant": "Outer rings online. Insert a Tachyon Core to create a Higgs Field Core.",
-  "message.extendedpowah.higgs": "Higgs field ×10¹²"
+  "message.extendedpowah.higgs": "Higgs field ×10¹²",
+  "block.extendedpowah.assembly_matrix": "Quantum Assembly Matrix",
+  "block.extendedpowah.assembly_matrix.hint": "7×7×5 frame. Use the precursor in your main hand and catalyst in your off hand.",
+  "message.extendedpowah.assembly": "Frame online. Hold the precursor in your main hand and catalyst in your off hand.",
+  "message.extendedpowah.formula": "%1$s ×%2$s • main hand ×%3$s + off hand %4$s ×%5$s",
+  "message.extendedpowah.balance": "%1$s FE • %2$s Q • fuel %3$s ticks • coolant %4$s",
+  "message.extendedpowah.link": "Link saved at %1$s, %2$s, %3$s",
+  "message.extendedpowah.rejected": "Check owner, loaded chunks and selected cell.",
+  "message.extendedpowah.drain": "Empty this device before upgrading.",
+  "message.extendedpowah.orb": "Orb inputs %1$s/6 • %2$s",
+  "message.extendedpowah.charge": "Charge %1$s FE",
+  "message.extendedpowah.unlimited": "No internal transfer limit",
+  "message.extendedpowah.transfer": "Transfer up to %1$s per operation"
 }

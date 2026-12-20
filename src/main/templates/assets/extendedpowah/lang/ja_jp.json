@@ -53,5 +53,17 @@
   "block.extendedpowah.higgs_core": "ヒッグス場コア",
   "block.extendedpowah.higgs_core.hint": "集光器の下に置くと全次元で毎秒稼働し、出力をさらに1兆倍に。",
   "message.extendedpowah.giant": "超大型加速器の外周が完成しました。タキオンコアを投入するとヒッグス場コアを生成します。",
-  "message.extendedpowah.higgs": "ヒッグス場 ×1兆"
+  "message.extendedpowah.higgs": "ヒッグス場 ×1兆",
+  "block.extendedpowah.assembly_matrix": "量子組立炉",
+  "block.extendedpowah.assembly_matrix.hint": "7×7×5の専用構造。主手に更新元、副手に副材料を持って使用",
+  "message.extendedpowah.assembly": "組立炉の構造を確認。主手に更新元、副手に副材料を持って使用",
+  "message.extendedpowah.formula": "%1$s ×%2$s ｜ 主手 ×%3$s ＋ 副手 %4$s ×%5$s",
+  "message.extendedpowah.balance": "%1$s FE ｜ %2$s Q ｜ 燃料 %3$s tick ｜ 冷却材 %4$s",
+  "message.extendedpowah.link": "接続を記録しました（%1$s, %2$s, %3$s）",
+  "message.extendedpowah.rejected": "所有者とセルの選択、接続元のチャンク読み込みを確認してください",
+  "message.extendedpowah.drain": "更新前に機器の中身と電力を取り出してください",
+  "message.extendedpowah.orb": "オーブの素材 %1$s/6 ｜ %2$s",
+  "message.extendedpowah.charge": "充電量 %1$s FE",
+  "message.extendedpowah.unlimited": "専用設備間の転送上限なし",
+  "message.extendedpowah.transfer": "1回の転送上限 %1$s"
 }
