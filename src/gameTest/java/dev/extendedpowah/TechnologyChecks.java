@@ -34,6 +34,9 @@ final class TechnologyChecks {
             player.getInventory().clearContent();
             var input = new ItemStack(MachineEntity.item(spec.input()), spec.inputCount());
             var catalyst = new ItemStack(MachineEntity.item(spec.catalyst()), spec.catalystCount());
+            boolean preserveBattery = spec.family().equals("battery") && spec.tier() > 1;
+            if (preserveBattery) input.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                    Battery.write(input, Flux.HIGGS.energy()));
             player.setItemInHand(InteractionHand.MAIN_HAND, input);
             machine.grid = new PowerGrid(spec.cost(), BigInteger.ONE, 0);
             Assembly.operate(level, machine, player);
@@ -46,8 +49,30 @@ final class TechnologyChecks {
             Assembly.operate(level, machine, player);
             var output = MachineEntity.item("extendedpowah:" + spec.id());
             helper.assertTrue(player.getInventory().countItem(output) == spec.count(), "Wrong output " + spec.id());
+            if (preserveBattery) helper.assertTrue(Battery.read(player.getMainHandItem()).equals(Flux.HIGGS.energy()),
+                    "Upgrading a battery lost its charge");
             helper.assertTrue(machine.grid.stored().equals(Flux.EMPTY) && input.isEmpty() && catalyst.isEmpty(), "Wrong cost " + spec.id());
         }
+        player.getInventory().clearContent();
+        var original = place(level, pos.above(40), "furnator_photon");
+        original.grid = new PowerGrid(Flux.GAI, BigInteger.TEN.pow(32), 0);
+        original.fuel = 1488;
+        var device = net.minecraft.world.level.block.Block.getDrops(original.getBlockState(), level,
+                original.getBlockPos(), original).getFirst();
+        var recipe = Technology.byId("furnator_gluon");
+        player.setItemInHand(InteractionHand.MAIN_HAND, device);
+        player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(MachineEntity.item(recipe.catalyst())));
+        machine.grid = new PowerGrid(recipe.cost().minus(new Flux(BigInteger.ONE, BigInteger.ZERO)), BigInteger.ONE, 0);
+        var shortfall = machine.grid.stored();
+        Assembly.operate(level, machine, player);
+        helper.assertTrue(!device.isEmpty() && machine.grid.stored().equals(shortfall)
+                && !player.getOffhandItem().isEmpty(), "One FE short must leave both hands and the grid unchanged");
+        machine.grid.credit(new Flux(BigInteger.ONE, BigInteger.ZERO));
+        Assembly.operate(level, machine, player);
+        var upgraded = place(level, pos.above(41), recipe.id());
+        upgraded.applyComponentsFromItemStack(player.getMainHandItem());
+        helper.assertTrue(upgraded.fuel == original.fuel && upgraded.grid.stored().equals(Flux.GAI)
+                && upgraded.grid.multiplier().equals(original.grid.multiplier()), "An upgraded generator must retain its state");
     }
 
     private static void verifyPipes(GameTestHelper helper, ServerLevel level, BlockPos pos) {
@@ -118,6 +143,14 @@ final class TechnologyChecks {
         cell.grid.credit(Flux.HIGGS);
         Wireless.pull(level, gate);
         helper.assertTrue(gate.grid.stored().equals(Flux.HIGGS) && cell.grid.stored().equals(Flux.EMPTY), "Wireless loss");
+        var vacuum = level.getServer().getLevel(QuantumKey.DESTINATION);
+        var remote = place(vacuum, new BlockPos(5, 170, 5), "ender_gate_graviton");
+        helper.assertTrue(Wireless.bind(vacuum, remote, player), "Cross-dimensional link failed");
+        var huge = Flux.HIGGS.times(BigInteger.TEN.pow(300));
+        cell.grid.credit(huge);
+        Wireless.pull(vacuum, remote);
+        helper.assertTrue(remote.grid.stored().equals(huge) && cell.grid.stored().equals(Flux.EMPTY), "Loss between dimensions");
+        vacuum.setBlockAndUpdate(remote.getBlockPos(), Blocks.AIR.defaultBlockState());
         var transmitter = place(level, pos.above(2), "player_transmitter_gluon");
         Wireless.bind(level, transmitter, player);
         transmitter.grid.credit(Flux.NORMAL);
@@ -129,6 +162,36 @@ final class TechnologyChecks {
         Equipment.use(level, discharge, player);
         helper.assertTrue(discharge.grid.stored().energy().equals(Flux.NORMAL.energy()) && Battery.read(battery).signum() == 0,
                 "Discharger failed");
+
+        var hopper = place(level, pos.east(4), "energy_hopper_graviton");
+        hopper.grid.credit(Flux.GAI);
+        var box = new net.minecraft.world.SimpleContainer(new ItemStack(MachineEntity.item("extendedpowah:battery_graviton")));
+        Equipment.chargeContents(hopper, box, false);
+        helper.assertTrue(Battery.read(box.getItem(0)).equals(Flux.GAI.energy()) && hopper.grid.stored().energy().signum() == 0,
+                "Container charge failed");
+        var lava = place(level, pos.above(14), "magmator_photon");
+        Generator.fuel(lava, new ItemStack(net.minecraft.world.item.Items.LAVA_BUCKET), player);
+        Generator.produce(level, lava);
+        helper.assertTrue(lava.fuel == 19999 && lava.grid.stored().energy().equals(BigInteger.valueOf(800000000))
+                && player.getInventory().countItem(net.minecraft.world.item.Items.BUCKET) == 1, "Lava must return the bucket");
+        var thermalPos = pos.above(16);
+        var thermal = place(level, thermalPos, "thermo_generator_photon");
+        place(level, thermalPos.below(), "crystal_block_gluon");
+        Generator.produce(level, thermal);
+        helper.assertTrue(thermal.grid.stored().equals(Flux.EMPTY), "Heat without water");
+        level.setBlockAndUpdate(thermalPos.west(), Blocks.WATER.defaultBlockState());
+        Generator.produce(level, thermal);
+        level.setBlockAndUpdate(thermalPos.west(), Blocks.AIR.defaultBlockState());
+        helper.assertTrue(thermal.grid.stored().energy().equals(BigInteger.valueOf(4000000000L)), "Unexpected thermal output");
+        var panel = place(level, pos.above(18), "solar_panel_tachyon");
+        level.setBlockAndUpdate(panel.getBlockPos().above(), Blocks.STONE.defaultBlockState());
+        Generator.produce(level, panel);
+        helper.assertTrue(panel.grid.stored().equals(Flux.EMPTY), "A covered solar panel must not generate");
+        level.setBlockAndUpdate(panel.getBlockPos().above(), Blocks.AIR.defaultBlockState());
+        if (MachineEntity.day(level) && !level.isRainingAt(panel.getBlockPos().above())) {
+            Generator.produce(level, panel);
+            helper.assertTrue(panel.grid.stored().energy().equals(BigInteger.TEN.pow(22)), "Daylight must restore solar generation");
+        }
 
         var generator = place(level, pos.above(4), "furnator_gluon");
         Generator.produce(level, generator);

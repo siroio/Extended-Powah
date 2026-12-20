@@ -36,7 +36,7 @@ final class Generator {
     static void produce(ServerLevel level, GridMachine machine) {
         var pos = machine.getBlockPos();
         int factor = switch (machine.spec().family()) {
-            case "solar_panel" -> MachineEntity.day(level) && level.canSeeSky(pos.above()) && !level.isRainingAt(pos.above()) ? 1 : 0;
+            case "solar_panel" -> MachineEntity.day(level) && PhotonPulse.openSky(level, pos) && !level.isRainingAt(pos.above()) ? 1 : 0;
             case "thermo_generator" -> heat(level, machine);
             case "reactor" -> reactor(level, machine);
             case "furnator" -> machine.fuel > 0 ? 4 : 0;
