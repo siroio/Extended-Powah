@@ -38,7 +38,7 @@ public final class EmiGuide implements EmiPlugin {
                     : EmiIngredient.of(slot.choices().stream().map(EmiStack::of).toList());
         }
 
-        @Override public boolean supportsRecipeTree() { return page.parts().isEmpty(); }
+        @Override public boolean supportsRecipeTree() { return page.parts().isEmpty() && page.layers() == 0; }
 
         @Override
         public void addWidgets(WidgetHolder widgets) {

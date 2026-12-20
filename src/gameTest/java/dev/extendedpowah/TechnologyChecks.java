@@ -129,7 +129,7 @@ final class TechnologyChecks {
         var registry = BuiltInRegistries.ITEM;
         var expected = registry.stream().filter(item -> ExtendedPowah.ID.equals(registry.getKey(item).getNamespace())).toList();
         var visible = tab.getDisplayItems().stream().map(ItemStack::getItem).toList();
-        helper.assertTrue(visible.size() == 223 && visible.size() == expected.size() && visible.containsAll(expected),
+        helper.assertTrue(visible.size() == 226 && visible.size() == expected.size() && visible.containsAll(expected),
                 "Each registered item must be available once without operator permissions");
         var searchable = tab.getSearchTabDisplayItems().stream().map(ItemStack::getItem).toList();
         helper.assertTrue(searchable.containsAll(expected), "All Extended Powah items must be searchable");
@@ -240,6 +240,12 @@ final class TechnologyChecks {
         cell.grid.credit(huge);
         Wireless.pull(vacuum, remote);
         helper.assertTrue(remote.grid.stored().equals(huge) && cell.grid.stored().equals(Flux.EMPTY), "Loss between dimensions");
+        var resonator = ExtendedPowah.RESONATOR.toStack();
+        helper.assertTrue(Resonator.install(remote, player, resonator), "The owner must be able to upgrade a linked gate");
+        cell.grid.credit(huge);
+        Equipment.tick(vacuum, remote);
+        helper.assertTrue(cell.grid.stored().equals(Flux.EMPTY) && remote.grid.stored().equals(huge.plus(huge)),
+                "A resonant gate must pull the entire charge from another dimension");
         vacuum.setBlockAndUpdate(remote.getBlockPos(), Blocks.AIR.defaultBlockState());
         var transmitter = place(level, pos.above(2), "player_transmitter_gluon");
         Wireless.bind(level, transmitter, player);
@@ -325,6 +331,16 @@ final class TechnologyChecks {
         }
         helper.assertTrue(orb.ingredients.isEmpty() && orb.grid.stored().equals(Flux.EMPTY)
                 && player.getInventory().countItem(ExtendedPowah.MATRIX.get().asItem()) == 1, "Powah recipe or orb discount mismatch");
+        var initial = player.getInventory().countItem(ExtendedPowah.POSITRON.get());
+        orb.grid.credit(new Flux(BigInteger.valueOf(1_000_000_000), BigInteger.ZERO));
+        for (var ingredient : java.util.List.of("extendedpowah:capacitor_graviton", "extendedpowah:photonic_wafer",
+                "extendedpowah:superconductor", "extendedpowah:tachyon_particle", "ae2:singularity", "powah:crystal_nitro")) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MachineEntity.item(ingredient)));
+            Energizing.interact(level, orb, player);
+        }
+        helper.assertTrue(orb.grid.stored().equals(Flux.EMPTY) && orb.ingredients.isEmpty()
+                && player.getInventory().countItem(ExtendedPowah.POSITRON.get()) == initial + 1,
+                "The six ingredients must produce a positron trap through Powah's recipe manager");
     }
 
     private static void verifyPlasma(GameTestHelper helper, ServerLevel level, BlockPos thermalPos) {

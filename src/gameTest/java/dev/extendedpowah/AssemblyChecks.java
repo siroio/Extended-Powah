@@ -15,9 +15,13 @@ import static java.math.BigInteger.*;
 
 final class AssemblyChecks {
     static void synchronize(ServerLevel level, BlockPos center, Technology.Spec spec) {
+        synchronize(level, center, PhaseControl.program(spec, MachineEntity::hasItem));
+    }
+
+    static void synchronize(ServerLevel level, BlockPos center, java.util.List<PhaseControl.Layer> program) {
         var previous = PhaseControl.Signal.ZERO;
         int slot = 0;
-        for (var layer : PhaseControl.program(spec, MachineEntity::hasItem)) {
+        for (var layer : program) {
             var t = layer.target();
             int w = Math.floorMod(t.west() - 7 * t.north(), 16);
             int s = Math.floorMod(t.south() - 5 * w, 16);
@@ -157,6 +161,7 @@ final class AssemblyChecks {
                 "The relocated product must retain its charge");
         coils(level, pos, "magnetic_coil_graviton");
         verifyAutomatic(helper, machine, barrel);
+        ResonanceChecks.verify(helper, machine, player);
         return machine;
     }
 

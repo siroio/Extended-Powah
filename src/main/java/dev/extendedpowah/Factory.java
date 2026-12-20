@@ -50,7 +50,8 @@ final class Factory {
     void status(GridMachine machine, ServerPlayer player) {
         var spec = machine.spec();
         player.sendSystemMessage(Component.translatable("message.extendedpowah.factory",
-                Industry.fee(spec.family()).toString(), Industry.limit(spec),
+                Industry.fee(spec.family()).toString(), machine.resonant
+                        ? valueOf(Long.MAX_VALUE).multiply(valueOf(Resonator.PASSES)).toString() : Industry.limit(spec),
                 machine.grid.stored().energy().toString()));
         if (remaining > 0) player.sendSystemMessage(Component.translatable("message.extendedpowah.backlog",
                 new ItemStack(MachineEntity.item(pending)).getHoverName(), remaining));
@@ -104,21 +105,25 @@ final class Factory {
         var spec = machine.spec();
         int yield = output.getCount();
         var result = output.copyWithCount(1);
-        long max = Math.min(Industry.limit(spec), Long.MAX_VALUE / yield);
-        long available = storage.extract(input, max, true);
-        if (available <= 0) return;
-        long space = storage.insert(result, Math.multiplyExact(available, yield), true);
-        long offer = Industry.batches(spec, machine.grid.stored().energy(), yield, available, space);
-        if (offer <= 0) return;
-        long taken = storage.extract(input, offer, false);
-        if (taken <= 0) return;
-        displayTicks = WORK_DISPLAY_TICKS;
-        var fee = Industry.fee(spec.family()).multiply(valueOf(taken));
-        machine.grid.setEnergy(machine.grid.stored().energy().subtract(fee));
-        pending = BuiltInRegistries.ITEM.getKey(output.getItem()).toString();
-        remaining = Math.multiplyExact(taken, yield);
-        machine.setChanged();
-        flush(machine, storage);
+        long max = Math.min(machine.resonant ? Long.MAX_VALUE : Industry.limit(spec), Long.MAX_VALUE / yield);
+        int passes = machine.resonant ? Resonator.PASSES : 1;
+        for (int pass = 0; pass < passes; pass++) {
+            long available = storage.extract(input, max, true);
+            if (available <= 0) return;
+            long space = storage.insert(result, Math.multiplyExact(available, yield), true);
+            long offer = Industry.batches(spec, machine.grid.stored().energy(), yield, available, space, machine.resonant);
+            if (offer <= 0) return;
+            long taken = storage.extract(input, offer, false);
+            if (taken <= 0) return;
+            displayTicks = WORK_DISPLAY_TICKS;
+            var fee = Industry.fee(spec.family()).multiply(valueOf(taken));
+            machine.grid.setEnergy(machine.grid.stored().energy().subtract(fee));
+            pending = BuiltInRegistries.ITEM.getKey(output.getItem()).toString();
+            remaining = Math.multiplyExact(taken, yield);
+            machine.setChanged();
+            flush(machine, storage);
+            if (remaining > 0 || taken < max) return;
+        }
     }
 
     private void flush(GridMachine machine, MaterialStorage storage) {

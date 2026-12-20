@@ -1,6 +1,7 @@
 package dev.extendedpowah;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -57,6 +58,9 @@ public final class ExtendedPowah {
     static final DeferredItem<Item> TACHYON = ITEMS.registerSimpleItem("tachyon_particle");
     static final DeferredItem<Item> ALLOY = ITEMS.registerSimpleItem("quantum_alloy");
     static final DeferredItem<Item> CRYOGEL = ITEMS.registerSimpleItem("cryogel");
+    static final DeferredItem<Item> POSITRON = ITEMS.registerSimpleItem("positron_trap");
+    static final DeferredItem<Item> ANTIPROTON = ITEMS.registerSimpleItem("antiproton_trap");
+    static final DeferredItem<Item> RESONATOR = ITEMS.registerSimpleItem("vacuum_resonator");
 
     private static final DeferredRegister<BlockEntityType<?>> MACHINES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
     static final Supplier<BlockEntityType<MachineEntity>> MACHINE = MACHINES.register("machine", MachineEntity::createType);
@@ -122,6 +126,10 @@ public final class ExtendedPowah {
         var item = event.getItemStack().getItem();
         if (ID.equals(BuiltInRegistries.ITEM.getKey(item).getNamespace())) {
             var spec = spec(item);
+            var data = event.getItemStack().get(DataComponents.CUSTOM_DATA);
+            if (Resonator.supports(spec) && data != null && Resonator.installed(data.copyTag()))
+                event.getToolTip().add(Component.translatable("message.extendedpowah.already_resonant")
+                        .withStyle(ChatFormatting.GOLD));
             if (spec != null && spec.kind().equals("portable"))
                 event.getToolTip().add(Component.translatable("message.extendedpowah.charge", PowerGrid.compact(Battery.read(event.getItemStack()))));
             if (spec != null && spec.kind().equals("pipe")) {

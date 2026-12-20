@@ -183,6 +183,14 @@ final class QuantumChecks {
         level.setBlockAndUpdate(outer, ExtendedPowah.TACHYON_CORE.get().defaultBlockState());
         helper.assertTrue(Accelerator.formHiggs(level, machine), "Outer rings did not unlock the Higgs core");
         helper.assertTrue(Flux.EMPTY.equals(machine.grid.stored()), "Wrong Higgs cost");
+        var collider = TechnologyChecks.place(level, center, "particle_accelerator_graviton");
+        collider.grid.credit(Flux.POLARIZATION);
+        helper.assertTrue(Accelerator.trapAntiprotons(level, collider), "The Graviton collider must trap antiprotons");
+        helper.assertTrue(collider.grid.stored().equals(Flux.EMPTY), "The collider must pay exactly one pulse");
+        collider.grid.credit(Flux.POLARIZATION);
+        level.setBlockAndUpdate(outer, Blocks.AIR.defaultBlockState());
+        helper.assertTrue(!Accelerator.trapAntiprotons(level, collider) && collider.grid.stored().equals(Flux.POLARIZATION),
+                "A damaged outer ring cannot trap particles or charge for the attempt");
         for (var part : AcceleratorLayout.GIANT) {
             level.setBlockAndUpdate(center.offset(part.x(), part.y(), part.z()), Blocks.AIR.defaultBlockState());
         }

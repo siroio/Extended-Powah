@@ -75,6 +75,12 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
         pages.add(collision("quantum_ore", "quark_core", Flux.KEI));
         pages.add(collision("quark_core", "tachyon_particle", Flux.GAI));
         pages.add(collision("tachyon_core", "higgs_core", Flux.HIGGS));
+        pages.add(new RecipeGuide("accelerator/antiproton_trap", List.of(stack("extendedpowah:crystal_block_graviton", 1)),
+                List.of(stack("extendedpowah:particle_accelerator_graviton", 1)), ExtendedPowah.ANTIPROTON.toStack(),
+                price(Flux.POLARIZATION), List.of(), 0, 0));
+        pages.add(new RecipeGuide("assembly/vacuum_resonator",
+                List.of(ExtendedPowah.ANTIPROTON.toStack(), ExtendedPowah.POSITRON.toStack()), List.of(icon()),
+                ExtendedPowah.RESONATOR.toStack(), "5 × (" + price(Flux.POLARIZATION) + ")", List.of(), 5, 5));
         try (var reader = new InputStreamReader(RecipeGuide.class.getResourceAsStream(
                 "/assets/extendedpowah/guide/energizing.json"), StandardCharsets.UTF_8)) {
             var recipes = new Gson().fromJson(reader, new TypeToken<Map<String, Orb>>() {});
@@ -94,6 +100,8 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
             slots.add(new Slot(3 + i % 3 * 19, 3 + i / 3 * 19, Role.INPUT, List.of(inputs.get(i))));
         slots.add(new Slot(82, 4, Role.MACHINE, machines));
         slots.add(new Slot(143, 4, Role.OUTPUT, List.of(output)));
+        if (id.equals("assembly/vacuum_resonator"))
+            slots.add(new Slot(4, 51, Role.MACHINE, List.of(stack("extendedpowah:energy_cell_graviton", 4))));
         for (int i = 0; i < parts.size(); i++) {
             var part = parts.get(i);
             int weight = part.amount().divide(java.math.BigInteger.TEN.pow(exponent())).intValueExact();
@@ -110,6 +118,12 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
         var captions = new ArrayList<Label>();
         captions.add(new Label(111, 8, Component.literal("→")));
         captions.add(new Label(4, inputs.size() > 3 ? 46 : 26, Component.literal(cost)));
+        if (id.equals("accelerator/antiproton_trap"))
+            captions.add(new Label(4, 40, Component.literal("129 × 129 × 49")));
+        if (id.equals("assembly/vacuum_resonator")) {
+            captions.add(new Label(4, 39, Component.translatable("guide.extendedpowah.resonator")));
+            captions.add(new Label(25, 55, Component.translatable("guide.extendedpowah.cells")));
+        }
         if (!parts.isEmpty()) {
             captions.add(new Label(4, 59, Component.translatable("guide.extendedpowah.bill", exponent(), coil)));
             if (layers > 0) captions.add(new Label(4, 70, Component.translatable("guide.extendedpowah.layers", layers)));

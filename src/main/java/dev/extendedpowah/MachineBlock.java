@@ -87,7 +87,8 @@ class MachineBlock extends Block implements EntityBlock {
             return (world, pos, block, entity) -> Assembly.tick(server, (MachineEntity) entity);
         if (isCollector()) {
             return (world, pos, block, entity) -> {
-                if (server.getGameTime() % 20 == 0) ((MachineEntity) entity).collect(server, server.getGameTime());
+                var machine = (MachineEntity) entity;
+                if (machine.resonant || server.getGameTime() % 20 == 0) machine.collect(server, server.getGameTime());
             };
         }
         if (spec != null && !isPress()) return (world, pos, block, entity) -> ((MachineEntity) entity).tick(server);

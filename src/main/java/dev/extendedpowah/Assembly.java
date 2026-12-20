@@ -104,7 +104,15 @@ final class Assembly {
         var source = barrel(level, center.below());
         if (source == null || source.getItem(0).isEmpty()) return;
         int grade = grade(level, center);
-        if (grade >= 0) craft(level, machine, null, grade, source.getItem(0), source.getItem(1), source);
+        if (grade < 0) return;
+        if (source.getItem(0).is(ExtendedPowah.ANTIPROTON.get())) {
+            if (!Resonator.assemble(level, machine, grade, null, source.getItem(0), source.getItem(1))) return;
+            source.setChanged();
+            destination.setItem(freeSlot(destination), ExtendedPowah.RESONATOR.toStack());
+            destination.setChanged();
+        } else {
+            craft(level, machine, null, grade, source.getItem(0), source.getItem(1), source);
+        }
     }
 
     static void operate(ServerLevel level, MachineEntity machine, ServerPlayer player) {
@@ -144,6 +152,9 @@ final class Assembly {
                 }
                 AssemblyDisplay.progress(player, job, grade, crafter.tuning);
             }
+        } else if (input.is(ExtendedPowah.ANTIPROTON.get())) {
+            if (Resonator.assemble(level, machine, grade, player, input, player.getOffhandItem()))
+                player.getInventory().placeItemBackInInventory(ExtendedPowah.RESONATOR.toStack());
         } else {
             craft(level, machine, player, grade, input, player.getOffhandItem(), barrel(level, center.below()));
         }

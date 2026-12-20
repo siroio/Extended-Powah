@@ -103,6 +103,18 @@
       "minecraft:nether_star"
     ]
   },
+  "positron_trap": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:capacitor_graviton",
+      "extendedpowah:photonic_wafer",
+      "extendedpowah:superconductor",
+      "extendedpowah:tachyon_particle",
+      "ae2:singularity",
+      "powah:crystal_nitro"
+    ]
+  },
   "assembly_matrix": {
     "energy": 1600000000,
     "count": 1,

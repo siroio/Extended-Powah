@@ -51,7 +51,11 @@ final class Industry {
     }
 
     static long batches(Technology.Spec spec, BigInteger energy, int yield, long stock, long space) {
-        long limit = Math.min(limit(spec), Math.min(stock, space / yield));
+        return batches(spec, energy, yield, stock, space, false);
+    }
+
+    static long batches(Technology.Spec spec, BigInteger energy, int yield, long stock, long space, boolean resonant) {
+        long limit = Math.min(resonant ? Long.MAX_VALUE : limit(spec), Math.min(stock, space / yield));
         return energy.divide(fee(spec.family())).min(BigInteger.valueOf(limit)).longValueExact();
     }
 }

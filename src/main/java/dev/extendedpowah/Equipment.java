@@ -47,7 +47,7 @@ final class Equipment {
     static void tick(ServerLevel level, GridMachine machine) {
         var spec = machine.spec();
         if (spec.kind().equals("generator")) Generator.produce(level, machine);
-        if ((level.getGameTime() + machine.getBlockPos().asLong()) % 4 != 0) return;
+        if (!machine.resonant && (level.getGameTime() + machine.getBlockPos().asLong()) % 4 != 0) return;
         switch (spec.family()) {
             case "ender_gate" -> Wireless.pull(level, machine);
             case "player_transmitter" -> Wireless.charge(level, machine);

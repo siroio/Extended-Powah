@@ -30,7 +30,16 @@ final class PhaseStation {
 
     static boolean locked(ServerLevel level, BlockPos center, Technology.Spec spec, ServerPlayer observer) {
         var program = PROGRAMS.get(spec);
-        if (program == null) return true;
+        return program == null || locked(level, center, program, observer);
+    }
+
+    static boolean resonance(ServerLevel level, BlockPos center, PhaseControl.Signal charge, ServerPlayer observer) {
+        var program = PhaseControl.resonance(charge, MachineEntity::hasItem).stream()
+                .map(layer -> new Layer(MachineEntity.item(layer.item()), layer.target())).toList();
+        return locked(level, center, program, observer);
+    }
+
+    private static boolean locked(ServerLevel level, BlockPos center, List<Layer> program, ServerPlayer observer) {
         var barrels = new BarrelBlockEntity[4];
         for (int i = 0; i < 4; i++) {
             var pos = center.relative(SIDES.get(i), 2);

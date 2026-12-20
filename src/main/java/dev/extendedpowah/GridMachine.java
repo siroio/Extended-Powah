@@ -23,6 +23,7 @@ abstract class GridMachine extends BlockEntity {
     final Factory factory;
     int casingStage = -1;
     int fuel;
+    boolean resonant;
     private boolean connectionsReady;
     String owner = "";
     String dimension = "";
@@ -98,10 +99,11 @@ abstract class GridMachine extends BlockEntity {
         if (!cooled && grid.coolant() == 0) return;
         if (findPress(level) == null) return;
         var boost = spec() == null ? BigInteger.ONE : spec().stage().rate();
+        if (resonant) boost = boost.multiply(Resonator.GAIN);
         if (!grid.harvest(grid, level.hasNeighborSignal(worldPosition), cooled, higgs, boost)) return;
         setChanged();
         PipeNetwork.push(level, this);
-        signal(level, QuantumShow.HARVEST);
+        if (!resonant || tick % 20 == 0) signal(level, QuantumShow.HARVEST);
     }
 
     void signal(ServerLevel level, QuantumShow show) {
@@ -147,6 +149,7 @@ abstract class GridMachine extends BlockEntity {
     }
 
     void loadState(CompoundTag tag) {
+        resonant = Resonator.supports(spec()) && Resonator.installed(tag);
         if (crafter != null) crafter.load(tag);
         if (factory != null) factory.load(tag);
         if (FluidMachine.isTank(this)) liquid = BulkLiquid.restore(MachineEntity.text(tag, "fluidKind"), QuantumKey.readLong(tag, "fluidAmount"));
@@ -179,6 +182,7 @@ abstract class GridMachine extends BlockEntity {
             tag.putLong("coolantTier", tank.tier());
             tag.putLong("coolantTicks", tank.ticks());
         }
+        if (resonant) tag.putLong(Resonator.TAG, 1);
         tag.putInt("fuel", fuel);
         tag.putString("owner", owner);
         tag.putString("dimension", dimension);

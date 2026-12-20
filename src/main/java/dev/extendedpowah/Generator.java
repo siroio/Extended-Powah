@@ -52,6 +52,7 @@ final class Generator {
         if (!active) return;
         if (machine.fuel > 0) machine.fuel--;
         var rate = machine.spec().stage().rate().multiply(machine.grid.multiplier()).multiply(factor);
+        if (machine.resonant) rate = rate.multiply(Resonator.GAIN);
         machine.grid.credit(new Flux(rate, BigInteger.ZERO));
         machine.setChanged();
     }

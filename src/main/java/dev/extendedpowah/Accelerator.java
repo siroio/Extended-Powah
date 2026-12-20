@@ -84,10 +84,23 @@ final class Accelerator {
     static boolean formHiggs(ServerLevel level, MachineEntity machine) {
         var center = machine.getBlockPos();
         if (inspect(level, center, true).missing() != 0 || !machine.grid.spend(machine.processingCost(Flux.HIGGS))) return false;
+        collision(level, machine);
+        return true;
+    }
+
+    static boolean trapAntiprotons(ServerLevel level, MachineEntity machine) {
+        if (machine.spec() == null || !machine.spec().id().equals("particle_accelerator_graviton")
+                || inspect(level, machine.getBlockPos(), true).missing() != 0
+                || !machine.grid.spend(Flux.POLARIZATION)) return false;
+        collision(level, machine);
+        return true;
+    }
+
+    private static void collision(ServerLevel level, MachineEntity machine) {
+        var center = machine.getBlockPos();
         var packet = new ClientboundBlockEventPacket(center, machine.getBlockState().getBlock(), QuantumShow.COLLISION.ordinal(), 1);
         for (var player : level.players()) {
             if (player.blockPosition().closerThan(center, 176)) player.connection.send(packet);
         }
-        return true;
     }
 }

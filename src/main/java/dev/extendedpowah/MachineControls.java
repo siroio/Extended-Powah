@@ -17,6 +17,19 @@ final class MachineControls {
     static void use(PlayerInteractEvent.RightClickBlock event) {
         var level = event.getLevel();
         if (!(level.getBlockState(event.getPos()).getBlock() instanceof MachineBlock block)) return;
+        var item = event.getItemStack();
+        if (Resonator.supports(block.spec) && event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND
+                && (item.is(RESONATOR.get()) || item.isEmpty() && event.getEntity().isShiftKeyDown())
+                && level.getBlockEntity(event.getPos()) instanceof MachineEntity target
+                && (item.is(RESONATOR.get()) || target.resonant)) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            if (level instanceof ServerLevel && event.getEntity() instanceof ServerPlayer player && !player.isSpectator()) {
+                if (item.isEmpty()) Resonator.remove(target, player);
+                else Resonator.install(target, player, item);
+            }
+            return;
+        }
         if (!block.isCollector() && !block.isPress()) {
             if (block.spec != null && block.spec.kind().equals("pipe")) return;
             if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND || event.getEntity().isShiftKeyDown()
@@ -30,8 +43,9 @@ final class MachineControls {
             }
             return;
         }
-        var item = event.getItemStack();
-        if (!item.isEmpty() && !item.is(ALLOY.get()) && !item.is(CRYOGEL.get()) && !item.is(Blcks.DRY_ICE.get().asItem())
+        boolean crystal = block.isPress() && event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND
+                && item.is(MachineEntity.item("extendedpowah:crystal_block_graviton"));
+        if (!crystal && !item.isEmpty() && !item.is(ALLOY.get()) && !item.is(CRYOGEL.get()) && !item.is(Blcks.DRY_ICE.get().asItem())
                 && !item.is(QUANTUM_ORE.get().asItem()) && !item.is(QUARK_CORE.get().asItem())
                 && !item.is(TACHYON_CORE.get().asItem()) && !item.is(TACHYON.get())) return;
         if (event.getEntity().isShiftKeyDown() && !item.isEmpty()) return;
@@ -72,6 +86,19 @@ final class MachineControls {
     }
 
     private static boolean press(ServerLevel level, MachineEntity machine, ServerPlayer player, ItemStack item) {
+        if (item.is(MachineEntity.item("extendedpowah:crystal_block_graviton"))) {
+            if (!Accelerator.trapAntiprotons(level, machine)) {
+                if (machine.spec() == null || machine.spec().tier() != 5)
+                    player.sendSystemMessage(label("collider_tier"));
+                else {
+                    Accelerator.report(level, machine.getBlockPos(), player, true);
+                    cost(player, Flux.POLARIZATION);
+                }
+                return false;
+            }
+            player.getInventory().placeItemBackInInventory(ANTIPROTON.toStack());
+            return true;
+        }
         if (item.is(TACHYON.get())) {
             Accelerator.report(level, machine.getBlockPos(), player, true);
             return false;

@@ -22,7 +22,12 @@ final class GuideChecks {
         helper.assertTrue(pages.stream().allMatch(page -> !page.output().isEmpty() && !page.machines().isEmpty()
                 && page.slots().stream().noneMatch(slot -> slot.stack().isEmpty())), "Missing guide ingredient");
         helper.assertTrue(pages.stream().filter(page -> page.parts().size() == 6).count() == 101, "Missing bulk quantities");
-        helper.assertTrue(pages.stream().filter(page -> page.layers() > 0).count() == 64, "Missing phase requirement");
+        helper.assertTrue(pages.stream().filter(page -> page.layers() > 0).count() == 65, "Missing phase requirement");
+        var resonance = pages.stream().filter(page -> page.id().equals("assembly/vacuum_resonator")).findFirst().orElseThrow();
+        helper.assertTrue(resonance.inputs().size() == 2 && resonance.layers() == 5 && resonance.coil() == 5
+                && resonance.slots().stream().anyMatch(slot -> slot.role() == RecipeGuide.Role.MACHINE
+                && slot.stack().is(MachineEntity.item("extendedpowah:energy_cell_graviton")) && slot.stack().getCount() == 4),
+                "The recipe guide must distinguish both consumed traps from the four reusable cells");
         helper.assertTrue(pages.stream().allMatch(page -> page.labels().stream().allMatch(label ->
                 label.x() >= 0 && label.y() >= 0 && label.y() + 9 <= RecipeGuide.HEIGHT)), "Caption outside the guide");
         helper.assertTrue(pages.stream().filter(page -> page.id().startsWith("assembly/from_"))
