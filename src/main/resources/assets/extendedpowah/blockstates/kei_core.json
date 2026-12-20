@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "extendedpowah:block/kei_core"
+    }
+  }
+}

@@ -1,13 +1,20 @@
 package dev.extendedpowah;
 
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.List;
+import java.util.function.Supplier;
 
 @Mod(ExtendedPowah.ID)
 public final class ExtendedPowah {
@@ -19,11 +26,29 @@ public final class ExtendedPowah {
     static final DeferredBlock<Block> STORM_ORE = BLOCKS.registerBlock("storm_ore",
             p -> new Block(p.strength(5, 6).requiresCorrectToolForDrops().lightLevel(state -> 9)));
 
+    static final DeferredBlock<MachineBlock> COLLECTOR = BLOCKS.registerBlock("storm_collector", MachineBlock::new);
+    static final DeferredBlock<MachineBlock> PRESS = BLOCKS.registerBlock("singularity_press", MachineBlock::new);
+    static final DeferredBlock<Block> PIPE = BLOCKS.registerBlock("quantum_pipe",
+            p -> new Block(p.strength(3, 8).requiresCorrectToolForDrops().lightLevel(state -> 5)));
+    static final DeferredBlock<Block> KEI_CORE = BLOCKS.registerBlock("kei_core",
+            p -> new Block(p.strength(8, 1200).requiresCorrectToolForDrops().lightLevel(state -> 12)));
+    static final DeferredBlock<Block> GAI_CORE = BLOCKS.registerBlock("gai_core",
+            p -> new Block(p.strength(10, 1200).requiresCorrectToolForDrops().lightLevel(state -> 15)));
+    static final DeferredItem<Item> ALLOY = ITEMS.registerSimpleItem("ion_alloy");
+    static final DeferredItem<Item> CRYOGEL = ITEMS.registerSimpleItem("cryogel");
+
+    private static final DeferredRegister<BlockEntityType<?>> MACHINES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
+    static final Supplier<BlockEntityType<MachineEntity>> MACHINE = MACHINES.register("machine", MachineEntity::createType);
+
     public ExtendedPowah(IEventBus bus) {
         ITEMS.registerItem("rift_key", RiftKey::new);
-        ITEMS.registerSimpleBlockItem(STORM_ORE);
+        for (var block : List.of(STORM_ORE, COLLECTOR, PRESS, PIPE, KEI_CORE, GAI_CORE)) {
+            ITEMS.registerSimpleBlockItem(block);
+        }
         BLOCKS.register(bus);
         ITEMS.register(bus);
+        MACHINES.register(bus);
+        NeoForge.EVENT_BUS.addListener(MachineControls::use);
         bus.addListener(ExtendedPowah::creativeTab);
         NeoForge.EVENT_BUS.addListener(RiftTravel::registerCommands);
         NeoForge.EVENT_BUS.addListener(RiftStorm::playerTick);

@@ -1,0 +1,33 @@
+package dev.extendedpowah;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+
+final class MachineBlock extends Block implements EntityBlock {
+    MachineBlock(Properties properties) {
+        super(properties.strength(6, 1200).requiresCorrectToolForDrops().lightLevel(state -> 7));
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new MachineEntity(pos, state);
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (!(level instanceof ServerLevel server) || type != ExtendedPowah.MACHINE.get()) return null;
+        if (state.is(ExtendedPowah.COLLECTOR.get())) {
+            return (world, pos, block, entity) -> {
+                if (server.getGameTime() % 20 == 0) ((MachineEntity) entity).collect(server, server.getGameTime());
+            };
+        }
+        return (world, pos, block, entity) -> ((MachineEntity) entity).export(server);
+    }
+}

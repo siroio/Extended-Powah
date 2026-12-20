@@ -1,0 +1,103 @@
+package dev.extendedpowah;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import owmii.powah.block.Blcks;
+
+import static dev.extendedpowah.ExtendedPowah.*;
+import static dev.extendedpowah.PowerGrid.compact;
+
+final class MachineControls {
+    static void use(PlayerInteractEvent.RightClickBlock event) {
+        var level = event.getLevel();
+        if (!(level.getBlockState(event.getPos()).getBlock() instanceof MachineBlock)) return;
+        var item = event.getItemStack();
+        if (!item.isEmpty() && !item.is(ALLOY.get()) && !item.is(CRYOGEL.get()) && !item.is(Blcks.DRY_ICE.get().asItem())
+                && !item.is(STORM_ORE.get().asItem()) && !item.is(KEI_CORE.get().asItem())) return;
+        if (event.getEntity().isShiftKeyDown() && !item.isEmpty()) return;
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+        if (!(level instanceof ServerLevel server) || !(event.getEntity() instanceof ServerPlayer player)
+                || player.isSpectator() || !(server.getBlockEntity(event.getPos()) instanceof MachineEntity machine)) return;
+
+        boolean changed = machine.getBlockState().is(COLLECTOR.get())
+                ? collector(server, machine, player, item)
+                : press(machine, player, item);
+        if (changed) {
+            item.consume(1, player);
+            machine.setChanged();
+            server.playSound(null, event.getPos(), SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 0.6F, 1.4F);
+        }
+        status(server, machine, player);
+    }
+
+    private static boolean collector(ServerLevel level, MachineEntity machine, ServerPlayer player, ItemStack item) {
+        var grid = machine.grid;
+        if (item.is(Blcks.DRY_ICE.get().asItem())) return grid.refill(1);
+        if (item.is(CRYOGEL.get())) return grid.refill(8);
+        if (!item.is(ALLOY.get())) return false;
+        var press = machine.findPress(level);
+        if (press == null) return false;
+        if (!grid.upgrade(press.grid)) {
+            cost(player, grid.upgradeCost());
+            return false;
+        }
+        press.setChanged();
+        return true;
+    }
+
+    private static boolean press(MachineEntity machine, ServerPlayer player, ItemStack item) {
+        boolean makeKei = item.is(STORM_ORE.get().asItem());
+        if (!makeKei && !item.is(KEI_CORE.get().asItem())) return false;
+        var cost = makeKei ? Flux.KEI : Flux.GAI;
+        if (!machine.grid.spend(cost)) {
+            cost(player, cost);
+            return false;
+        }
+        player.getInventory().placeItemBackInInventory(new ItemStack(makeKei ? KEI_CORE.get() : GAI_CORE.get()));
+        return true;
+    }
+
+    private static void cost(ServerPlayer player, Flux required) {
+        player.sendSystemMessage(Component.translatable("message.extendedpowah.cost",
+                compact(required.energy()), compact(required.particles())));
+    }
+
+    private static void status(ServerLevel level, MachineEntity machine, ServerPlayer player) {
+        var pos = machine.getBlockPos();
+        var grid = machine.grid;
+        boolean powered = level.hasNeighborSignal(pos);
+        if (machine.getBlockState().is(PRESS.get())) {
+            var balance = grid.stored();
+            player.sendSystemMessage(Component.translatable("message.extendedpowah.press", compact(balance.energy()),
+                    compact(balance.particles()), label(powered ? "export" : "store")), true);
+            if (player.isShiftKeyDown()) {
+                player.sendSystemMessage(Component.translatable("message.extendedpowah.exact",
+                        balance.energy().toString(), balance.particles().toString()));
+            }
+            return;
+        }
+
+        var base = level.getBlockState(pos.below());
+        String state;
+        if (machine.findPress(level) == null) state = "disconnected";
+        else if (base.is(GAI_CORE.get())) state = "perpetual";
+        else if (!level.dimension().equals(RiftKey.DESTINATION)) state = "outside";
+        else if (!level.canSeeSky(pos.above())) state = "covered";
+        else if (!base.is(KEI_CORE.get()) && grid.coolant() < (powered ? 4 : 1)) state = "dry";
+        else state = "ready";
+        player.sendSystemMessage(Component.translatable("message.extendedpowah.collector",
+                compact(grid.multiplier()), grid.coolant(), powered ? 4 : 1, label(state)), true);
+        if (player.isShiftKeyDown()) cost(player, grid.upgradeCost());
+    }
+
+    private static Component label(String key) {
+        return Component.translatable("message.extendedpowah." + key);
+    }
+}

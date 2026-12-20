@@ -1,0 +1,69 @@
+package dev.extendedpowah;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+import owmii.powah.block.energizing.EnergizingOrbBlockEntity;
+
+import java.math.BigInteger;
+
+final class MachineEntity extends GridMachine {
+    MachineEntity(BlockPos pos, BlockState state) {
+        super(pos, state);
+    }
+
+    static BlockEntityType<MachineEntity> createType() {
+        return new BlockEntityType<>(MachineEntity::new, ExtendedPowah.COLLECTOR.get(),
+                ExtendedPowah.PRESS.get());
+    }
+
+    static int send(ServerLevel level, BlockPos target, Direction side, int offer) {
+        if (level.getBlockEntity(target) instanceof EnergizingOrbBlockEntity orb) {
+            return orb.currRecipe() == null ? 0 : (int) orb.fillEnergy(offer);
+        }
+        var receiver = level.getCapability(Capabilities.Energy.BLOCK, target, side);
+        if (receiver == null) return 0;
+        try (var tx = Transaction.openRoot()) {
+            int accepted = receiver.insert(offer, tx);
+            tx.commit();
+            return accepted;
+        }
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.store("grid", CompoundTag.CODEC, contents());
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        input.read("grid", CompoundTag.CODEC).ifPresent(this::restore);
+    }
+
+    @Override
+    protected void applyImplicitComponents(DataComponentGetter components) {
+        super.applyImplicitComponents(components);
+        var data = components.get(DataComponents.CUSTOM_DATA);
+        if (data != null) restore(data.copyTag());
+    }
+
+    private void restore(CompoundTag data) {
+        grid = new PowerGrid(new Flux(amount(data, "energy"), amount(data, "particles")),
+                amount(data, "multiplier"), data.getIntOr("coolant", 0));
+    }
+
+    private static BigInteger amount(CompoundTag data, String name) {
+        return data.getByteArray(name).map(PowerGrid::readAmount).orElse(BigInteger.ZERO);
+    }
+}

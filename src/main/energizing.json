@@ -10,5 +10,62 @@
       "minecraft:netherite_ingot",
       "minecraft:echo_shard"
     ]
+  },
+  "ion_alloy": {
+    "energy": 80000000,
+    "count": 2,
+    "ingredients": [
+      "extendedpowah:storm_ore",
+      "extendedpowah:storm_ore",
+      "powah:crystal_nitro",
+      "powah:ender_core",
+      "minecraft:netherite_scrap",
+      "minecraft:amethyst_shard"
+    ]
+  },
+  "cryogel": {
+    "energy": 4000000,
+    "count": 4,
+    "ingredients": [
+      "extendedpowah:storm_ore",
+      "powah:dry_ice",
+      "powah:dry_ice",
+      "powah:charged_snowball",
+      "minecraft:blue_ice"
+    ]
+  },
+  "quantum_pipe": {
+    "energy": 20000000,
+    "count": 8,
+    "ingredients": [
+      "extendedpowah:ion_alloy",
+      "powah:energy_cable_nitro",
+      "powah:energy_cable_nitro",
+      "minecraft:copper_block"
+    ]
+  },
+  "storm_collector": {
+    "energy": 500000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:ion_alloy",
+      "powah:energy_cell_nitro",
+      "powah:energizing_rod_nitro",
+      "minecraft:nether_star",
+      "powah:nitro_crystal_block",
+      "minecraft:dragon_breath"
+    ]
+  },
+  "singularity_press": {
+    "energy": 800000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:ion_alloy",
+      "extendedpowah:ion_alloy",
+      "powah:ender_cell_nitro",
+      "minecraft:netherite_block",
+      "minecraft:beacon",
+      "powah:capacitor_nitro"
+    ]
   }
 }

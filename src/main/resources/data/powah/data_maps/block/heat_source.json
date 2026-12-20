@@ -1,0 +1,10 @@
+{
+  "values": {
+    "extendedpowah:kei_core": {
+      "temperature": 12000
+    },
+    "extendedpowah:gai_core": {
+      "temperature": 100000
+    }
+  }
+}

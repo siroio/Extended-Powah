@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "extendedpowah:block/storm_collector",
+    "end": "extendedpowah:block/collector_top"
+  }
+}

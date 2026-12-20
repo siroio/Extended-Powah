@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "extendedpowah:block/storm_collector"
+    }
+  }
+}
