@@ -67,6 +67,9 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
         var frame = QuantumVisuals.frame(machine, partial, camera.getPosition());
         if (frame == null) return;
         if (frame.stage() > 0) frame.casing(poses.last(), buffers.getBuffer(RenderType.debugQuads()));
-        if (frame.time() >= 0) frame.glow(poses.last(), buffers.getBuffer(PLASMA));
+        if (frame.time() < 0) return;
+        if (frame.stage() == AcceleratorShell.ASSEMBLY_STAGE && net.neoforged.fml.ModList.get().isLoaded("geckolib"))
+            MatrixShutters.draw(poses, buffers, light, partial, frame.time());
+        frame.glow(poses.last(), buffers.getBuffer(PLASMA));
     }
 }
