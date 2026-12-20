@@ -23,10 +23,14 @@ final class Transfer implements IEnergyStorage {
 
     static void register(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ExtendedPowah.MACHINE.get(),
-                (entity, side) -> entity.spec() != null && entity.spec().family().equals("thermo_generator")
-                        ? new CoolantPort(entity) : null);
+                (entity, side) -> {
+                    if (entity.spec() == null) return null;
+                    if (entity.spec().line().bulkFluid()) return new BulkPort(entity);
+                    return entity.spec().family().equals("thermo_generator") ? new CoolantPort(entity) : null;
+                });
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ExtendedPowah.MACHINE.get(),
-                (entity, side) -> entity.block().isCollector() || entity.isPipe() ? null : new Transfer(entity, null));
+                (entity, side) -> entity.block().isCollector() || entity.isPipe()
+                        || entity.spec() != null && entity.spec().line().bulkFluid() ? null : new Transfer(entity, null));
         for (var spec : Technology.ALL) if (spec.kind().equals("portable"))
             event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, context) -> new Transfer(null, stack),
                     MachineEntity.item("extendedpowah:" + spec.id()));
@@ -69,6 +73,10 @@ final class Transfer implements IEnergyStorage {
         var item = stack.getCapability(Capabilities.EnergyStorage.ITEM);
         if (item == null) return 0;
         return discharge ? item.extractEnergy(limit, false) : item.receiveEnergy(limit, false);
+    }
+
+    static boolean hasFluidPort(ServerLevel level, net.minecraft.core.BlockPos pos, net.minecraft.core.Direction face) {
+        return level.getCapability(Capabilities.FluidHandler.BLOCK, pos, face) != null;
     }
 
     static int move(ServerLevel level, PipeNetwork.Port from, PipeNetwork.Port to, Technology.Medium medium, int amount) {

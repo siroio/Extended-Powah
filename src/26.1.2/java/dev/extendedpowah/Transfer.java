@@ -27,10 +27,14 @@ final class Transfer extends SnapshotJournal<BigInteger> implements EnergyHandle
 
     static void register(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, ExtendedPowah.MACHINE.get(),
-                (entity, side) -> entity.spec() != null && entity.spec().family().equals("thermo_generator")
-                        ? new CoolantPort(entity) : null);
+                (entity, side) -> {
+                    if (entity.spec() == null) return null;
+                    if (entity.spec().line().bulkFluid()) return new BulkPort(entity);
+                    return entity.spec().family().equals("thermo_generator") ? new CoolantPort(entity) : null;
+                });
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ExtendedPowah.MACHINE.get(),
-                (entity, side) -> entity.block().isCollector() || entity.isPipe() ? null : new Transfer(entity, null));
+                (entity, side) -> entity.block().isCollector() || entity.isPipe()
+                        || entity.spec() != null && entity.spec().line().bulkFluid() ? null : new Transfer(entity, null));
         for (var spec : Technology.ALL) if (spec.kind().equals("portable"))
             event.registerItem(Capabilities.Energy.ITEM, (stack, context) -> new Transfer(null, context),
                     MachineEntity.item("extendedpowah:" + spec.id()));
@@ -78,6 +82,10 @@ final class Transfer extends SnapshotJournal<BigInteger> implements EnergyHandle
             tx.commit();
             return moved;
         }
+    }
+
+    static boolean hasFluidPort(ServerLevel level, net.minecraft.core.BlockPos pos, net.minecraft.core.Direction face) {
+        return level.getCapability(Capabilities.Fluid.BLOCK, pos, face) != null;
     }
 
     static int move(ServerLevel level, PipeNetwork.Port from, PipeNetwork.Port to, Technology.Medium medium, int amount) {

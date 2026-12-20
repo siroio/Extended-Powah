@@ -32,10 +32,12 @@ final class PipeNetwork {
         var exits = new LinkedHashMap<BlockPos, Port>();
         queue.add(origin);
         best.put(origin, external && rank(level.getBlockState(origin), medium) > 0 ? rank(level.getBlockState(origin), medium) : 5);
+        boolean automatic = medium == Medium.FLUID && level.getBlockEntity(origin) instanceof MachineEntity device
+                && FluidMachine.isGenerator(device);
         while (!queue.isEmpty()) {
             var current = queue.remove();
             int tier = best.get(current);
-            boolean outlet = !current.equals(origin) && (!external || !level.hasNeighborSignal(current));
+            boolean outlet = !current.equals(origin) && (!external || automatic || !level.hasNeighborSignal(current));
             for (var side : SIDES) {
                 var next = current.relative(side);
                 if (!level.isLoaded(next) || best.getOrDefault(next, 0) >= tier) continue;
@@ -115,7 +117,14 @@ final class PipeNetwork {
             for (var dir : SIDES) {
                 var pos = origin.relative(dir);
                 if (!level.isLoaded(pos) || level.getBlockState(pos).isAir()) continue;
-                if (medium != Medium.FLUID && level.getBlockEntity(pos) instanceof MachineEntity) continue;
+                if (level.getBlockEntity(pos) instanceof MachineEntity adjacent) {
+                    if (medium != Medium.FLUID || FluidMachine.isGenerator(adjacent)) continue;
+                    if (FluidMachine.isTank(adjacent)) {
+                        var destinations = outputs.stream().filter(to -> to.pos().distManhattan(origin) != 1).toList();
+                        FluidMachine.distribute(level, adjacent, destinations);
+                        continue;
+                    }
+                }
                 var from = new Port(pos, dir.getOpposite(), source.spec().tier());
                 int remaining = source.spec().batch(medium);
                 for (var to : outputs) {

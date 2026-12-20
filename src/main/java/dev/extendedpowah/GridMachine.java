@@ -15,6 +15,8 @@ import java.math.BigInteger;
 
 abstract class GridMachine extends BlockEntity {
     private static final Direction[] SIDES = Direction.values();
+    private BulkLiquid liquid = BulkLiquid.EMPTY;
+    private BulkLiquid.Supply supply;
     CoolantTank tank = CoolantTank.EMPTY;
     PowerGrid grid = new PowerGrid();
     int casingStage = -1;
@@ -42,6 +44,17 @@ abstract class GridMachine extends BlockEntity {
 
     MachineBlock block() { return (MachineBlock) getBlockState().getBlock(); }
     Technology.Spec spec() { return block().spec; }
+
+    BulkLiquid stock() {
+        if (!FluidMachine.isGenerator(this)) return liquid;
+        if (supply == null) supply = new BulkLiquid.Supply(FluidMachine.product(this));
+        return supply.available(level.getGameTime());
+    }
+
+    void updateStock(BulkLiquid next) {
+        if (supply != null) supply.remaining = next;
+        else liquid = next;
+    }
 
     boolean isPipe() { return spec() != null && spec().kind().equals("pipe"); }
 
@@ -96,6 +109,10 @@ abstract class GridMachine extends BlockEntity {
             var connected = block().connectedState(getBlockState(), level, worldPosition);
             if (connected != getBlockState()) level.setBlockAndUpdate(worldPosition, connected);
         }
+        if (spec() != null && spec().line().bulkFluid()) {
+            FluidMachine.generate(level, this);
+            return;
+        }
         if (isPipe()) {
             if (level.getGameTime() % 4 == 0) PipeNetwork.pump(level, this);
             return;
@@ -124,6 +141,7 @@ abstract class GridMachine extends BlockEntity {
     }
 
     void loadState(CompoundTag tag) {
+        if (FluidMachine.isTank(this)) liquid = BulkLiquid.restore(MachineEntity.text(tag, "fluidKind"), QuantumKey.readLong(tag, "fluidAmount"));
         tank = CoolantTank.restore(QuantumKey.readLong(tag, "coolantTier"), QuantumKey.readLong(tag, "coolantTicks"));
         owner = MachineEntity.text(tag, "owner");
         dimension = MachineEntity.text(tag, "dimension");
@@ -145,6 +163,10 @@ abstract class GridMachine extends BlockEntity {
         tag.putByteArray("particles", grid.stored().particles().toByteArray());
         tag.putByteArray("multiplier", grid.multiplier().toByteArray());
         tag.putInt("coolant", grid.coolant());
+        if (liquid.kind() != BulkLiquid.Kind.NONE) {
+            tag.putString("fluidKind", liquid.kind().name());
+            tag.putLong("fluidAmount", liquid.amount());
+        }
         if (tank.tier() > 0) {
             tag.putLong("coolantTier", tank.tier());
             tag.putLong("coolantTicks", tank.ticks());

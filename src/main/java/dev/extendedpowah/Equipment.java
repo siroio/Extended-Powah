@@ -13,6 +13,10 @@ final class Equipment {
     static void use(ServerLevel level, MachineEntity machine, ServerPlayer player) {
         var held = player.getMainHandItem();
         var spec = machine.spec();
+        if (spec.line().bulkFluid()) {
+            FluidMachine.use(machine, player);
+            return;
+        }
         if (spec.family().equals("energizing_orb")) {
             Energizing.interact(level, machine, player);
             return;
