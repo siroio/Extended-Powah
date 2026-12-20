@@ -112,6 +112,77 @@ class PowahModelsTest {
         assertEquals(123, count);
     }
 
+    @Test
+    void everyFactoryHasADistinctHousingAndAWorkingPoseAtAllFiveStages() throws IOException {
+        var silhouettes = new java.util.HashMap<String, JsonElement>();
+        for (var spec : Technology.ALL) {
+            if (!spec.kind().equals("factory")) continue;
+            var id = spec.id();
+            var state = read("extendedpowah/blockstates/" + id).getAsJsonObject();
+            var variants = state.getAsJsonObject("variants");
+            assertEquals(8, variants.size(), id);
+            for (var active : new boolean[]{false, true}) {
+                var key = id + (active ? "_on" : "");
+                var ref = "extendedpowah:block/" + key;
+                int angle = 0;
+                for (String side : java.util.List.of("north", "east", "south", "west")) {
+                    var variant = variants.getAsJsonObject("facing=" + side + ",lit=" + active);
+                    assertEquals(ref, variant.get("model").getAsString());
+                    assertEquals(angle, variant.has("y") ? variant.get("y").getAsInt() : 0);
+                    angle += 90;
+                }
+                var model = read(ref.replace(":", "/models/")).getAsJsonObject();
+                assertEquals("extendedpowah:block/trim_" + spec.stage().id(),
+                        model.getAsJsonObject("textures").get("trim").getAsString());
+                var body = read(model.get("parent").getAsString().replace(":", "/models/")).getAsJsonObject();
+                var parts = body.getAsJsonArray("elements");
+                assertTrue(parts.size() > 1, key);
+                var slots = body.getAsJsonObject("textures");
+                assertEquals("extendedpowah:block/factory/" + spec.family() + (active ? "_on" : ""),
+                        slots.get("process").getAsString());
+                if (active) {
+                    for (var texture : slots.entrySet()) {
+                        var name = texture.getValue().getAsString();
+                        if (!name.endsWith("_on")) continue;
+                        var path = "/assets/" + name.replace(":", "/textures/") + ".png";
+                        assertNotNull(getClass().getResource(path + ".mcmeta"), name);
+                        try (var stream = getClass().getResourceAsStream(path)) {
+                            var image = javax.imageio.ImageIO.read(stream);
+                            assertEquals(16, image.getWidth(), name);
+                            assertEquals(16 * 16, image.getHeight(), name);
+                        }
+                    }
+                }
+                for (var element : parts) {
+                    var part = element.getAsJsonObject();
+                    for (int i = 0; i < 3; i++) {
+                        var min = part.getAsJsonArray("from").get(i).getAsDouble();
+                        var max = part.getAsJsonArray("to").get(i).getAsDouble();
+                        assertTrue(0 <= min && min < max && max <= 16, key);
+                    }
+                    for (var face : part.getAsJsonObject("faces").entrySet()) {
+                        var texture = face.getValue().getAsJsonObject().get("texture").getAsString().substring(1);
+                        assertTrue(texture.equals("trim") || slots.has(texture), key + " " + texture);
+                    }
+                }
+                if (!active) {
+                    var shape = parts.deepCopy();
+                    shape.forEach(part -> {
+                        part.getAsJsonObject().remove("faces");
+                        part.getAsJsonObject().remove("shade");
+                    });
+                    var prior = silhouettes.put(spec.family(), shape);
+                    if (prior != null) assertEquals(prior, shape, spec.family());
+                }
+            }
+            verify(state);
+            var item = read("extendedpowah/models/item/" + id).getAsJsonObject();
+            assertTrue(item.get("parent").getAsString().startsWith("extendedpowah:block/" + id));
+            verify(item);
+        }
+        assertEquals(5, new HashSet<>(silhouettes.values()).size());
+    }
+
     private void verifyTexture(String ref) {
         if (finishes.containsKey(ref)) return;
         var location = getClass().getResource("/assets/" + ref.replace(":", "/textures/") + ".png");

@@ -1,0 +1,210 @@
+ext.generateFactoryModels = { catalog, write, String mc ->
+    String assets = 'assets/extendedpowah'
+    def materials = [
+        steel:   ['alloy', 0,0,8,8],     enamel:  ['alloy', 8,0,16,8],
+        carbon:  ['alloy', 0,8,8,16],    brass:   ['alloy', 8,8,16,16],
+        vent:    ['fittings', 0,0,8,8],  bearing: ['fittings', 8,0,16,8],
+        rail:    ['fittings', 0,8,16,12], chrome: ['fittings', 0,12,16,16],
+        rod:     ['fittings', 0,12,16,16,90],
+        trim:    ['trim', 0,4,16,11],
+        hearth:  ['process', 0,0,16,10], coils:  ['process', 0,10,16,16],
+        warning: ['process', 0,0,16,6],  piston: ['process', 0,6,16,16],
+        roll:    ['process', 0,0,16,8],  foil:   ['process', 0,8,16,16],
+        drum:    ['process', 0,0,16,8],  vialA:  ['process', 0,8,4,16],
+        vialB:   ['process', 4,8,8,16],  vialC:  ['process', 8,8,12,16],
+        vialD:   ['process',12,8,16,16], wafer:  ['process', 0,0,16,12],
+        lens:    ['process', 0,12,16,14], beam:  ['process', 0,14,16,16,90],
+        rotor:   ['rotor', 0,0,16,16]
+    ]
+    def bright = ['trim', 'lens', 'beam', 'hearth', 'coils', 'vialA', 'vialB', 'vialC', 'vialD']
+    def emission = mc == '1.21.1' ? [block_light:15,sky_light:15] : [light_emission:15]
+    def faces = materials.collectEntries { name, uv ->
+        def face = [texture:'#' + uv[0], uv:uv[1..4]]
+        if (uv.size() > 5) face.rotation = uv[5]
+        if (name in bright) face.neoforge_data = emission + [ambient_occlusion:false]
+        [(name):face]
+    }
+    def pose = { String family, boolean working ->
+        def parts = []
+        def box = { String surface, x0,y0,z0, x1,y1,z1, Map detail = [:], Map rotation = [:] ->
+            def sides = ['down','up','north','east','south','west'].collectEntries { side ->
+                def name = detail.getOrDefault(side, surface)
+                [(side):faces[name]]
+            }
+            def part = [from:[x0,y0,z0], to:[x1,y1,z1], faces:sides]
+            if (surface in bright) part.shade = false
+            if (rotation) part.rotation = rotation
+            parts.add(part)
+        }
+        def foot = {
+            box('carbon', 1,0,1, 15,1,15, [down:'bearing'])
+            box('rail', 0,1,0, 16,2.5,16, [up:'steel',down:'carbon'])
+            for (int x : [0,12]) for (int z : [0,12]) {
+                box('steel', x,0,z, x+4,1,z+4)
+                box('trim', x,2.5,z, x+4,3,z+4)
+            }
+            box('carbon', 4,2.5,0, 12,3,16)
+            for (int x : [0,12]) box('carbon', x,2.5,4, x+4,3,12)
+        }
+        switch (family) {
+            case 'electric_smelter':
+                foot()
+                box('carbon', 1,3,2, 15,12,15, [south:'vent'])
+                box('brass', 3,3,0, 13,4,2, [north:'rail'])
+                box('steel', 3,4,1, 13,11,2)
+                box('hearth', 3,4,0.82, 13,11,1)
+                for (int x : [1,13]) {
+                    box('steel', x,3,0.25, x+2,12,2)
+                    box('trim', x+0.2,4,0, x+1.8,11,0.25)
+                }
+                for (int x : [0,15]) {
+                    box('coils', x < 1 ? 0.2 : 15,4,4, x < 1 ? 1 : 15.8,11,13)
+                    for (int y : [3,5,7,9,11]) box('rail', x,y,2.9, x+1,y+1,14.1)
+                    for (int z : [3,13]) box('brass', x+0.1,4,z, x+0.9,11,z+1)
+                }
+                box('rail', 3,11,0, 13,12,2)
+                box('steel', 0,12,1, 16,13,15, [up:'carbon'])
+                box('trim', 1,13,1.5, 15,14,14.5)
+                box('steel', 2,14,2, 14,14.7,14)
+                box('brass', 3,14.7,3, 13,16,13, [up:'vent'])
+                break
+            case 'impact_crusher':
+                foot()
+                box('rail', 2,3,1, 14,4,14, [up:'steel'])
+                box('carbon', 3,4,11, 13,13,14, [north:'vent',south:'piston'])
+                for (int x : [0,13]) {
+                    box('piston', x,5.3,5, x+3,12,14, [north:'steel'])
+                    box('rod', x+0.5,5,2, x+2.5,11,5)
+                    for (int y : [3,11]) box('steel', x,y,1.5, x+3,y+2,5)
+                    box('trim', x,5,1.8, x+3,6.2,4.9)
+                    box('steel', x,3,5, x+3,4.3,14)
+                    box('trim', x,4.3,5, x+3,5.3,14)
+                    box('trim', x,12,5, x+3,13,14)
+                }
+                box('steel', 0,13,2, 16,15.5,14, [up:'carbon',north:'warning'])
+                box('piston', 4,15.5,4, 12,16,12, [up:'bearing'])
+                int lift = working ? 6 : 9
+                box('rod', 5,lift+2,4, 11,13,10)
+                box('piston', 3,lift,1, 13,lift+2,11, [north:'warning',up:'steel',down:'carbon'])
+                for (int x : [3,6,9,12]) box('enamel', x,lift-1.5,2, x+1,lift,10, [down:'carbon'])
+                for (int x : [4,7,10]) box('steel', x,4,2, x+2,5.5,10, [up:'enamel'])
+                box('trim', 3,12,1.8, 13,13,2.6)
+                break
+            case 'rolling_mill':
+                foot()
+                box('steel', 3,3,10, 13,13,14, [south:'vent'])
+                box('rail', 4,13,6, 12,15,12, [up:'vent'])
+                box('trim', 4,15,6, 12,15.5,12)
+                box('carbon', 4,15.5,6, 12,16,12, [up:'bearing'])
+                for (int x : [0,13]) {
+                    box('steel', x+0.25,3,3, x+2.75,13,13, [up:'rail'])
+                    box('trim', x+0.5,4,2.6, x+2.5,12,3)
+                    box('trim', x+0.25,13,3, x+2.75,13.6,13)
+                }
+                for (double y : [5.4,10.6]) {
+                    for (int angle : [0,45]) {
+                        def rot = angle == 0 ? [:] : [axis:'x',origin:[8,y,6.5],angle:angle]
+                        box('roll', 2.5,y-2.4,5.5, 13.5,y+2.4,7.5, [:],rot)
+                        box('roll', 2.5,y-1,4.1, 13.5,y+1,8.9, [:],rot)
+                    }
+                    for (int x : [0,15]) {
+                        box('trim', x+0.15,y-2.35,4.15, x+0.85,y+2.35,8.85)
+                        box('brass', x,y-1.8,4.7, x+1,y+1.8,8.3, [west:'bearing',east:'bearing'])
+                    }
+                }
+                box('foil', 3.5,7.83,2, 12.5,8.17,10, [north:'brass'])
+                box('foil', 3.5,7.8,0.1, 12.5,8.15,2.1, [:], [axis:'x',origin:[8,8,2],angle:-22.5])
+                break
+            case 'centrifuge':
+                def disk = { String material, y0,y1, int radius ->
+                    int low = 8 - radius
+                    int high = 8 + radius
+                    box(material, low+4,y0,low, high-4,y1,high)
+                    for (int x : [low,high-4]) box(material, x,y0,low+4, x+4,y1,high-4)
+                    for (int edge : [low,high-4]) {
+                        def tilt = [axis:'y',origin:[8,8,8],angle:45]
+                        box(material, edge,y0+0.01,5, edge+4,y1-0.01,11, [:],tilt)
+                        box(material, 5,y0+0.01,edge, 11,y1-0.01,edge+4, [:],tilt)
+                    }
+                }
+                disk('carbon', 0,1,7)
+                disk('steel', 1,3,7)
+                disk('trim', 3,4.1,8)
+                disk('rail', 4.1,5,8)
+                box('drum', 3,5,3, 13,11,13)
+                for (int side = 0; side < 4; side++) {
+                    for (int x : [4,9]) {
+                        int z = side % 2 == 0 ? 0 : 13
+                        boolean eastWest = side >= 2
+                        def chamber = { String metal, bottom, top ->
+                            if (eastWest) box(metal, z,bottom,x, z+3,top,x+3)
+                            else box(metal, x,bottom,z, x+3,top,z+3)
+                        }
+                        chamber('steel', 5,6)
+                        chamber(['vialA','vialB','vialC','vialD'][(side + (x == 4 ? 0 : 1)) % 4], 6,10)
+                        chamber('enamel', 10,11)
+                    }
+                }
+                disk('enamel', 11,12,8)
+                disk('trim', 12,13.4,8)
+                disk('steel', 13.4,14,7)
+                box('drum', 2.5,14,2.5, 13.5,14.8,13.5, [up:'rotor'])
+                box('trim', 6,14.8,6, 10,15.4,10)
+                box('enamel', 6.5,15.4,6.5, 9.5,16,9.5, [up:'bearing'])
+                break
+            case 'laser_etcher':
+                foot()
+                box('steel', 1,3,1, 15,4,11, [up:'carbon'])
+                box('wafer', 3,4,1.5, 13,4.4,10.5, [north:'lens'])
+                for (int x : [1,13]) {
+                    box('rail', x,4,2, x+2,5,11)
+                    for (int z : [2,8]) box('enamel', x,5,z, x+2,5.5,z+2)
+                }
+                box('carbon', 3.25,3,11, 12.75,15,16, [south:'vent',north:'vent'])
+                for (int x : [3,11]) {
+                    box('enamel', x,4,10.5, x+2,13,11)
+                    box('trim', x+0.2,5,10.25, x+1.8,13,10.5)
+                }
+                box('steel', 4,13,3, 12,15,11, [east:'vent',west:'vent'])
+                box('enamel', 4,15,3, 12,16,16, [up:'enamel'])
+                for (int x : [3,12]) box('trim', x,13.5,3, x+1,15.5,10.5)
+                box('trim', 4,13,2.85, 12,14,3)
+                box('enamel', 5,11,3, 11,13,9, [north:'bearing'])
+                box('brass', 6,10,4, 10,11,8)
+                box('lens', 6.5,9.5,4.5, 9.5,10,7.5)
+                box('carbon', 7,9,5, 9,9.5,7)
+                if (working) {
+                    box('beam', 7.77,4.6,5.77, 8.23,9,6.23)
+                    box('beam', 7.15,4.4,5.15, 8.85,4.6,6.85)
+                }
+                break
+            default:
+                throw new GradleException("Missing factory model for $family")
+        }
+        def path = 'extendedpowah:block/factory/'
+        def textures = [alloy:path+'alloy', fittings:path+'fittings', process:path+family+(working ? '_on' : ''), particle:'#alloy']
+        if (family == 'centrifuge') textures.rotor = path + (working ? 'rotor_on' : 'rotor')
+        [parent:'minecraft:block/block', ambientocclusion:false, textures:textures, elements:parts,
+            display:[gui:[rotation:[24,146,0],translation:[0,0,0],scale:[0.65,0.65,0.65]]]]
+    }
+
+    catalog.families.findAll { it.kind == 'factory' }.each { line ->
+        for (String suffix : ['', '_on']) {
+            write("$assets/models/block/factory/${line.id}$suffix", pose(line.id, !suffix.empty))
+        }
+        catalog.stages.each { stage ->
+            String id = line.id + '_' + stage.id
+            String model = "extendedpowah:block/$id"
+            def variants = [:]
+            for (String suffix : ['', '_on']) {
+                write("$assets/models/block/$id$suffix", [parent:"extendedpowah:block/factory/${line.id}$suffix",
+                        textures:[trim:"extendedpowah:block/trim_${stage.id}"]])
+                ['north','east','south','west'].eachWithIndex { dir, index ->
+                    variants["facing=$dir,lit=${!suffix.empty}".toString()] = [model:model+suffix, y:index*90]
+                }
+            }
+            write("$assets/blockstates/$id", [variants:variants])
+            write("$assets/models/item/$id", [parent:line.id == 'laser_etcher' ? model + '_on' : model])
+        }
+    }
+}
