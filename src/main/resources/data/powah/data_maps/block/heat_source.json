@@ -1,9 +1,9 @@
 {
   "values": {
-    "extendedpowah:kei_core": {
+    "extendedpowah:quark_core": {
       "temperature": 12000
     },
-    "extendedpowah:gai_core": {
+    "extendedpowah:tachyon_core": {
       "temperature": 100000
     }
   }

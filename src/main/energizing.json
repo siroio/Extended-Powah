@@ -1,5 +1,5 @@
 {
-  "rift_key": {
+  "quantum_key": {
     "energy": 120000000,
     "count": 1,
     "ingredients": [
@@ -11,12 +11,12 @@
       "minecraft:echo_shard"
     ]
   },
-  "ion_alloy": {
+  "quantum_alloy": {
     "energy": 80000000,
     "count": 2,
     "ingredients": [
-      "extendedpowah:storm_ore",
-      "extendedpowah:storm_ore",
+      "extendedpowah:quantum_ore",
+      "extendedpowah:quantum_ore",
       "powah:crystal_nitro",
       "powah:ender_core",
       "minecraft:netherite_scrap",
@@ -27,7 +27,7 @@
     "energy": 4000000,
     "count": 4,
     "ingredients": [
-      "extendedpowah:storm_ore",
+      "extendedpowah:quantum_ore",
       "powah:dry_ice",
       "powah:dry_ice",
       "powah:charged_snowball",
@@ -38,17 +38,17 @@
     "energy": 20000000,
     "count": 8,
     "ingredients": [
-      "extendedpowah:ion_alloy",
+      "extendedpowah:quantum_alloy",
       "powah:energy_cable_nitro",
       "powah:energy_cable_nitro",
       "minecraft:copper_block"
     ]
   },
-  "storm_collector": {
+  "photon_collector": {
     "energy": 500000000,
     "count": 1,
     "ingredients": [
-      "extendedpowah:ion_alloy",
+      "extendedpowah:quantum_alloy",
       "powah:energy_cell_nitro",
       "powah:energizing_rod_nitro",
       "minecraft:nether_star",
@@ -56,12 +56,12 @@
       "minecraft:dragon_breath"
     ]
   },
-  "singularity_press": {
+  "particle_accelerator": {
     "energy": 800000000,
     "count": 1,
     "ingredients": [
-      "extendedpowah:ion_alloy",
-      "extendedpowah:ion_alloy",
+      "extendedpowah:quantum_alloy",
+      "extendedpowah:quantum_alloy",
       "powah:ender_cell_nitro",
       "minecraft:netherite_block",
       "minecraft:beacon",

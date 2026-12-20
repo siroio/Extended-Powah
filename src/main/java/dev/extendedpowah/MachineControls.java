@@ -19,7 +19,7 @@ final class MachineControls {
         if (!(level.getBlockState(event.getPos()).getBlock() instanceof MachineBlock)) return;
         var item = event.getItemStack();
         if (!item.isEmpty() && !item.is(ALLOY.get()) && !item.is(CRYOGEL.get()) && !item.is(Blcks.DRY_ICE.get().asItem())
-                && !item.is(STORM_ORE.get().asItem()) && !item.is(KEI_CORE.get().asItem())) return;
+                && !item.is(QUANTUM_ORE.get().asItem()) && !item.is(QUARK_CORE.get().asItem())) return;
         if (event.getEntity().isShiftKeyDown() && !item.isEmpty()) return;
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
@@ -53,14 +53,14 @@ final class MachineControls {
     }
 
     private static boolean press(MachineEntity machine, ServerPlayer player, ItemStack item) {
-        boolean makeKei = item.is(STORM_ORE.get().asItem());
-        if (!makeKei && !item.is(KEI_CORE.get().asItem())) return false;
-        var cost = makeKei ? Flux.KEI : Flux.GAI;
+        boolean makeQuarkCore = item.is(QUANTUM_ORE.get().asItem());
+        if (!makeQuarkCore && !item.is(QUARK_CORE.get().asItem())) return false;
+        var cost = makeQuarkCore ? Flux.KEI : Flux.GAI;
         if (!machine.grid.spend(cost)) {
             cost(player, cost);
             return false;
         }
-        player.getInventory().placeItemBackInInventory(new ItemStack(makeKei ? KEI_CORE.get() : GAI_CORE.get()));
+        player.getInventory().placeItemBackInInventory(new ItemStack(makeQuarkCore ? QUARK_CORE.get() : TACHYON_CORE.get()));
         return true;
     }
 
@@ -87,10 +87,10 @@ final class MachineControls {
         var base = level.getBlockState(pos.below());
         String state;
         if (machine.findPress(level) == null) state = "disconnected";
-        else if (base.is(GAI_CORE.get())) state = "perpetual";
-        else if (!level.dimension().equals(RiftKey.DESTINATION)) state = "outside";
+        else if (base.is(TACHYON_CORE.get())) state = "perpetual";
+        else if (!level.dimension().equals(QuantumKey.DESTINATION)) state = "outside";
         else if (!level.canSeeSky(pos.above())) state = "covered";
-        else if (!base.is(KEI_CORE.get()) && grid.coolant() < (powered ? 4 : 1)) state = "dry";
+        else if (!base.is(QUARK_CORE.get()) && grid.coolant() < (powered ? 4 : 1)) state = "dry";
         else state = "ready";
         player.sendSystemMessage(Component.translatable("message.extendedpowah.collector",
                 compact(grid.multiplier()), grid.coolant(), powered ? 4 : 1, label(state)), true);

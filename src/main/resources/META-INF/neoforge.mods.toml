@@ -6,7 +6,7 @@ license="All Rights Reserved"
 modId="extendedpowah"
 version="${modVersion}"
 displayName="Extended Powah"
-description='''Beyond Nitro, channel the storms of the Rift into Powah! machines.'''
+description='''Harness photon pulses in the Quantum Vacuum and build a particle accelerator beyond Nitro.'''
 
 [[dependencies.extendedpowah]]
 modId="minecraft"

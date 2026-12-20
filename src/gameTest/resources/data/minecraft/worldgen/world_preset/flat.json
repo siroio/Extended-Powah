@@ -16,6 +16,6 @@
         }
       }
     },
-    "extendedpowah:storm_rift": ${stormRift}
+    "extendedpowah:quantum_vacuum": ${quantumVacuum}
   }
 }

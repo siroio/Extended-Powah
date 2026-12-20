@@ -10,8 +10,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class GameTests {
     @GameTest(template = "empty", timeoutTicks = 200)
-    public static void stormRift(GameTestHelper helper) {
-        RiftChecks.verify(helper);
+    public static void quantumVacuum(GameTestHelper helper) {
+        QuantumChecks.verify(helper);
         helper.succeed();
     }
 

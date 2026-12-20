@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "side": "extendedpowah:block/singularity_press",
-    "end": "extendedpowah:block/press_top"
-  }
-}

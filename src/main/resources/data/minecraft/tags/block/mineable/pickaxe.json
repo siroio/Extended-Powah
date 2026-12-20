@@ -1,10 +1,10 @@
 {
   "values": [
-    "extendedpowah:storm_ore",
-    "extendedpowah:storm_collector",
-    "extendedpowah:singularity_press",
+    "extendedpowah:quantum_ore",
+    "extendedpowah:photon_collector",
+    "extendedpowah:particle_accelerator",
     "extendedpowah:quantum_pipe",
-    "extendedpowah:kei_core",
-    "extendedpowah:gai_core"
+    "extendedpowah:quark_core",
+    "extendedpowah:tachyon_core"
   ]
 }

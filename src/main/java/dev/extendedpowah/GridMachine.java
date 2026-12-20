@@ -46,11 +46,11 @@ abstract class GridMachine extends BlockEntity {
 
     void collect(ServerLevel level, long tick) {
         var base = level.getBlockState(worldPosition.below());
-        boolean unlimited = base.is(ExtendedPowah.GAI_CORE.get());
-        if (!unlimited && (!StormCycle.strikes(tick) || !level.dimension().equals(RiftKey.DESTINATION)
+        boolean unlimited = base.is(ExtendedPowah.TACHYON_CORE.get());
+        if (!unlimited && (!PhotonCycle.strikes(tick) || !level.dimension().equals(QuantumKey.DESTINATION)
                 || !level.canSeeSky(worldPosition.above()))) return;
 
-        boolean cooled = unlimited || base.is(ExtendedPowah.KEI_CORE.get());
+        boolean cooled = unlimited || base.is(ExtendedPowah.QUARK_CORE.get());
         if (!cooled && grid.coolant() == 0) return;
         var press = findPress(level);
         if (press == null || !grid.harvest(press.grid, level.hasNeighborSignal(worldPosition), cooled)) return;

@@ -13,12 +13,12 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 
 @EventBusSubscriber(modid = ExtendedPowah.ID)
 public final class GameTests {
-    private static final Identifier NAME = Identifier.fromNamespaceAndPath(ExtendedPowah.ID, "storm_rift");
+    private static final Identifier NAME = Identifier.fromNamespaceAndPath(ExtendedPowah.ID, "quantum_vacuum");
 
     @SubscribeEvent
     public static void register(RegisterEvent event) {
         event.register(Registries.TEST_FUNCTION, NAME, () -> helper -> {
-            RiftChecks.verify(helper);
+            QuantumChecks.verify(helper);
             helper.succeed();
         });
     }

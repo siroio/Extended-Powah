@@ -23,26 +23,26 @@ public final class ExtendedPowah {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
 
-    static final DeferredBlock<Block> STORM_ORE = BLOCKS.registerBlock("storm_ore",
+    static final DeferredBlock<Block> QUANTUM_ORE = BLOCKS.registerBlock("quantum_ore",
             p -> new Block(p.strength(5, 6).requiresCorrectToolForDrops().lightLevel(state -> 9)));
 
-    static final DeferredBlock<MachineBlock> COLLECTOR = BLOCKS.registerBlock("storm_collector", MachineBlock::new);
-    static final DeferredBlock<MachineBlock> PRESS = BLOCKS.registerBlock("singularity_press", MachineBlock::new);
+    static final DeferredBlock<MachineBlock> COLLECTOR = BLOCKS.registerBlock("photon_collector", MachineBlock::new);
+    static final DeferredBlock<MachineBlock> PRESS = BLOCKS.registerBlock("particle_accelerator", MachineBlock::new);
     static final DeferredBlock<Block> PIPE = BLOCKS.registerBlock("quantum_pipe",
             p -> new Block(p.strength(3, 8).requiresCorrectToolForDrops().lightLevel(state -> 5)));
-    static final DeferredBlock<Block> KEI_CORE = BLOCKS.registerBlock("kei_core",
+    static final DeferredBlock<Block> QUARK_CORE = BLOCKS.registerBlock("quark_core",
             p -> new Block(p.strength(8, 1200).requiresCorrectToolForDrops().lightLevel(state -> 12)));
-    static final DeferredBlock<Block> GAI_CORE = BLOCKS.registerBlock("gai_core",
+    static final DeferredBlock<Block> TACHYON_CORE = BLOCKS.registerBlock("tachyon_core",
             p -> new Block(p.strength(10, 1200).requiresCorrectToolForDrops().lightLevel(state -> 15)));
-    static final DeferredItem<Item> ALLOY = ITEMS.registerSimpleItem("ion_alloy");
+    static final DeferredItem<Item> ALLOY = ITEMS.registerSimpleItem("quantum_alloy");
     static final DeferredItem<Item> CRYOGEL = ITEMS.registerSimpleItem("cryogel");
 
     private static final DeferredRegister<BlockEntityType<?>> MACHINES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
     static final Supplier<BlockEntityType<MachineEntity>> MACHINE = MACHINES.register("machine", MachineEntity::createType);
 
     public ExtendedPowah(IEventBus bus) {
-        ITEMS.registerItem("rift_key", RiftKey::new);
-        for (var block : List.of(STORM_ORE, COLLECTOR, PRESS, PIPE, KEI_CORE, GAI_CORE)) {
+        ITEMS.registerItem("quantum_key", QuantumKey::new);
+        for (var block : List.of(QUANTUM_ORE, COLLECTOR, PRESS, PIPE, QUARK_CORE, TACHYON_CORE)) {
             ITEMS.registerSimpleBlockItem(block);
         }
         BLOCKS.register(bus);
@@ -50,8 +50,8 @@ public final class ExtendedPowah {
         MACHINES.register(bus);
         NeoForge.EVENT_BUS.addListener(MachineControls::use);
         bus.addListener(ExtendedPowah::creativeTab);
-        NeoForge.EVENT_BUS.addListener(RiftTravel::registerCommands);
-        NeoForge.EVENT_BUS.addListener(RiftStorm::playerTick);
+        NeoForge.EVENT_BUS.addListener(QuantumTravel::registerCommands);
+        NeoForge.EVENT_BUS.addListener(PhotonPulse::playerTick);
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {

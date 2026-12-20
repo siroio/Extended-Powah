@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "extendedpowah:block/particle_accelerator",
+    "end": "extendedpowah:block/accelerator_top"
+  }
+}
