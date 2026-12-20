@@ -18,6 +18,7 @@ abstract class GridMachine extends BlockEntity {
     PowerGrid grid = new PowerGrid();
     int casingStage = -1;
     int fuel;
+    private boolean connectionsReady;
     String owner = "";
     String dimension = "";
     BlockPos link = BlockPos.ZERO;
@@ -89,6 +90,11 @@ abstract class GridMachine extends BlockEntity {
     }
 
     void tick(ServerLevel level) {
+        if (!connectionsReady) {
+            connectionsReady = true;
+            var connected = block().connectedState(getBlockState(), level, worldPosition);
+            if (connected != getBlockState()) level.setBlockAndUpdate(worldPosition, connected);
+        }
         if (isPipe()) {
             if (level.getGameTime() % 4 == 0) PipeNetwork.pump(level, this);
             return;

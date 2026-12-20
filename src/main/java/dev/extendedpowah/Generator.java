@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluids;
+import static net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
 import owmii.powah.api.PowahAPI;
 import owmii.powah.block.Blcks;
 import owmii.powah.item.Itms;
@@ -43,6 +44,9 @@ final class Generator {
             case "magmator" -> machine.fuel > 0 ? 8 : 0;
             default -> 0;
         };
+        var state = machine.getBlockState();
+        if (state.hasProperty(LIT) && state.getValue(LIT) != (factor > 0))
+            level.setBlockAndUpdate(pos, state.setValue(LIT, factor > 0));
         if (factor == 0) return;
         if (machine.fuel > 0) machine.fuel--;
         var rate = machine.spec().stage().rate().multiply(machine.grid.multiplier()).multiply(BigInteger.valueOf(factor));

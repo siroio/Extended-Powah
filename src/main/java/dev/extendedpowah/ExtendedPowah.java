@@ -68,7 +68,7 @@ public final class ExtendedPowah {
                 case "portable" -> ITEMS.registerItem(spec.id(), props -> new Item(props.stacksTo(1)));
                 case "solid" -> ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(spec.id(),
                         props -> new Block(props.strength(8, 1200).requiresCorrectToolForDrops().lightLevel(state -> 12))));
-                default -> ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(spec.id(), props -> new MachineBlock(props, spec)));
+                default -> ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(spec.id(), props -> MachineBlock.equipment(props, spec)));
             }
         }
         BLOCKS.register(bus);

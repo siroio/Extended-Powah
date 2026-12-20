@@ -1,0 +1,197 @@
+import java.awt.image.BufferedImage
+import javax.imageio.ImageIO
+
+ext.generatePowahModels = { catalog, File root, write ->
+    String assets = 'assets/extendedpowah'
+    def finishes = [photon:'niotic', gluon:'spirited', tachyon:'hardened', higgs:'blazing', graviton:'nitro']
+    def directions = [north:[:], east:[y:90], south:[y:180], west:[y:270], up:[x:270], down:[x:90]]
+    def fixtures = [down:[:], up:[x:180], north:[x:90,y:180], east:[x:90,y:270], south:[x:90], west:[x:90,y:90]]
+    def sprite = { String path, Closure draw ->
+        def pixels = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB)
+        draw { int x, int y, int rgb -> pixels.setRGB(x, y, (int)(0xff000000L | rgb)) }
+        def dest = new File(root, "$assets/textures/${path}.png")
+        dest.parentFile.mkdirs()
+        ImageIO.write(pixels, 'png', dest)
+    }
+    def box = { a, b, material ->
+        def faces = ['down','up','north','south','west','east'].collectEntries { side ->
+            [(side):[texture:'#' + material, uv:[0,0,16,16]]]
+        }
+        [from:a, to:b, shade:material != 'trim', faces:faces]
+    }
+    def reactor = { String finish ->
+        def body = box([0,0,0], [16,16,16], 'housing')
+        [west:[0,8,4,16], north:[4,8,8,16], east:[8,8,12,16], south:[12,8,16,16],
+            up:[4,0,8,8], down:[8,0,12,8]].each { face, uv -> body.faces[face].uv = uv }
+        [parent:'minecraft:block/block', textures:[housing:"powah:model/tile/reactor_block_$finish",particle:'#housing'], elements:[body]]
+    }
+    def overlays = { String family, String kind, int tier ->
+        def pieces = []
+        def trim = { x0, y0, z0, x1, y1, z1 -> pieces.add(box([x0,y0,z0], [x1,y1,z1], 'trim')) }
+        def rim = { lo, hi, y, h, double width ->
+            trim(lo,y,lo,hi,y+h,lo+width)
+            trim(lo,y,hi-width,hi,y+h,hi)
+            trim(lo,y,lo+width,lo+width,y+h,hi-width)
+            trim(hi-width,y,lo+width,hi,y+h,hi-width)
+        }
+        if (kind == 'pipe') {
+            switch (family) {
+                case 'energy_cable':
+                    rim(6,10,7.65,0.7,0.35)
+                    break
+                case 'quark_pipe':
+                    for (int x : [6,9]) for (int z : [6,9]) trim(x,6,z,x+1,10,z+1)
+                    break
+                case 'phase_pipe':
+                    rim(6,10,6.3,0.5,0.4)
+                    rim(6,10,9.2,0.5,0.4)
+                    break
+                case 'item_pipe':
+                    rim(5.6,10.4,6.0,0.6,0.7)
+                    rim(5.6,10.4,9.4,0.6,0.7)
+                    for (double x : [5.6,9.7]) for (double z : [5.6,9.7]) trim(x,6.6,z,x+0.7,9.4,z+0.7)
+                    break
+                case 'fluid_pipe':
+                    for (double lo : [6.1,9.3]) {
+                        trim(lo,6,7.45,lo+0.6,10,8.55)
+                        trim(7.45,6,lo,8.55,10,lo+0.6)
+                    }
+                    break
+                case 'universal_pipe':
+                    for (double x : [5.4,9.2]) for (double y : [5.4,9.2]) for (double z : [5.4,9.2])
+                        trim(x,y,z,x+1.4,y+1.4,z+1.4)
+                    rim(5.95,10.05,7.75,0.5,0.38)
+            }
+        } else {
+            switch (family) {
+                case 'energizing_rod':
+                    rim(6.15,9.85,2.10,0.65,0.55)
+                    rim(6.30,9.70,7.00,0.48,0.42)
+                    break
+                case 'energizing_orb':
+                    rim(3.15,12.85,1.83,0.46,0.5)
+                    for (double x : [4.25,10.75]) for (double z : [4.25,10.75])
+                        trim(x,1.0,z,x+1,4.0,z+1)
+                    break
+                case 'ender_gate':
+                    trim(5.75,7.55,0.18,6.32,8.45,1.15)
+                    trim(9.68,7.55,0.18,10.25,8.45,1.15)
+                    trim(6.9,9.35,1.09,9.1,9.8,1.21)
+                    break
+                case 'solar_panel':
+                    for (int i = 0; i < tier; i++) {
+                        trim(1.4+i*1.15,0.78,0.1,2.12+i*1.15,0.89,0.71)
+                        trim(13.88-i*1.15,0.78,15.29,14.6-i*1.15,0.89,15.9)
+                    }
+                    break
+                case 'reactor':
+                    rim(-0.09,16.09,2.4,0.5,0.32)
+                    rim(-0.09,16.09,13.1,0.5,0.32)
+                    for (double x : [0.5,13.8]) for (double z : [0.5,13.8])
+                        trim(x,16,z,x+1.7,16.14,z+1.7)
+                    break
+                default:
+                    for (int i = 0; i < tier; i++) {
+                        double s = 8 - (tier * 1.65 - 0.5) / 2 + i * 1.65
+                        for (double edge : [-0.18,16.03]) {
+                            trim(s,13.4,edge,s+1.15,14.15,edge+0.15)
+                            trim(edge,13.4,s,edge+0.15,14.15,s+1.15)
+                        }
+                    }
+                    for (double x : [0.7,13.65]) for (double z : [0.7,13.65])
+                        trim(x,16.01,z,x+1.65,16.18,z+1.65)
+            }
+        }
+        pieces
+    }
+    def atlas = finishes.values().collect { finish -> [type:'minecraft:single', resource:"powah:model/tile/reactor_block_$finish"] }
+    write('assets/minecraft/atlases/blocks', [sources:atlas])
+    catalog.stages.eachWithIndex { stage, index ->
+        int tier = index + 1
+        int tint = Integer.parseInt(stage.color, 16)
+        String finish = finishes[stage.id]
+        String crystal = finish == 'hardened' ? 'niotic' : finish
+        String light = "extendedpowah:block/trim_${stage.id}"
+        sprite("block/trim_${stage.id}") { pixel ->
+            for (int x = 0; x < 16; x++) for (int y = 0; y < 16; y++)
+                pixel(x,y, y == 3 || y == 4 ? 0xefffff : y >= 13 ? (tint & 0xfefefe) >> 1 : tint)
+        }
+        sprite("item/mark_${stage.id}") { pixel ->
+            for (int y = 0; y < 2*tier+1; y++) for (int x = 0; x < 5; x++) {
+                pixel(x,15-y, y % 2 == 0 || x == 0 || x == 4 ? 0x0d1927 : x == 1 ? 0xeaffff : tint)
+            }
+        }
+        catalog.families.each { line ->
+            String family = line.id
+            if (family in ['magnetic_coil','photon_collector','particle_accelerator']) return
+            String id = "${family}_${stage.id}"
+            if (line.kind in ['item','portable'] || family == 'ender_gate') {
+                String material = family == 'crystal' ? crystal : finish
+                write("$assets/models/item/$id", [parent:'minecraft:item/generated',
+                    textures:[layer0:"powah:item/${family}_$material", layer1:"extendedpowah:item/mark_${stage.id}"]])
+                if (family != 'ender_gate') return
+            }
+
+            String target = "extendedpowah:block/$id"
+            def body = [parent:"powah:block/${family}_$finish"]
+            def itemBody
+            switch (family) {
+                case 'crystal_block':
+                    body = [parent:"powah:block/${crystal}_crystal_block"]
+                    break
+                case 'reactor':
+                    body = reactor(finish)
+                    break
+                case 'energizing_orb':
+                    body = [parent:'powah:block/energizing_orb']
+                    break
+                case 'solar_panel':
+                    body = [parent:"powah:item/solar_panel_$finish", textures:[frame:"powah:block/solar_panel_${finish}_frame"]]
+                    break
+                case 'player_transmitter':
+                    itemBody = [parent:"powah:item/player_transmitter_$finish"]
+                    break
+            }
+            if (line.kind == 'pipe') body = [parent:"powah:block/energy_cable_$finish"]
+            def markers = [textures:[trim:light], elements:overlays(family, line.kind, tier)]
+            def composite = { base ->
+                [loader:'neoforge:composite', parent:base.parent, textures:[particle:light],
+                    children:[body:base, details:markers], item_render_order:['body','details']]
+            }
+            def writeBlock = { String suffix, Map base ->
+                def model = composite(base)
+                if (family in ['solar_panel', 'energizing_orb']) model.display = [gui:[rotation:[30,225,0], translation:[0,3,0], scale:[0.65,0.65,0.65]]]
+                write("$assets/models/block/$id$suffix",model)
+            }
+            writeBlock('', body)
+            def state = [variants:['':[model:target]]]
+            if (line.kind == 'pipe') {
+                def parts = [[apply:[model:target]]]
+                directions.each { side, rotation ->
+                    parts.add([when:[(side):'true'],apply:[model:"powah:block/energy_cable_${finish}_multipart"] + rotation])
+                }
+                state = [multipart:parts]
+            } else if (family in ['energizing_rod','energizing_orb','ender_gate','energy_hopper','energy_discharger','magmator','furnator']) {
+                def rotation = family in ['energizing_rod','energizing_orb'] ? fixtures : directions
+                def variants = [:]
+                if (family in ['furnator','magmator']) {
+                    def active = family == 'magmator' ? [parent:"powah:block/magmator_${finish}_on"] :
+                        [parent:body.parent, textures:[lit:'powah:block/furnator_lit']]
+                    writeBlock('_on',active)
+                    rotation.take(4).each { dir, pose ->
+                        variants["facing=$dir,lit=true".toString()] = [model:"${target}_on"] + pose
+                        variants["facing=$dir,lit=false".toString()] = [model:target] + pose
+                    }
+                } else {
+                    rotation.each { dir, pose -> variants["facing=$dir".toString()] = [model:target] + pose }
+                }
+                state = [variants:variants]
+            } else if (family == 'player_transmitter') {
+                writeBlock('_extended', itemBody)
+                state = [variants:['extended=false':[model:target],'extended=true':[model:"${target}_extended"]]]
+            }
+            write("$assets/blockstates/$id", state)
+            if (family != 'ender_gate') write("$assets/models/item/$id", [parent:family == 'player_transmitter' ? "${target}_extended" : target])
+        }
+    }
+}

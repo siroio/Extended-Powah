@@ -80,13 +80,16 @@ class AssetsTest {
         assertEquals(144, ids.size());
         for (var id : ids) {
             var model = json("models/item/" + id);
-            boolean block = model.get("parent").getAsString().startsWith("extendedpowah:block/");
+            boolean block = getClass().getResource(ASSETS + "blockstates/" + id + ".json") != null;
             if (block) {
-                assertTrue(json("blockstates/" + id).has("variants"));
+                var state = json("blockstates/" + id);
+                assertTrue(state.has("variants") || state.has("multipart"), id);
                 model = json("models/block/" + id);
             }
             for (var texture : model.getAsJsonObject("textures").entrySet()) {
-                var file = texture.getValue().getAsString().replace("extendedpowah:", ASSETS + "textures/") + ".png";
+                var sprite = texture.getValue().getAsString();
+                if (!sprite.startsWith("extendedpowah:")) continue;
+                var file = sprite.replace("extendedpowah:", ASSETS + "textures/") + ".png";
                 try (var stream = getClass().getResourceAsStream(file)) {
                     assertNotNull(stream, file);
                     var image = ImageIO.read(stream);
