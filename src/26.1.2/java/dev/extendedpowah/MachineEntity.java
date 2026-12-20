@@ -29,6 +29,23 @@ final class MachineEntity extends GridMachine {
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.Identifier.parse(key)).orElseThrow();
     }
 
+    static String dimension(ServerLevel level) {
+        return level.dimension().identifier().toString();
+    }
+
+    static String text(CompoundTag tag, String name) {
+        return tag.getStringOr(name, "");
+    }
+
+    static boolean day(ServerLevel level) {
+        return level.isBrightOutside();
+    }
+
+    static net.minecraft.world.item.ItemStack assemble(owmii.powah.block.energizing.EnergizingRecipe recipe,
+                                                       Energizing.Inputs input, ServerLevel level) {
+        return recipe.assemble(input);
+    }
+
     static boolean charged(net.minecraft.world.item.ItemStack stack) {
         var storage = stack.getCapability(Capabilities.Energy.ITEM, net.neoforged.neoforge.transfer.access.ItemAccess.forStack(stack));
         return storage != null && storage.getAmountAsLong() > 0;
@@ -67,6 +84,8 @@ final class MachineEntity extends GridMachine {
     }
 
     private void restore(CompoundTag data) {
+        loadState(data);
+        fuel = Math.max(0, data.getIntOr("fuel", 0));
         grid = new PowerGrid(new Flux(amount(data, "energy"), amount(data, "particles")),
                 amount(data, "multiplier"), data.getIntOr("coolant", 0));
     }

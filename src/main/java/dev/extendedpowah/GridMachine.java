@@ -17,6 +17,11 @@ abstract class GridMachine extends BlockEntity {
     private static final Direction[] SIDES = Direction.values();
     PowerGrid grid = new PowerGrid();
     int casingStage = -1;
+    int fuel;
+    String owner = "";
+    String dimension = "";
+    BlockPos link = BlockPos.ZERO;
+    final java.util.List<String> ingredients = new java.util.ArrayList<>();
 
     void checkCasing(Level level) {
         if (casingStage >= 0 && (level.getGameTime() + worldPosition.asLong()) % 20 != 0) return;
@@ -83,7 +88,7 @@ abstract class GridMachine extends BlockEntity {
             if (level.getGameTime() % 4 == 0) PipeNetwork.pump(level, this);
             return;
         }
-        if (spec().kind().equals("storage") && level.hasNeighborSignal(worldPosition)) output(level);
+        Equipment.tick(level, this);
     }
 
     void output(ServerLevel level) {
@@ -107,12 +112,32 @@ abstract class GridMachine extends BlockEntity {
         }
     }
 
+    void loadState(CompoundTag tag) {
+        owner = MachineEntity.text(tag, "owner");
+        dimension = MachineEntity.text(tag, "dimension");
+        link = BlockPos.of(QuantumKey.readLong(tag, "link"));
+        ingredients.clear();
+        String inputs = MachineEntity.text(tag, "ingredients");
+        if (!inputs.isBlank()) ingredients.addAll(java.util.List.of(inputs.split(",")));
+    }
+
+    Flux processingCost(Flux base) {
+        if (spec() == null) return base;
+        var divisor = BigInteger.TWO.pow(spec().tier());
+        return new Flux(base.energy().divide(divisor), base.particles().divide(divisor));
+    }
+
     CompoundTag contents() {
         var tag = new CompoundTag();
         tag.putByteArray("energy", grid.stored().energy().toByteArray());
         tag.putByteArray("particles", grid.stored().particles().toByteArray());
         tag.putByteArray("multiplier", grid.multiplier().toByteArray());
         tag.putInt("coolant", grid.coolant());
+        tag.putInt("fuel", fuel);
+        tag.putString("owner", owner);
+        tag.putString("dimension", dimension);
+        tag.putLong("link", link.asLong());
+        tag.putString("ingredients", String.join(",", ingredients));
         return tag;
     }
 

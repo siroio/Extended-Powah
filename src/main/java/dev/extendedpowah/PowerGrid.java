@@ -43,6 +43,12 @@ final class PowerGrid {
         return moved;
     }
 
+    boolean cool() {
+        if (coolant == 0) return false;
+        coolant--;
+        return true;
+    }
+
     boolean refill(int amount) {
         if (amount <= 0 || amount > TANK_SIZE - coolant) return false;
         coolant += amount;

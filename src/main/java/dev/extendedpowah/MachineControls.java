@@ -17,17 +17,19 @@ final class MachineControls {
     static void use(PlayerInteractEvent.RightClickBlock event) {
         var level = event.getLevel();
         if (!(level.getBlockState(event.getPos()).getBlock() instanceof MachineBlock block)) return;
-        if (block == MATRIX.get()) {
+        if (!block.isCollector() && !block.isPress()) {
+            if (block.spec != null && block.spec.kind().equals("pipe")) return;
             if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND || event.getEntity().isShiftKeyDown()
-                    && !event.getItemStack().isEmpty()) return;
+                    && !event.getItemStack().isEmpty() && !Battery.isBattery(event.getItemStack())) return;
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
             if (level instanceof ServerLevel server && event.getEntity() instanceof ServerPlayer player
-                    && !player.isSpectator() && server.getBlockEntity(event.getPos()) instanceof MachineEntity machine)
-                Assembly.operate(server, machine, player);
+                    && !player.isSpectator() && server.getBlockEntity(event.getPos()) instanceof MachineEntity machine) {
+                if (block == MATRIX.get()) Assembly.operate(server, machine, player);
+                else Equipment.use(server, machine, player);
+            }
             return;
         }
-        if (!block.isCollector() && !block.isPress()) return;
         var item = event.getItemStack();
         if (!item.isEmpty() && !item.is(ALLOY.get()) && !item.is(CRYOGEL.get()) && !item.is(Blcks.DRY_ICE.get().asItem())
                 && !item.is(QUANTUM_ORE.get().asItem()) && !item.is(QUARK_CORE.get().asItem())
@@ -73,7 +75,7 @@ final class MachineControls {
         if (item.is(TACHYON_CORE.get().asItem())) {
             if (!Accelerator.formHiggs(level, machine)) {
                 Accelerator.report(level, machine.getBlockPos(), player, true);
-                cost(player, Flux.HIGGS);
+                cost(player, machine.processingCost(Flux.HIGGS));
                 return false;
             }
             player.getInventory().placeItemBackInInventory(new ItemStack(HIGGS_CORE.get()));
@@ -82,14 +84,14 @@ final class MachineControls {
         boolean makeQuarkCore = item.is(QUANTUM_ORE.get().asItem());
         if (!makeQuarkCore && !item.is(QUARK_CORE.get().asItem())) return false;
         if (makeQuarkCore) {
-            if (!machine.grid.spend(Flux.KEI)) {
-                cost(player, Flux.KEI);
+            if (!machine.grid.spend(machine.processingCost(Flux.KEI))) {
+                cost(player, machine.processingCost(Flux.KEI));
                 return false;
             }
             machine.signal(level, QuantumShow.CONDENSE);
         } else if (!Accelerator.formTachyon(level, machine)) {
             Accelerator.report(level, machine.getBlockPos(), player, false);
-            cost(player, Flux.GAI);
+            cost(player, machine.processingCost(Flux.GAI));
             return false;
         }
         player.getInventory().placeItemBackInInventory(makeQuarkCore

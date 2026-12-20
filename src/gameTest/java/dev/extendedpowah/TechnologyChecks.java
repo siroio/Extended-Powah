@@ -24,6 +24,7 @@ final class TechnologyChecks {
         var player = helper.makeMockServerPlayerInLevel();
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         verifyPipes(helper, level, pos.above(8));
+        verifyEquipment(helper, level, pos.above(18), player);
         var frame = Assembly.FRAME;
         helper.assertTrue(frame.size() == 60, "Unexpected assembly footprint");
         for (var part : frame)
@@ -96,5 +97,58 @@ final class TechnologyChecks {
         level.setBlockAndUpdate(start.east().above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
         PipeNetwork.pump(level, pump);
         helper.assertTrue(source.isEmpty() && target.getItem(0).getCount() == 48, "Powered item route did not transfer contents");
+    }
+
+    private static void verifyEquipment(GameTestHelper helper, ServerLevel level, BlockPos pos, net.minecraft.server.level.ServerPlayer player) {
+        var cell = place(level, pos, "ender_cell_graviton");
+        var gate = place(level, pos.east(2), "ender_gate_graviton");
+        helper.assertTrue(!Wireless.bind(level, gate, player), "Unbound gate accepted");
+        helper.assertTrue(Wireless.bind(level, cell, player) && Wireless.bind(level, gate, player), "Cannot select an ender cell");
+        cell.grid.credit(Flux.HIGGS);
+        Wireless.pull(level, gate);
+        helper.assertTrue(gate.grid.stored().equals(Flux.HIGGS) && cell.grid.stored().equals(Flux.EMPTY), "Wireless loss");
+        var transmitter = place(level, pos.above(2), "player_transmitter_gluon");
+        Wireless.bind(level, transmitter, player);
+        transmitter.grid.credit(Flux.NORMAL);
+        var battery = new ItemStack(MachineEntity.item("extendedpowah:battery_photon"));
+        player.setItemInHand(InteractionHand.MAIN_HAND, battery);
+        Wireless.charge(level, transmitter);
+        helper.assertTrue(Battery.read(battery).equals(Flux.NORMAL.energy()), "Remote player charge failed");
+        var discharge = place(level, pos.east(3), "energy_discharger_photon");
+        Equipment.use(level, discharge, player);
+        helper.assertTrue(discharge.grid.stored().energy().equals(Flux.NORMAL.energy()) && Battery.read(battery).signum() == 0,
+                "Discharger failed");
+
+        var generator = place(level, pos.above(4), "furnator_gluon");
+        Generator.produce(level, generator);
+        helper.assertTrue(generator.grid.stored().equals(Flux.EMPTY), "Free furnace energy");
+        Generator.fuel(generator, new ItemStack(net.minecraft.world.item.Items.COAL), player);
+        Generator.produce(level, generator);
+        helper.assertTrue(generator.fuel == 1599 && generator.grid.stored().energy().equals(BigInteger.TEN.pow(14).multiply(BigInteger.valueOf(4))),
+                "Unexpected gluon furnace rate");
+        var reactorPos = pos.above(6);
+        var reactor = place(level, reactorPos, "reactor_higgs");
+        Generator.fuel(reactor, new ItemStack(owmii.powah.item.Itms.URANINITE.get()), player);
+        Generator.fuel(reactor, new ItemStack(ExtendedPowah.CRYOGEL.get()), player);
+        Generator.produce(level, reactor);
+        helper.assertTrue(reactor.fuel == 12000 && reactor.grid.coolant() == 8, "Incomplete reactor spent fuel");
+        for (var side : net.minecraft.core.Direction.Plane.HORIZONTAL) place(level, reactorPos.relative(side), "magnetic_coil_higgs");
+        Generator.produce(level, reactor);
+        helper.assertTrue(reactor.fuel == 11999 && reactor.grid.coolant() == 7 && reactor.grid.stored().energy().signum() > 0,
+                "Reactor coolant or coil mismatch");
+
+        var orb = place(level, pos.above(10), "energizing_orb_photon");
+        var rod = place(level, pos.above(10).south(3), "energizing_rod_photon");
+        rod.grid.credit(new Flux(BigInteger.valueOf(800000000), BigInteger.ZERO));
+        Energizing.transmit(level, rod);
+        helper.assertTrue(rod.grid.stored().equals(Flux.EMPTY), "Rod could not feed the upgraded orb");
+        var materials = java.util.List.of("extendedpowah:quantum_alloy", "extendedpowah:magnetic_coil",
+                "extendedpowah:photon_capsule", "powah:capacitor_nitro", "minecraft:netherite_ingot", "minecraft:crafting_table");
+        for (var material : materials) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MachineEntity.item(material)));
+            Energizing.interact(level, orb, player);
+        }
+        helper.assertTrue(orb.ingredients.isEmpty() && orb.grid.stored().equals(Flux.EMPTY)
+                && player.getInventory().countItem(ExtendedPowah.MATRIX.get().asItem()) == 1, "Powah recipe or orb discount mismatch");
     }
 }

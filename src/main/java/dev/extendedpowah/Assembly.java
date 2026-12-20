@@ -73,6 +73,6 @@ final class Assembly {
         player.sendSystemMessage(Component.translatable("message.extendedpowah.balance",
                 exact ? balance.energy().toString() : compact(balance.energy()),
                 exact ? balance.particles().toString() : compact(balance.particles()),
-                0, machine.grid.coolant()), !exact);
+                machine.fuel, machine.grid.coolant()), !exact);
     }
 }

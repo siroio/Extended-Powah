@@ -76,14 +76,14 @@ final class Accelerator {
 
     static boolean formTachyon(ServerLevel level, MachineEntity machine) {
         var center = machine.getBlockPos();
-        if (inspect(level, center).missing() != 0 || !machine.grid.spend(Flux.GAI)) return false;
+        if (inspect(level, center).missing() != 0 || !machine.grid.spend(machine.processingCost(Flux.GAI))) return false;
         machine.signal(level, QuantumShow.COLLISION);
         return true;
     }
 
     static boolean formHiggs(ServerLevel level, MachineEntity machine) {
         var center = machine.getBlockPos();
-        if (inspect(level, center, true).missing() != 0 || !machine.grid.spend(Flux.HIGGS)) return false;
+        if (inspect(level, center, true).missing() != 0 || !machine.grid.spend(machine.processingCost(Flux.HIGGS))) return false;
         var packet = new ClientboundBlockEventPacket(center, machine.getBlockState().getBlock(), QuantumShow.COLLISION.ordinal(), 1);
         for (var player : level.players()) {
             if (player.blockPosition().closerThan(center, 176)) player.connection.send(packet);
