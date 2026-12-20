@@ -7,11 +7,15 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 
 import static java.math.BigInteger.valueOf;
+import static net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
 
 final class Factory {
+    private static final int WORK_DISPLAY_TICKS = 10;
+    private int displayTicks;
     private String pending = "";
     private long remaining;
 
@@ -46,6 +50,16 @@ final class Factory {
     }
 
     void tick(ServerLevel level, GridMachine machine) {
+        runBatch(level, machine);
+        var state = machine.getBlockState();
+        boolean working = displayTicks > 0;
+        if (working) displayTicks--;
+        if (state.getValue(LIT) != working) {
+            level.setBlock(machine.getBlockPos(), state.setValue(LIT, working), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    private void runBatch(ServerLevel level, GridMachine machine) {
         var pos = machine.getBlockPos();
         if (remaining == 0 && machine.grid.stored().energy().compareTo(Industry.fee(machine.spec().family())) < 0) return;
         var source = level.getBlockEntity(pos.below()) instanceof BarrelBlockEntity barrel ? barrel : null;
@@ -91,6 +105,7 @@ final class Factory {
         if (offer <= 0) return;
         long taken = storage.extract(input, offer, false);
         if (taken <= 0) return;
+        displayTicks = WORK_DISPLAY_TICKS;
         var fee = Industry.fee(spec.family()).multiply(valueOf(taken));
         machine.grid.setEnergy(machine.grid.stored().energy().subtract(fee));
         pending = BuiltInRegistries.ITEM.getKey(output.getItem()).toString();

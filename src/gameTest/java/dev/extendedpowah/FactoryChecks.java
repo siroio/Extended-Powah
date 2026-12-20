@@ -16,7 +16,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import static java.math.BigInteger.*;
 
@@ -29,21 +31,34 @@ final class FactoryChecks {
             helper.assertTrue(item.is(MachineEntity.item(recipe.output())) && item.getCount() == recipe.count(),
                     "Missing production route " + recipe);
         }
+        for (var spec : Technology.ALL) {
+            if (!spec.kind().equals("factory")) continue;
+            var state = Block.byItem(MachineEntity.item("extendedpowah:" + spec.id())).defaultBlockState();
+            for (var side : java.util.List.of(Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST)) {
+                helper.assertTrue(state.getValue(BlockStateProperties.HORIZONTAL_FACING) == side, "Wrong orientation " + spec.id());
+                helper.assertTrue(!state.isCollisionShapeFullBlock(level, pos), "Unexpected solid cube " + spec.id());
+                state = state.rotate(Rotation.CLOCKWISE_90);
+            }
+        }
         level.setBlockAndUpdate(pos.below(), Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(pos.above(), Blocks.BARREL.defaultBlockState());
         var input = (BarrelBlockEntity) level.getBlockEntity(pos.below());
         var output = (BarrelBlockEntity) level.getBlockEntity(pos.above());
         var machine = TechnologyChecks.place(level, pos, "electric_smelter_photon");
+        helper.assertTrue(!machine.getBlockState().getValue(BlockStateProperties.LIT), "New smelter is idle");
         input.setItem(0, new ItemStack(Items.RAW_IRON, 8));
         machine.grid.setEnergy(valueOf(5999));
         machine.tick(level);
         helper.assertTrue(input.getItem(0).getCount() == 6 && output.countItem(Items.IRON_INGOT) == 2
                 && machine.grid.stored().energy().equals(valueOf(1999)), "Use vanilla recipes and only the energy available");
+        helper.assertTrue(machine.getBlockState().getValue(BlockStateProperties.LIT), "A successful batch must light the furnace");
         for (int i = 0; i < output.getContainerSize(); i++) output.setItem(i, new ItemStack(Items.STONE, 64));
         machine.grid.setEnergy(valueOf(2000));
         machine.tick(level);
         helper.assertTrue(input.getItem(0).getCount() == 6 && machine.grid.stored().energy().equals(valueOf(2000)),
                 "A blocked output cannot consume power or inputs");
+        for (int i = 0; i < 10; i++) machine.tick(level);
+        helper.assertTrue(!machine.getBlockState().getValue(BlockStateProperties.LIT), "A blocked smelter must return to idle");
         output.clearContent();
         machine = TechnologyChecks.place(level, pos, "impact_crusher_tachyon");
         machine.grid.setEnergy(TEN.pow(24));

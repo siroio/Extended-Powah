@@ -30,10 +30,11 @@ class MachineBlock extends Block implements EntityBlock {
     static MachineBlock equipment(Properties properties, Technology.Spec spec) {
         properties.noOcclusion();
         if (spec.kind().equals("pipe")) return new ConduitBlock(properties, spec);
+        if (spec.kind().equals("factory")) return new FacingMachineBlock(properties, spec);
         return switch (spec.family()) {
             case "energizing_orb", "energizing_rod", "ender_gate", "energy_hopper", "energy_discharger" ->
                     new MountedMachine(properties, spec);
-            case "magmator", "furnator" -> new BurnerBlock(properties, spec);
+            case "magmator", "furnator" -> new FacingMachineBlock(properties, spec);
             case "player_transmitter" -> new TransmitterBlock(properties, spec);
             default -> new MachineBlock(properties, spec);
         };
