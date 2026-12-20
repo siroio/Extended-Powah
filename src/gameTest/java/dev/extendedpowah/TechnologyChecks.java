@@ -30,6 +30,7 @@ final class TechnologyChecks {
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         verifyModels(helper, level, pos.east(5).above(45));
         verifyPipes(helper, level, pos.above(8));
+        FluidMachineChecks.verify(helper, level, pos.north(5).above(55), player);
         verifyEquipment(helper, level, pos.above(18), player);
         var frame = Assembly.FRAME;
         helper.assertTrue(frame.size() == 60, "Unexpected assembly footprint");
@@ -380,13 +381,13 @@ final class TechnologyChecks {
         verifyPowahOutput(helper, level, pos);
     }
 
-    private static void verifyPowahOutput(GameTestHelper helper, ServerLevel level, BlockPos pos) {
+    static void verifyPowahOutput(GameTestHelper helper, ServerLevel level, BlockPos pos) {
         tickGenerator(level, pos, level.getBlockEntity(pos).getType());
         var cell = place(level, pos.east(), "energy_cell_photon");
         var outlet = new PipeNetwork.Port(pos, Direction.EAST, 5);
         var input = new PipeNetwork.Port(pos.east(), Direction.WEST, 5);
         Transfer.move(level, outlet, input, Technology.Medium.POWER, Integer.MAX_VALUE);
-        helper.assertTrue(cell.grid.stored().energy().signum() > 0, "Powah Nitro did not generate from graviton plasma");
+        helper.assertTrue(cell.grid.stored().energy().signum() > 0, "Powah Nitro generator did not supply the energy cell");
     }
 
     private static <T extends BlockEntity> void tickGenerator(ServerLevel level, BlockPos pos, BlockEntityType<T> type) {
