@@ -1,0 +1,65 @@
+import java.awt.image.BufferedImage
+import javax.imageio.ImageIO
+
+ext.generateCoolant = { File root, write, stage, String id ->
+    String assets = 'assets/extendedpowah'
+    String fluid = "coolant_${stage.id}"
+    int tint = Integer.parseInt(stage.color, 16)
+    int shadow = (tint & 0xfefefe) >> 1
+    int frost = tint | 0x8f8f8f
+    def save = { String path, BufferedImage pixels ->
+        def dest = new File(root, "$assets/textures/${path}.png")
+        dest.parentFile.mkdirs()
+        ImageIO.write(pixels, 'png', dest)
+        if (pixels.height > pixels.width)
+            new File(dest.path + '.mcmeta').setText('{"animation":{"frametime":3,"interpolate":true}}', 'UTF-8')
+    }
+
+    def colors = ['#':0x0d1523, d:0x26354c, m:0x60758a, s:0xb7d1da, w:0xf4ffff, a:shadow, b:tint, c:frost]
+    def icon = [
+        '                ',
+        '    ########    ',
+        '  ##sswwwwss##  ',
+        ' #smccbbbbaams# ',
+        ' #wccwbbbbbaam# ',
+        ' #m##########d# ',
+        ' #dmswwwwssmdd# ',
+        '  #smaabbbbmd#  ',
+        '  #wmbbcwcbmd#  ',
+        '  #smbccwcbmd#  ',
+        '  #mmbbbcbamd#  ',
+        '   #daaaaamd#   ',
+        '   #dswwssmd#   ',
+        '   #mddddddd#   ',
+        '    ########    ',
+        '                '
+    ]
+    def pixels = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB)
+    for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) {
+        def ink = icon[y][x]
+        if (ink != ' ') pixels.setRGB(x, y, (int)(0xff000000L | colors[ink]))
+    }
+    save("item/$id", pixels)
+    write("$assets/models/item/$id", [parent:'minecraft:item/generated',
+        textures:[layer0:"extendedpowah:item/$id", layer1:"extendedpowah:item/mark_${stage.id}"]])
+    write("$assets/blockstates/$fluid", [variants:['':[model:"extendedpowah:block/$fluid"]]])
+    write("$assets/models/block/$fluid", [textures:[particle:"extendedpowah:block/${fluid}_still"]])
+    for (String variant : ['still', 'flow']) {
+        boolean flowing = variant == 'flow'
+        int size = flowing ? 32 : 16
+        def surface = new BufferedImage(size, size * 16, BufferedImage.TYPE_INT_ARGB)
+        for (int f = 0; f < 16; f++) {
+            double time = Math.PI * 2 * f / 16
+            for (int y = 0; y < size; y++) for (int x = 0; x < size; x++) {
+                double u = Math.PI * x / 8
+                double v = Math.PI * y / 8 - (flowing ? time : 0)
+                double a = Math.cos(2 * u + Math.sin(v + time)) + Math.sin(2 * v + Math.cos(u - time))
+                double b = Math.sin(u - v + time) + Math.cos(2 * v - time)
+                double line = Math.abs(a + 0.55 * b)
+                int rgb = line < 0.08 ? 0xf4ffff : line < 0.32 ? frost : line < 1.7 ? tint : shadow
+                surface.setRGB(x, f * size + y, (int)(0xff000000L | rgb))
+            }
+        }
+        save("block/${fluid}_$variant", surface)
+    }
+}

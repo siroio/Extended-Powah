@@ -26,6 +26,7 @@ class PowahModelsTest {
     void everyPowahFamilyAndConduitUsesInstalledPowahResourcesAtAllFiveStages() throws IOException {
         int count = 0;
         for (var spec : Technology.ALL) {
+            if (spec.kind().equals("bucket")) continue;
             if (Set.of("photon_collector", "particle_accelerator", "magnetic_coil").contains(spec.family())) continue;
             String type = spec.kind().equals("portable") || spec.kind().equals("item") ? "item" : "block";
             String path = "extendedpowah/models/" + type + "/" + spec.id();

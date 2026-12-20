@@ -58,11 +58,13 @@ public final class ExtendedPowah {
     static final Supplier<BlockEntityType<MachineEntity>> MACHINE = MACHINES.register("machine", MachineEntity::createType);
 
     public ExtendedPowah(IEventBus bus) {
+        QuantumCoolant.register(bus, BLOCKS, ITEMS);
         ITEMS.registerItem("quantum_key", QuantumKey::new);
         for (var block : List.of(QUANTUM_ORE, COLLECTOR, PRESS, MATRIX, PIPE, COIL, QUARK_CORE, TACHYON_CORE, HIGGS_CORE)) {
             ITEMS.registerSimpleBlockItem(block);
         }
         for (var spec : Technology.ALL) {
+            if (spec.kind().equals("bucket")) continue;
             switch (spec.kind()) {
                 case "item" -> ITEMS.registerSimpleItem(spec.id());
                 case "portable" -> ITEMS.registerItem(spec.id(), props -> new Item(props.stacksTo(1)));

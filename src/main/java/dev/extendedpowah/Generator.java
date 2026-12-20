@@ -61,10 +61,15 @@ final class Generator {
         var state = level.getBlockState(pos.below());
         var spec = ExtendedPowah.spec(state.getBlock());
         BigInteger heat;
-        if (spec != null && spec.family().equals("plasma_source")) heat = spec.plasmaFactor();
+        if (spec != null && spec.family().equals("plasma_source")) heat = Technology.thermalFactor(spec.tier());
         else if (spec != null && spec.family().equals("crystal_block")) heat = BigInteger.valueOf(20L * spec.tier());
         else heat = BigInteger.valueOf(Math.max(PowahAPI.getHeatSource(state), PowahAPI.getHeatSource(state.getFluidState().getType())));
         if (heat.signum() <= 0) return BigInteger.ZERO;
+        if (machine.tank.tier() > 0) {
+            var cooled = heat.multiply(machine.tank.factor());
+            machine.tank = machine.tank.advance();
+            return cooled;
+        }
         for (var side : Direction.Plane.HORIZONTAL) {
             var target = pos.relative(side);
             if (level.isLoaded(target) && level.getFluidState(target).isSourceOfType(Fluids.WATER)) return heat;

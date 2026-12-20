@@ -16,7 +16,7 @@ import static java.math.BigInteger.TEN;
 
 final class Technology {
     enum Medium { POWER, QUARKS, ITEM, FLUID }
-    record Stage(String id, String finish, String material, int exponent, int power, int plasmaExponent) {
+    record Stage(String id, String finish, String material, int exponent, int power, int thermalExponent, int powahCoolant) {
         BigInteger limit(BigInteger amount) {
             return this == STAGES.getLast() ? amount : amount.min(TEN.pow(power + 12));
         }
@@ -26,7 +26,7 @@ final class Technology {
     private record Catalog(List<Stage> stages, List<Family> families) {}
     private static final Catalog CATALOG = load();
     static final List<Stage> STAGES = List.copyOf(CATALOG.stages());
-    private static final List<BigInteger> PLASMA_FACTORS = STAGES.stream().map(s -> TEN.pow(s.plasmaExponent())).toList();
+    private static final List<BigInteger> THERMAL_FACTORS = STAGES.stream().map(s -> TEN.pow(s.thermalExponent())).toList();
     static final List<Spec> ALL = CATALOG.families().stream().flatMap(f ->
             IntStream.rangeClosed(1, STAGES.size()).mapToObj(t -> new Spec(f, t))).toList();
     private static final Map<String, Spec> BY_ID = ALL.stream().collect(Collectors.toUnmodifiableMap(Spec::id, Function.identity()));
@@ -40,6 +40,7 @@ final class Technology {
         }
     }
 
+    static BigInteger thermalFactor(int tier) { return THERMAL_FACTORS.get(tier - 1); }
     static Spec byId(String id) { return BY_ID.get(id); }
     static Spec upgrade(String input) { return BY_INPUT.get(input); }
 
@@ -48,7 +49,6 @@ final class Technology {
         String kind() { return line.kind(); }
         Stage stage() { return STAGES.get(tier - 1); }
         String id() { return family() + "_" + stage().id(); }
-        BigInteger plasmaFactor() { return PLASMA_FACTORS.get(tier - 1); }
         String input() {
             return tier == 1 ? line.start() : "extendedpowah:" + family() + "_" + STAGES.get(tier - 2).id();
         }
@@ -56,13 +56,13 @@ final class Technology {
             return switch (family()) {
                 case "crystal" -> stage().material();
                 case "plasma_source" -> "extendedpowah:crystal_block_" + stage().id();
-                case "capacitor" -> "extendedpowah:crystal_" + stage().id();
+                case "capacitor", "coolant_bucket" -> "extendedpowah:crystal_" + stage().id();
                 default -> "extendedpowah:capacitor_" + stage().id();
             };
         }
         int catalystCount() {
             return switch (family()) {
-                case "plasma_source" -> 4;
+                case "plasma_source", "coolant_bucket" -> 4;
                 case "crystal" -> tier == 5 ? 8 : 1;
                 default -> 1;
             };

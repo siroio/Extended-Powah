@@ -15,6 +15,7 @@ import java.math.BigInteger;
 
 abstract class GridMachine extends BlockEntity {
     private static final Direction[] SIDES = Direction.values();
+    CoolantTank tank = CoolantTank.EMPTY;
     PowerGrid grid = new PowerGrid();
     int casingStage = -1;
     int fuel;
@@ -123,6 +124,7 @@ abstract class GridMachine extends BlockEntity {
     }
 
     void loadState(CompoundTag tag) {
+        tank = CoolantTank.restore(QuantumKey.readLong(tag, "coolantTier"), QuantumKey.readLong(tag, "coolantTicks"));
         owner = MachineEntity.text(tag, "owner");
         dimension = MachineEntity.text(tag, "dimension");
         link = BlockPos.of(QuantumKey.readLong(tag, "link"));
@@ -143,6 +145,10 @@ abstract class GridMachine extends BlockEntity {
         tag.putByteArray("particles", grid.stored().particles().toByteArray());
         tag.putByteArray("multiplier", grid.multiplier().toByteArray());
         tag.putInt("coolant", grid.coolant());
+        if (tank.tier() > 0) {
+            tag.putLong("coolantTier", tank.tier());
+            tag.putLong("coolantTicks", tank.ticks());
+        }
         tag.putInt("fuel", fuel);
         tag.putString("owner", owner);
         tag.putString("dimension", dimension);

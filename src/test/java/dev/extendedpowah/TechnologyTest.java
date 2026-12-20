@@ -22,7 +22,7 @@ class TechnologyTest {
             assertNotEquals("extendedpowah:" + key, spec.catalyst());
             assertTrue(spec.count() > 0);
         }
-        assertEquals(135, seen.size());
+        assertEquals(140, seen.size());
         assertEquals(5, Technology.STAGES.size());
     }
 
@@ -37,6 +37,21 @@ class TechnologyTest {
             assertEquals(4, source.catalystCount());
             assertEquals(1, source.count());
             input = "extendedpowah:" + source.id();
+        }
+    }
+
+    @Test
+    void upgradingOneWaterBucketThroughAllFiveCoolantsUsesFourMatchingCrystalsPerStep() {
+        String input = "minecraft:water_bucket";
+        for (var stage : Technology.STAGES) {
+            var recipe = Technology.upgrade(input);
+            assertNotNull(recipe, input);
+            assertEquals("coolant_bucket_" + stage.id(), recipe.id());
+            assertEquals("extendedpowah:crystal_" + stage.id(), recipe.catalyst());
+            assertEquals(4, recipe.catalystCount());
+            assertEquals(1, recipe.inputCount());
+            assertEquals(1, recipe.count());
+            input = "extendedpowah:" + recipe.id();
         }
     }
 

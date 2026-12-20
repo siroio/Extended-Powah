@@ -4,13 +4,14 @@ import java.awt.image.BufferedImage
 import javax.imageio.ImageIO
 
 apply from: 'gradle/powah-models.gradle'
+apply from: 'gradle/coolants.gradle'
 def generateTechnology = tasks.register('generateTechnology') {
     def catalog = file('src/main/resources/extendedpowah-progression.json')
     def atlas = file('src/main/tech-glyphs.json')
     def templates = file('src/main/templates')
     def mc = providers.gradleProperty('mc').getOrElse('1.21.1')
     def output = layout.buildDirectory.dir('generated/equipment')
-    inputs.files(catalog, atlas, file('gradle/powah-models.gradle'))
+    inputs.files(catalog, atlas, file('gradle/coolants.gradle'), file('gradle/powah-models.gradle'))
     inputs.dir templates
     inputs.property 'minecraft', mc
     outputs.dir output
@@ -29,6 +30,8 @@ def generateTechnology = tasks.register('generateTechnology') {
             def path = templates.toPath().relativize(f.toPath()).toString().replace('\\', '/')
             files[path - '.json'] = parse(f)
         }
+        def coolants = [:]
+        files['data/powah/data_maps/fluid/fluid_coolant'] = [values:coolants]
         def catalogData = parse(catalog)
         def glyphs = parse(atlas)
         generatePowahModels(catalogData, root, write)
@@ -58,7 +61,7 @@ def generateTechnology = tasks.register('generateTechnology') {
             ImageIO.write(pixels, 'png', dest)
         }
         def register = { String id, String family, int tier, String color, String kind ->
-            boolean block = !(kind in ['item', 'portable'])
+            boolean block = !(kind in ['item', 'portable', 'bucket'])
             def path = (block ? 'block/' : 'item/') + id
             if (glyphs.containsKey(family)) {
                 render(path, family, tier, color)
@@ -91,10 +94,23 @@ def generateTechnology = tasks.register('generateTechnology') {
                 ja[key + '.hint'] = family.hint
                 en[key] = stage.en + ' ' + family.en
                 en[key + '.hint'] = family.enHint
+                if (family.kind == 'bucket') {
+                    generateCoolant(root, write, stage, id)
+                    def fluid = "coolant_${stage.id}"
+                    for (String prefix : ['', 'flowing_'])
+                        coolants["extendedpowah:${prefix}${fluid}".toString()] = [temperature:stage.powahCoolant]
+                    for (String prefix : ['block', 'fluid']) {
+                        ja["${prefix}.extendedpowah.$fluid".toString()] = stage.ja + '・超流動冷却液'
+                        en["${prefix}.extendedpowah.$fluid".toString()] = stage.en + ' Superfluid Coolant'
+                    }
+                    ja[key + '.hint'] += "  ×10^${stage.thermalExponent}  /  1,000 mB  /  Powah! ${stage.powahCoolant} °C"
+                    en[key + '.hint'] += "  ×10^${stage.thermalExponent}  /  1,000 mB  /  Powah! ${stage.powahCoolant} °C"
+                    write("$assets/dynamiclights/item/$id", [match:[items:"extendedpowah:$id"], luminance:11+index])
+                }
                 if (family.id == 'plasma_source') {
                     files['data/powah/data_maps/block/heat_source'].values["extendedpowah:$id".toString()] = [temperature:stage.powahHeat]
-                    ja[key + '.hint'] += "  ×10^${stage.plasmaExponent}  /  Powah! 熱源値 ${stage.powahHeat}"
-                    en[key + '.hint'] += "  ×10^${stage.plasmaExponent}  /  Powah! heat ${stage.powahHeat}"
+                    ja[key + '.hint'] += "  ×10^${stage.thermalExponent}  /  Powah! 熱源値 ${stage.powahHeat}"
+                    en[key + '.hint'] += "  ×10^${stage.thermalExponent}  /  Powah! heat ${stage.powahHeat}"
                     write("$assets/dynamiclights/item/$id", [match:[items:"extendedpowah:$id"], luminance:15])
                 }
             }

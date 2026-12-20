@@ -69,6 +69,23 @@ class AssetsTest {
     }
 
     @Test
+    void everyCoolantHasAVisibleSourceAndAnAnimatedSurface() throws IOException {
+        for (var stage : Technology.STAGES) {
+            var fluid = "coolant_" + stage.id();
+            assertTrue(json("blockstates/" + fluid).has("variants"));
+            for (var variant : List.of("still", "flow")) {
+                var path = ASSETS + "textures/block/" + fluid + "_" + variant + ".png";
+                try (var stream = getClass().getResourceAsStream(path)) {
+                    assertNotNull(stream, path);
+                    var image = ImageIO.read(stream);
+                    assertTrue(image.getHeight() > image.getWidth());
+                    assertNotNull(getClass().getResource(path + ".mcmeta"));
+                }
+            }
+        }
+    }
+
+    @Test
     void allItemsHaveTranslatedInstructionsAndResolvablePixelArt() throws IOException {
         var en = json("lang/en_us");
         var ja = json("lang/ja_jp");
@@ -77,7 +94,7 @@ class AssetsTest {
                 "particle_accelerator", "photon_collector", "quantum_pipe", "magnetic_coil", "quark_core", "higgs_core",
                 "tachyon_particle", "tachyon_core", "assembly_matrix"));
         Technology.ALL.forEach(spec -> ids.add(spec.id()));
-        assertEquals(149, ids.size());
+        assertEquals(154, ids.size());
         for (var id : ids) {
             var model = json("models/item/" + id);
             boolean block = getClass().getResource(ASSETS + "blockstates/" + id + ".json") != null;
