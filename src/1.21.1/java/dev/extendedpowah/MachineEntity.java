@@ -30,6 +30,10 @@ final class MachineEntity extends GridMachine {
         return level.dimension().location().toString();
     }
 
+    static CompoundTag compound(CompoundTag tag, String name) {
+        return tag.getCompound(name);
+    }
+
     static String text(CompoundTag tag, String name) {
         return tag.getString(name);
     }

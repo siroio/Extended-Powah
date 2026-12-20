@@ -19,6 +19,7 @@ abstract class GridMachine extends BlockEntity {
     private BulkLiquid.Supply supply;
     CoolantTank tank = CoolantTank.EMPTY;
     PowerGrid grid = new PowerGrid();
+    final AssemblyCrafter crafter;
     int casingStage = -1;
     int fuel;
     private boolean connectionsReady;
@@ -40,6 +41,7 @@ abstract class GridMachine extends BlockEntity {
 
     GridMachine(BlockPos pos, BlockState state) {
         super(ExtendedPowah.MACHINE.get(), pos, state);
+        crafter = state.is(ExtendedPowah.MATRIX.get()) ? new AssemblyCrafter() : null;
     }
 
     MachineBlock block() { return (MachineBlock) getBlockState().getBlock(); }
@@ -141,6 +143,7 @@ abstract class GridMachine extends BlockEntity {
     }
 
     void loadState(CompoundTag tag) {
+        if (crafter != null) crafter.load(tag);
         if (FluidMachine.isTank(this)) liquid = BulkLiquid.restore(MachineEntity.text(tag, "fluidKind"), QuantumKey.readLong(tag, "fluidAmount"));
         tank = CoolantTank.restore(QuantumKey.readLong(tag, "coolantTier"), QuantumKey.readLong(tag, "coolantTicks"));
         owner = MachineEntity.text(tag, "owner");
@@ -176,6 +179,7 @@ abstract class GridMachine extends BlockEntity {
         tag.putString("dimension", dimension);
         tag.putLong("link", link.asLong());
         tag.putString("ingredients", String.join(",", ingredients));
+        if (crafter != null) crafter.save(tag);
         return tag;
     }
 

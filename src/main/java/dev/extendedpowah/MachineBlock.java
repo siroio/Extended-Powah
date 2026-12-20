@@ -82,6 +82,8 @@ class MachineBlock extends Block implements EntityBlock {
         if (level.isClientSide() && (isPress() || this == ExtendedPowah.MATRIX.get()))
             return (world, pos, block, entity) -> ((MachineEntity) entity).checkCasing(world);
         if (!(level instanceof ServerLevel server)) return null;
+        if (this == ExtendedPowah.MATRIX.get())
+            return (world, pos, block, entity) -> Assembly.tick(server, (MachineEntity) entity);
         if (isCollector()) {
             return (world, pos, block, entity) -> {
                 if (server.getGameTime() % 20 == 0) ((MachineEntity) entity).collect(server, server.getGameTime());

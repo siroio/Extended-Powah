@@ -37,7 +37,11 @@ final class TechnologyChecks {
         for (var part : frame)
             level.setBlockAndUpdate(pos.offset(part.x(), part.y(), part.z()), Accelerator.block(part.kind()).defaultBlockState());
         var corner = pos.offset(3, 0, 3);
+        level.setBlockAndUpdate(pos.below(), Blocks.BARREL.defaultBlockState());
+        var barrel = (net.minecraft.world.level.block.entity.BarrelBlockEntity) level.getBlockEntity(pos.below());
+        machine = AssemblyChecks.prepare(helper, machine, player, barrel);
         for (var spec : Technology.ASSEMBLY) {
+            if (spec.manufactured()) AssemblyChecks.load(barrel, spec);
             player.getInventory().clearContent();
             var input = new ItemStack(MachineEntity.item(spec.input()), spec.inputCount());
             var catalyst = new ItemStack(MachineEntity.item(spec.catalyst()), spec.catalystCount());
@@ -54,6 +58,7 @@ final class TechnologyChecks {
             helper.assertTrue(machine.grid.stored().equals(spec.cost()) && !catalyst.isEmpty(), "Broken assembly spent resources");
             level.setBlockAndUpdate(corner, ExtendedPowah.QUARK_CORE.get().defaultBlockState());
             Assembly.operate(level, machine, player);
+            if (spec.manufactured()) AssemblyChecks.finish(helper, machine, player);
             var output = MachineEntity.item("extendedpowah:" + spec.id());
             helper.assertTrue(player.getInventory().countItem(output) == spec.count(), "Wrong output " + spec.id());
             if (preserveBattery) helper.assertTrue(Battery.read(player.getMainHandItem()).equals(Flux.HIGGS.energy()),
@@ -67,6 +72,7 @@ final class TechnologyChecks {
         var device = net.minecraft.world.level.block.Block.getDrops(original.getBlockState(), level,
                 original.getBlockPos(), original).getFirst();
         var recipe = Technology.byId("furnator_gluon");
+        AssemblyChecks.load(barrel, recipe);
         player.setItemInHand(InteractionHand.MAIN_HAND, device);
         player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(MachineEntity.item(recipe.catalyst())));
         machine.grid = new PowerGrid(recipe.cost().minus(new Flux(BigInteger.ONE, BigInteger.ZERO)), BigInteger.ONE, 0);
@@ -76,6 +82,7 @@ final class TechnologyChecks {
                 && !player.getOffhandItem().isEmpty(), "One FE short must leave both hands and the grid unchanged");
         machine.grid.credit(new Flux(BigInteger.ONE, BigInteger.ZERO));
         Assembly.operate(level, machine, player);
+        AssemblyChecks.finish(helper, machine, player);
         var upgraded = place(level, pos.above(41), recipe.id());
         upgraded.applyComponentsFromItemStack(player.getMainHandItem());
         helper.assertTrue(upgraded.fuel == original.fuel && upgraded.grid.stored().equals(Flux.GAI)
