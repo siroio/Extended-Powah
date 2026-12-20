@@ -1,0 +1,17 @@
+{
+  "name": "Into the Vacuum",
+  "icon": "extendedpowah:quantum_key",
+  "category": "extendedpowah:engineering",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:quantum_key",
+      "text": "Upgrade starter machines on a crafting table through Nitro. Stored power and pending products carry over. Next, use a Powah! Energizing Orb to make a key for 120 million FE at default settings."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use the key in the air. In the Quantum Vacuum, shelter under a roof every 30 seconds or equip the key as a Curios charm. Mine quantum ore and use the key in your hand again to return. The emergency return command is /quantumreturn."
+    }
+  ]
+}

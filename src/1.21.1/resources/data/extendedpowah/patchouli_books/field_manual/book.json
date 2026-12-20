@@ -1,0 +1,7 @@
+{
+  "name": "guide.extendedpowah.manual",
+  "landing_text": "guide.extendedpowah.landing",
+  "use_resource_pack": true,
+  "version": "0.9.0",
+  "model": "patchouli:book_blue"
+}

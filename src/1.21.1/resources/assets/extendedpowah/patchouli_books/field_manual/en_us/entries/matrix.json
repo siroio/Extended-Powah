@@ -1,0 +1,17 @@
+{
+  "name": "Building the Matrix",
+  "icon": "extendedpowah:assembly_matrix",
+  "category": "extendedpowah:engineering",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:assembly_matrix",
+      "text": "Leave a 7 × 5 × 7 volume around the matrix. Build two square 7 × 7 rims of quantum pipe, two blocks above and below its center. Use 48 pipes. Connect each corner with a coil, a quark core and a coil."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Place the base in your main hand and the reagent in your off hand. Supply FE and quarks, then use the matrix. Feed six bulk materials to a barrel directly below. Multiply all six lower counts by the displayed factor. Q means quarks."
+    }
+  ]
+}

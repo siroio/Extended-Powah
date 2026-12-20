@@ -31,6 +31,10 @@ final class QuantumKey extends Item {
         return InteractionResult.SUCCESS;
     }
 
+    static boolean shielded(ServerPlayer player) {
+        return false;
+    }
+
     static long readLong(CompoundTag data, String name) {
         return data.getLongOr(name, 0L);
     }

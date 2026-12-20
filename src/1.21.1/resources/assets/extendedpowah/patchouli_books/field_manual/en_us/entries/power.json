@@ -1,0 +1,17 @@
+{
+  "name": "Photons and Quarks",
+  "icon": "extendedpowah:photon_collector",
+  "category": "extendedpowah:engineering",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:photon_collector",
+      "text": "Place a collector under open sky in the Quantum Vacuum. Feed it dry ice or cryogel. Connect it to a Particle Accelerator with quantum pipes. The collector runs on photon pulses."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use quantum ore on the accelerator to condense a quark core. Put it under a collector for coolant-free operation. A large accelerator turns this core into a tachyon particle. The giant accelerator turns a tachyon core into a Higgs core."
+    }
+  ]
+}

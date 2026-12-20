@@ -1,0 +1,25 @@
+{
+  "name": "四方向の位相同期",
+  "icon": "extendedpowah:photonic_wafer",
+  "category": "extendedpowah:engineering",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:photonic_wafer",
+      "text": "タキオン以上の大量納入で使う。組立炉と同じ高さ、北・東・南・西へ各2ブロックの場所に樽を置く。更新元を持って炉を使用すると目標と実測が出る。$(br2)各樽の左上から同じ段に指定品を1〜16個配置。個数−1が入力値。消費はしない。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "第1段はAE2論理プロセッサ。ヒッグスから第2段に原子合金、重力子は第3段に光子ウェハーを追加する。$(br2)MEGA Cellsの蓄積プロセッサとInsaneAEのプロセッサがあると指定段が増える。画面の順序に従おう。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "北東南西の順に読む。前段の入力を東南西北の順にずらして今の入力に足す。初段は0を足す。結果を n, e, s, w とする。$(br2)N = n + 2e$(br)E = e + 3s$(br)S = s + 5w$(br)W = w + 7N$(br2)16で割った余りが実測。最後は実測の北を使う。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "初段で樽に2、3、4、5個を置くと、入力は1、2、3、4、実測は5、11、7、7となる。$(br2)全段が一致すると起動する。途中でずれたら納入と加工は停止する。設定を戻せば同じ進捗から続けられる。"
+    }
+  ]
+}

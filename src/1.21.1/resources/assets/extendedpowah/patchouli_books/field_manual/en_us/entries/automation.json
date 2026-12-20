@@ -1,0 +1,17 @@
+{
+  "name": "Factory Logistics",
+  "icon": "extendedpowah:laser_etcher_photon",
+  "category": "extendedpowah:engineering",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:laser_etcher_photon",
+      "text": "Connect a working ME Interface or a public QIO Dashboard beside the matrix. Use a public frequency as well. Put the base and reagent in slots 1 and 2 below, and a barrel above. A redstone signal enables automatic bulk assembly. It spends actual stock."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "On a processor, put a sample in the first slot of a barrel underneath. Attach ME or QIO at the side and apply redstone. It keeps the sample, consumes stock and returns products to storage. Reserve materials before switching on."
+    }
+  ]
+}

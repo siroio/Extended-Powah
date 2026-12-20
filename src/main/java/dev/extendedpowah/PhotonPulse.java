@@ -24,7 +24,7 @@ final class PhotonPulse {
         if (seconds == 0 && !PhotonCycle.strikes(time)) return;
 
         var pos = player.blockPosition();
-        boolean open = openSky(level, pos.above());
+        boolean open = openSky(level, pos.above()) && !QuantumKey.shielded(player);
         long graceEnd = QuantumKey.readLong(player.getPersistentData(), QuantumTravel.GRACE_END);
         if (seconds > 0) {
             String state = open && time + 20L * seconds >= graceEnd ? "incoming" : "sheltered";

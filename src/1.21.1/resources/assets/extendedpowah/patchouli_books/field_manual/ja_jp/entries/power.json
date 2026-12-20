@@ -1,0 +1,17 @@
+{
+  "name": "光子とクォーク",
+  "icon": "extendedpowah:photon_collector",
+  "category": "extendedpowah:engineering",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:photon_collector",
+      "text": "量子真空で上空を空けて集光器を設置。ドライアイスか極低温ゲルを使い、量子パイプで粒子加速器につなぐ。集光器は光子パルスに合わせて発電する。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "粒子加速器に量子鉱石を使うとクォーク凝縮核を得る。集光器の下に置くと冷却材が不要になる。$(br2)大型加速器では凝縮核からタキオン粒子を、さらに巨大な装置でタキオンコアからヒッグス場コアを作れる。"
+    }
+  ]
+}

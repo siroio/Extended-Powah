@@ -1,0 +1,25 @@
+{
+  "name": "Four-way Phase Lock",
+  "icon": "extendedpowah:photonic_wafer",
+  "category": "extendedpowah:engineering",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:photonic_wafer",
+      "text": "For bulk assembly from Tachyon onward, place four barrels two blocks north, east, south and west of the matrix at its height. Use a base item on the matrix to read targets. Put 1–16 items in each indicated slot. Input is count minus one. Dials are kept."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Start with AE2 logic processors. Add atomic alloys at Higgs and photonic wafers at Graviton. MEGA Cells accumulation processors and InsaneAE processors can add more rows. Follow the slot order shown."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Read N E S W. Add the preceding row's raw values in E S W N order to this row. Add zero to the first row. Call the sums n, e, s, w.$(br2)N = n + 2e$(br)E = e + 3s$(br)S = s + 5w$(br)W = w + 7N$(br2)Take each result modulo 16. Use measured N in the last line."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "On row one, counts 2, 3, 4, 5 give raw values 1, 2, 3, 4 and readings 5, 11, 7, 7. Match every target to start. A mismatch freezes material intake and progress. Restore the signals to resume."
+    }
+  ]
+}

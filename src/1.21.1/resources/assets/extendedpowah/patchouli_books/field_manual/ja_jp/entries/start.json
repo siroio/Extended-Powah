@@ -1,0 +1,17 @@
+{
+  "name": "量子真空へ",
+  "icon": "extendedpowah:quantum_key",
+  "category": "extendedpowah:engineering",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:quantum_key",
+      "text": "作業台でスターター加工機を作り、ニトロまで更新しよう。蓄電と仕掛品はそのまま引き継げる。$(br2)次にPowah!のオーブで量子転移鍵を作る。必要電力は標準で1億2000万FE。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "鍵を手に持ち、空中で使用。量子真空では30秒ごとに光子パルスが到達する。屋根で防ぐか、Curiosのチャーム枠に鍵を装備しよう。$(br2)量子鉱石を採掘したら鍵を手に戻して再使用。帰還用のコマンドは /quantumreturn 。"
+    }
+  ]
+}

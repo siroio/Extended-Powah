@@ -1,4 +1,8 @@
 {
+  "guide.extendedpowah.manual": "Particle Engineering Notes",
+  "guide.extendedpowah.landing": "From the crafting table to the Assembly Matrix.$(br2)Match the four signals to bring your factory online.",
+  "guide.extendedpowah.shift": "Hold Shift for phase targets",
+  "guide.extendedpowah.target": "Slot %s %s | N E S W  %s",
   "guide.extendedpowah.production": "Particle Engineering",
   "guide.extendedpowah.bill": "Row ×10^%s   Coil ≥ %s",
   "guide.extendedpowah.layers": "Phase lock × %s",

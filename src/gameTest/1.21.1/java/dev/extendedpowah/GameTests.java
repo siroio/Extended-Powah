@@ -50,6 +50,32 @@ public final class GameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void optionalEquipment(GameTestHelper helper) {
+        var mods = net.neoforged.fml.ModList.get();
+        var manual = helper.getLevel().getRecipeManager().byKey(RecipeGuide.key("field_manual"));
+        helper.assertTrue(manual.isPresent() == mods.isLoaded("patchouli"), "Manual must follow Patchouli availability");
+        if (manual.isPresent()) {
+            var book = manual.get().value().getResultItem(helper.getLevel().registryAccess());
+            helper.assertTrue(book.is(MachineEntity.item("patchouli:guide_book")) && !book.getComponentsPatch().isEmpty(),
+                    "Manual needs a book ID");
+        }
+        if (mods.isLoaded("curios")) CuriosChecks.verify(helper);
+        helper.succeed();
+    }
+
+    private static final class CuriosChecks {
+        static void verify(GameTestHelper helper) {
+            var wearer = player(helper);
+            var inventory = top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(wearer).orElseThrow();
+            helper.assertTrue(!QuantumKey.shielded(wearer), "Empty slots must not block pulses");
+            inventory.setEquippedCurio("charm", 0, MachineEntity.item("extendedpowah:quantum_key").getDefaultInstance());
+            helper.assertTrue(QuantumKey.shielded(wearer), "Equipped key should protect the wearer");
+            inventory.setEquippedCurio("charm", 0, ItemStack.EMPTY);
+            helper.assertTrue(!QuantumKey.shielded(wearer), "Protection must end on removal");
+        }
+    }
+
     static void verifyStorage(GameTestHelper helper, net.minecraft.core.BlockPos pos) {
         var level = helper.getLevel();
         var block = net.minecraft.world.level.block.Block.byItem(MachineEntity.item("mekanism:qio_drive_array"));

@@ -1,0 +1,17 @@
+{
+  "name": "倉庫と自動化",
+  "icon": "extendedpowah:laser_etcher_photon",
+  "category": "extendedpowah:engineering",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:laser_etcher_photon",
+      "text": "稼働中のMEインターフェースか公開QIOダッシュボードを炉のすぐ横につなぐ。QIOは周波数も公開にする。$(br2)下の樽の先頭2枠は更新元と副材料。上の樽は出力。炉に信号を入れると自動で一括納入する。倉庫の在庫は実際に減る。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "加工機の真下の樽に原料の見本を1個置く。横にMEかQIOを接続して信号を入れると、見本を残し、倉庫の原料を消費して製品を戻す。$(br2)在庫が尽きるまで続くので、必要分は事前に取り分けよう。"
+    }
+  ]
+}

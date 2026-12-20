@@ -1,4 +1,8 @@
 {
+  "guide.extendedpowah.manual": "粒子工学実験ノート",
+  "guide.extendedpowah.landing": "作業台から量子組立炉まで。$(br2)北・東・南・西の信号を測り、製造ラインを同期させよう。",
+  "guide.extendedpowah.shift": "Shift で位相同期の目標を確認",
+  "guide.extendedpowah.target": "第%s段 %s ｜ 北・東・南・西  %s",
   "guide.extendedpowah.production": "粒子工学と組立",
   "guide.extendedpowah.bill": "下段 ×10^%s　コイル≧%s",
   "guide.extendedpowah.layers": "位相同期 %s 段",

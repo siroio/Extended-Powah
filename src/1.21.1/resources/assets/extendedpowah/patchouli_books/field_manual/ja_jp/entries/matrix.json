@@ -1,0 +1,17 @@
+{
+  "name": "組立炉の組み方",
+  "icon": "extendedpowah:assembly_matrix",
+  "category": "extendedpowah:engineering",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:assembly_matrix",
+      "text": "炉を中心に幅7、奥行7、高さ5を確保する。上下2ブロックの高さに7×7の外周を量子パイプで組む。計48本。$(br2)四隅の柱は下から順に、コイル・クォーク凝縮核・コイルで上下をつなぐ。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "主手が更新元、副手が副材料。必要な電力とクォークを供給して炉を使用する。$(br2)大量納入が必要な配合では、材料6種の現物を炉の真下の樽へ。機器表示の下段にある倍率を6枠すべてに掛ける。Qはクォーク。"
+    }
+  ]
+}
