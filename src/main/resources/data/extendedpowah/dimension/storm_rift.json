@@ -1,0 +1,11 @@
+{
+  "type": "extendedpowah:storm_rift",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "minecraft:end",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "extendedpowah:storm_rift"
+    }
+  }
+}

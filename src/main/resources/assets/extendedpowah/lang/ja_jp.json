@@ -1,0 +1,10 @@
+{
+  "item.extendedpowah.rift_key": "雷晶界の鍵",
+  "block.extendedpowah.storm_ore": "雷晶鉱石",
+  "biome.extendedpowah.storm_rift": "雷晶界",
+  "dimension.extendedpowah.storm_rift": "雷晶界",
+  "message.extendedpowah.arrival": "雷晶界へようこそ。尖塔の先端に光る鉱石があります。帰還は鍵の再使用か /stormreturn で。",
+  "message.extendedpowah.unavailable": "雷晶界が見つかりません。データパックを確認してください。",
+  "message.extendedpowah.wrong_world": "この鍵はオーバーワールドと雷晶界を結びます。",
+  "message.extendedpowah.no_landing": "安全な足場が見つからないため転移を中止しました。"
+}

@@ -1,0 +1,14 @@
+{
+  "rift_key": {
+    "energy": 120000000,
+    "count": 1,
+    "ingredients": [
+      "powah:nitro_crystal_block",
+      "powah:capacitor_nitro",
+      "powah:ender_core",
+      "minecraft:nether_star",
+      "minecraft:netherite_ingot",
+      "minecraft:echo_shard"
+    ]
+  }
+}

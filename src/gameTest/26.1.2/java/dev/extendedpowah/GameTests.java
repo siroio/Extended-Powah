@@ -1,0 +1,38 @@
+package dev.extendedpowah;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.FunctionGameTestInstance;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.TestData;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
+
+@EventBusSubscriber(modid = ExtendedPowah.ID)
+public final class GameTests {
+    private static final Identifier NAME = Identifier.fromNamespaceAndPath(ExtendedPowah.ID, "storm_rift");
+
+    @SubscribeEvent
+    public static void register(RegisterEvent event) {
+        event.register(Registries.TEST_FUNCTION, NAME, () -> helper -> {
+            RiftChecks.verify(helper);
+            helper.succeed();
+        });
+    }
+
+    @SubscribeEvent
+    public static void tests(RegisterGameTestsEvent event) {
+        var environment = event.registerEnvironment(NAME);
+        var empty = Identifier.fromNamespaceAndPath(ExtendedPowah.ID, "empty");
+        event.registerTest(NAME, new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, NAME),
+                new TestData<>(environment, empty, 200, 0, true)));
+    }
+
+    static boolean hasRecipe(GameTestHelper helper, String name) {
+        var id = Identifier.fromNamespaceAndPath(ExtendedPowah.ID, "energizing/" + name);
+        return helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, id)).isPresent();
+    }
+}

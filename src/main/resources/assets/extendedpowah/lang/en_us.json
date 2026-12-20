@@ -1,0 +1,10 @@
+{
+  "item.extendedpowah.rift_key": "Stormrift Key",
+  "block.extendedpowah.storm_ore": "Storm Ore",
+  "biome.extendedpowah.storm_rift": "Stormrift",
+  "dimension.extendedpowah.storm_rift": "Stormrift",
+  "message.extendedpowah.arrival": "Stormrift • Mine the glowing spires. Use the key again or /stormreturn to go home.",
+  "message.extendedpowah.unavailable": "Stormrift is missing. Check the world's data packs.",
+  "message.extendedpowah.wrong_world": "The key links the Overworld to Stormrift.",
+  "message.extendedpowah.no_landing": "Travel stopped. No safe landing found."
+}
