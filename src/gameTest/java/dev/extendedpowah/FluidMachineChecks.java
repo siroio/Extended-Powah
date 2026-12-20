@@ -1,24 +1,66 @@
 package dev.extendedpowah;
 
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+import java.util.ArrayList;
 
 import static dev.extendedpowah.BulkLiquid.Kind.*;
 import static dev.extendedpowah.TechnologyChecks.place;
 
 final class FluidMachineChecks {
+    private static void checkStarterGenerator(GameTestHelper helper, ServerLevel level, BlockPos pos,
+                                              ServerPlayer player, Item bucket, String id) {
+        player.getInventory().clearContent();
+        var filled = new ItemStack(bucket);
+        player.setItemInHand(InteractionHand.MAIN_HAND, filled);
+        CriteriaTriggers.INVENTORY_CHANGED.trigger(player, player.getInventory(), filled);
+        var source = place(level, pos, id);
+        helper.assertTrue(new ItemStack(Items.WOODEN_PICKAXE).isCorrectToolForDrops(source.getBlockState()),
+                "Wooden pickaxe cannot recover " + id);
+        var recipes = level.getServer().getRecipeManager();
+        for (int slot = 0; slot < 4; slot++) {
+            var items = new ArrayList<ItemStack>();
+            for (int i = 0; i < 4; i++) items.add(new ItemStack(i == slot ? bucket : Items.COBBLESTONE));
+            var input = CraftingInput.of(2, 2, items);
+            var match = recipes.getRecipeFor(RecipeType.CRAFTING, input, level).orElseThrow();
+            helper.assertTrue(player.getRecipeBook().contains(match.id()), "Bucket did not unlock " + id);
+            var result = GameTests.assemble(helper, match.value(), input);
+            helper.assertTrue(result.is(source.getBlockState().getBlock().asItem()) && result.getCount() == 1,
+                    "Wrong inventory crafting result for " + id);
+            var remaining = match.value().getRemainingItems(input);
+            helper.assertTrue(remaining.get(slot).is(Items.BUCKET) && remaining.get(slot).getCount() == 1
+                    && remaining.stream().filter(s -> !s.isEmpty()).count() == 1, "Wrong bucket return for " + id);
+            if (slot == 0) {
+                player.setItemInHand(InteractionHand.MAIN_HAND, remaining.get(slot));
+                Equipment.use(level, source, player);
+                helper.assertTrue(player.getInventory().countItem(bucket) == 1 && source.stock().amount() == Long.MAX_VALUE - 1000,
+                        "The returned bucket cannot draw from " + id);
+            }
+        }
+        player.getInventory().clearContent();
+    }
+
     static void verify(GameTestHelper helper, ServerLevel level, BlockPos pos, ServerPlayer player) {
+        checkStarterGenerator(helper, level, pos.above(24), player, Items.WATER_BUCKET, "infinite_water_generator");
+        checkStarterGenerator(helper, level, pos.above(27), player, Items.LAVA_BUCKET, "infinite_lava_generator");
         var water = place(level, pos, "infinite_water_generator");
         var pipe = place(level, pos.east(), "fluid_pipe_graviton");
         var tank = place(level, pos.east(2), "quantum_fluid_tank");
+        helper.assertTrue(!new ItemStack(Items.IRON_PICKAXE).isCorrectToolForDrops(tank.getBlockState()),
+                "Quantum tank lost its diamond tool requirement");
         pipe.tick(level);
         helper.assertTrue(pipe.getBlockState().getValue(BlockStateProperties.WEST)
                 && pipe.getBlockState().getValue(BlockStateProperties.EAST), "Disconnected water pipe");

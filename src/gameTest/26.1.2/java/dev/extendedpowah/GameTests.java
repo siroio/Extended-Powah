@@ -6,6 +6,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestData;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
@@ -28,6 +31,10 @@ public final class GameTests {
         var empty = Identifier.fromNamespaceAndPath(ExtendedPowah.ID, "empty");
         event.registerTest(NAME, new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, NAME),
                 new TestData<>(environment, empty, 200, 0, true)));
+    }
+
+    static ItemStack assemble(GameTestHelper helper, CraftingRecipe recipe, CraftingInput input) {
+        return recipe.assemble(input);
     }
 
     static boolean hasRecipe(GameTestHelper helper, String name) {
