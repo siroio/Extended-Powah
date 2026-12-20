@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Extended Powah! 0.5.0 | 全157種の図鑑</title>
+<title>Extended Powah! 0.5.1 | 全157種の図鑑</title>
 <style>
 :root{color-scheme:dark;--text:#ebf5ff;--hint:#a2bbd4;--line:#233f56;--accent:#61ece1}
 *{box-sizing:border-box}
@@ -15,6 +15,9 @@ small,.num{font:600 14px Bahnschrift,monospace;letter-spacing:.09em;color:var(--
 h1{font-size:clamp(26px,4vw,44px);line-height:1.2;margin:10px 0}
 p,summary{margin:.4em 0;color:var(--hint)}
 summary{color:var(--accent);cursor:pointer}
+.spectrum{width:min(100%,600px);margin:14px auto;background:#091322}
+.spectrum figcaption{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:clamp(11px,2.8vw,16px);font-weight:700;padding:12px 0 4px}
+.spectrum img{display:block;width:100%;height:auto}
 nav,.controls,.actions{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center}
 nav{padding:8px 0}
 .controls{position:sticky;top:0;z-index:1;background:#08111efa;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -45,7 +48,7 @@ article>a:hover img{filter:brightness(1.12)}
 <main>
 <header>
 <img src="items/assembly_matrix.png" alt="">
-<div><small>EXTENDED POWAH!　 /　 0.5.0</small>
+<div><small>EXTENDED POWAH!　 /　 0.5.1</small>
 <h1>アイテムとレシピの図鑑</h1>
 <p>オーブ加工 10 件、加速器での合成 3 件、量子組立炉での製造 143 件、採掘 1 件</p>
 <nav><a href="index-1.png">基礎設備と素材</a><a href="index-2.png">発電・無線・電池</a><a href="index-3.png">充放電・加工・配管・熱源・冷却液</a><a href="index-4.png">無限生成と貯蔵</a><a href="../infinite-fluids.png">流体設備の設置例</a><a href="../equipment.png">上位機器の設置例</a><a href="../assembly-frame.png">組立炉の完成形</a><a href="ender.png">エンダー機器</a><a href="heat.png">熱源の性能表</a><a href="../heat-sources.png">熱源の設置例</a><a href="coolant.png">冷却液の性能表</a><a href="../coolants.png">冷却液の色見本</a></nav>
@@ -53,6 +56,14 @@ article>a:hover img{filter:brightness(1.12)}
 <details><summary>超流動冷却液の使い方</summary><p>上位熱発電機の真下に熱源を置き、冷却液バケツで発電機を右クリックします。流体管や万能管でも補給できます。写真の手前は色見本です。冷却液を隣に置いてもタンクには入りません。</p><p>タンクは4,000 mBです。1杯で標準速度なら16分40秒稼働します。使い切ると発電機の横の水源に切り替わり、水源がなければ停止します。</p></details>
 </div>
 </header>
+<details>
+<summary>5段階の発光アニメーションを見比べる（30種）</summary>
+<figure class="spectrum">
+<figcaption><span style="color:#24d9ff">光子</span><span style="color:#76ee61">グルーオン</span><span style="color:#c581ff">タキオン</span><span style="color:#ffb042">ヒッグス</span><span style="color:#ff4f83">重力子</span></figcaption>
+<img src="spectrum.gif" width="600" height="720" loading="lazy" alt="水色の斜めの光、緑の交差光、紫の残光、橙の広がる光、紅色の中心へ集まる光。バケツは液体部分が光る。">
+</figure>
+<p>上から結晶、キャパシタ、バッテリー、エンダーゲート、超流動冷却液バケツ、エネルギーセルの順です。Minecraft 1.21.1 で撮影しました。</p>
+</details>
 <details><summary>量子組立炉の組み方と操作</summary>
 <p>中央を原点として上下 2 ブロックの高さに、量子パイプで 7×7 の正方形の外周を作ります。上下の四隅を超伝導コイル、クォーク凝縮核、超伝導コイルの順でつなぎます。合計でパイプ 48 個、コイル 8 個、凝縮核 4 個を使います。</p>
 <p>中央の量子組立炉に電力とクォーク（Q）を配管で供給します。主手に更新元、副手に副材料を持ち、炉を右クリックします。素手で構造を検査できます。10^20 は 1 の後ろに 0 が 20 個続く数です。電力は基本設定の値です。</p></details>
