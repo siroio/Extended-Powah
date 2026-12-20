@@ -9,21 +9,36 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class TechnologyTest {
     @Test
-    void fiveUpgradesForEveryFamilyUseThePreviousStageAndAReachableCatalyst() {
+    void assemblyInputsAreUniqueAndTieredMachinesUpgradeFromTheirPreviousStage() {
         var seen = new HashSet<String>();
         var inputs = new HashSet<String>();
         for (var spec : Technology.ALL) {
             var key = spec.id();
             assertTrue(seen.add(key), key);
             assertTrue(inputs.add(spec.input()), spec.input());
-            if (spec.tier() > 1)
+            if (spec.tier() > 1 && !spec.kind().equals("bulk_fluid"))
                 assertEquals("extendedpowah:" + spec.family() + "_" + Technology.STAGES.get(spec.tier() - 2).id(), spec.input());
             assertTrue(spec.cost().energy().signum() > 0 && spec.cost().particles().signum() > 0);
             assertNotEquals("extendedpowah:" + key, spec.catalyst());
             assertTrue(spec.count() > 0);
         }
-        assertEquals(140, seen.size());
+        assertEquals(143, seen.size());
         assertEquals(5, Technology.STAGES.size());
+    }
+
+    @Test
+    void fluidMachinesAreSingleEndgameRecipesUsingEightGravitonFluidPipes() {
+        var inputs = java.util.Map.of("extendedpowah:coolant_bucket_graviton", "infinite_water_generator",
+                "extendedpowah:plasma_source_graviton", "infinite_lava_generator", "minecraft:cauldron", "quantum_fluid_tank");
+        inputs.forEach((input, id) -> {
+            var spec = Technology.upgrade(input);
+            assertNotNull(spec, input);
+            assertEquals(id, spec.id());
+            assertEquals(5, spec.tier());
+            assertEquals("extendedpowah:fluid_pipe_graviton", spec.catalyst());
+            assertEquals(8, spec.catalystCount());
+            assertEquals(new Flux(TEN.pow(64), TEN.pow(60)), spec.cost());
+        });
     }
 
     @Test

@@ -42,7 +42,7 @@ class PowahModelsTest {
             }
             count++;
         }
-        assertEquals(120, count);
+        assertEquals(123, count);
     }
 
     private void verify(JsonElement json) throws IOException {

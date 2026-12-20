@@ -318,6 +318,36 @@
       "start": "minecraft:water_bucket",
       "hint": "熱発電機に投入",
       "enHint": "Fill a thermo generator."
+    },
+    {
+      "id": "infinite_water_generator",
+      "ja": "無限水生成機",
+      "en": "Infinite Water Generator",
+      "kind": "bulk_fluid",
+      "start": "extendedpowah:coolant_bucket_graviton",
+      "color": "32bfff",
+      "hint": "水を毎tick 9,223,372,036,854,775,807 mB 生成",
+      "enHint": "Generates 9,223,372,036,854,775,807 mB of water per tick."
+    },
+    {
+      "id": "infinite_lava_generator",
+      "ja": "無限溶岩生成機",
+      "en": "Infinite Lava Generator",
+      "kind": "bulk_fluid",
+      "start": "extendedpowah:plasma_source_graviton",
+      "color": "ff691b",
+      "hint": "溶岩を毎tick 9,223,372,036,854,775,807 mB 生成",
+      "enHint": "Generates 9,223,372,036,854,775,807 mB of lava per tick."
+    },
+    {
+      "id": "quantum_fluid_tank",
+      "ja": "量子流体タンク",
+      "en": "Quantum Fluid Tank",
+      "kind": "bulk_fluid",
+      "start": "minecraft:cauldron",
+      "color": "56ffd3",
+      "hint": "水か溶岩を一種類ずつ貯蔵。重力子配管で全量受信",
+      "enHint": "Stores water or lava, one at a time. Receives the entire balance through graviton pipes."
     }
   ]
 }

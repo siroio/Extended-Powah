@@ -22,13 +22,15 @@ final class Technology {
         }
         BigInteger rate() { return TEN.pow(power); }
     }
-    record Family(String id, String start, String kind) {}
+    record Family(String id, String start, String kind) {
+        boolean bulkFluid() { return kind.equals("bulk_fluid"); }
+    }
     private record Catalog(List<Stage> stages, List<Family> families) {}
     private static final Catalog CATALOG = load();
     static final List<Stage> STAGES = List.copyOf(CATALOG.stages());
     private static final List<BigInteger> THERMAL_FACTORS = STAGES.stream().map(s -> TEN.pow(s.thermalExponent())).toList();
     static final List<Spec> ALL = CATALOG.families().stream().flatMap(f ->
-            IntStream.rangeClosed(1, STAGES.size()).mapToObj(t -> new Spec(f, t))).toList();
+            IntStream.rangeClosed(f.bulkFluid() ? STAGES.size() : 1, STAGES.size()).mapToObj(t -> new Spec(f, t))).toList();
     private static final Map<String, Spec> BY_ID = ALL.stream().collect(Collectors.toUnmodifiableMap(Spec::id, Function.identity()));
     private static final Map<String, Spec> BY_INPUT = ALL.stream().collect(Collectors.toUnmodifiableMap(Spec::input, Function.identity()));
 
@@ -41,6 +43,9 @@ final class Technology {
     }
 
     static BigInteger thermalFactor(int tier) { return THERMAL_FACTORS.get(tier - 1); }
+    static int fluidBatch(int tier) {
+        return tier == STAGES.size() ? Integer.MAX_VALUE : 1000 << (4 * (tier - 1));
+    }
     static Spec byId(String id) { return BY_ID.get(id); }
     static Spec upgrade(String input) { return BY_INPUT.get(input); }
 
@@ -48,11 +53,12 @@ final class Technology {
         String family() { return line.id(); }
         String kind() { return line.kind(); }
         Stage stage() { return STAGES.get(tier - 1); }
-        String id() { return family() + "_" + stage().id(); }
+        String id() { return line.bulkFluid() ? family() : family() + "_" + stage().id(); }
         String input() {
-            return tier == 1 ? line.start() : "extendedpowah:" + family() + "_" + STAGES.get(tier - 2).id();
+            return tier == 1 || line.bulkFluid() ? line.start() : "extendedpowah:" + family() + "_" + STAGES.get(tier - 2).id();
         }
         String catalyst() {
+            if (line.bulkFluid()) return "extendedpowah:fluid_pipe_graviton";
             return switch (family()) {
                 case "crystal" -> stage().material();
                 case "plasma_source" -> "extendedpowah:crystal_block_" + stage().id();
@@ -61,6 +67,7 @@ final class Technology {
             };
         }
         int catalystCount() {
+            if (line.bulkFluid()) return 8;
             return switch (family()) {
                 case "plasma_source", "coolant_bucket" -> 4;
                 case "crystal" -> tier == 5 ? 8 : 1;
@@ -85,7 +92,7 @@ final class Technology {
             if (tier == STAGES.size()) return Integer.MAX_VALUE;
             return switch (medium) {
                 case ITEM -> 16 << (3 * (tier - 1));
-                case FLUID -> 1000 << (4 * (tier - 1));
+                case FLUID -> fluidBatch(tier);
                 default -> Math.min(Integer.MAX_VALUE, 1 << (10 + 5 * tier));
             };
         }

@@ -123,6 +123,40 @@ ext.generatePowahModels = { catalog, File root, write ->
         }
         pieces
     }
+    catalog.families.findAll { it.kind == 'bulk_fluid' }.each { line ->
+        String id = line.id
+        boolean tank = id == 'quantum_fluid_tank'
+        int tint = Integer.parseInt(line.color, 16)
+        def pattern = tank ? ['.#####.','#.....#','#.....#','#.###.#','#.....#','#.###.#','#.....#','.#####.'] :
+            id == 'infinite_water_generator' ?
+            ['...#...','...#...','..###..','.#####.','#######','#.#####','.####..','..###..'] :
+            ['..#....','..##...','..###.#','.#.####','#######','###.###','.##.##.','..#.#..']
+        sprite("block/$id",16) { pixel ->
+            for (int f = 0; f < 16; f++) for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) {
+                int wave = (y + f + ((x / 3) as int)) % 16
+                boolean icon = x >= 4 && x <= 10 && y >= 4 && y <= 11 && pattern[y-4][x-4] == '#'
+                int rgb = x == 0 || x == 15 || y == 0 || y == 15 ? 0x061522 :
+                    icon ? 0xf1ffff : x <= 2 || x >= 13 ? tint :
+                    wave < 2 ? (tint & 0xfefefe) >> 1 : (tint & 0xfcfcfc) >> 2
+                pixel(x, f*16+y, rgb)
+            }
+        }
+        def parts = []
+        for (int y : [0,14]) parts.add(box([0,y,0],[16,y+2,16],'shell'))
+        for (int x : [0,13]) for (int z : [0,13]) {
+            parts.add(box([x,2,z],[x+3,14,z+3],'shell'))
+            if (!tank) parts.add(box([x,7,z],[x+3,9,z+3],'metal'))
+        }
+        parts.add(box([1,2,1],[15,14,15],'trim'))
+        for (double y : tank ? [2.4,12.9] : [2.1,3.0,12.3,13.2])
+            parts.add(box([0.7,y,0.7],[15.3,y+0.6,15.3],'metal'))
+        parts.add(box([3,16,3],[13,16.06,13],'trim'))
+        String ref = "extendedpowah:block/$id"
+        write("$assets/models/block/$id", [parent:'minecraft:block/block', textures:[
+            shell:'powah:block/furnator_side', metal:'powah:block/thermo_generator_heater', trim:ref, particle:ref], elements:parts])
+        write("$assets/blockstates/$id", [variants:['':[model:ref]]])
+        write("$assets/models/item/$id", [parent:ref])
+    }
     def atlas = catalog.stages*.finish.collect { finish -> [type:'minecraft:single', resource:"powah:model/tile/reactor_block_$finish"] }
     write('assets/minecraft/atlases/blocks', [sources:atlas])
     catalog.stages.eachWithIndex { stage, index ->
@@ -142,7 +176,7 @@ ext.generatePowahModels = { catalog, File root, write ->
         }
         catalog.families.each { line ->
             String family = line.id
-            if (line.kind == 'bucket' || family in ['magnetic_coil','photon_collector','particle_accelerator']) return
+            if (line.kind in ['bucket','bulk_fluid'] || family in ['magnetic_coil','photon_collector','particle_accelerator']) return
             String id = "${family}_${stage.id}"
             if (line.kind in ['item','portable'] || family == 'ender_gate') {
                 String material = family == 'crystal' ? crystal : finish

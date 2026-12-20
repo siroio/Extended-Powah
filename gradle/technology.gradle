@@ -84,6 +84,17 @@ def generateTechnology = tasks.register('generateTechnology') {
         }
         register('assembly_matrix', 'assembly_matrix', 5, '48ffce', 'assembly')
         catalogData.families.each { family ->
+            if (family.kind == 'bulk_fluid') {
+                register(family.id, family.id, 5, family.color, family.kind)
+                def key = 'block.extendedpowah.' + family.id
+                def ja = files["$assets/lang/ja_jp".toString()]
+                def en = files["$assets/lang/en_us".toString()]
+                ja[key] = family.ja
+                ja[key + '.hint'] = family.hint
+                en[key] = family.en
+                en[key + '.hint'] = family.enHint
+                return
+            }
             catalogData.stages.eachWithIndex { stage, index ->
                 def id = family.id + '_' + stage.id
                 def type = register(id, family.id, index + 1, stage.color, family.kind)
