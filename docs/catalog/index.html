@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Extended Powah! 0.7.1 | 全188種の図鑑</title>
+<title>Extended Powah! 0.7.2 | 全188種の図鑑</title>
 <style>
 :root{color-scheme:dark;--text:#ebf5ff;--hint:#a2bbd4;--line:#233f56;--accent:#61ece1}
 *{box-sizing:border-box}
@@ -55,7 +55,7 @@ article>a:hover img{filter:brightness(1.12)}
 <main>
 <header>
 <img src="items/assembly_matrix.png" alt="">
-<div><small>EXTENDED POWAH!　 /　 0.7.1</small>
+<div><small>EXTENDED POWAH!　 /　 0.7.2</small>
 <h1>アイテムとレシピの図鑑</h1>
 <p>手持ちクラフト 2 件、オーブ加工 10 件、加速器での合成 3 件、量子組立炉での実物搬入 101 件と基本加工 65 件、工業素材 6 件、採掘 1 件</p>
 <nav><a href="index-1.png">基礎設備と素材</a><a href="index-2.png">発電・無線・電池</a><a href="index-3.png">充放電・加工・配管・熱源・冷却液</a><a href="index-4.png">無限生成と貯蔵</a><a href="#industry">工業ライン</a><a href="#bulk">実物搬入101種</a><a href="../infinite-fluids.png">流体設備の設置例</a><a href="../equipment.png">上位機器の設置例</a><a href="../assembly-frame.png">組立炉の完成形</a><a href="ender.png">エンダー機器</a><a href="heat.png">熱源の性能表</a><a href="../heat-sources.png">熱源の設置例</a><a href="coolant.png">冷却液の性能表</a><a href="../coolants.png">冷却液の色見本</a></nav>
@@ -79,6 +79,9 @@ article>a:hover img{filter:brightness(1.12)}
 </details>
 <details id="industry">
 <summary>加工機25台と素材6種を使う　/　加工レシピ52件</summary>
+<a href="factories.png"><img src="factories.png" loading="lazy" width="1332" height="332" style="display:block;width:100%;height:auto;margin:16px 0" alt="光子段階の加工機を比較。炉口のある電気精錬炉、歯付きの衝撃粉砕機、銅箔を送り出す精密圧延機、試料管が並ぶ遠心分離機、光学ヘッドを備えたレーザー加工機"></a>
+<p><a href="factory-floor.png">設置した5機種</a> ・ <a href="factory-running.png">上下の樽を使った稼働例</a></p>
+<p>加工面は設置した人の方を向きます。帯の色は段階を表します。加工中は炉口が明るくなり、粉砕機の歯が下がり、圧延機の金属面に光が走ります。遠心分離機は上面の光が回り、レーザー加工機は赤い光線が点灯します。最後の加工から10 tickで待機表示に戻ります。</p>
 <p>1.21.1版はAE2とMekanism、26.1.2版はAE2を使用します。Mek印の4レシピは1.21.1専用です。電気精錬炉は通常のかまどレシピにも対応します。</p>
 <p>最初の加工機は、量子組立炉で道具と光子キャパシタを組み合わせて作れます。通常運転は真下の樽に原料を入れ、真上の樽で受け取ります。電力は横から供給できます。</p>
 <p>倉庫内加工は、下の樽の左上に見本を1個置き、側面にMEインターフェースか公開QIOダッシュボードを1台接続し、機械にレッドストーン信号を送ります。見本は残り、倉庫の原料がなくなるか出力先が埋まるまで加工を続けます。</p>
