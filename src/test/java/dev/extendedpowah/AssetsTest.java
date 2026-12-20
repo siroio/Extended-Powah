@@ -86,7 +86,34 @@ class AssetsTest {
     }
 
     @Test
+    void coolantAndAcceleratorTexturesMoveInsideAFixedSilhouette() throws IOException {
+        for (var stage : Technology.STAGES) {
+            for (var family : List.of("item/coolant_bucket", "block/magnetic_coil", "block/photon_collector",
+                    "block/particle_accelerator", "block/trim")) {
+                var file = ASSETS + "textures/" + family + "_" + stage.id() + ".png";
+                try (var stream = getClass().getResourceAsStream(file)) {
+                    assertNotNull(stream, file);
+                    var image = ImageIO.read(stream);
+                    assertNotNull(getClass().getResource(file + ".mcmeta"), file);
+                    assertEquals(16 * 16, image.getHeight(), file);
+                    boolean changed = false;
+                    for (int y = 16; y < image.getHeight(); y++) {
+                        for (int x = 0; x < 16; x++) {
+                            int base = image.getRGB(x, y % 16);
+                            int current = image.getRGB(x, y);
+                            assertEquals(base >>> 24, current >>> 24, file);
+                            changed |= current != base;
+                        }
+                    }
+                    assertTrue(changed, file);
+                }
+            }
+        }
+    }
+
+    @Test
     void allItemsHaveTranslatedInstructionsAndResolvablePixelArt() throws IOException {
+        var finishes = SpriteAtlas.finishes();
         var en = json("lang/en_us");
         var ja = json("lang/ja_jp");
         assertEquals(en.keySet(), ja.keySet());
@@ -105,13 +132,13 @@ class AssetsTest {
             }
             for (var texture : model.getAsJsonObject("textures").entrySet()) {
                 var sprite = texture.getValue().getAsString();
-                if (!sprite.startsWith("extendedpowah:")) continue;
+                if (!sprite.startsWith("extendedpowah:") || finishes.containsKey(sprite)) continue;
                 var file = sprite.replace("extendedpowah:", ASSETS + "textures/") + ".png";
                 try (var stream = getClass().getResourceAsStream(file)) {
                     assertNotNull(stream, file);
                     var image = ImageIO.read(stream);
                     assertEquals(16, image.getWidth());
-                    if (Technology.byId(id) != null && Technology.byId(id).line().bulkFluid()) {
+                    if (Technology.byId(id) != null || id.equals("assembly_matrix")) {
                         assertEquals(16 * 16, image.getHeight());
                         assertNotNull(getClass().getResource(file + ".mcmeta"));
                     } else assertEquals(16, image.getHeight());

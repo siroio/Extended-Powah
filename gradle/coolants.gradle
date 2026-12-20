@@ -34,14 +34,23 @@ ext.generateCoolant = { File root, write, stage, String id ->
         '    ########    ',
         '                '
     ]
-    def pixels = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB)
-    for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) {
-        def ink = icon[y][x]
-        if (ink != ' ') pixels.setRGB(x, y, (int)(0xff000000L | colors[ink]))
+    def pixels = new BufferedImage(16, 16 * 16, BufferedImage.TYPE_INT_ARGB)
+    for (int frame = 0; frame < 16; frame++) {
+        for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) {
+            def ink = icon[y][x]
+            if (ink == ' ') continue
+            int rgb = colors[ink]
+            if (ink in ['a', 'b', 'c'] || (ink == 'w' && y >= 7 && y <= 10)) {
+                double front = 7.5 + 2.8 * Math.sin((frame + 0.9 * y) * Math.PI / 8)
+                double distance = Math.abs(x - front)
+                rgb = distance < 0.7 ? colors.w : distance < 1.7 ? frost : distance < 4.3 ? tint : shadow
+            }
+            pixels.setRGB(x, frame * 16 + y, (int)(0xff000000L | rgb))
+        }
     }
     save("item/$id", pixels)
     write("$assets/models/item/$id", [parent:'minecraft:item/generated',
-        textures:[layer0:"extendedpowah:item/$id", layer1:"extendedpowah:item/mark_${stage.id}"]])
+        textures:[layer0:"extendedpowah:item/$id"]])
     write("$assets/blockstates/$fluid", [variants:['':[model:"extendedpowah:block/$fluid"]]])
     write("$assets/models/block/$fluid", [textures:[particle:"extendedpowah:block/${fluid}_still"]])
     for (String variant : ['still', 'flow']) {

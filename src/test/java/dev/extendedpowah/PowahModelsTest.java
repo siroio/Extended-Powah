@@ -1,24 +1,90 @@
 package dev.extendedpowah;
 
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class PowahModelsTest {
     private final Set<String> visited = new HashSet<>();
+    private Map<String, JsonObject> finishes;
+
+    @BeforeEach
+    void loadAtlas() throws IOException {
+        finishes = SpriteAtlas.finishes();
+    }
 
     private JsonElement read(String path) throws IOException {
         try (var stream = getClass().getResourceAsStream("/assets/" + path + ".json")) {
             assertNotNull(stream, path);
             return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8));
+        }
+    }
+
+    @Test
+    void theFivePortableFamiliesHaveOneSurfaceAndNoChargeBadges() throws IOException {
+        for (var stage : Technology.STAGES) {
+            assertNull(getClass().getResource("/assets/extendedpowah/textures/item/mark_" + stage.id() + ".png"));
+            for (var family : Set.of("crystal", "capacitor", "battery", "ender_gate", "coolant_bucket")) {
+                var id = family + "_" + stage.id();
+                var textures = read("extendedpowah/models/item/" + id).getAsJsonObject().getAsJsonObject("textures");
+                assertEquals(Set.of("layer0"), textures.keySet(), id);
+                var surface = textures.get("layer0").getAsString();
+                assertEquals("extendedpowah:item/" + id, surface);
+                if (!family.equals("coolant_bucket")) {
+                    var finish = finishes.get(surface);
+                    assertNotNull(finish, id);
+                    assertTrue(finish.get("source").getAsString().startsWith("powah:item/" + family + "_"));
+                    assertEquals(Technology.byId(id).tier(), finish.get("tier").getAsInt(), id);
+                }
+            }
+        }
+    }
+
+    @Test
+    void theStageChangesTheSurfaceWithoutAddingMeterGeometry() throws IOException {
+        for (var spec : Technology.ALL) {
+            if (spec.line().bulkFluid() || Set.of("item", "portable", "bucket").contains(spec.kind())) continue;
+            if (Set.of("photon_collector", "particle_accelerator", "magnetic_coil", "plasma_source").contains(spec.family())) continue;
+            var json = read("extendedpowah/models/block/" + spec.id()).getAsJsonObject();
+            if (spec.kind().equals("pipe") || spec.family().equals("reactor")) {
+                json = json.getAsJsonObject("children").getAsJsonObject("body");
+            } else {
+                assertFalse(json.has("children") || json.has("elements"), spec.id());
+            }
+            var textures = json.getAsJsonObject("textures");
+            assertNotNull(textures, spec.id());
+            assertTrue(textures.entrySet().stream().map(e -> finishes.get(e.getValue().getAsString()))
+                    .anyMatch(e -> e != null && e.get("tier").getAsInt() == spec.tier()), spec.id());
+        }
+    }
+
+    @Test
+    void storageAndConduitsOverrideTheTextureSlotUsedByTheInstalledPowahVersion() throws IOException {
+        for (var stage : Technology.STAGES) {
+            for (var id : Set.of("energy_cell_" + stage.id(), "ender_cell_" + stage.id(),
+                    "energy_cable_" + stage.id(), "energy_cable_" + stage.id() + "_multipart")) {
+                var model = read("extendedpowah/models/block/" + id).getAsJsonObject();
+                if (model.has("children")) model = model.getAsJsonObject("children").getAsJsonObject("body");
+                String parent = model.get("parent").getAsString().replace(":", "/models/");
+                var slots = read(parent).getAsJsonObject().getAsJsonObject("textures");
+                var textures = model.getAsJsonObject("textures");
+                assertEquals(slots.keySet(), textures.keySet(), id);
+                for (var slot : slots.entrySet()) {
+                    var surface = finishes.get(textures.get(slot.getKey()).getAsString());
+                    assertEquals(slot.getValue(), surface.get("source"), id);
+                }
+            }
         }
     }
 
@@ -32,7 +98,8 @@ class PowahModelsTest {
             String path = "extendedpowah/models/" + type + "/" + spec.id();
             var json = read(path);
             assertTrue(json.toString().contains("\"powah:block/") || json.toString().contains("\"powah:item/")
-                    || json.toString().contains("\"powah:model/"), spec.id());
+                    || json.toString().contains("\"powah:model/") || finishes.containsKey("extendedpowah:item/" + spec.id())
+                    || spec.family().equals("reactor") && finishes.containsKey("extendedpowah:block/" + spec.id()), spec.id());
             verify(json);
             verify(read("extendedpowah/models/item/" + spec.id()));
             if (type.equals("block")) {
@@ -43,6 +110,13 @@ class PowahModelsTest {
             count++;
         }
         assertEquals(123, count);
+    }
+
+    private void verifyTexture(String ref) {
+        if (finishes.containsKey(ref)) return;
+        var location = getClass().getResource("/assets/" + ref.replace(":", "/textures/") + ".png");
+        assertNotNull(location, ref);
+        if (ref.startsWith("powah:")) assertFalse(location.toString().contains("resources/main/assets/powah"));
     }
 
     private void verify(JsonElement json) throws IOException {
@@ -56,10 +130,7 @@ class PowahModelsTest {
                 for (var texture : value.getAsJsonObject().entrySet()) {
                     String ref = texture.getValue().getAsString();
                     if (ref.startsWith("#") || !ref.contains(":")) continue;
-                    assertNotNull(getClass().getResource("/assets/" + ref.replace(":", "/textures/") + ".png"), ref);
-                    if (ref.startsWith("powah:"))
-                        assertFalse(getClass().getResource("/assets/" + ref.replace(":", "/textures/") + ".png")
-                                .toString().contains("resources/main/assets/powah"));
+                    verifyTexture(ref);
                 }
             } else if ((field.getKey().equals("parent") || field.getKey().equals("model")) && value.isJsonPrimitive()) {
                 String model = value.getAsString();

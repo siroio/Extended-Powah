@@ -34,16 +34,13 @@ def generateTechnology = tasks.register('generateTechnology') {
         files['data/powah/data_maps/fluid/fluid_coolant'] = [values:coolants]
         def catalogData = parse(catalog)
         def glyphs = parse(atlas)
-        generatePowahModels(catalogData, root, write)
+        generatePowahModels(catalogData, root, write, mc)
         def render = { String path, String family, int tier, String color ->
             int tint = Integer.parseInt(color, 16)
             def palette = ['#':0x080f1d, '.':0x172338, 's':0x687c94, 'w':0xe4ffff, '+':tint, d:(tint & 0xfefefe) >> 1]
-            def pixels = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB)
-            def paint = { int x, int y, String ink ->
-                if (ink != ' ') pixels.setRGB(x, y, (int) (0xff000000L | palette[ink]))
-            }
+            def pixels = new BufferedImage(16, 16 * 16, BufferedImage.TYPE_INT_ARGB)
             def glyph = glyphs[family]
-            for (int y = 0; y < 16; y++) {
+            for (int frame = 0; frame < 16; frame++) for (int y = 0; y < 16; y++) {
                 for (int x = 0; x < 16; x++) {
                     int dx = Math.min(x, 15 - x)
                     int dy = Math.min(y, 15 - y)
@@ -51,14 +48,18 @@ def generateTechnology = tasks.register('generateTechnology') {
                     def ink = ring == 0 ? '#' : ring == 1 ? (x == 1 || y == 1 ? 's' : '.') : ring == 2 ? 'd' : '.'
                     if (ring < 3 && Math.max(dx, dy) < 3) ink = ring == 1 ? 'w' : 's'
                     if (ring == 1 && ((dx >= 5 && dy == 1) || (dy >= 5 && dx == 1))) ink = '+'
-                    if (y == 13 && x >= 3 && x < 3 + 2 * tier && x % 2 == 1) ink = 'w'
                     if (ring >= 3) ink = glyph[((y - 3) * 7).intdiv(10)][((x - 3) * 7).intdiv(10)]
-                    paint(x, y, ink)
+                    int phase = (x + y + frame + 3 * tier) % 16
+                    int rgb = palette[ink]
+                    if (ink == '+' && phase < 4) rgb = phase == 1 ? palette.w : tint | 0x7f7f7f
+                    if (ink == 'd' && phase < 3) rgb = tint
+                    pixels.setRGB(x, frame * 16 + y, (int)(0xff000000L | rgb))
                 }
             }
             def dest = new File(root, "$assets/textures/${path}.png")
             dest.parentFile.mkdirs()
             ImageIO.write(pixels, 'png', dest)
+            new File(dest.path + '.mcmeta').setText('{"animation":{"frametime":2,"interpolate":true}}', 'UTF-8')
         }
         def register = { String id, String family, int tier, String color, String kind ->
             boolean block = !(kind in ['item', 'portable', 'bucket'])
