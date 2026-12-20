@@ -8,7 +8,9 @@
       "finish": "niotic",
       "material": "extendedpowah:quantum_alloy",
       "exponent": 20,
-      "power": 8
+      "power": 8,
+      "plasmaExponent": 6,
+      "powahHeat": 1000000
     },
     {
       "id": "gluon",
@@ -18,7 +20,9 @@
       "finish": "spirited",
       "material": "extendedpowah:quark_core",
       "exponent": 24,
-      "power": 14
+      "power": 14,
+      "plasmaExponent": 12,
+      "powahHeat": 10000000
     },
     {
       "id": "tachyon",
@@ -28,7 +32,9 @@
       "finish": "hardened",
       "material": "extendedpowah:tachyon_particle",
       "exponent": 32,
-      "power": 22
+      "power": 22,
+      "plasmaExponent": 24,
+      "powahHeat": 100000000
     },
     {
       "id": "higgs",
@@ -38,7 +44,9 @@
       "finish": "blazing",
       "material": "extendedpowah:higgs_core",
       "exponent": 44,
-      "power": 32
+      "power": 32,
+      "plasmaExponent": 40,
+      "powahHeat": 1000000000
     },
     {
       "id": "graviton",
@@ -48,7 +56,9 @@
       "finish": "nitro",
       "material": "extendedpowah:higgs_core",
       "exponent": 64,
-      "power": 48
+      "power": 48,
+      "plasmaExponent": 64,
+      "powahHeat": 2000000000
     }
   ],
   "families": [
@@ -285,6 +295,15 @@
       "kind": "pipe",
       "hint": "電力・クォーク・アイテム・液体を輸送",
       "enHint": "Moves energy, quarks, items and fluids."
+    },
+    {
+      "id": "plasma_source",
+      "ja": "プラズマ熱源",
+      "en": "Plasma Heat Source",
+      "start": "minecraft:magma_block",
+      "kind": "solid",
+      "hint": "熱発電機の直下に設置",
+      "enHint": "Place directly below a thermo generator."
     }
   ]
 }

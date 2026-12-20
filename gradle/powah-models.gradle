@@ -5,18 +5,30 @@ ext.generatePowahModels = { catalog, File root, write ->
     String assets = 'assets/extendedpowah'
     def directions = [north:[:], east:[y:90], south:[y:180], west:[y:270], up:[x:270], down:[x:90]]
     def fixtures = [down:[:], up:[x:180], north:[x:90,y:180], east:[x:90,y:270], south:[x:90], west:[x:90,y:90]]
-    def sprite = { String path, Closure draw ->
-        def pixels = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB)
+    def sprite = { String path, int frames = 1, Closure draw ->
+        def pixels = new BufferedImage(16, frames * 16, BufferedImage.TYPE_INT_ARGB)
         draw { int x, int y, int rgb -> pixels.setRGB(x, y, (int)(0xff000000L | rgb)) }
         def dest = new File(root, "$assets/textures/${path}.png")
         dest.parentFile.mkdirs()
         ImageIO.write(pixels, 'png', dest)
+        if (frames > 1) new File(dest.path + '.mcmeta').setText('{"animation":{"frametime":2,"interpolate":true}}', 'UTF-8')
     }
     def box = { a, b, material ->
         def faces = ['down','up','north','south','west','east'].collectEntries { side ->
             [(side):[texture:'#' + material, uv:[0,0,16,16]]]
         }
         [from:a, to:b, shade:material != 'trim', faces:faces]
+    }
+    def plasmaChamber = { String id ->
+        def parts = []
+        for (int y : [0,14]) parts.add(box([0,y,0],[16,y+2,16],'housing'))
+        for (int y : [2,12]) parts.add(box([2,y,2],[14,y+2,14],'heater'))
+        for (int x : [0,13]) for (int z : [0,13])
+            parts.add(box([x,2,z],[x+3,14,z+3],'housing'))
+        parts.add(box([3.25,4,3.25],[12.75,12,12.75],'plasma') + [shade:false])
+        for (int y : [5,10]) parts.add(box([2.5,y,2.5],[13.5,y+1,13.5],'housing'))
+        [parent:'minecraft:block/block', textures:[housing:'powah:block/furnator_side',
+            heater:'powah:block/thermo_generator_heater', plasma:"extendedpowah:block/$id", particle:'#heater'], elements:parts]
     }
     def reactor = { String finish ->
         def body = box([0,0,0], [16,16,16], 'housing')
@@ -63,6 +75,14 @@ ext.generatePowahModels = { catalog, File root, write ->
             }
         } else {
             switch (family) {
+                case 'plasma_source':
+                    rim(1.95,14.05,3.40,0.55,0.65)
+                    rim(1.95,14.05,12.05,0.55,0.65)
+                    for (int i = 0; i < tier; i++) {
+                        double x = 8 - (tier * 1.8 - 0.8) / 2 + i * 1.8
+                        trim(x,16,7,x+1,16.08,9)
+                    }
+                    break
                 case 'energizing_rod':
                     rim(6.15,9.85,2.10,0.65,0.55)
                     rim(6.30,9.70,7.00,0.48,0.42)
@@ -135,6 +155,24 @@ ext.generatePowahModels = { catalog, File root, write ->
             def body = [parent:"powah:block/${family}_$finish"]
             def itemBody
             switch (family) {
+                case 'plasma_source':
+                    sprite("block/$id",16) { pixel ->
+                        for (int frame = 0; frame < 16; frame++) {
+                            double phase = (frame + index * 3) * Math.PI / 8
+                            for (int y = 0; y < 16; y++) {
+                                double core = 7.5 + 1.45 * Math.sin(phase + 0.61 * y)
+                                double width = 1.35 + 0.7 * Math.cos(phase * 2 - 0.43 * y)
+                                for (int x = 0; x < 16; x++) {
+                                    double distance = Math.abs(x - core) / width
+                                    int color = distance < 1 ? 0xffffff : distance < 2 ? (tint | 0x7f7f7f) :
+                                        distance < 4 ? tint : (tint & 0xfefefe) >> 1
+                                    pixel(x, 16 * frame + y, color)
+                                }
+                            }
+                        }
+                    }
+                    body = plasmaChamber(id)
+                    break
                 case 'crystal_block':
                     body = [parent:"powah:block/${crystal}_crystal_block"]
                     break

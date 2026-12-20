@@ -22,8 +22,22 @@ class TechnologyTest {
             assertNotEquals("extendedpowah:" + key, spec.catalyst());
             assertTrue(spec.count() > 0);
         }
-        assertEquals(130, seen.size());
+        assertEquals(135, seen.size());
         assertEquals(5, Technology.STAGES.size());
+    }
+
+    @Test
+    void eachPlasmaSourceUsesFourMatchingCrystalBlocksAndUpgradesThePreviousSource() {
+        String input = "minecraft:magma_block";
+        for (var stage : Technology.STAGES) {
+            var source = Technology.upgrade(input);
+            assertNotNull(source, input);
+            assertEquals("plasma_source_" + stage.id(), source.id());
+            assertEquals("extendedpowah:crystal_block_" + stage.id(), source.catalyst());
+            assertEquals(4, source.catalystCount());
+            assertEquals(1, source.count());
+            input = "extendedpowah:" + source.id();
+        }
     }
 
     @Test

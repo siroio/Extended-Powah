@@ -67,7 +67,11 @@ public final class ExtendedPowah {
                 case "item" -> ITEMS.registerSimpleItem(spec.id());
                 case "portable" -> ITEMS.registerItem(spec.id(), props -> new Item(props.stacksTo(1)));
                 case "solid" -> ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(spec.id(),
-                        props -> new Block(props.strength(8, 1200).requiresCorrectToolForDrops().lightLevel(state -> 12))));
+                        props -> {
+                            props.strength(8, 1200).requiresCorrectToolForDrops();
+                            if (spec.family().equals("plasma_source")) return new Block(props.noOcclusion().lightLevel(state -> 15));
+                            return new Block(props.lightLevel(state -> 12));
+                        }));
                 default -> ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(spec.id(), props -> MachineBlock.equipment(props, spec)));
             }
         }

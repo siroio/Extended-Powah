@@ -91,6 +91,12 @@ def generateTechnology = tasks.register('generateTechnology') {
                 ja[key + '.hint'] = family.hint
                 en[key] = stage.en + ' ' + family.en
                 en[key + '.hint'] = family.enHint
+                if (family.id == 'plasma_source') {
+                    files['data/powah/data_maps/block/heat_source'].values["extendedpowah:$id".toString()] = [temperature:stage.powahHeat]
+                    ja[key + '.hint'] += "  ×10^${stage.plasmaExponent}  /  Powah! 熱源値 ${stage.powahHeat}"
+                    en[key + '.hint'] += "  ×10^${stage.plasmaExponent}  /  Powah! heat ${stage.powahHeat}"
+                    write("$assets/dynamiclights/item/$id", [match:[items:"extendedpowah:$id"], luminance:15])
+                }
             }
         }
         files.each { path, data -> write(path, data) }

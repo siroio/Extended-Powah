@@ -16,7 +16,7 @@ import static java.math.BigInteger.TEN;
 
 final class Technology {
     enum Medium { POWER, QUARKS, ITEM, FLUID }
-    record Stage(String id, String finish, String material, int exponent, int power) {
+    record Stage(String id, String finish, String material, int exponent, int power, int plasmaExponent) {
         BigInteger limit(BigInteger amount) {
             return this == STAGES.getLast() ? amount : amount.min(TEN.pow(power + 12));
         }
@@ -26,6 +26,7 @@ final class Technology {
     private record Catalog(List<Stage> stages, List<Family> families) {}
     private static final Catalog CATALOG = load();
     static final List<Stage> STAGES = List.copyOf(CATALOG.stages());
+    private static final List<BigInteger> PLASMA_FACTORS = STAGES.stream().map(s -> TEN.pow(s.plasmaExponent())).toList();
     static final List<Spec> ALL = CATALOG.families().stream().flatMap(f ->
             IntStream.rangeClosed(1, STAGES.size()).mapToObj(t -> new Spec(f, t))).toList();
     private static final Map<String, Spec> BY_ID = ALL.stream().collect(Collectors.toUnmodifiableMap(Spec::id, Function.identity()));
@@ -47,17 +48,25 @@ final class Technology {
         String kind() { return line.kind(); }
         Stage stage() { return STAGES.get(tier - 1); }
         String id() { return family() + "_" + stage().id(); }
+        BigInteger plasmaFactor() { return PLASMA_FACTORS.get(tier - 1); }
         String input() {
             return tier == 1 ? line.start() : "extendedpowah:" + family() + "_" + STAGES.get(tier - 2).id();
         }
         String catalyst() {
             return switch (family()) {
                 case "crystal" -> stage().material();
+                case "plasma_source" -> "extendedpowah:crystal_block_" + stage().id();
                 case "capacitor" -> "extendedpowah:crystal_" + stage().id();
                 default -> "extendedpowah:capacitor_" + stage().id();
             };
         }
-        int catalystCount() { return family().equals("crystal") && tier == 5 ? 8 : 1; }
+        int catalystCount() {
+            return switch (family()) {
+                case "plasma_source" -> 4;
+                case "crystal" -> tier == 5 ? 8 : 1;
+                default -> 1;
+            };
+        }
         int count() { return kind().equals("pipe") ? 8 : family().equals("magnetic_coil") ? 4 : 1; }
         int inputCount() { return tier == 1 ? 1 : count(); }
         Flux cost() { return new Flux(TEN.pow(stage().exponent()), TEN.pow(stage().exponent() - 4)); }

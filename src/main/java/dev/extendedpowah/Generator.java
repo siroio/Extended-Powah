@@ -36,36 +36,40 @@ final class Generator {
 
     static void produce(ServerLevel level, GridMachine machine) {
         var pos = machine.getBlockPos();
-        int factor = switch (machine.spec().family()) {
-            case "solar_panel" -> MachineEntity.day(level) && PhotonPulse.openSky(level, pos) && !level.isRainingAt(pos.above()) ? 1 : 0;
+        var factor = switch (machine.spec().family()) {
             case "thermo_generator" -> heat(level, machine);
-            case "reactor" -> reactor(level, machine);
-            case "furnator" -> machine.fuel > 0 ? 4 : 0;
-            case "magmator" -> machine.fuel > 0 ? 8 : 0;
-            default -> 0;
+            case "solar_panel" -> MachineEntity.day(level) && PhotonPulse.openSky(level, pos) && !level.isRainingAt(pos.above())
+                    ? BigInteger.ONE : BigInteger.ZERO;
+            case "reactor" -> BigInteger.valueOf(reactor(level, machine));
+            case "furnator" -> machine.fuel > 0 ? BigInteger.valueOf(4) : BigInteger.ZERO;
+            case "magmator" -> machine.fuel > 0 ? BigInteger.valueOf(8) : BigInteger.ZERO;
+            default -> BigInteger.ZERO;
         };
         var state = machine.getBlockState();
-        if (state.hasProperty(LIT) && state.getValue(LIT) != (factor > 0))
-            level.setBlockAndUpdate(pos, state.setValue(LIT, factor > 0));
-        if (factor == 0) return;
+        boolean active = factor.signum() > 0;
+        if (state.hasProperty(LIT) && state.getValue(LIT) != active)
+            level.setBlockAndUpdate(pos, state.setValue(LIT, active));
+        if (!active) return;
         if (machine.fuel > 0) machine.fuel--;
-        var rate = machine.spec().stage().rate().multiply(machine.grid.multiplier()).multiply(BigInteger.valueOf(factor));
+        var rate = machine.spec().stage().rate().multiply(machine.grid.multiplier()).multiply(factor);
         machine.grid.credit(new Flux(rate, BigInteger.ZERO));
         machine.setChanged();
     }
 
-    private static int heat(ServerLevel level, GridMachine machine) {
+    private static BigInteger heat(ServerLevel level, GridMachine machine) {
         var pos = machine.getBlockPos();
         var state = level.getBlockState(pos.below());
         var spec = ExtendedPowah.spec(state.getBlock());
-        int heat = spec != null && spec.family().equals("crystal_block") ? 20 * spec.tier()
-                : Math.max(PowahAPI.getHeatSource(state), PowahAPI.getHeatSource(state.getFluidState().getType()));
-        if (heat <= 0) return 0;
+        BigInteger heat;
+        if (spec != null && spec.family().equals("plasma_source")) heat = spec.plasmaFactor();
+        else if (spec != null && spec.family().equals("crystal_block")) heat = BigInteger.valueOf(20L * spec.tier());
+        else heat = BigInteger.valueOf(Math.max(PowahAPI.getHeatSource(state), PowahAPI.getHeatSource(state.getFluidState().getType())));
+        if (heat.signum() <= 0) return BigInteger.ZERO;
         for (var side : Direction.Plane.HORIZONTAL) {
             var target = pos.relative(side);
             if (level.isLoaded(target) && level.getFluidState(target).isSourceOfType(Fluids.WATER)) return heat;
         }
-        return 0;
+        return BigInteger.ZERO;
     }
 
     private static int reactor(ServerLevel level, GridMachine machine) {
