@@ -38,6 +38,18 @@ public final class GameTests {
         return player;
     }
 
+    @GameTest(template = "empty")
+    public static void recipeGuide(GameTestHelper helper) {
+        var pages = RecipeGuide.all();
+        helper.assertTrue(pages.size() == 236 && pages.stream().map(RecipeGuide::id).distinct().count() == 236,
+                "Each assembly path, process, collision and orb recipe needs its own page");
+        helper.assertTrue(pages.stream().allMatch(page -> !page.output().isEmpty() && !page.machines().isEmpty()
+                && page.slots().stream().noneMatch(slot -> slot.stack().isEmpty())), "Missing guide ingredient");
+        helper.assertTrue(pages.stream().filter(page -> page.parts().size() == 6).count() == 101, "Missing bulk quantities");
+        helper.assertTrue(pages.stream().filter(page -> page.layers() > 0).count() == 64, "Missing phase requirement");
+        helper.succeed();
+    }
+
     static void verifyStorage(GameTestHelper helper, net.minecraft.core.BlockPos pos) {
         var level = helper.getLevel();
         var block = net.minecraft.world.level.block.Block.byItem(MachineEntity.item("mekanism:qio_drive_array"));

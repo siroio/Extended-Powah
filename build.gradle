@@ -66,15 +66,39 @@ neoForge {
     }
 }
 
+def integrations = [
+    'architectury-api':'xGfBrBzj', 'geckolib':'k7D9pAsm', 'curios':'8lywiRts',
+    'patchouli':'BIogJv2D', 'emi':'5sIPA1To', 'rei':'b8gfS9Je', 'mega':'RPG4EriK'
+]
+def viewer = providers.gradleProperty('viewer').getOrElse('jei')
+def withIntegrationMods = providers.gradleProperty('integrations').getOrElse('false').toBoolean()
+def clientExtras = gradle.startParameter.taskNames.any { it.endsWith('runClient') } &&
+        providers.gradleProperty('extras').getOrElse('true').toBoolean()
+
 dependencies {
     implementation "maven.modrinth:ae2:${target.ae}"
     if (target.mek) implementation "maven.modrinth:mekanism:${target.mek}"
     implementation "maven.modrinth:powah:${target.powah}"
     runtimeOnly "maven.modrinth:cloth-config:${target.cloth}"
     runtimeOnly "maven.modrinth:guideme:${target.guide}"
-    if (gradle.startParameter.taskNames.any { it.endsWith('runClient') } && providers.gradleProperty('extras').getOrElse('true').toBoolean()) {
-        runtimeOnly "maven.modrinth:jei:${target.jei}"
-        runtimeOnly "maven.modrinth:mezzconfig:${target.config}"
+    if (mc == '1.21.1') {
+        compileOnly "maven.modrinth:cloth-config:${target.cloth}"
+        compileOnly "maven.modrinth:jei:${target.jei}"
+        integrations.each { name, id ->
+            def library = "maven.modrinth:$name:$id"
+            if (!(name in ['patchouli', 'mega'])) compileOnly library
+            if (name in ['emi', 'rei']) {
+                if (clientExtras && viewer == name) runtimeOnly library
+            } else if (withIntegrationMods || name == 'architectury-api' && clientExtras && viewer == 'rei') {
+                runtimeOnly library
+            }
+        }
+    }
+    if (clientExtras) {
+        if (viewer == 'jei') {
+            runtimeOnly "maven.modrinth:jei:${target.jei}"
+            runtimeOnly "maven.modrinth:mezzconfig:${target.config}"
+        }
         runtimeOnly "maven.modrinth:lambdynamiclights:${target.lights}"
     }
     testImplementation platform('org.junit:junit-bom:5.12.2')
@@ -121,6 +145,7 @@ apply from: 'gradle/technology.gradle'
 apply from: 'gradle/recipe-html.gradle'
 
 processResources {
+    from('src/main/energizing.json') { into 'assets/extendedpowah/guide' }
     def kernel = file('src/main/shaders/refraction.glsl')
     inputs.file kernel
     filesMatching('assets/extendedpowah/shaders/**/refraction.fsh') { expand refraction: kernel.text }

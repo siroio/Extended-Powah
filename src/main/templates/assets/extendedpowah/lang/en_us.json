@@ -1,4 +1,8 @@
 {
+  "guide.extendedpowah.production": "Particle Engineering",
+  "guide.extendedpowah.bill": "Row ×10^%s   Coil ≥ %s",
+  "guide.extendedpowah.layers": "Phase lock × %s",
+  "emi.category.extendedpowah.production": "Particle Engineering",
   "itemGroup.extendedpowah": "Ext. Powah!",
   "item.extendedpowah.quantum_key": "Quantum Key",
   "block.extendedpowah.quantum_ore": "Quantum Ore",

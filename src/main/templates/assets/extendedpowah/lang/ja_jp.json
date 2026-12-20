@@ -1,4 +1,8 @@
 {
+  "guide.extendedpowah.production": "粒子工学と組立",
+  "guide.extendedpowah.bill": "下段 ×10^%s　コイル≧%s",
+  "guide.extendedpowah.layers": "位相同期 %s 段",
+  "emi.category.extendedpowah.production": "粒子工学と組立",
   "itemGroup.extendedpowah": "Powah! 拡張",
   "item.extendedpowah.quantum_key": "量子転移鍵",
   "block.extendedpowah.quantum_ore": "量子鉱石",

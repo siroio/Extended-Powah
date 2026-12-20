@@ -1,0 +1,124 @@
+package dev.extendedpowah;
+
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
+
+record RecipeGuide(ResourceLocation id, List<ItemStack> inputs, List<ItemStack> machines, ItemStack output,
+                   String cost, List<Fabrication.Part> parts, int coil, int layers) {
+    static final int WIDTH = 164;
+    static final int HEIGHT = 80;
+    static final ResourceLocation CATEGORY = key("production");
+    static final Component TITLE = Component.translatable("guide.extendedpowah.production");
+    enum Role { INPUT, MACHINE, OUTPUT }
+    record Slot(int x, int y, Role role, List<ItemStack> choices) {
+        ItemStack stack() { return choices.getFirst(); }
+    }
+    record Label(int x, int y, Component text) {}
+    private record Orb(int energy, int count, List<String> ingredients) {}
+
+    static ResourceLocation key(String path) {
+        return ResourceLocation.fromNamespaceAndPath(ExtendedPowah.ID, path);
+    }
+
+    static ItemStack icon() {
+        return ExtendedPowah.MATRIX.toStack();
+    }
+
+    private static ItemStack stack(String id, int amount) {
+        return new ItemStack(MachineEntity.item(id), amount);
+    }
+
+    private static List<ItemStack> family(String name) {
+        return Technology.ALL.stream().filter(spec -> spec.family().equals(name))
+                .map(spec -> stack("extendedpowah:" + spec.id(), 1)).toList();
+    }
+
+    private static String price(Flux flux) {
+        return "10^" + (flux.energy().toString().length() - 1) + " FE + 10^" + (flux.particles().toString().length() - 1) + " Q";
+    }
+
+    private static RecipeGuide assembly(Technology.Spec spec, String input, String path) {
+        var job = spec.manufactured() ? new Fabrication(spec) : null;
+        return new RecipeGuide(key("assembly/" + path),
+                List.of(stack(input, spec.inputCount()), stack(spec.catalyst(), spec.catalystCount())),
+                List.of(icon()), Assembly.product(spec), price(spec.cost()), job == null ? List.of() : job.parts(),
+                job == null ? 0 : job.minimumCoil(), PhaseControl.program(spec, MachineEntity::hasItem).size());
+    }
+
+    private static RecipeGuide collision(String input, String output, Flux cost) {
+        return new RecipeGuide(key("accelerator/" + output), List.of(stack("extendedpowah:" + input, 1)),
+                List.of(ExtendedPowah.PRESS.toStack()), stack("extendedpowah:" + output, 1),
+                price(cost), List.of(), 0, 0);
+    }
+
+    static List<RecipeGuide> all() {
+        var pages = new ArrayList<RecipeGuide>();
+        for (var spec : Technology.ASSEMBLY) pages.add(assembly(spec, spec.input(), spec.id()));
+        for (var spec : Technology.ALL) {
+            if (spec.workshop() == null) continue;
+            var input = "extendedpowah:" + spec.id();
+            var upgrade = Technology.upgrade(input);
+            if (upgrade != null) pages.add(assembly(upgrade, input, "from_" + spec.id()));
+        }
+        for (var recipe : Industry.RECIPES) {
+            if (!MachineEntity.hasItem(recipe.input()) || !MachineEntity.hasItem(recipe.output())) continue;
+            pages.add(new RecipeGuide(key(recipe.machine() + "/" + recipe.input().replace(':', '/')),
+                    List.of(stack(recipe.input(), 1)), family(recipe.machine()), stack(recipe.output(), recipe.count()),
+                    Industry.fee(recipe.machine()) + " FE", List.of(), 0, 0));
+        }
+        pages.add(collision("quantum_ore", "quark_core", Flux.KEI));
+        pages.add(collision("quark_core", "tachyon_particle", Flux.GAI));
+        pages.add(collision("tachyon_core", "higgs_core", Flux.HIGGS));
+        try (var reader = new InputStreamReader(RecipeGuide.class.getResourceAsStream(
+                "/assets/extendedpowah/guide/energizing.json"), StandardCharsets.UTF_8)) {
+            var recipes = new Gson().fromJson(reader, new TypeToken<Map<String, Orb>>() {});
+            var orbs = Stream.concat(Stream.of(stack("powah:energizing_orb", 1)), family("energizing_orb").stream()).toList();
+            recipes.forEach((id, recipe) -> pages.add(new RecipeGuide(key("orb/" + id),
+                    recipe.ingredients().stream().map(item -> stack(item, 1)).toList(), orbs,
+                    stack("extendedpowah:" + id, recipe.count()), recipe.energy() + " FE", List.of(), 0, 0)));
+        } catch (IOException ex) {
+            throw new IllegalStateException(ex);
+        }
+        return List.copyOf(pages);
+    }
+
+    List<Slot> slots() {
+        var slots = new ArrayList<Slot>();
+        for (int i = 0; i < inputs.size(); i++)
+            slots.add(new Slot(3 + i % 3 * 19, 3 + i / 3 * 19, Role.INPUT, List.of(inputs.get(i))));
+        slots.add(new Slot(82, 4, Role.MACHINE, machines));
+        slots.add(new Slot(143, 4, Role.OUTPUT, List.of(output)));
+        for (int i = 0; i < parts.size(); i++) {
+            var part = parts.get(i);
+            int weight = part.amount().divide(java.math.BigInteger.TEN.pow(exponent())).intValueExact();
+            slots.add(new Slot(4 + i * 27, 39, Role.INPUT, List.of(stack(part.item(), weight))));
+        }
+        return slots;
+    }
+
+    private int exponent() {
+        return parts.getLast().amount().toString().length() - 1;
+    }
+
+    List<Label> labels() {
+        var captions = new ArrayList<Label>();
+        captions.add(new Label(111, 8, Component.literal("→")));
+        captions.add(new Label(4, inputs.size() > 3 ? 46 : 26, Component.literal(cost)));
+        if (!parts.isEmpty()) {
+            captions.add(new Label(4, 59, Component.translatable("guide.extendedpowah.bill", exponent(), coil)));
+            if (layers > 0) captions.add(new Label(4, 70, Component.translatable("guide.extendedpowah.layers", layers)));
+        }
+        return captions;
+    }
+}
