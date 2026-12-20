@@ -16,6 +16,13 @@ final class MachineBlock extends Block implements EntityBlock {
     }
 
     @Override
+    protected boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int data) {
+        if (id < 0 || id > QuantumShow.HARVEST.ordinal()) return false;
+        if (level.isClientSide()) QuantumVisuals.start(level, pos, QuantumShow.values()[id]);
+        return true;
+    }
+
+    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new MachineEntity(pos, state);
     }

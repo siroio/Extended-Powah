@@ -49,6 +49,7 @@ final class MachineControls {
             return false;
         }
         press.setChanged();
+        machine.signal(level, QuantumShow.UPGRADE);
         return true;
     }
 
@@ -60,6 +61,7 @@ final class MachineControls {
                 cost(player, Flux.KEI);
                 return false;
             }
+            machine.signal(level, QuantumShow.CONDENSE);
         } else if (!Accelerator.formTachyon(level, machine)) {
             Accelerator.report(level, machine.getBlockPos(), player);
             cost(player, Flux.GAI);

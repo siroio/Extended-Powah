@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.component.CustomData;
@@ -56,8 +55,11 @@ abstract class GridMachine extends BlockEntity {
         if (press == null || !grid.harvest(press.grid, level.hasNeighborSignal(worldPosition), cooled)) return;
         if (!cooled) setChanged();
         press.setChanged();
-        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, worldPosition.getX() + 0.5, worldPosition.getY() + 1.1,
-                worldPosition.getZ() + 0.5, 12, 0.25, 0.6, 0.25, 0.08);
+        signal(level, QuantumShow.HARVEST);
+    }
+
+    void signal(ServerLevel level, QuantumShow show) {
+        level.blockEvent(worldPosition, getBlockState().getBlock(), show.ordinal(), 0);
     }
 
     void export(ServerLevel level) {

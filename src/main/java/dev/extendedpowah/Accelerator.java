@@ -5,8 +5,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.Block;
 
 final class Accelerator {
@@ -54,12 +52,7 @@ final class Accelerator {
     static boolean formTachyon(ServerLevel level, MachineEntity machine) {
         var center = machine.getBlockPos();
         if (inspect(level, center).missing() != 0 || !machine.grid.spend(Flux.GAI)) return false;
-        level.playSound(null, center, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1, 0.5F);
-        for (var part : AcceleratorLayout.PARTS) {
-            if (part.kind() != AcceleratorLayout.Kind.CORE) continue;
-            level.sendParticles(ParticleTypes.REVERSE_PORTAL, center.getX() + part.x() + 0.5,
-                    center.getY() + 0.5, center.getZ() + part.z() + 0.5, 80, 0.7, 3.5, 0.7, 0.2);
-        }
+        machine.signal(level, QuantumShow.COLLISION);
         return true;
     }
 }
