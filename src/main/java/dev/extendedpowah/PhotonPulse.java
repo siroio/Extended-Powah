@@ -1,14 +1,20 @@
 package dev.extendedpowah;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 final class PhotonPulse {
+    static boolean openSky(ServerLevel level, BlockPos pos) {
+        return level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()) <= pos.getY() + 1;
+    }
+
     static void playerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator()
                 || !player.level().dimension().equals(QuantumKey.DESTINATION)) return;
@@ -18,7 +24,7 @@ final class PhotonPulse {
         if (seconds == 0 && !PhotonCycle.strikes(time)) return;
 
         var pos = player.blockPosition();
-        boolean open = level.canSeeSky(pos.above());
+        boolean open = openSky(level, pos.above());
         long graceEnd = QuantumKey.readLong(player.getPersistentData(), QuantumTravel.GRACE_END);
         if (seconds > 0) {
             String state = open && time + 20L * seconds >= graceEnd ? "incoming" : "sheltered";

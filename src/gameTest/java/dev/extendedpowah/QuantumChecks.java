@@ -2,13 +2,12 @@ package dev.extendedpowah;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import owmii.powah.api.PowahAPI;
-
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import owmii.powah.block.Blcks;
 import owmii.powah.block.Tier;
 import owmii.powah.item.Itms;
@@ -35,6 +34,7 @@ final class QuantumChecks {
         verifyGrid(helper);
         verifyAccelerator(helper);
         verifyTravel(helper);
+        verifyAdjacentLoop(helper);
         var ore = BlockPos.betweenClosedStream(-16, 20, -16, 15, 96, 15)
                 .anyMatch(pos -> level.getBlockState(pos).is(ExtendedPowah.QUANTUM_ORE.get()));
         helper.assertTrue(ore, "No mineable ore close to the landing");
@@ -51,6 +51,33 @@ final class QuantumChecks {
         QuantumTravel.useKey(player);
         helper.assertTrue(player.level().dimension().equals(overworld.dimension()), "Key did not return to overworld");
         helper.assertTrue(player.blockPosition().equals(home), "Return anchor was lost");
+    }
+
+    private static void verifyAdjacentLoop(GameTestHelper helper) {
+        var level = helper.getLevel().getServer().getLevel(QuantumKey.DESTINATION);
+        var start = new BlockPos(0, 146, 0);
+        for (var pos : BlockPos.betweenClosed(start.north(), start.east().south().above())) {
+            level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        }
+        level.setBlockAndUpdate(start, ExtendedPowah.COLLECTOR.get().defaultBlockState());
+        level.setBlockAndUpdate(start.east(), ExtendedPowah.PRESS.get().defaultBlockState());
+        var collector = (MachineEntity) level.getBlockEntity(start);
+        var press = (MachineEntity) level.getBlockEntity(start.east());
+        collector.grid.refill(2);
+        collector.collect(level, 600);
+        helper.assertTrue(collector.grid.coolant() == 2, "A direct neighbor bypassed the pipe requirement");
+        for (var side : List.of(start.north(), start.south())) {
+            level.setBlockAndUpdate(side, ExtendedPowah.PIPE.get().defaultBlockState());
+            level.setBlockAndUpdate(side.east(), ExtendedPowah.PIPE.get().defaultBlockState());
+        }
+        collector.collect(level, 600);
+        helper.assertTrue(Flux.NORMAL.equals(press.grid.stored()), "Parallel routes must deliver one pulse");
+        level.setBlockAndUpdate(start.above(), Blocks.STONE.defaultBlockState());
+        collector.collect(level, 1200);
+        helper.assertTrue(collector.grid.coolant() == 1, "Covered collector consumed coolant");
+        for (var pos : BlockPos.betweenClosed(start.north(), start.east().south().above())) {
+            level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        }
     }
 
     private static void verifyGrid(GameTestHelper helper) {
@@ -112,6 +139,7 @@ final class QuantumChecks {
     private static void verifyAccelerator(GameTestHelper helper) {
         var level = helper.getLevel().getServer().getLevel(QuantumKey.DESTINATION);
         var center = new BlockPos(0, 128, 0);
+        level.setBlockAndUpdate(center.east(), Blocks.AIR.defaultBlockState());
         level.setBlockAndUpdate(center, ExtendedPowah.PRESS.get().defaultBlockState());
         var machine = (MachineEntity) level.getBlockEntity(center);
         machine.grid = new PowerGrid(Flux.GAI, BigInteger.ONE, 0);
@@ -131,5 +159,9 @@ final class QuantumChecks {
         helper.assertTrue(Accelerator.formTachyon(level, machine), "Intact accelerator failed");
         helper.assertTrue(Flux.EMPTY.equals(machine.grid.stored()), "Wrong tachyon cost");
         helper.assertTrue(!Accelerator.formTachyon(level, machine), "Accelerator spent the same quarks twice");
+        for (var part : AcceleratorLayout.PARTS) {
+            level.setBlockAndUpdate(center.offset(part.x(), part.y(), part.z()), Blocks.AIR.defaultBlockState());
+        }
+        level.setBlockAndUpdate(center, Blocks.AIR.defaultBlockState());
     }
 }

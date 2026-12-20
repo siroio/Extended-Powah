@@ -96,7 +96,7 @@ final class MachineControls {
         if (machine.findPress(level) == null) state = "disconnected";
         else if (base.is(TACHYON_CORE.get())) state = "perpetual";
         else if (!level.dimension().equals(QuantumKey.DESTINATION)) state = "outside";
-        else if (!level.canSeeSky(pos.above())) state = "covered";
+        else if (!PhotonPulse.openSky(level, pos)) state = "covered";
         else if (!base.is(QUARK_CORE.get()) && grid.coolant() < (powered ? 4 : 1)) state = "dry";
         else state = "ready";
         player.sendSystemMessage(Component.translatable("message.extendedpowah.collector",

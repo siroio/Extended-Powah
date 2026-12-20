@@ -31,10 +31,10 @@ abstract class GridMachine extends BlockEntity {
             BlockPos current = queue.remove();
             for (Direction side : SIDES) {
                 var next = current.relative(side);
-                if (!seen.add(next) || !level.isLoaded(next)) continue;
+                if (!level.isLoaded(next)) continue;
                 var state = level.getBlockState(next);
                 if (state.is(ExtendedPowah.PIPE.get())) {
-                    queue.add(next);
+                    if (seen.add(next)) queue.add(next);
                 } else if (!current.equals(worldPosition) && state.is(ExtendedPowah.PRESS.get())
                         && level.getBlockEntity(next) instanceof MachineEntity press) {
                     return press;
@@ -48,7 +48,7 @@ abstract class GridMachine extends BlockEntity {
         var base = level.getBlockState(worldPosition.below());
         boolean unlimited = base.is(ExtendedPowah.TACHYON_CORE.get());
         if (!unlimited && (!PhotonCycle.strikes(tick) || !level.dimension().equals(QuantumKey.DESTINATION)
-                || !level.canSeeSky(worldPosition.above()))) return;
+                || !PhotonPulse.openSky(level, worldPosition))) return;
 
         boolean cooled = unlimited || base.is(ExtendedPowah.QUARK_CORE.get());
         if (!cooled && grid.coolant() == 0) return;
