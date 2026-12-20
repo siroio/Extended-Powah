@@ -1,0 +1,64 @@
+import groovy.json.JsonSlurper
+import groovy.xml.MarkupBuilder
+import java.nio.ByteBuffer
+
+tasks.register('recipeHtml') {
+    group = 'documentation'
+    description = '配布用のレシピ一覧を1つのHTMLにまとめます。'
+    def catalog = file('docs/catalog')
+    def index = new File(catalog, 'index.html')
+    def progression = file('src/main/resources/extendedpowah-progression.json')
+    def pageTitle = "Extended Powah! ${version} レシピ一覧"
+    def output = file("build/ExtendedPowah-Recipes-${version}.html")
+    inputs.files(index, progression)
+    inputs.files(fileTree(catalog) { include 'crafting/*.png', 'recipes/*.png', 'process-*.png' })
+    inputs.property 'pageTitle', pageTitle
+    outputs.file output
+
+    doLast {
+        def json = new JsonSlurper()
+        def data = json.parse(progression, 'UTF-8')
+        def entries = index.getText('UTF-8') =~ /(?s)const entries = (\[.*?\r?\n\])/
+        if (!entries.find()) throw new GradleException('図鑑のアイテム一覧を読み取れません。')
+        def recipes = json.parseText(entries.group(1))
+        def machines = data.families.findAll { it.kind == 'factory' }
+        output.withWriter('UTF-8') { writer ->
+            writer.println('<!doctype html>')
+            def html = new MarkupBuilder(writer)
+            def image = { String path, String label ->
+                def png = new File(catalog, path).bytes
+                def size = ByteBuffer.wrap(png, 16, 8)
+                html.p {
+                    img(alt: label, width: size.getInt(), height: size.getInt(),
+                        loading: 'lazy', decoding: 'async', src: 'data:image/png;base64,' + png.encodeBase64())
+                }
+            }
+            html.html(lang: 'ja') {
+                head {
+                    meta(charset: 'utf-8')
+                    meta(name: 'viewport', content: 'width=device-width, initial-scale=1')
+                    title(pageTitle)
+                    style('img { max-width: 100%; height: auto }')
+                }
+                body {
+                    h1(pageTitle)
+                    h2('手持ちクラフトと量子組立炉の配置')
+                    image('crafting/fluids.png', '無限水生成機と無限溶岩生成機の2×2レシピ')
+                    image('crafting/assembly.png', '量子組立炉の層別配置図')
+                    h2('加工機の製作と強化')
+                    data.stages.eachWithIndex { stage, i ->
+                        image("crafting/factory-${i + 1}.png", "T${i + 1} ${stage.ja}の加工機")
+                    }
+                    h2('個別レシピと採掘')
+                    recipes.each { item ->
+                        image("recipes/${item[0]}.png", "${item[1]} ×${item[6]}　${item[2]}　${item[4]}　${item[5]}")
+                    }
+                    h2('機種別の加工レシピ')
+                    machines.each { machine ->
+                        image("process-${machine.id}.png", "${machine.ja}の加工レシピ")
+                    }
+                }
+            }
+        }
+    }
+}

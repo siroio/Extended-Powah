@@ -351,6 +351,8 @@ IntelliJ IDEA でこのフォルダーを開き、Gradle プロジェクトと�
 
 [共有実行構成](.run) から対象版の `build`、`runClient`、`runGameTestServer` を実行できます。開発環境の Powah!、Cloth Config、GuideME は Gradle が取得します。Gradle の `runClient` は上記の任意 MOD も導入します。追加分を外して起動するときは `-Pextras=false` を指定します。初回は Minecraft の依存ファイルの取得とコンパイルに時間がかかります。
 
+配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.7.2.html` に出力できます。画像を埋め込んでいるので、この1ファイルだけでオフラインでも閲覧できます。
+
 PowerShell でも同じタスクを実行できます。
 
 ```powershell

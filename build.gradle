@@ -118,6 +118,7 @@ def generateRecipes = tasks.register('generateRecipes') {
 }
 sourceSets.main.resources.srcDir generateRecipes
 apply from: 'gradle/technology.gradle'
+apply from: 'gradle/recipe-html.gradle'
 
 processResources {
     def kernel = file('src/main/shaders/refraction.glsl')
