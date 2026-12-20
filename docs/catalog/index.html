@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Extended Powah! 0.5.1 | 全157種の図鑑</title>
+<title>Extended Powah! 0.5.2 | 全157種の図鑑</title>
 <style>
 :root{color-scheme:dark;--text:#ebf5ff;--hint:#a2bbd4;--line:#233f56;--accent:#61ece1}
 *{box-sizing:border-box}
@@ -48,11 +48,11 @@ article>a:hover img{filter:brightness(1.12)}
 <main>
 <header>
 <img src="items/assembly_matrix.png" alt="">
-<div><small>EXTENDED POWAH!　 /　 0.5.1</small>
+<div><small>EXTENDED POWAH!　 /　 0.5.2</small>
 <h1>アイテムとレシピの図鑑</h1>
-<p>オーブ加工 10 件、加速器での合成 3 件、量子組立炉での製造 143 件、採掘 1 件</p>
+<p>手持ちクラフト 2 件、オーブ加工 10 件、加速器での合成 3 件、量子組立炉での製造 141 件、採掘 1 件</p>
 <nav><a href="index-1.png">基礎設備と素材</a><a href="index-2.png">発電・無線・電池</a><a href="index-3.png">充放電・加工・配管・熱源・冷却液</a><a href="index-4.png">無限生成と貯蔵</a><a href="../infinite-fluids.png">流体設備の設置例</a><a href="../equipment.png">上位機器の設置例</a><a href="../assembly-frame.png">組立炉の完成形</a><a href="ender.png">エンダー機器</a><a href="heat.png">熱源の性能表</a><a href="../heat-sources.png">熱源の設置例</a><a href="coolant.png">冷却液の性能表</a><a href="../coolants.png">冷却液の色見本</a></nav>
-<details><summary>無限水生成機と無限溶岩生成機の使い方</summary><p>量子流体タンクを隣接させるか、重力子の流体管または万能管で接続します。未使用分は持ち越しません。一般のタンクへは外部APIと接続先の上限に合わせて供給します。</p></details>
+<details><summary>序盤に無限水・無限溶岩を作る</summary><p><a href="recipes/infinite_water_generator.png">水入りバケツ</a>か<a href="recipes/infinite_lava_generator.png">溶岩入りバケツ</a>を1個、丸石を3個、手持ちの2×2欄に好きな順で入れます。完成後に戻る空バケツで、設置した生成機を右クリックするとくめます。木のツルハシで回収できます。</p><p>電力と燃料は不要です。隣の大釜にも自動で供給します。終盤は量子流体タンクに隣接させるか、重力子の流体管または万能管で接続できます。</p></details>
 <details><summary>超流動冷却液の使い方</summary><p>上位熱発電機の真下に熱源を置き、冷却液バケツで発電機を右クリックします。流体管や万能管でも補給できます。写真の手前は色見本です。冷却液を隣に置いてもタンクには入りません。</p><p>タンクは4,000 mBです。1杯で標準速度なら16分40秒稼働します。使い切ると発電機の横の水源に切り替わり、水源がなければ停止します。</p></details>
 </div>
 </header>
@@ -69,7 +69,7 @@ article>a:hover img{filter:brightness(1.12)}
 <p>中央の量子組立炉に電力とクォーク（Q）を配管で供給します。主手に更新元、副手に副材料を持ち、炉を右クリックします。素手で構造を検査できます。10^20 は 1 の後ろに 0 が 20 個続く数です。電力は基本設定の値です。</p></details>
 <div class="controls">
 <input type="search" id="q" placeholder="名前・材料・ID で検索" aria-label="名前・材料・ID">
-<select id="tier" aria-label="段階"><option value="">すべての段階</option><option value="0">基礎</option><option value="1">1　光子</option><option value="2">2　グルーオン</option><option value="3">3　タキオン</option><option value="4">4　ヒッグス</option><option value="5">5　重力子</option></select>
+<select id="tier" aria-label="段階"><option value="">すべての段階</option><option value="0">基礎・序盤</option><option value="1">1　光子</option><option value="2">2　グルーオン</option><option value="3">3　タキオン</option><option value="4">4　ヒッグス</option><option value="5">5　重力子</option></select>
 <button type="button" id="view-items">アイテム</button><button type="button" id="view-recipes">レシピ</button>
 <output id="count" aria-live="polite"></output>
 </div>
@@ -231,8 +231,8 @@ const entries = [
   ["coolant_bucket_tachyon","タキオン・超流動冷却液バケツ","量子組立炉",3,"主手 グルーオン・超流動冷却液バケツ ×1、副手 タキオン・結晶 ×4","10^32 FE   +   10^28 Q",1,"c581ff","上位熱発電機で10^24倍。1杯で20,000 tick稼働。Powah! 本体の冷却温度は-260 °C"],
   ["coolant_bucket_higgs","ヒッグス・超流動冷却液バケツ","量子組立炉",4,"主手 タキオン・超流動冷却液バケツ ×1、副手 ヒッグス・結晶 ×4","10^44 FE   +   10^40 Q",1,"ffb042","上位熱発電機で10^40倍。1杯で20,000 tick稼働。Powah! 本体の冷却温度は-270 °C"],
   ["coolant_bucket_graviton","重力子・超流動冷却液バケツ","量子組立炉",5,"主手 ヒッグス・超流動冷却液バケツ ×1、副手 重力子・結晶 ×4","10^64 FE   +   10^60 Q",1,"ff4f83","上位熱発電機で10^64倍。1杯で20,000 tick稼働。Powah! 本体の冷却温度は-273 °C"],
-  ["infinite_water_generator","無限水生成機","量子組立炉",5,"主手 重力子・超流動冷却液バケツ ×1、副手 重力子・流体管 ×8","10^64 FE   +   10^60 Q",1,"32bfff","水を毎tick 9,223,372,036,854,775,807 mB 生成。未使用分は持ち越さない"],
-  ["infinite_lava_generator","無限溶岩生成機","量子組立炉",5,"主手 重力子・プラズマ熱源 ×1、副手 重力子・流体管 ×8","10^64 FE   +   10^60 Q",1,"ff691b","溶岩を毎tick 9,223,372,036,854,775,807 mB 生成。未使用分は持ち越さない"],
+  ["infinite_water_generator","無限水生成機","手持ちクラフト（2×2・不定形）",0,"水入りバケツ ×1、丸石 ×3","FE・クォーク不要",1,"32bfff","空バケツが1個戻ります。設置後は空バケツで右クリックすると水をくめます。"],
+  ["infinite_lava_generator","無限溶岩生成機","手持ちクラフト（2×2・不定形）",0,"溶岩入りバケツ ×1、丸石 ×3","FE・クォーク不要",1,"ff691b","空バケツが1個戻ります。設置後は空バケツで右クリックすると溶岩をくめます。"],
   ["quantum_fluid_tank","量子流体タンク","量子組立炉",5,"主手 大釜 ×1、副手 重力子・流体管 ×8","10^64 FE   +   10^60 Q",1,"56ffd3","水か溶岩を最大9,223,372,036,854,775,807 mB貯蔵。異種混合不可"]
 ]
 const find = id => document.getElementById(id)
