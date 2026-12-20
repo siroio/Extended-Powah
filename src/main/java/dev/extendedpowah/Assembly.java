@@ -181,9 +181,12 @@ final class Assembly {
             source.removeItem(1, spec.catalystCount());
             source.setChanged();
         } else {
+            var result = job == null ? product(spec) : ItemStack.EMPTY;
+            if (job == null && spec.kind().equals("factory") && ExtendedPowah.spec(input.getItem()) != null)
+                Factory.upgrade(input, result);
             input.consume(spec.inputCount(), player);
             catalyst.consume(spec.catalystCount(), player);
-            if (job == null) player.getInventory().placeItemBackInInventory(product(spec));
+            if (job == null) player.getInventory().placeItemBackInInventory(result);
             else AssemblyDisplay.progress(player, job, grade, machine.crafter.tuning);
         }
         machine.setChanged();

@@ -1,6 +1,7 @@
 package dev.extendedpowah;
 
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -40,10 +41,16 @@ final class Factory {
         return output.getComponentsPatch().isEmpty() ? output : ItemStack.EMPTY;
     }
 
+    static ItemStack upgrade(ItemStack source, ItemStack result) {
+        var data = source.get(DataComponents.CUSTOM_DATA);
+        if (data != null) result.set(DataComponents.CUSTOM_DATA, data);
+        return result;
+    }
+
     void status(GridMachine machine, ServerPlayer player) {
         var spec = machine.spec();
         player.sendSystemMessage(Component.translatable("message.extendedpowah.factory",
-                Industry.fee(spec.family()).toString(), Industry.limit(spec.tier()),
+                Industry.fee(spec.family()).toString(), Industry.limit(spec),
                 machine.grid.stored().energy().toString()));
         if (remaining > 0) player.sendSystemMessage(Component.translatable("message.extendedpowah.backlog",
                 new ItemStack(MachineEntity.item(pending)).getHoverName(), remaining));
@@ -97,7 +104,7 @@ final class Factory {
         var spec = machine.spec();
         int yield = output.getCount();
         var result = output.copyWithCount(1);
-        long max = Math.min(Industry.limit(spec.tier()), Long.MAX_VALUE / yield);
+        long max = Math.min(Industry.limit(spec), Long.MAX_VALUE / yield);
         long available = storage.extract(input, max, true);
         if (available <= 0) return;
         long space = storage.insert(result, Math.multiplyExact(available, yield), true);

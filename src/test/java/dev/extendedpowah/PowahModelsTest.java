@@ -113,7 +113,7 @@ class PowahModelsTest {
     }
 
     @Test
-    void everyFactoryHasADistinctHousingAndAWorkingPoseAtAllFiveStages() throws IOException {
+    void everyFactoryHasADistinctHousingAndAWorkingPoseAtAllTwelveRanks() throws IOException {
         var silhouettes = new java.util.HashMap<String, JsonElement>();
         for (var spec : Technology.ALL) {
             if (!spec.kind().equals("factory")) continue;
@@ -132,7 +132,7 @@ class PowahModelsTest {
                     angle += 90;
                 }
                 var model = read(ref.replace(":", "/models/")).getAsJsonObject();
-                assertEquals("extendedpowah:block/trim_" + spec.stage().id(),
+                assertEquals("extendedpowah:block/trim_" + id.substring(spec.family().length() + 1),
                         model.getAsJsonObject("textures").get("trim").getAsString());
                 var body = read(model.get("parent").getAsString().replace(":", "/models/")).getAsJsonObject();
                 var parts = body.getAsJsonArray("elements");

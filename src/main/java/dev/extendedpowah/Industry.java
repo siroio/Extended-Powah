@@ -35,7 +35,9 @@ final class Industry {
 
     static boolean isProduct(String id) { return PRODUCTS.stream().anyMatch(p -> p.id().equals(id)); }
     static Recipe recipe(String machine, String item) { return BY_MACHINE.get(machine).get(item); }
-    static long limit(int tier) { return CAPACITY[tier - 1]; }
+    static long limit(Technology.Spec spec) {
+        return spec.workshop() == null ? CAPACITY[spec.tier() - 1] : spec.workshop().limit();
+    }
 
     static BigInteger fee(String machine) {
         return BigInteger.valueOf(switch (machine) {
@@ -49,7 +51,7 @@ final class Industry {
     }
 
     static long batches(Technology.Spec spec, BigInteger energy, int yield, long stock, long space) {
-        long limit = Math.min(limit(spec.tier()), Math.min(stock, space / yield));
+        long limit = Math.min(limit(spec), Math.min(stock, space / yield));
         return energy.divide(fee(spec.family())).min(BigInteger.valueOf(limit)).longValueExact();
     }
 }

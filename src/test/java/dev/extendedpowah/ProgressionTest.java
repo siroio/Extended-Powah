@@ -11,6 +11,29 @@ import java.nio.charset.StandardCharsets;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ProgressionTest {
+    @Test
+    void fiveWorkstationsCanBeUpgradedOnACraftingTableThroughNitro() throws IOException {
+        for (var family : java.util.List.of("electric_smelter", "impact_crusher", "rolling_mill", "centrifuge", "laser_etcher")) {
+            String input = Technology.byId(family + "_photon").line().start();
+            for (String rank : java.util.List.of("starter", "basic", "hardened", "blazing", "niotic", "spirited", "nitro")) {
+                var id = family + "_" + rank;
+                var recipe = resource("recipe/" + id);
+                assertEquals(rank.equals("starter") ? "minecraft:crafting_shaped" : "extendedpowah:factory_upgrade",
+                        recipe.get("type").getAsString());
+                var pattern = recipe.getAsJsonArray("pattern");
+                assertEquals(3, pattern.size());
+                var key = recipe.getAsJsonObject("key");
+                var middle = key.get(pattern.get(1).getAsString().substring(1, 2));
+                assertEquals(input, middle.isJsonObject() ? middle.getAsJsonObject().get("item").getAsString() : middle.getAsString());
+                assertTrue(key.toString().contains("powah:capacitor_" + (rank.equals("starter") ? "basic_tiny" : rank)), id);
+                input = "extendedpowah:" + id;
+                assertEquals(input, recipe.getAsJsonObject("result").get("id").getAsString());
+                var unlock = resource("advancement/recipes/misc/" + id);
+                assertEquals(input, unlock.getAsJsonObject("rewards").getAsJsonArray("recipes").get(0).getAsString());
+            }
+        }
+    }
+
     private JsonObject resource(String path) throws IOException {
         var input = getClass().getResourceAsStream("/data/extendedpowah/" + path + ".json");
         assertNotNull(input, path);

@@ -192,7 +192,7 @@ ext.generateFactoryModels = { catalog, write, String mc ->
         for (String suffix : ['', '_on']) {
             write("$assets/models/block/factory/${line.id}$suffix", pose(line.id, !suffix.empty))
         }
-        catalog.stages.each { stage ->
+        (catalog.workshop + catalog.stages).each { stage ->
             String id = line.id + '_' + stage.id
             String model = "extendedpowah:block/$id"
             def variants = [:]

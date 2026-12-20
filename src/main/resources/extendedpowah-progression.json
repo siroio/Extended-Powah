@@ -1,4 +1,13 @@
 {
+  "workshop": [
+    {"id":"starter","ja":"スターター","en":"Starter","color":"9d8067","capacitor":"powah:capacitor_basic_tiny","limit":1},
+    {"id":"basic","ja":"ベーシック","en":"Basic","color":"c9d0dc","capacitor":"powah:capacitor_basic","limit":4},
+    {"id":"hardened","ja":"ハーデンド","en":"Hardened","color":"52698a","capacitor":"powah:capacitor_hardened","limit":16},
+    {"id":"blazing","ja":"ブレイジング","en":"Blazing","color":"ff8523","capacitor":"powah:capacitor_blazing","limit":64},
+    {"id":"niotic","ja":"ニオティック","en":"Niotic","color":"2492f1","capacitor":"powah:capacitor_niotic","limit":256},
+    {"id":"spirited","ja":"スピリテッド","en":"Spirited","color":"1bc879","capacitor":"powah:capacitor_spirited","limit":1024},
+    {"id":"nitro","ja":"ニトロ","en":"Nitro","color":"f23328","capacitor":"powah:capacitor_nitro","limit":4096}
+  ],
   "stages": [
     {
       "id": "photon",

@@ -69,6 +69,22 @@ final class TechnologyChecks {
             helper.assertTrue(machine.grid.stored().equals(Flux.EMPTY) && input.isEmpty() && catalyst.isEmpty(), "Wrong cost " + spec.id());
         }
         player.getInventory().clearContent();
+        var nitro = place(level, pos.above(39), "impact_crusher_nitro");
+        nitro.grid.setEnergy(BigInteger.TEN.pow(30));
+        var crusher = net.minecraft.world.level.block.Block.getDrops(nitro.getBlockState(), level,
+                nitro.getBlockPos(), nitro).getFirst();
+        var photon = Technology.byId("impact_crusher_photon");
+        player.setItemInHand(InteractionHand.MAIN_HAND, crusher);
+        player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(MachineEntity.item(photon.catalyst())));
+        machine.grid = new PowerGrid(photon.cost(), BigInteger.ONE, 0);
+        Assembly.operate(level, machine, player);
+        var upgradedCrusher = place(level, pos.above(38), photon.id());
+        helper.assertTrue(player.getMainHandItem().is(upgradedCrusher.getBlockState().getBlock().asItem()),
+                "Nitro must upgrade to the photon machine of the same family");
+        upgradedCrusher.applyComponentsFromItemStack(player.getMainHandItem());
+        helper.assertTrue(upgradedCrusher.grid.stored().energy().equals(BigInteger.TEN.pow(30))
+                && machine.grid.stored().equals(Flux.EMPTY), "Photon upgrade must preserve FE and consume the full fee");
+        player.getInventory().clearContent();
         var original = place(level, pos.above(40), "furnator_photon");
         original.grid = new PowerGrid(Flux.GAI, BigInteger.TEN.pow(32), 0);
         original.fuel = 1488;
@@ -102,7 +118,7 @@ final class TechnologyChecks {
         var registry = BuiltInRegistries.ITEM;
         var expected = registry.stream().filter(item -> ExtendedPowah.ID.equals(registry.getKey(item).getNamespace())).toList();
         var visible = tab.getDisplayItems().stream().map(ItemStack::getItem).toList();
-        helper.assertTrue(visible.size() == 188 && visible.size() == expected.size() && visible.containsAll(expected),
+        helper.assertTrue(visible.size() == 223 && visible.size() == expected.size() && visible.containsAll(expected),
                 "Each registered item must be available once without operator permissions");
         var searchable = tab.getSearchTabDisplayItems().stream().map(ItemStack::getItem).toList();
         helper.assertTrue(searchable.containsAll(expected), "All Extended Powah items must be searchable");

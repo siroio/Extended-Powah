@@ -23,7 +23,7 @@ class TechnologyTest {
             assertTrue(spec.count() > 0);
         }
         assertEquals(166, seen.size());
-        assertEquals(168, Technology.ALL.size());
+        assertEquals(203, Technology.ALL.size());
         assertEquals(5, Technology.STAGES.size());
     }
 

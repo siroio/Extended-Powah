@@ -119,6 +119,17 @@ ext.generatePowahModels = { catalog, File root, write, String mc ->
     boolean legacy = mc == '1.21.1'
     def atlases = [blocks:[:]]
     if (!legacy) atlases.items = [:]
+    (catalog.stages + catalog.workshop).eachWithIndex { stage, index ->
+        int tier = index + 1
+        int tint = Integer.parseInt(stage.color, 16)
+        sprite("block/trim_${stage.id}", 16) { pixel ->
+            for (int f = 0; f < 16; f++) for (int x = 0; x < 16; x++) for (int y = 0; y < 16; y++) {
+                int phase = (x + y.intdiv(3) + f + tier * 3) % 16
+                int color = phase < 2 ? 0xf4ffff : phase < 5 ? tint | 0x7f7f7f : tint
+                pixel(x,16*f+y, y >= 13 ? (color & 0xfefefe) >> 1 : color)
+            }
+        }
+    }
     catalog.stages.eachWithIndex { stage, index ->
         int tier = index + 1
         int tint = Integer.parseInt(stage.color, 16)
@@ -133,13 +144,6 @@ ext.generatePowahModels = { catalog, File root, write, String mc ->
         }
         def surface = { String input, String name ->
             spectrum("block/$input", "block/${name}_${stage.id}")
-        }
-        sprite("block/trim_${stage.id}", 16) { pixel ->
-            for (int f = 0; f < 16; f++) for (int x = 0; x < 16; x++) for (int y = 0; y < 16; y++) {
-                int phase = (x + y.intdiv(3) + f + tier * 3) % 16
-                int color = phase < 2 ? 0xf4ffff : phase < 5 ? tint | 0x7f7f7f : tint
-                pixel(x,16*f+y, y >= 13 ? (color & 0xfefefe) >> 1 : color)
-            }
         }
         catalog.families.each { line ->
             String family = line.id

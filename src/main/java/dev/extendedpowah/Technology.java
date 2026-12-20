@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static java.math.BigInteger.TEN;
 
@@ -26,15 +27,33 @@ final class Technology {
     record Family(String id, String start, String kind, CraftingMaterial crafting, List<String> materials, String component) {
         boolean bulkFluid() { return kind.equals("bulk_fluid"); }
     }
-    private record Catalog(List<Stage> stages, List<Family> families) {}
+    record Workshop(String id, String capacitor, long limit) {}
+    private record Catalog(List<Stage> stages, List<Family> families, List<Workshop> workshop) {}
     private static final Catalog CATALOG = load();
     static final List<Stage> STAGES = List.copyOf(CATALOG.stages());
     private static final List<BigInteger> THERMAL_FACTORS = STAGES.stream().map(s -> TEN.pow(s.thermalExponent())).toList();
-    static final List<Spec> ALL = CATALOG.families().stream().flatMap(f ->
-            IntStream.rangeClosed(f.bulkFluid() ? STAGES.size() : 1, STAGES.size()).mapToObj(t -> new Spec(f, t))).toList();
-    static final List<Spec> ASSEMBLY = ALL.stream().filter(spec -> spec.line().crafting() == null).toList();
+    static final List<Spec> ALL = CATALOG.families().stream().flatMap(Technology::variants).toList();
+    static final List<Spec> ASSEMBLY = ALL.stream()
+            .filter(spec -> spec.workshop() == null && spec.line().crafting() == null).toList();
     private static final Map<String, Spec> BY_ID = ALL.stream().collect(Collectors.toUnmodifiableMap(Spec::id, Function.identity()));
-    private static final Map<String, Spec> BY_INPUT = ASSEMBLY.stream().collect(Collectors.toUnmodifiableMap(Spec::input, Function.identity()));
+    private static final Map<String, Spec> BY_INPUT = assemblyInputs();
+
+    private static Map<String, Spec> assemblyInputs() {
+        var inputs = ASSEMBLY.stream().collect(Collectors.toMap(Spec::input, Function.identity()));
+        for (var spec : ALL) {
+            if (spec.workshop() == CATALOG.workshop().getLast()) {
+                inputs.put("extendedpowah:" + spec.id(), inputs.get(spec.line().start()));
+            }
+        }
+        return Map.copyOf(inputs);
+    }
+
+    private static Stream<Spec> variants(Family family) {
+        var stages = IntStream.rangeClosed(family.bulkFluid() ? STAGES.size() : 1, STAGES.size())
+                .mapToObj(tier -> new Spec(family, tier));
+        if (!family.kind().equals("factory")) return stages;
+        return Stream.concat(CATALOG.workshop().stream().map(rank -> new Spec(family, 0, rank)), stages);
+    }
 
     private static Catalog load() {
         try (var input = new InputStreamReader(Technology.class.getResourceAsStream("/extendedpowah-progression.json"), StandardCharsets.UTF_8)) {
@@ -51,16 +70,25 @@ final class Technology {
     static Spec byId(String id) { return BY_ID.get(id); }
     static Spec upgrade(String input) { return BY_INPUT.get(input); }
 
-    record Spec(Family line, int tier) {
+    record Spec(Family line, int tier, Workshop workshop) {
+        Spec(Family line, int tier) { this(line, tier, null); }
         boolean manufactured() { return line.materials() != null && (!kind().equals("factory") || tier > 1); }
         String family() { return line.id(); }
         String kind() { return line.kind(); }
         Stage stage() { return STAGES.get(tier - 1); }
-        String id() { return line.bulkFluid() ? family() : family() + "_" + stage().id(); }
+        String id() {
+            if (line.bulkFluid()) return family();
+            return family() + "_" + (workshop == null ? stage().id() : workshop.id());
+        }
         String input() {
+            if (workshop != null) {
+                int index = CATALOG.workshop().indexOf(workshop);
+                return index == 0 ? line.start() : "extendedpowah:" + family() + "_" + CATALOG.workshop().get(index - 1).id();
+            }
             return tier == 1 || line.bulkFluid() ? line.start() : "extendedpowah:" + family() + "_" + STAGES.get(tier - 2).id();
         }
         String catalyst() {
+            if (workshop != null) return workshop.capacitor();
             if (line.crafting() != null) return line.crafting().item();
             if (line.bulkFluid()) return "extendedpowah:fluid_pipe_graviton";
             return switch (family()) {
@@ -71,6 +99,7 @@ final class Technology {
             };
         }
         int catalystCount() {
+            if (workshop != null) return 2;
             if (line.crafting() != null) return line.crafting().count();
             if (line.bulkFluid()) return 8;
             return switch (family()) {
@@ -82,7 +111,7 @@ final class Technology {
         int count() { return kind().equals("pipe") ? 8 : family().equals("magnetic_coil") ? 4 : 1; }
         int inputCount() { return tier == 1 ? 1 : count(); }
         Flux cost() {
-            if (line.crafting() != null) return Flux.EMPTY;
+            if (workshop != null || line.crafting() != null) return Flux.EMPTY;
             return new Flux(TEN.pow(stage().exponent()), TEN.pow(stage().exponent() - 4));
         }
         boolean carries(Medium medium) {

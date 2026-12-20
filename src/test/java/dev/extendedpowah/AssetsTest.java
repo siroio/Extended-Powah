@@ -156,7 +156,7 @@ class AssetsTest {
                 "tachyon_particle", "tachyon_core", "assembly_matrix"));
         Technology.ALL.forEach(spec -> ids.add(spec.id()));
         Industry.PRODUCTS.forEach(product -> ids.add(product.id()));
-        assertEquals(188, ids.size());
+        assertEquals(223, ids.size());
         for (var id : ids) {
             var model = json("models/item/" + id);
             boolean block = getClass().getResource(ASSETS + "blockstates/" + id + ".json") != null;

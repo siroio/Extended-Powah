@@ -7,9 +7,31 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class IndustryTest {
     @Test
+    void workingFactoriesExistAtAllSevenPowahRanksBeforePhoton() {
+        var ranks = java.util.List.of("starter", "basic", "hardened", "blazing", "niotic", "spirited", "nitro");
+        for (var family : java.util.List.of("electric_smelter", "impact_crusher", "rolling_mill", "centrifuge", "laser_etcher")) {
+            long limit = 1;
+            for (var rank : ranks) {
+                var id = family + "_" + rank;
+                var spec = Technology.byId(id);
+                assertNotNull(spec, id);
+                assertEquals("factory", spec.kind());
+                assertFalse(Technology.ASSEMBLY.contains(spec));
+                assertEquals(limit, Industry.batches(spec, TEN.pow(25), 1, Long.MAX_VALUE, Long.MAX_VALUE), id);
+                assertEquals(0, Industry.batches(spec, Industry.fee(family).subtract(ONE), 1, 1, 1), id);
+                limit *= 4;
+            }
+            var photon = Technology.byId(family + "_photon");
+            assertSame(photon, Technology.upgrade("extendedpowah:" + family + "_nitro"));
+            assertSame(photon, Technology.upgrade(photon.line().start()));
+            assertEquals(1_000_000, Industry.batches(photon, TEN.pow(25), 1, Long.MAX_VALUE, Long.MAX_VALUE));
+        }
+    }
+
+    @Test
     void allIndustrialMaterialsCanBeMadeBeforeAnyBulkJobWithOrWithoutMekanism() {
         var lines = Technology.ALL.stream().filter(s -> s.kind().equals("factory")).toList();
-        assertEquals(25, lines.size());
+        assertEquals(60, lines.size());
         assertEquals(6, Industry.PRODUCTS.size());
         for (var spec : lines) {
             assertEquals(spec.tier() > 1, spec.manufactured());
@@ -44,6 +66,10 @@ class IndustryTest {
         assertEquals(3, Industry.batches(spec, valueOf(12000), 2, 64, 64));
         assertEquals(31, Industry.batches(spec, energy, 2, 100, 63));
         assertEquals(Long.MAX_VALUE / 64, Industry.batches(spec, energy, 64, Long.MAX_VALUE, Long.MAX_VALUE));
-        for (int i = 2; i <= 5; i++) assertEquals(Industry.limit(i - 1) * 1000, Industry.limit(i));
+        long expected = 1_000_000;
+        for (var stage : Technology.STAGES) {
+            assertEquals(expected, Industry.limit(Technology.byId("impact_crusher_" + stage.id())));
+            if (stage != Technology.STAGES.getLast()) expected *= 1000;
+        }
     }
 }

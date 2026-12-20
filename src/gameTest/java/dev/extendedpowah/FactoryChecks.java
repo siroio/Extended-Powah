@@ -14,6 +14,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
@@ -23,8 +25,33 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import static java.math.BigInteger.*;
 
 final class FactoryChecks {
+    private static void verifyCrafting(GameTestHelper helper, BlockPos pos) {
+        var level = helper.getLevel();
+        var recipes = level.getServer().getRecipeManager();
+        var iron = new ItemStack(Items.IRON_INGOT);
+        var casing = new ItemStack(MachineEntity.item("powah:dielectric_casing"));
+        for (var family : java.util.List.of("electric_smelter", "impact_crusher", "rolling_mill", "centrifuge", "laser_etcher")) {
+            var input = new ItemStack(MachineEntity.item(Technology.byId(family + "_photon").input()));
+            for (String rank : java.util.List.of("starter", "basic", "hardened", "blazing", "niotic", "spirited", "nitro")) {
+                var id = family + "_" + rank;
+                var capacitor = new ItemStack(MachineEntity.item("powah:capacitor_" + (rank.equals("starter") ? "basic_tiny" : rank)));
+                var grid = CraftingInput.of(3, 3, java.util.List.of(iron, new ItemStack(Items.REDSTONE), iron,
+                        capacitor, input, capacitor, iron, casing, iron));
+                var match = recipes.getRecipeFor(RecipeType.CRAFTING, grid, level).orElseThrow();
+                var result = GameTests.assemble(helper, match.value(), grid);
+                helper.assertTrue(result.is(MachineEntity.item("extendedpowah:" + id)) && result.getCount() == 1, id);
+                var placed = TechnologyChecks.place(level, pos, id);
+                placed.applyComponentsFromItemStack(result);
+                if (rank.equals("starter")) placed.grid.setEnergy(TEN.pow(30));
+                helper.assertTrue(placed.grid.stored().energy().equals(TEN.pow(30)), "Lost stored FE at " + id);
+                input = Block.getDrops(placed.getBlockState(), level, pos, placed).getFirst();
+            }
+        }
+    }
+
     static void verify(GameTestHelper helper, BlockPos pos) {
         var level = helper.getLevel();
+        verifyCrafting(helper, pos);
         for (var recipe : Industry.RECIPES) {
             if (recipe.input().startsWith("mekanism:") && !net.neoforged.fml.ModList.get().isLoaded("mekanism")) continue;
             var item = Factory.recipe(level, recipe.machine(), new ItemStack(MachineEntity.item(recipe.input())));

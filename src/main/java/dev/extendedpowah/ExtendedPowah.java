@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -30,6 +31,7 @@ public final class ExtendedPowah {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, ID);
+    private static final DeferredRegister<RecipeSerializer<?>> RECIPES = DeferredRegister.create(Registries.RECIPE_SERIALIZER, ID);
     static final Supplier<SoundEvent> ACCELERATION = SOUNDS.register("acceleration", SoundEvent::createVariableRangeEvent);
     static final Supplier<SoundEvent> IMPACT = SOUNDS.register("impact", SoundEvent::createVariableRangeEvent);
     static final Supplier<SoundEvent> TRANSIT = SOUNDS.register("transit", SoundEvent::createVariableRangeEvent);
@@ -90,6 +92,8 @@ public final class ExtendedPowah {
         ITEMS.register(bus);
         TABS.register(bus);
         MACHINES.register(bus);
+        RECIPES.register("factory_upgrade", () -> FactoryUpgrade.SERIALIZER);
+        RECIPES.register(bus);
         SOUNDS.register(bus);
         NeoForge.EVENT_BUS.addListener(MachineControls::use);
         bus.addListener(ExtendedPowah::creativeTab);

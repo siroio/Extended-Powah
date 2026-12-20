@@ -77,6 +77,18 @@ def generateTechnology = tasks.register('generateTechnology') {
                 lang["item.extendedpowah.${id}.hint".toString()] = locale == 'ja_jp' ? part.hint : part.enHint
             }
         }
+        def unlock = { String id, String criterion, String ingredient ->
+            String result = "extendedpowah:$id"
+            write("data/extendedpowah/advancement/recipes/misc/$id", [
+                parent:'minecraft:recipes/root',
+                criteria:[
+                    (criterion):[trigger:'minecraft:inventory_changed', conditions:[items:[[items:ingredient]]]],
+                    has_the_recipe:[trigger:'minecraft:recipe_unlocked', conditions:[recipe:result]]
+                ],
+                requirements:[[criterion, 'has_the_recipe']],
+                rewards:[recipes:[result]]
+            ])
+        }
         def bucketRecipe = { family ->
             String id = family.id
             String result = "extendedpowah:$id"
@@ -86,15 +98,7 @@ def generateTechnology = tasks.register('generateTechnology') {
                 ingredients:materials.collect { mc == '1.21.1' ? [item:it] : it },
                 result:[id:result, count:1]
             ])
-            write("data/extendedpowah/advancement/recipes/misc/$id", [
-                parent:'minecraft:recipes/root',
-                criteria:[
-                    has_bucket:[trigger:'minecraft:inventory_changed', conditions:[items:[[items:family.start]]]],
-                    has_the_recipe:[trigger:'minecraft:recipe_unlocked', conditions:[recipe:result]]
-                ],
-                requirements:[['has_bucket', 'has_the_recipe']],
-                rewards:[recipes:[result]]
-            ])
+            unlock(id, 'has_bucket', family.start)
         }
         def register = { String id, String family, int tier, String color, String kind, boolean needsDiamond = true ->
             boolean block = !(kind in ['item', 'portable', 'bucket'])
@@ -132,6 +136,30 @@ def generateTechnology = tasks.register('generateTechnology') {
                 en[key] = family.en
                 en[key + '.hint'] = family.enHint
                 return
+            }
+            if (family.kind == 'factory') {
+                String input = family.start
+                catalogData.workshop.each { rank ->
+                    String id = family.id + '_' + rank.id
+                    String key = "block.extendedpowah.$id"
+                    register(id, family.id, 0, rank.color, family.kind, false)
+                    def ingredients = [I:'minecraft:iron_ingot', R:'minecraft:redstone',
+                            C:rank.capacitor, M:input, D:'powah:dielectric_casing']
+                    write("data/extendedpowah/recipe/$id", [
+                        type:input == family.start ? 'minecraft:crafting_shaped' : 'extendedpowah:factory_upgrade', category:'misc',
+                        pattern:['IRI','CMC','IDI'],
+                        key:ingredients.collectEntries { k, v -> [(k):mc == '1.21.1' ? [item:v] : v] },
+                        result:[id:"extendedpowah:$id", count:1]
+                    ])
+                    unlock(id, 'has_machine', input)
+                    def ja = files["$assets/lang/ja_jp".toString()]
+                    def en = files["$assets/lang/en_us".toString()]
+                    ja[key] = rank.ja + '・' + family.ja
+                    en[key] = rank.en + ' ' + family.en
+                    ja[key + '.hint'] = family.hint + "　最大 ${rank.limit} 個/t"
+                    en[key + '.hint'] = family.enHint + "  Up to ${rank.limit} items/t"
+                    input = "extendedpowah:$id"
+                }
             }
             catalogData.stages.eachWithIndex { stage, index ->
                 def id = family.id + '_' + stage.id
