@@ -176,12 +176,19 @@ final class AssemblyChecks {
         level.setBlockAndUpdate(pos.east(), Blocks.REDSTONE_BLOCK.defaultBlockState());
         synchronize(level, pos, spec);
         var control = (BarrelBlockEntity) level.getBlockEntity(pos.west(2));
-        var setting = control.removeItemNoUpdate(0);
-        Assembly.poll(level, machine);
-        helper.assertTrue(machine.crafter.job == null && !barrel.getItem(0).isEmpty()
-                && !barrel.getItem(1).isEmpty() && machine.grid.stored().equals(spec.cost()),
-                "Automation must not spend resources without the west control");
-        control.setItem(0, setting);
+        var mods = net.neoforged.fml.ModList.get();
+        int layers = 3 + (mods.isLoaded("megacells") ? 1 : 0) + (mods.isLoaded("insaneae") ? 1 : 0);
+        helper.assertTrue(PhaseControl.program(spec, MachineEntity::hasItem).size() == layers,
+                "Each installed processor mod must contribute its own Graviton dial");
+        for (int slot = 0; slot < layers; slot++) {
+            var dial = control.removeItemNoUpdate(slot);
+            Assembly.poll(level, machine);
+            helper.assertTrue(machine.crafter.job == null && !barrel.getItem(0).isEmpty()
+                    && !barrel.getItem(1).isEmpty() && machine.grid.stored().equals(spec.cost()),
+                    "Removing west dial " + slot + " must block payment");
+            control.setItem(slot, dial);
+        }
+        var setting = control.getItem(0);
         Assembly.poll(level, machine);
         helper.assertTrue(machine.crafter.job != null && barrel.getItem(0).isEmpty() && barrel.getItem(1).isEmpty()
                 && barrel.getItem(26).isEmpty() && machine.crafter.job.stored("minecraft:glass").equals(valueOf(20)), "Count each barrel slot once");
