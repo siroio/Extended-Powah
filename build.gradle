@@ -118,6 +118,9 @@ tasks.register('modsZip', Zip) {
         from(tasks.named('jar'))
         from(packFiles)
     }
+    if (mc == '26.1.2' && guides && viewer == 'rei') {
+        from('src/26.1.2/distribution')
+    }
 }
 
 test { useJUnitPlatform() }

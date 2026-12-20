@@ -1,0 +1,10 @@
+{
+  "advanced": {
+    "search": {
+      "asyncSearch": false
+    },
+    "miscellaneous": {
+      "registerRecipesInAnotherThread": false
+    }
+  }
+}
