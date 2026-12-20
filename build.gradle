@@ -8,8 +8,10 @@ plugins {
 
 def targets = [
     '1.21.1': [java: 21, neo: '21.1.268', powah: '1prWLuga', ae: '7Ac6mXbf', mek: '5KzzycBT', cloth: 'hKRoaPL6', guide: 'QeYKsstN',
+               architectury:'xGfBrBzj', geckolib:'k7D9pAsm', curios:'8lywiRts', patchouli:'BIogJv2D', rei:'b8gfS9Je',
                range: '[6.2.10,6.3)', jei: 'Eynzc0hl', config: 'SRjy4ICI', lights: 'bOIG2u1l'],
     '26.1.2': [java: 25, neo: '26.1.2.130', powah: 'bymXTkIP', ae: 'tKmqRaSn', cloth: 'EacS3VTc', guide: 'OTeLaTlN',
+               architectury:'PEfNiMIG', geckolib:'1MNDO4Vd', curios:'afbhPndf', patchouli:'2CsnFLom', rei:'isd1MxO2',
                range: '[7.0.4-alpha,8)', jei: 'dptdI3yM', config: 'lAPeodig', lights: 'N0qXWn6w']
 ]
 def mc = providers.gradleProperty('mc').getOrElse('1.21.1')
@@ -17,7 +19,7 @@ def target = targets[mc]
 if (!target) throw new GradleException("Unsupported Minecraft version: $mc")
 
 group = 'dev.extendedpowah'
-version = '0.9.0'
+version = '0.10.0'
 base.archivesName = "extended-powah-$mc"
 layout.buildDirectory = file("build/$mc")
 java.toolchain.languageVersion = JavaLanguageVersion.of(target.java)
@@ -66,61 +68,37 @@ neoForge {
     }
 }
 
-def integrations = [
-    'architectury-api':'xGfBrBzj', 'geckolib':'k7D9pAsm', 'curios':'8lywiRts',
-    'patchouli':'BIogJv2D', 'emi':'5sIPA1To', 'rei':'b8gfS9Je', 'mega':'RPG4EriK'
-]
 def viewer = providers.gradleProperty('viewer').getOrElse('jei')
-def withIntegrationMods = providers.gradleProperty('integrations').getOrElse('false').toBoolean()
+def guides = providers.gradleProperty('integrations').getOrElse('false').toBoolean()
 def clientExtras = gradle.startParameter.taskNames.any { it.endsWith('runClient') } &&
         providers.gradleProperty('extras').getOrElse('true').toBoolean()
-def insaneAeJar = providers.gradleProperty('insaneAeJar').map { file(it) }
-if (insaneAeJar.isPresent() && (!withIntegrationMods || mc != '1.21.1' || !insaneAeJar.get().isFile()))
-    throw new GradleException('insaneAeJar needs an existing 1.21.1 jar and -Pintegrations=true')
-if (!(viewer in (mc == '1.21.1' ? ['jei','rei','emi','none'] : ['jei','none'])))
-    throw new GradleException("Unsupported viewer $viewer for Minecraft $mc")
+def viewers = [jei: [jei:target.jei, mezzconfig:target.config], none:[:]]
+if (mc == '1.21.1') viewers.emi = [emi:'5sIPA1To']
+viewers.rei = [rei:target.rei]
+if (!viewers.containsKey(viewer)) throw new GradleException("Unsupported viewer $viewer for Minecraft $mc")
 
 def packFiles = configurations.create('packFiles') {
     canBeConsumed = false
     transitive = false
 }
-def requiredMods = [ae2:target.ae, powah:target.powah, 'cloth-config':target.cloth, guideme:target.guide]
+def requiredMods = [ae2:target.ae, powah:target.powah, 'cloth-config':target.cloth, guideme:target.guide,
+                    'architectury-api':target.architectury, geckolib:target.geckolib, curios:target.curios]
 if (target.mek) requiredMods.mekanism = target.mek
-def selectedMods = [:]
-if (mc == '1.21.1' && withIntegrationMods) {
-    selectedMods.putAll(integrations.findAll { name, id -> !(name in ['emi','rei']) || name == viewer })
-    if (viewer == 'jei') selectedMods.putAll([jei:target.jei, mezzconfig:target.config])
-}
+def selectedMods = guides ? [patchouli:target.patchouli] + viewers[viewer] : [:]
 
 dependencies {
     requiredMods.each { name, id ->
         def library = "maven.modrinth:$name:$id"
-        if (name in ['guideme', 'cloth-config']) runtimeOnly library
+        if (name == 'guideme') runtimeOnly library
         else implementation library
     }
     (requiredMods + selectedMods).each { name, id -> add('packFiles', "maven.modrinth:$name:$id") }
-    if (insaneAeJar.isPresent()) {
-        runtimeOnly files(insaneAeJar)
-        add('packFiles', files(insaneAeJar))
-    }
     compileOnly "maven.modrinth:jei:${target.jei}"
-    if (mc == '1.21.1') {
-        compileOnly "maven.modrinth:cloth-config:${target.cloth}"
-        integrations.each { name, id ->
-            def library = "maven.modrinth:$name:$id"
-            if (!(name in ['patchouli', 'mega'])) compileOnly library
-            if (name in ['emi', 'rei']) {
-                if (clientExtras && viewer == name) runtimeOnly library
-            } else if (withIntegrationMods || name == 'architectury-api' && clientExtras && viewer == 'rei') {
-                runtimeOnly library
-            }
-        }
-    }
+    compileOnly "maven.modrinth:rei:${target.rei}"
+    if (viewers.emi) compileOnly "maven.modrinth:emi:${viewers.emi.emi}"
+    if (guides) runtimeOnly "maven.modrinth:patchouli:${target.patchouli}"
     if (clientExtras) {
-        if (viewer == 'jei') {
-            runtimeOnly "maven.modrinth:jei:${target.jei}"
-            runtimeOnly "maven.modrinth:mezzconfig:${target.config}"
-        }
+        viewers[viewer].each { name, id -> runtimeOnly "maven.modrinth:$name:$id" }
         runtimeOnly "maven.modrinth:lambdynamiclights:${target.lights}"
     }
     testImplementation platform('org.junit:junit-bom:5.12.2')
@@ -132,7 +110,7 @@ dependencies {
 tasks.register('modsZip', Zip) {
     group = 'distribution'
     description = 'Build a local mods folder with the selected dependencies.'
-    def profile = selectedMods ? "-$viewer" + (insaneAeJar.isPresent() ? '-insaneae' : '-integrations') : ''
+    def profile = guides ? (viewer == 'none' ? '-patchouli' : "-patchouli-$viewer") : ''
     archiveFileName = "Extended-Powah-$mc-NeoForge-$version${profile}-mods.zip"
     destinationDirectory = file('build')
     duplicatesStrategy = DuplicatesStrategy.FAIL
@@ -181,10 +159,17 @@ apply from: 'gradle/recipe-html.gradle'
 
 processResources {
     from('src/main/energizing.json') { into 'assets/extendedpowah/guide' }
+    if (mc == '26.1.2') {
+        from('src/1.21.1/resources/assets/extendedpowah/geo') { into 'assets/extendedpowah/geckolib/models' }
+        from('src/1.21.1/resources/assets/extendedpowah/animations') { into 'assets/extendedpowah/geckolib/animations' }
+    }
     def kernel = file('src/main/shaders/refraction.glsl')
     inputs.file kernel
     filesMatching('assets/extendedpowah/shaders/**/refraction.fsh') { expand refraction: kernel.text }
     def props = [modVersion: version, minecraft: mc, powahRange: target.range,
+                 architecturyRange: mc == '1.21.1' ? '[13.0.12,14)' : '[20.2.19,21)',
+                 geckolibRange: mc == '1.21.1' ? '[4.9.6,5)' : '[5.5.3,6)',
+                 curiosRange: mc == '1.21.1' ? '[9.6.1,10)' : '[15.0.1,16)',
                  aeRange: target.mek ? '[19.2.20,20)' : '[26.1.15-beta,26.2)',
                  mekDependency: target.mek ? '''[[dependencies.extendedpowah]]
 modId="mekanism"

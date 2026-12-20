@@ -11,6 +11,12 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 final class PhotonPulse {
+    static boolean shielded(ServerPlayer player) {
+        return top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player)
+                .map(inventory -> inventory.isEquipped(stack -> stack.getItem() instanceof QuantumKey))
+                .orElse(false);
+    }
+
     static boolean openSky(ServerLevel level, BlockPos pos) {
         return level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()) <= pos.getY() + 1;
     }
@@ -24,7 +30,7 @@ final class PhotonPulse {
         if (seconds == 0 && !PhotonCycle.strikes(time)) return;
 
         var pos = player.blockPosition();
-        boolean open = openSky(level, pos.above()) && !QuantumKey.shielded(player);
+        boolean open = openSky(level, pos.above()) && !shielded(player);
         long graceEnd = QuantumKey.readLong(player.getPersistentData(), QuantumTravel.GRACE_END);
         if (seconds > 0) {
             String state = open && time + 20L * seconds >= graceEnd ? "incoming" : "sheltered";

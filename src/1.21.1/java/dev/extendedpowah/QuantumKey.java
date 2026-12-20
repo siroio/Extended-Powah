@@ -32,18 +32,6 @@ final class QuantumKey extends Item {
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
     }
 
-    static boolean shielded(ServerPlayer player) {
-        return net.neoforged.fml.ModList.get().isLoaded("curios") && Charm.equipped(player);
-    }
-
-    private static final class Charm {
-        static boolean equipped(ServerPlayer player) {
-            return top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player)
-                    .map(inventory -> inventory.isEquipped(stack -> stack.getItem() instanceof QuantumKey))
-                    .orElse(false);
-        }
-    }
-
     static long readLong(CompoundTag data, String name) {
         return data.getLong(name);
     }

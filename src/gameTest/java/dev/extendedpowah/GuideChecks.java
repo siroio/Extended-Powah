@@ -3,7 +3,19 @@ package dev.extendedpowah;
 import net.minecraft.gametest.framework.GameTestHelper;
 
 final class GuideChecks {
+    static void checkCharm(GameTestHelper helper) {
+        var wearer = GameTests.player(helper);
+        var inventory = top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(wearer).orElseThrow();
+        helper.assertTrue(!PhotonPulse.shielded(wearer), "Empty slots must not block pulses");
+        inventory.setEquippedCurio("charm", 0, MachineEntity.item("extendedpowah:quantum_key").getDefaultInstance());
+        helper.assertTrue(PhotonPulse.shielded(wearer), "Equipped key should protect the wearer");
+        inventory.setEquippedCurio("charm", 0, net.minecraft.world.item.ItemStack.EMPTY);
+        helper.assertTrue(!PhotonPulse.shielded(wearer), "Protection must end on removal");
+    }
+
     static void verify(GameTestHelper helper, int expected) {
+        for (var mod : java.util.List.of("architectury", "geckolib", "curios"))
+            helper.assertTrue(net.neoforged.fml.ModList.get().isLoaded(mod), "Required mod missing " + mod);
         var pages = RecipeGuide.all();
         helper.assertTrue(pages.size() == expected && pages.stream().map(RecipeGuide::id).distinct().count() == expected,
                 "Each assembly path, process, collision and orb recipe needs its own page");

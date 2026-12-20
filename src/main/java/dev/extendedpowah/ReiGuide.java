@@ -10,7 +10,6 @@ import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
 import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
-import me.shedaniel.rei.api.common.display.basic.BasicDisplay;
 import me.shedaniel.rei.api.common.util.EntryIngredients;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import me.shedaniel.rei.forge.REIPluginClient;
@@ -18,7 +17,6 @@ import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @REIPluginClient
 public final class ReiGuide implements REIClientPlugin {
@@ -34,13 +32,11 @@ public final class ReiGuide implements REIClientPlugin {
         for (var page : RecipeGuide.all()) registry.add(new Page(page));
     }
 
-    private static final class Page extends BasicDisplay {
+    private static final class Page extends ReiDisplay {
         private final RecipeGuide guide;
 
         Page(RecipeGuide guide) {
-            super(guide.slots().stream().filter(slot -> slot.role() != RecipeGuide.Role.OUTPUT)
-                            .map(slot -> EntryIngredients.ofItemStacks(slot.choices())).toList(),
-                    List.of(EntryIngredients.of(guide.output())), Optional.of(ModIds.key(guide.id())));
+            super(guide);
             this.guide = guide;
         }
 

@@ -55,6 +55,11 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
     }
 
     @SubscribeEvent
+    public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        event.enqueueWork(() -> PhaseTips.register(net.minecraft.client.Minecraft.getInstance()::hasShiftDown));
+    }
+
+    @SubscribeEvent
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ExtendedPowah.MACHINE.get(), CollisionRenderer::new);
     }
@@ -71,6 +76,7 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
 
     public static final class State extends BlockEntityRenderState {
         QuantumVisuals.Frame frame;
+        float partial;
         PowahParts.Part part;
     }
 
@@ -85,6 +91,7 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
         BlockEntityRenderer.super.extractRenderState(machine, state, partial, camera, overlay);
         state.part = PowahParts.select(machine);
         state.frame = QuantumVisuals.frame(machine, partial, camera);
+        state.partial = partial;
     }
 
     @Override
@@ -103,6 +110,9 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
         }
         if (state.frame == null) return;
         if (state.frame.stage() > 0) collector.submitCustomGeometry(poses, RenderTypes.debugQuads(), state.frame::casing);
-        if (state.frame.time() >= 0) collector.order(1).submitCustomGeometry(poses, PLASMA, state.frame::glow);
+        if (state.frame.time() < 0) return;
+        if (state.frame.stage() == AcceleratorShell.ASSEMBLY_STAGE)
+            MatrixShutters.draw(poses, collector, camera, state.lightCoords, state.partial, state.frame.time());
+        collector.order(1).submitCustomGeometry(poses, PLASMA, state.frame::glow);
     }
 }

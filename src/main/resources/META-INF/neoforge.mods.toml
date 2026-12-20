@@ -29,4 +29,25 @@ versionRange="${aeRange}"
 ordering="AFTER"
 side="BOTH"
 
+[[dependencies.extendedpowah]]
+modId="architectury"
+type="required"
+versionRange="${architecturyRange}"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.extendedpowah]]
+modId="geckolib"
+type="required"
+versionRange="${geckolibRange}"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.extendedpowah]]
+modId="curios"
+type="required"
+versionRange="${curiosRange}"
+ordering="AFTER"
+side="BOTH"
+
 ${mekDependency}

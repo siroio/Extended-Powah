@@ -33,6 +33,11 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
     }
 
     @SubscribeEvent
+    public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        event.enqueueWork(() -> PhaseTips.register(net.minecraft.client.gui.screens.Screen::hasShiftDown));
+    }
+
+    @SubscribeEvent
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ExtendedPowah.MACHINE.get(), CollisionRenderer::new);
     }
@@ -68,7 +73,7 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
         if (frame == null) return;
         if (frame.stage() > 0) frame.casing(poses.last(), buffers.getBuffer(RenderType.debugQuads()));
         if (frame.time() < 0) return;
-        if (frame.stage() == AcceleratorShell.ASSEMBLY_STAGE && net.neoforged.fml.ModList.get().isLoaded("geckolib"))
+        if (frame.stage() == AcceleratorShell.ASSEMBLY_STAGE)
             MatrixShutters.draw(poses, buffers, light, partial, frame.time());
         frame.glow(poses.last(), buffers.getBuffer(PLASMA));
     }

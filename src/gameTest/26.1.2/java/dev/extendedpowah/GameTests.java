@@ -1,5 +1,11 @@
 package dev.extendedpowah;
 
+import com.mojang.authlib.GameProfile;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.neoforged.neoforge.network.registration.NetworkRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -33,12 +39,25 @@ public final class GameTests {
                 new TestData<>(environment, empty, 200, 0, true)));
     }
 
-    static net.minecraft.server.level.ServerPlayer player(GameTestHelper helper) {
-        return helper.makeMockServerPlayerInLevel();
+    static ServerPlayer player(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var cookie = CommonListenerCookie.createInitial(new GameProfile(java.util.UUID.randomUUID(), "assembly-test"), false);
+        var player = new ServerPlayer(level.getServer(), level, cookie.gameProfile(), cookie.clientInformation());
+        var connection = new Connection(PacketFlow.SERVERBOUND) {
+            @Override public boolean isMemoryConnection() { return true; }
+        };
+        new io.netty.channel.embedded.EmbeddedChannel(connection);
+        NetworkRegistry.configureMockConnection(connection);
+        level.getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
+        return player;
     }
 
     static void verifyStorage(GameTestHelper helper, net.minecraft.core.BlockPos pos) {
         GuideChecks.verify(helper, 232);
+        GuideChecks.checkCharm(helper);
+        var manual = helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, ModIds.key("field_manual")));
+        helper.assertTrue(manual.isPresent() == net.neoforged.fml.ModList.get().isLoaded("patchouli"),
+                "Manual must follow Patchouli availability");
         helper.assertTrue(MachineEntity.qio(helper.getLevel(), pos, "mekanism:qio_dashboard") == null,
                 "Absent QIO must never supply any material");
     }
