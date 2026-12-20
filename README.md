@@ -1,5 +1,9 @@
 # Extended Powah!
 
+**0.9.0** ではタキオン以上の上位64配合に[四方向の位相同期](#四方向の位相同期)が必要です。材料と電力を揃えたら、組立炉の四方に設置した樽の信号を調整します。新たな待ち時間はありません。1.21.1 では[他のMODとの連携](#1211-の任意連携)も追加しました。
+
+[開発状況と検証範囲](docs/development.md) ・ [位相の配置と計算例](docs/catalog/crafting/phase.png) ・ [実験ノートの作り方](docs/catalog/crafting/field-manual.png)
+
 [全223種のレシピ・採掘画像](docs/catalog/README.md) ・ [加工機60台の作り方](docs/catalog/README.md#加工機のクラフト) ・ [手持ちの2×2配置](docs/catalog/crafting/fluids.png) ・ [量子組立炉の層別配置図](docs/catalog/crafting/assembly.png)
 
 **0.8.0** で作業台から始められる通常7段階の加工機35台を追加しました。ニトロ型は量子組立炉で光子型に更新できます。従来の道具から直接作るレシピも使えます。[通常ランクの配合表](docs/catalog/README.md#加工機のクラフト) ・ [Powah! 本体の機器](docs/catalog/powah/README.md)
@@ -53,6 +57,25 @@ Minecraft の版に対応する Extended Powah の JAR を1個選び、下表の
 | 26.1.2 | [26.1.15-beta](https://modrinth.com/mod/ae2/version/tKmqRaSn) | 対象外。ME倉庫で進行可能 |
 
 26.1.2 版は依存 MOD に開発版を含みます。既存ワールドはバックアップを取ってから導入してください。外す前に全プレイヤーをオーバーワールドに戻してください。
+
+### 1.21.1 の任意連携
+
+組立炉の基本機能は必須MODだけで使えます。追加MODを含むZIPを使う場合は、プレイする環境の空の `mods` に、選んだ1種類のZIP内の `mods` の中身を入れてください。ZIP同士を重ねる必要はありません。既存環境では重複するJARに注意してください。
+
+| 導入するMODと検証版 | ゲーム内の変化 |
+| --- | --- |
+| [MEGA Cells 4.11.0](https://modrinth.com/mod/mega/version/RPG4EriK) | ヒッグス以上の製造で蓄積プロセッサを設定する段が増えます。 |
+| [InsaneAE 1.1.4](https://github.com/taikun24/InsaneAE) と MEGA Cells | 重力子の最終段に Insane Processor が加わります。 |
+| [Curios 9.6.1](https://modrinth.com/mod/curios/version/8lywiRts) | 量子転移鍵をチャーム枠に装備すると量子真空の光子パルスを防ぎます。移動するときは手に戻します。 |
+| [Patchouli 1.21.1-93](https://modrinth.com/mod/patchouli/version/BIogJv2D) | 本と Powah! の誘電ペーストを1個ずつ合わせると、[粒子工学実験ノート](docs/catalog/crafting/field-manual.png)を入手できます。日本語と英語で全5章です。 |
+| [Architectury API 13.0.12](https://modrinth.com/mod/architectury-api/version/xGfBrBzj) | 完成品にカーソルを合わせて Shift を押すと、各段の必要品と目標が表示されます。 |
+| [GeckoLib 4.9.6](https://modrinth.com/mod/geckolib/version/k7D9pAsm) | 組立完了時に四方の機構がせり上がり、ビームに合わせて回転して戻ります。 |
+
+**レシピ表示は1種類を選択**します。[JEI](https://modrinth.com/mod/jei/version/Eynzc0hl) と [MezzConfig](https://modrinth.com/mod/mezzconfig/version/SRjy4ICI)、[REI 16.0.799](https://modrinth.com/mod/rei/version/b8gfS9Je) と Architectury、または [EMI 1.1.24](https://modrinth.com/mod/emi/version/5sIPA1To) を使えます。専用カテゴリ「粒子工学と組立」に組立166件、ニトロからの別経路5件、工業加工52件、加速器3件、オーブ10件の計236件が並びます。
+
+上段左から材料、装置、完成品の順です。下段の6枠だけに表示倍率を掛けます。たとえば「下段 ×10^20」の16個は16垓個です。EMIの自動計算はこの倍率を扱えないため、大量納入レシピのツリー展開を無効にしています。オーブと加速器は標準の基本消費量を表示します。オーブのデータパック変更や実機での割引は、使用する設備側で確認してください。
+
+26.1.2 では JEI の同じカテゴリに232件が並びます。標準構成に含まれない Mekanism の原料を使う加工4件は除外されます。REI・EMI・Curios・Patchouli・Architectury・GeckoLib の追加連携は 1.21.1 版で利用できます。
 
 ### 任意のクライアント MOD
 
@@ -175,6 +198,38 @@ PPPPPPP        C.....C        Q.....Q
 ```
 
 P は量子パイプ、C は超伝導コイル、Q はクォーク凝縮核、M は量子組立炉です。ドットの位置は構造判定の対象外で、配管を通せます。上下の外周では上位の量子複合管と万能管も使えます。
+
+### 四方向の位相同期
+
+![信号用の樽の位置、段ごとの設定品、入力値の計算例](docs/catalog/crafting/phase.png)
+
+**対象は実物を納入するタキオン、ヒッグス、重力子の64配合です。** 0.8.0のセーブから引き継いだ進行中の該当ジョブも、同期するまで納入と加工が一時停止します。支払いやり直しは不要です。完成品はそのまま回収できます。
+
+1. 中央の炉と同じ高さで、北・東・南・西へそれぞれ2ブロック離してバニラの樽を置きます。真下の材料用と真上の出力用は別です。
+2. 主手に更新元を持ち、副手を空にして炉を右クリックします。段ごとに設定品、入力、実測、目標が表示されます。自動化中は先に信号を切ってください。
+3. 4つの樽の左上から右へ、対象の段だけを順に詰めます。各枠は指定品を1～16個に調整します。設定品は消費されません。量が範囲外、種類が違う、樽がない場合は「×」が出ます。
+4. 全段の実測を目標に合わせてから副材料を使うか、自動運転を開始します。自動化でも支払い前に照合し、運転中に信号がずれると納入と加工を止めます。設定を戻すと同じ進捗から再開します。
+
+| 設定の順序 | 使う段階 | 4方向の各樽に設定する品 |
+| --- | --- | --- |
+| 1 | T3以上 | AE2 論理プロセッサ |
+| 2 | T4以上 | Mekanism 原子合金。未導入の26.1.2では AE2 工学プロセッサ |
+| 3 | T5 | 光子ウェハー |
+| 4 | T4以上で MEGA Cells 導入時 | 蓄積プロセッサ |
+| 5 | T5で InsaneAE 導入時 | Insane Processor |
+
+ヒッグスで MEGA Cells を使うとき、蓄積プロセッサは左から3枠目です。重力子で両方のMODを使うと、5段 × 4方向の20個の値を制御します。
+
+入力値は個数から1を引いた数です。北・東・南・西の入力に、直前の段の**入力**を東・南・西・北の順で足した値を `n, e, s, w` とします。初段は0を足します。下の各計算結果を16で割った余りが実測です。西の計算には実測の北を使います。
+
+```text
+北 N = (n + 2e) mod 16
+東 E = (e + 3s) mod 16
+南 S = (s + 5w) mod 16
+西 W = (w + 7N) mod 16
+```
+
+初段の樽に北から時計回りで2、3、4、5個を入れると、入力は1、2、3、4、実測は5、11、7、7です。次の段に足す値は2、3、4、1です。目的の製品が変わると目標が変わるので、製造ラインごとに設定を記録しておくと再生産しやすくなります。
 
 ### 上位機械の実物搬入
 
@@ -351,9 +406,11 @@ Powah! 本体の熱発電機にも直下の熱源として使えます。本体�
 
 IntelliJ IDEA でこのフォルダーを開き、Gradle プロジェクトとして同期します。Gradle の配布元には Wrapper を選択します。両版を開発する場合は JDK 21 と JDK 25 を用意してください。IDE から参照するソースは標準で 1.21.1 です。26.1.2 のソースを編集する場合は `gradle.properties` に `mc=26.1.2` を設定し、Gradle を再同期できます。
 
-[共有実行構成](.run) から対象版の `build`、`runClient`、`runGameTestServer` を実行できます。開発環境の Powah!、Cloth Config、GuideME は Gradle が取得します。Gradle の `runClient` は上記の任意 MOD も導入します。追加分を外して起動するときは `-Pextras=false` を指定します。初回は Minecraft の依存ファイルの取得とコンパイルに時間がかかります。
+[共有実行構成](.run) から対象版の `build`、`runClient`、`runGameTestServer` を実行できます。開発用の依存ファイルは Gradle が取得します。`runClient` の既定は JEI、MezzConfig、LambDynamicLights 付きです。追加分を外すには `-Pextras=false` を指定します。
 
-配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.8.0.html` に出力できます。画像を埋め込んでいるので、この1ファイルだけでオフラインでも閲覧できます。
+配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.9.0.html` に出力できます。343枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
+
+`modsZip` は `build/` に手元の導入用ZIPを作ります。標準は必須MOD入りです。1.21.1では `-Pintegrations=true` で任意連携を追加し、`-Pviewer=jei`、`rei`、`emi`、`none` を選択できます。InsaneAEは1.21.1用のJARを別途取得し、`-PinsaneAeJar=実際のファイルパス` を追加すると取り込めます。公開リリース用のアドオン単体は `build` で作成できます。
 
 PowerShell でも同じタスクを実行できます。
 
@@ -361,6 +418,10 @@ PowerShell でも同じタスクを実行できます。
 .\gradlew.bat build
 .\gradlew.bat runClient
 .\gradlew.bat runGameTestServer
+.\gradlew.bat modsZip recipeHtml
+.\gradlew.bat modsZip "-Pintegrations=true" "-Pviewer=jei"
+.\gradlew.bat runClient "-Pintegrations=true" "-Pviewer=emi"
+.\gradlew.bat runGameTestServer "-Pintegrations=true"
 .\gradlew.bat build runGameTestServer "-Pmc=26.1.2" --project-cache-dir .gradle/targets/26.1.2
 ```
 
