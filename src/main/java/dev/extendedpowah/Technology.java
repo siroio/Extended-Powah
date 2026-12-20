@@ -16,7 +16,7 @@ import static java.math.BigInteger.TEN;
 
 final class Technology {
     enum Medium { POWER, QUARKS, ITEM, FLUID }
-    record Stage(String id, String finish, String material, int exponent, int power, int thermalExponent, int powahCoolant) {
+    record Stage(String id, String color, String finish, String material, int exponent, int power, int thermalExponent, int powahCoolant) {
         BigInteger limit(BigInteger amount) {
             return this == STAGES.getLast() ? amount : amount.min(TEN.pow(power + 12));
         }
