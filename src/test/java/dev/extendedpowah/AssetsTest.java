@@ -1,0 +1,53 @@
+package dev.extendedpowah;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import org.junit.jupiter.api.Test;
+
+import javax.imageio.ImageIO;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class AssetsTest {
+    private static final String ASSETS = "/assets/extendedpowah/";
+
+    private JsonObject json(String path) throws IOException {
+        try (var stream = getClass().getResourceAsStream(ASSETS + path + ".json")) {
+            assertNotNull(stream, path);
+            return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+    }
+
+    @Test
+    void allItemsHaveTranslatedInstructionsAndResolvablePixelArt() throws IOException {
+        var en = json("lang/en_us");
+        var ja = json("lang/ja_jp");
+        assertEquals(en.keySet(), ja.keySet());
+        for (var id : List.of("quantum_key", "quantum_ore", "quantum_alloy", "cryogel", "photon_capsule",
+                "particle_accelerator", "photon_collector", "quantum_pipe", "magnetic_coil", "quark_core",
+                "tachyon_particle", "tachyon_core")) {
+            var model = json("models/item/" + id);
+            boolean block = model.get("parent").getAsString().startsWith("extendedpowah:block/");
+            if (block) {
+                assertTrue(json("blockstates/" + id).has("variants"));
+                model = json("models/block/" + id);
+            }
+            for (var texture : model.getAsJsonObject("textures").entrySet()) {
+                var file = texture.getValue().getAsString().replace("extendedpowah:", ASSETS + "textures/") + ".png";
+                try (var stream = getClass().getResourceAsStream(file)) {
+                    assertNotNull(stream, file);
+                    var image = ImageIO.read(stream);
+                    assertEquals(16, image.getWidth());
+                    assertEquals(16, image.getHeight());
+                }
+            }
+            var name = (block ? "block" : "item") + ".extendedpowah." + id;
+            assertTrue(ja.has(name), name);
+            assertTrue(ja.has(name + ".hint"), name);
+        }
+    }
+}

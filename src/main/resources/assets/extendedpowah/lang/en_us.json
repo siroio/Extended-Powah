@@ -33,5 +33,17 @@
   "item.extendedpowah.tachyon_particle": "Tachyon Particle",
   "message.extendedpowah.assembled": "Accelerator assembled. Use a Quark Condensate to produce a tachyon.",
   "message.extendedpowah.missing": "Missing %s parts. Next place %s at X %s, Y %s, Z %s.",
-  "message.extendedpowah.unloaded": "Move closer to load the chunk at X %s, Z %s."
+  "message.extendedpowah.unloaded": "Move closer to load the chunk at X %s, Z %s.",
+  "item.extendedpowah.quantum_key.hint": "Use in the Overworld to enter the Quantum Vacuum. Use again to return.",
+  "block.extendedpowah.quantum_ore.hint": "Use on an accelerator to condense 10¹⁶ quarks and 10²⁰ FE.",
+  "item.extendedpowah.quantum_alloy.hint": "Use on a collector to invest stored energy and quarks for ×10 output.",
+  "item.extendedpowah.cryogel.hint": "Adds 8 coolant units to a collector. Also cools Powah! reactors.",
+  "item.extendedpowah.photon_capsule.hint": "Energize to craft collectors, coils and Tachyon Cores.",
+  "block.extendedpowah.photon_collector.hint": "Open sky in the Quantum Vacuum. Supply dry ice or cryogel. Redstone quadruples output and cooling cost.",
+  "block.extendedpowah.quantum_pipe.hint": "Connect a collector to the nearest accelerator. Carries FE and quarks together.",
+  "block.extendedpowah.particle_accelerator.hint": "Sneak-use empty-handed to check the rings. Redstone enables FE and Orb output.",
+  "block.extendedpowah.magnetic_coil.hint": "Build eight supports between the accelerator rings.",
+  "block.extendedpowah.quark_core.hint": "Place below a collector for passive cooling. Feed the complete accelerator to make a tachyon.",
+  "item.extendedpowah.tachyon_particle.hint": "Energize with a photon capsule and a quark condensate to forge a core.",
+  "block.extendedpowah.tachyon_core.hint": "Place below a collector for a pulse every second in any dimension, without coolant."
 }

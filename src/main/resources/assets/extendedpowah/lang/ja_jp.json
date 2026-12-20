@@ -33,5 +33,17 @@
   "item.extendedpowah.tachyon_particle": "タキオン粒子",
   "message.extendedpowah.assembled": "大型加速器が完成しました。クォーク凝縮核を投入するとタキオン粒子を生成します。",
   "message.extendedpowah.missing": "不足部品は残り%s個です。次は%sを X %s、Y %s、Z %s に設置してください。",
-  "message.extendedpowah.unloaded": "X %s、Z %s のチャンクが未読み込みです。"
+  "message.extendedpowah.unloaded": "X %s、Z %s のチャンクが未読み込みです。",
+  "item.extendedpowah.quantum_key.hint": "オーバーワールドで使うと量子真空へ転移。再使用で帰還。",
+  "block.extendedpowah.quantum_ore.hint": "加速器に投入し、1京クォークと1垓FEを凝縮。",
+  "item.extendedpowah.quantum_alloy.hint": "集光器に使い、蓄えた電力とクォークを消費して出力を10倍に。",
+  "item.extendedpowah.cryogel.hint": "集光器の冷却量を8補充。Powah! の原子炉にも使用可能。",
+  "item.extendedpowah.photon_capsule.hint": "集光器、超伝導コイル、タキオンコアの加工に使用。",
+  "block.extendedpowah.photon_collector.hint": "量子真空の屋外に設置。ドライアイスかゲルで冷却。動力で出力と消費が4倍。",
+  "block.extendedpowah.quantum_pipe.hint": "集光器と加速器を接続。電力とクォークを最短経路で一括転送。",
+  "block.extendedpowah.particle_accelerator.hint": "スニーク＋素手で構造を確認。動力で隣の蓄電器やオーブに出力。",
+  "block.extendedpowah.magnetic_coil.hint": "大型加速器の上下リングをつなぐ8本の支柱に使用。",
+  "block.extendedpowah.quark_core.hint": "集光器の下で冷却を自動化。大型加速器に投入してタキオン粒子を生成。",
+  "item.extendedpowah.tachyon_particle.hint": "光子カプセルやクォーク凝縮核と一緒にオーブでコアに加工。",
+  "block.extendedpowah.tachyon_core.hint": "集光器の下に置くと全次元で毎秒稼働。冷却材は不要。"
 }

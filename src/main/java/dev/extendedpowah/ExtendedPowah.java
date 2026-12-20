@@ -1,6 +1,9 @@
 package dev.extendedpowah;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -9,6 +12,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -56,6 +60,14 @@ public final class ExtendedPowah {
         bus.addListener(ExtendedPowah::creativeTab);
         NeoForge.EVENT_BUS.addListener(QuantumTravel::registerCommands);
         NeoForge.EVENT_BUS.addListener(PhotonPulse::playerTick);
+        NeoForge.EVENT_BUS.addListener(ExtendedPowah::itemHint);
+    }
+
+    private static void itemHint(ItemTooltipEvent event) {
+        var item = event.getItemStack().getItem();
+        if (ID.equals(BuiltInRegistries.ITEM.getKey(item).getNamespace())) {
+            event.getToolTip().add(Component.translatable(item.getDescriptionId() + ".hint").withStyle(ChatFormatting.AQUA));
+        }
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {
