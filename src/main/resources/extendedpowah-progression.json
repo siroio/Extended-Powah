@@ -5,6 +5,7 @@
       "ja": "光子",
       "en": "Photon",
       "color": "24d9ff",
+      "finish": "niotic",
       "material": "extendedpowah:quantum_alloy",
       "exponent": 20,
       "power": 8
@@ -14,6 +15,7 @@
       "ja": "グルーオン",
       "en": "Gluon",
       "color": "76ee61",
+      "finish": "spirited",
       "material": "extendedpowah:quark_core",
       "exponent": 24,
       "power": 14
@@ -23,6 +25,7 @@
       "ja": "タキオン",
       "en": "Tachyon",
       "color": "c581ff",
+      "finish": "hardened",
       "material": "extendedpowah:tachyon_particle",
       "exponent": 32,
       "power": 22
@@ -32,6 +35,7 @@
       "ja": "ヒッグス",
       "en": "Higgs",
       "color": "ffb042",
+      "finish": "blazing",
       "material": "extendedpowah:higgs_core",
       "exponent": 44,
       "power": 32
@@ -41,6 +45,7 @@
       "ja": "重力子",
       "en": "Graviton",
       "color": "ff4f83",
+      "finish": "nitro",
       "material": "extendedpowah:higgs_core",
       "exponent": 64,
       "power": 48

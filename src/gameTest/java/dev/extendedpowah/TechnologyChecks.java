@@ -1,6 +1,8 @@
 package dev.extendedpowah;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -23,6 +25,7 @@ final class TechnologyChecks {
         var machine = place(level, pos, "assembly_matrix");
         var player = helper.makeMockServerPlayerInLevel();
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        verifyModels(helper, level, pos.east(5).above(45));
         verifyPipes(helper, level, pos.above(8));
         verifyEquipment(helper, level, pos.above(18), player);
         var frame = Assembly.FRAME;
@@ -73,6 +76,36 @@ final class TechnologyChecks {
         upgraded.applyComponentsFromItemStack(player.getMainHandItem());
         helper.assertTrue(upgraded.fuel == original.fuel && upgraded.grid.stored().equals(Flux.GAI)
                 && upgraded.grid.multiplier().equals(original.grid.multiplier()), "An upgraded generator must retain its state");
+    }
+
+    private static void verifyModels(GameTestHelper helper, ServerLevel level, BlockPos pos) {
+        var conduit = place(level, pos, "item_pipe_graviton");
+        var before = conduit.getBlockState().getShape(level, pos);
+        helper.assertTrue(before.min(Direction.Axis.X) > 0 && before.max(Direction.Axis.X) < 1, "An isolated cable must be compact");
+        place(level, pos.east(), "fluid_pipe_higgs");
+        helper.assertTrue(!conduit.getBlockState().getValue(BlockStateProperties.EAST), "Incompatible pipes connected");
+        place(level, pos.east(), "universal_pipe_gluon");
+        helper.assertTrue(conduit.getBlockState().getValue(BlockStateProperties.EAST)
+                && conduit.getBlockState().getShape(level, pos).max(Direction.Axis.X) == 1, "The connected cable arm is missing");
+        level.setBlockAndUpdate(pos.east(), Blocks.AIR.defaultBlockState());
+        helper.assertTrue(!conduit.getBlockState().getValue(BlockStateProperties.EAST), "A removed pipe left a dangling arm");
+        var rod = place(level, pos.above(2), "energizing_rod_photon");
+        var ceiling = rod.getBlockState().setValue(BlockStateProperties.FACING, Direction.UP).getShape(level, rod.getBlockPos());
+        helper.assertTrue(ceiling.max(Direction.Axis.Y) == 1 && ceiling.min(Direction.Axis.Y) > 0, "Ceiling rod must hang from its mount");
+        var panel = place(level, pos.above(4), "solar_panel_gluon");
+        helper.assertTrue(panel.getBlockState().getShape(level, panel.getBlockPos()).max(Direction.Axis.Y) <= 0.0625,
+                "Solar panel must remain flat");
+        var transmitter = place(level, pos.above(6), "player_transmitter_photon");
+        level.setBlockAndUpdate(pos.above(7), Blocks.STONE.defaultBlockState());
+        helper.assertTrue(!transmitter.getBlockState().getValue(BlockStateProperties.EXTENDED), "Antenna clipped into a ceiling");
+        level.setBlockAndUpdate(pos.above(7), Blocks.AIR.defaultBlockState());
+        helper.assertTrue(transmitter.getBlockState().getValue(BlockStateProperties.EXTENDED), "Antenna did not reappear");
+        var burner = place(level, pos.above(8), "magmator_higgs");
+        burner.fuel = 1;
+        Generator.produce(level, burner);
+        helper.assertTrue(burner.getBlockState().getValue(BlockStateProperties.LIT), "Running magmator was unlit");
+        Generator.produce(level, burner);
+        helper.assertTrue(!burner.getBlockState().getValue(BlockStateProperties.LIT), "An empty magmator stayed lit");
     }
 
     private static void verifyPipes(GameTestHelper helper, ServerLevel level, BlockPos pos) {

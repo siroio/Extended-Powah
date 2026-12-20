@@ -3,7 +3,6 @@ import javax.imageio.ImageIO
 
 ext.generatePowahModels = { catalog, File root, write ->
     String assets = 'assets/extendedpowah'
-    def finishes = [photon:'niotic', gluon:'spirited', tachyon:'hardened', higgs:'blazing', graviton:'nitro']
     def directions = [north:[:], east:[y:90], south:[y:180], west:[y:270], up:[x:270], down:[x:90]]
     def fixtures = [down:[:], up:[x:180], north:[x:90,y:180], east:[x:90,y:270], south:[x:90], west:[x:90,y:90]]
     def sprite = { String path, Closure draw ->
@@ -104,12 +103,12 @@ ext.generatePowahModels = { catalog, File root, write ->
         }
         pieces
     }
-    def atlas = finishes.values().collect { finish -> [type:'minecraft:single', resource:"powah:model/tile/reactor_block_$finish"] }
+    def atlas = catalog.stages*.finish.collect { finish -> [type:'minecraft:single', resource:"powah:model/tile/reactor_block_$finish"] }
     write('assets/minecraft/atlases/blocks', [sources:atlas])
     catalog.stages.eachWithIndex { stage, index ->
         int tier = index + 1
         int tint = Integer.parseInt(stage.color, 16)
-        String finish = finishes[stage.id]
+        String finish = stage.finish
         String crystal = finish == 'hardened' ? 'niotic' : finish
         String light = "extendedpowah:block/trim_${stage.id}"
         sprite("block/trim_${stage.id}") { pixel ->
@@ -186,6 +185,10 @@ ext.generatePowahModels = { catalog, File root, write ->
                     rotation.each { dir, pose -> variants["facing=$dir".toString()] = [model:target] + pose }
                 }
                 state = [variants:variants]
+            } else if (family == 'reactor') {
+                write("$assets/models/block/${id}_trim", [parent:'minecraft:block/block',
+                    textures:[trim:light, particle:"powah:model/tile/reactor_block_$finish"], elements:markers.elements])
+                state = [variants:['':[model:"${target}_trim"]]]
             } else if (family == 'player_transmitter') {
                 writeBlock('_extended', itemBody)
                 state = [variants:['extended=false':[model:target],'extended=true':[model:"${target}_extended"]]]

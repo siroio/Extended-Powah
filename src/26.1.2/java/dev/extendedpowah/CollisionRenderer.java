@@ -14,6 +14,9 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import owmii.powah.client.model.OrbModel;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
@@ -40,6 +43,12 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
     private static final RenderType PLASMA = RenderType.create("extendedpowah_plasma",
             RenderSetup.builder(PIPELINE).createRenderSetup());
 
+    private final PowahParts parts;
+
+    private CollisionRenderer(BlockEntityRendererProvider.Context context) {
+        parts = new PowahParts(context);
+    }
+
     @SubscribeEvent
     public static void pipelines(RegisterRenderPipelinesEvent event) {
         event.registerPipeline(PIPELINE);
@@ -47,7 +56,7 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
 
     @SubscribeEvent
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(ExtendedPowah.MACHINE.get(), context -> new CollisionRenderer());
+        event.registerBlockEntityRenderer(ExtendedPowah.MACHINE.get(), CollisionRenderer::new);
     }
 
     @Override
@@ -62,6 +71,7 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
 
     public static final class State extends BlockEntityRenderState {
         QuantumVisuals.Frame frame;
+        PowahParts.Part part;
     }
 
     @Override
@@ -73,11 +83,24 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
     public void extractRenderState(MachineEntity machine, State state, float partial, Vec3 camera,
                                    ModelFeatureRenderer.CrumblingOverlay overlay) {
         BlockEntityRenderer.super.extractRenderState(machine, state, partial, camera, overlay);
+        state.part = PowahParts.select(machine);
         state.frame = QuantumVisuals.frame(machine, partial, camera);
     }
 
     @Override
     public void submit(State state, PoseStack poses, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (state.part != null) {
+            poses.pushPose();
+            var model = parts.position(state.part, poses);
+            if (state.part.isOrb()) {
+                var glass = OrbModel.TEXTURE.withPath(PowahParts.GLASS);
+                collector.submitModelPart(model, poses, RenderTypes.entityTranslucent(glass), state.lightCoords, OverlayTexture.NO_OVERLAY, null);
+            } else {
+                var housing = OrbModel.TEXTURE.withPath(state.part.housingTexture());
+                collector.submitModelPart(model, poses, RenderTypes.entitySolid(housing), state.lightCoords, OverlayTexture.NO_OVERLAY, null);
+            }
+            poses.popPose();
+        }
         if (state.frame == null) return;
         if (state.frame.stage() > 0) collector.submitCustomGeometry(poses, RenderTypes.debugQuads(), state.frame::casing);
         if (state.frame.time() >= 0) collector.order(1).submitCustomGeometry(poses, PLASMA, state.frame::glow);

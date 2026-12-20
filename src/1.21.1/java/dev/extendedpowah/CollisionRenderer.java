@@ -6,6 +6,8 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import owmii.powah.client.model.OrbModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.phys.AABB;
@@ -24,9 +26,15 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
                     .setCullState(RenderStateShard.NO_CULL)
                     .createCompositeState(false));
 
+    private final PowahParts parts;
+
+    private CollisionRenderer(BlockEntityRendererProvider.Context context) {
+        parts = new PowahParts(context);
+    }
+
     @SubscribeEvent
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(ExtendedPowah.MACHINE.get(), context -> new CollisionRenderer());
+        event.registerBlockEntityRenderer(ExtendedPowah.MACHINE.get(), CollisionRenderer::new);
     }
 
     @Override
@@ -41,6 +49,20 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
 
     @Override
     public void render(MachineEntity machine, float partial, PoseStack poses, MultiBufferSource buffers, int light, int overlay) {
+        var part = PowahParts.select(machine);
+        if (part != null) {
+            poses.pushPose();
+            var model = parts.position(part, poses);
+            if (part.isOrb()) {
+                var glass = OrbModel.TEXTURE.withPath(PowahParts.GLASS);
+                model.render(poses, buffers.getBuffer(RenderType.entityTranslucent(glass)), light, overlay);
+                model.render(poses, buffers.getBuffer(RenderType.eyes(OrbModel.TEXTURE)), light, overlay);
+            } else {
+                var housing = OrbModel.TEXTURE.withPath(part.housingTexture());
+                model.render(poses, buffers.getBuffer(RenderType.entitySolid(housing)), light, overlay);
+            }
+            poses.popPose();
+        }
         var camera = Minecraft.getInstance().gameRenderer.getMainCamera();
         var frame = QuantumVisuals.frame(machine, partial, camera.getPosition());
         if (frame == null) return;
