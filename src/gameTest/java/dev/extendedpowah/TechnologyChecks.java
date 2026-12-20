@@ -221,6 +221,7 @@ final class TechnologyChecks {
         helper.assertTrue(thermal.grid.stored().energy().equals(BigInteger.valueOf(4000000000L)), "Unexpected thermal output");
         verifyPlasma(helper, level, thermalPos);
         verifyPowahThermo(helper, level, thermalPos);
+        verifyCoolants(helper, level, thermalPos.north(3), player);
         var panel = place(level, pos.above(18), "solar_panel_tachyon");
         level.setBlockAndUpdate(panel.getBlockPos().above(), Blocks.STONE.defaultBlockState());
         Generator.produce(level, panel);
@@ -300,6 +301,73 @@ final class TechnologyChecks {
         helper.assertTrue(plasmaGenerator.grid.stored().energy().equals(BigInteger.TEN.pow(332)), "Plasma overclock or shutdown");
     }
 
+    private static void verifyCoolants(GameTestHelper helper, ServerLevel level, BlockPos pos,
+                                       net.minecraft.server.level.ServerPlayer player) {
+        var thermo = place(level, pos, "thermo_generator_graviton");
+        int[] temperatures = {-200, -240, -260, -270, -273};
+        int[] outputs = {118, 124, 136, 152, 176};
+        for (int i = 0; i < 5; i++) {
+            var coolant = QuantumCoolant.ALL.get(i);
+            var fluid = coolant.source.get();
+            helper.assertTrue(fluid.getBucket() == coolant.bucket.get(), "Bucket missing " + coolant.id);
+            helper.assertTrue(PowahAPI.getCoolant(fluid).orElseThrow() == temperatures[i]
+                    && PowahAPI.getCoolant(coolant.flowing.get()).orElseThrow() == temperatures[i], "Missing Powah coolant " + coolant.id);
+            var source = fluid.defaultFluidState().createLegacyBlock();
+            helper.assertTrue(source.getFluidState().isSourceOfType(fluid), "Cannot place " + coolant.id);
+            player.getInventory().clearContent();
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(coolant.bucket.get()));
+            thermo.grid = new PowerGrid();
+            thermo.tank = CoolantTank.EMPTY;
+            level.setBlockAndUpdate(pos.below(), Blocks.AIR.defaultBlockState());
+            Equipment.use(level, thermo, player);
+            helper.assertTrue(thermo.tank.amount() == 1000 && player.getInventory().countItem(net.minecraft.world.item.Items.BUCKET) == 1,
+                    "No empty bucket or lost fluid " + coolant.id);
+            Generator.produce(level, thermo);
+            helper.assertTrue(thermo.tank.ticks() == 20000 && thermo.grid.stored().equals(Flux.EMPTY), "Idle coolant loss");
+            place(level, pos.below(), "plasma_source_graviton");
+            Generator.produce(level, thermo);
+            helper.assertTrue(thermo.tank.ticks() == 19999 && thermo.grid.stored().energy().equals(BigInteger.TEN.pow(outputs[i])),
+                    "Incorrect plasma and coolant output " + coolant.id);
+        }
+        var drop = net.minecraft.world.level.block.Block.getDrops(thermo.getBlockState(), level, pos, thermo).getFirst();
+        var restored = place(level, pos.east(3), "thermo_generator_photon");
+        restored.applyComponentsFromItemStack(drop);
+        helper.assertTrue(restored.tank.equals(thermo.tank), "Recovering a generator lost the partially used dose");
+        restored.tank = CoolantTank.EMPTY.fill(1, 1000);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(QuantumCoolant.ALL.getLast().bucket.get()));
+        Equipment.use(level, restored, player);
+        helper.assertTrue(restored.tank.tier() == 1 && player.getMainHandItem().is(QuantumCoolant.ALL.getLast().bucket.get()),
+                "A mixed bucket was consumed");
+        player.getInventory().clearContent();
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.BUCKET));
+        Equipment.use(level, restored, player);
+        helper.assertTrue(restored.tank.equals(CoolantTank.EMPTY)
+                && player.getInventory().countItem(QuantumCoolant.ALL.getFirst().bucket.get()) == 1, "Bucket recovery failed");
+
+        var pump = place(level, pos.east(), "fluid_pipe_graviton");
+        place(level, pos.east(2), "universal_pipe_graviton");
+        pump.tick(level);
+        helper.assertTrue(pump.getBlockState().getValue(BlockStateProperties.WEST), "Missing coolant pipe arm");
+        level.setBlockAndUpdate(pos.east().above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        PipeNetwork.pump(level, pump);
+        helper.assertTrue(thermo.tank.ticks() == 19 && restored.tank.amount() == 999 && restored.tank.tier() == 5,
+                "Pipe duplicated a partly consumed dose or lost coolant");
+        level.setBlockAndUpdate(pos.west(), Blocks.WATER.defaultBlockState());
+        for (int tick = 0; tick < 20; tick++) Generator.produce(level, thermo);
+        helper.assertTrue(thermo.tank.ticks() == 0 && thermo.grid.stored().energy().equals(
+                BigInteger.TEN.pow(176).multiply(BigInteger.valueOf(20)).add(BigInteger.TEN.pow(112))), "Water fallback failed");
+        level.setBlockAndUpdate(pos.west(), Blocks.AIR.defaultBlockState());
+        var target = pos.east(5);
+        var nitro = (BlockItem) MachineEntity.item("powah:thermo_generator_nitro");
+        level.setBlockAndUpdate(target, nitro.getBlock().defaultBlockState());
+        place(level, target.below(), "plasma_source_graviton");
+        var from = new PipeNetwork.Port(pos.east(3), Direction.EAST, 5);
+        var to = new PipeNetwork.Port(target, Direction.WEST, 5);
+        helper.assertTrue(Transfer.move(level, from, to, Technology.Medium.FLUID, 999) == 999
+                && restored.tank.ticks() == 0, "Powah Nitro rejected coolant");
+        verifyPowahOutput(helper, level, target);
+    }
+
     private static void verifyPowahThermo(GameTestHelper helper, ServerLevel level, BlockPos pos) {
         var thermo = (BlockItem) MachineEntity.item("powah:thermo_generator_nitro");
         level.setBlockAndUpdate(pos, thermo.getBlock().defaultBlockState());
@@ -309,6 +377,10 @@ final class TechnologyChecks {
         var inlet = new PipeNetwork.Port(pos, Direction.WEST, 5);
         var water = new PipeNetwork.Port(pos.west(), Direction.EAST, 5);
         helper.assertTrue(Transfer.move(level, water, inlet, Technology.Medium.FLUID, 1000) > 0, "Powah coolant rejected");
+        verifyPowahOutput(helper, level, pos);
+    }
+
+    private static void verifyPowahOutput(GameTestHelper helper, ServerLevel level, BlockPos pos) {
         tickGenerator(level, pos, level.getBlockEntity(pos).getType());
         var cell = place(level, pos.east(), "energy_cell_photon");
         var outlet = new PipeNetwork.Port(pos, Direction.EAST, 5);
