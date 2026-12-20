@@ -10,6 +10,7 @@ import owmii.powah.api.PowahAPI;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import owmii.powah.block.Blcks;
+import owmii.powah.block.Tier;
 import owmii.powah.item.Itms;
 import owmii.powah.lib.block.IInventoryHolder;
 
@@ -33,9 +34,23 @@ final class QuantumChecks {
         helper.assertTrue(coolant != null && coolant.temperature() == -96, "Missing reactor coolant");
         verifyGrid(helper);
         verifyAccelerator(helper);
+        verifyTravel(helper);
         var ore = BlockPos.betweenClosedStream(-16, 20, -16, 15, 96, 15)
                 .anyMatch(pos -> level.getBlockState(pos).is(ExtendedPowah.QUANTUM_ORE.get()));
         helper.assertTrue(ore, "No mineable ore close to the landing");
+    }
+
+    private static void verifyTravel(GameTestHelper helper) {
+        var player = helper.makeMockServerPlayerInLevel();
+        var home = helper.absolutePos(new BlockPos(2, 2, 3));
+        var overworld = helper.getLevel();
+        overworld.setBlockAndUpdate(home.below(), Blocks.STONE.defaultBlockState());
+        player.teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
+        QuantumTravel.useKey(player);
+        helper.assertTrue(player.level().dimension().equals(QuantumKey.DESTINATION), "Key did not enter the vacuum");
+        QuantumTravel.useKey(player);
+        helper.assertTrue(player.level().dimension().equals(overworld.dimension()), "Key did not return to overworld");
+        helper.assertTrue(player.blockPosition().equals(home), "Return anchor was lost");
     }
 
     private static void verifyGrid(GameTestHelper helper) {
@@ -85,6 +100,13 @@ final class QuantumChecks {
         helper.assertTrue(orb.getStack(0).is(ExtendedPowah.TACHYON_CORE.get().asItem()), "Orb did not create tachyon core");
         helper.assertTrue(press.grid.stored().equals(before.minus(new Flux(BigInteger.valueOf(2_000_000_000), BigInteger.ZERO))),
                 "Orb energy debit does not match recipe");
+        var remaining = press.grid.stored();
+        level.setBlockAndUpdate(pos, Blcks.ENERGY_CELL.get(Tier.NITRO).defaultBlockState());
+        helper.runAfterDelay(5, () -> {
+            helper.assertTrue(remaining.energy().compareTo(press.grid.stored().energy()) > 0, "Nitro cell did not accept FE");
+            helper.assertTrue(remaining.particles().equals(press.grid.stored().particles()), "FE export spent quarks");
+            helper.succeed();
+        });
     }
 
     private static void verifyAccelerator(GameTestHelper helper) {

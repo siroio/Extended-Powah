@@ -12,7 +12,6 @@ public final class GameTests {
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void quantumVacuum(GameTestHelper helper) {
         QuantumChecks.verify(helper);
-        helper.succeed();
     }
 
     static boolean hasRecipe(GameTestHelper helper, String name) {

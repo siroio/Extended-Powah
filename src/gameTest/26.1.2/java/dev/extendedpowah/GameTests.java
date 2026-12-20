@@ -19,7 +19,6 @@ public final class GameTests {
     public static void register(RegisterEvent event) {
         event.register(Registries.TEST_FUNCTION, NAME, () -> helper -> {
             QuantumChecks.verify(helper);
-            helper.succeed();
         });
     }
 
