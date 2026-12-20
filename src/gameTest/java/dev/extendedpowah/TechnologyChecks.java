@@ -9,6 +9,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import owmii.powah.api.PowahAPI;
 
 import java.math.BigInteger;
 
@@ -216,6 +219,8 @@ final class TechnologyChecks {
         Generator.produce(level, thermal);
         level.setBlockAndUpdate(thermalPos.west(), Blocks.AIR.defaultBlockState());
         helper.assertTrue(thermal.grid.stored().energy().equals(BigInteger.valueOf(4000000000L)), "Unexpected thermal output");
+        verifyPlasma(helper, level, thermalPos);
+        verifyPowahThermo(helper, level, thermalPos);
         var panel = place(level, pos.above(18), "solar_panel_tachyon");
         level.setBlockAndUpdate(panel.getBlockPos().above(), Blocks.STONE.defaultBlockState());
         Generator.produce(level, panel);
@@ -265,5 +270,56 @@ final class TechnologyChecks {
         }
         helper.assertTrue(orb.ingredients.isEmpty() && orb.grid.stored().equals(Flux.EMPTY)
                 && player.getInventory().countItem(ExtendedPowah.MATRIX.get().asItem()) == 1, "Powah recipe or orb discount mismatch");
+    }
+
+    private static void verifyPlasma(GameTestHelper helper, ServerLevel level, BlockPos thermalPos) {
+        var plasmaGenerator = place(level, thermalPos, "thermo_generator_graviton");
+        int[] exponents = {6, 12, 24, 40, 64};
+        int[] temperatures = {1000000, 10000000, 100000000, 1000000000, 2000000000};
+        for (int i = 0; i < Technology.STAGES.size(); i++) {
+            var source = "plasma_source_" + Technology.STAGES.get(i).id();
+            place(level, thermalPos.below(), source);
+            var state = level.getBlockState(thermalPos.below());
+            helper.assertTrue(PowahAPI.getHeatSource(state) == temperatures[i], "Missing Powah heat " + source);
+            helper.assertTrue(state.getLightEmission() == 15, "Dark plasma " + source);
+            plasmaGenerator.grid = new PowerGrid();
+            Generator.produce(level, plasmaGenerator);
+            helper.assertTrue(plasmaGenerator.grid.stored().equals(Flux.EMPTY), "Dry plasma generator " + source);
+            level.setBlockAndUpdate(thermalPos.west(), Blocks.WATER.defaultBlockState());
+            Generator.produce(level, plasmaGenerator);
+            var rate = BigInteger.TEN.pow(48 + exponents[i]);
+            helper.assertTrue(plasmaGenerator.grid.stored().equals(new Flux(rate, BigInteger.ZERO)), "Wrong output " + source);
+            level.setBlockAndUpdate(thermalPos.west(), Blocks.AIR.defaultBlockState());
+        }
+        plasmaGenerator.grid = new PowerGrid(Flux.EMPTY, BigInteger.TEN.pow(220), 0);
+        level.setBlockAndUpdate(thermalPos.west(), Blocks.WATER.defaultBlockState());
+        Generator.produce(level, plasmaGenerator);
+        level.setBlockAndUpdate(thermalPos.below(), Blocks.AIR.defaultBlockState());
+        Generator.produce(level, plasmaGenerator);
+        level.setBlockAndUpdate(thermalPos.west(), Blocks.AIR.defaultBlockState());
+        helper.assertTrue(plasmaGenerator.grid.stored().energy().equals(BigInteger.TEN.pow(332)), "Plasma overclock or shutdown");
+    }
+
+    private static void verifyPowahThermo(GameTestHelper helper, ServerLevel level, BlockPos pos) {
+        var thermo = (BlockItem) MachineEntity.item("powah:thermo_generator_nitro");
+        level.setBlockAndUpdate(pos, thermo.getBlock().defaultBlockState());
+        place(level, pos.below(), "plasma_source_graviton");
+        level.setBlockAndUpdate(pos.west(), Blocks.WATER_CAULDRON.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL, 3));
+        var inlet = new PipeNetwork.Port(pos, Direction.WEST, 5);
+        var water = new PipeNetwork.Port(pos.west(), Direction.EAST, 5);
+        helper.assertTrue(Transfer.move(level, water, inlet, Technology.Medium.FLUID, 1000) > 0, "Powah coolant rejected");
+        tickGenerator(level, pos, level.getBlockEntity(pos).getType());
+        var cell = place(level, pos.east(), "energy_cell_photon");
+        var outlet = new PipeNetwork.Port(pos, Direction.EAST, 5);
+        var input = new PipeNetwork.Port(pos.east(), Direction.WEST, 5);
+        Transfer.move(level, outlet, input, Technology.Medium.POWER, Integer.MAX_VALUE);
+        helper.assertTrue(cell.grid.stored().energy().signum() > 0, "Powah Nitro did not generate from graviton plasma");
+    }
+
+    private static <T extends BlockEntity> void tickGenerator(ServerLevel level, BlockPos pos, BlockEntityType<T> type) {
+        var state = level.getBlockState(pos);
+        var ticker = state.getTicker(level, type);
+        for (int i = 0; i < 5; i++) ticker.tick(level, pos, state, type.getBlockEntity(level, pos));
     }
 }
