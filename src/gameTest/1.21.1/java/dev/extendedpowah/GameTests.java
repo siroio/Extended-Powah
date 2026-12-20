@@ -40,20 +40,14 @@ public final class GameTests {
 
     @GameTest(template = "empty")
     public static void recipeGuide(GameTestHelper helper) {
-        var pages = RecipeGuide.all();
-        helper.assertTrue(pages.size() == 236 && pages.stream().map(RecipeGuide::id).distinct().count() == 236,
-                "Each assembly path, process, collision and orb recipe needs its own page");
-        helper.assertTrue(pages.stream().allMatch(page -> !page.output().isEmpty() && !page.machines().isEmpty()
-                && page.slots().stream().noneMatch(slot -> slot.stack().isEmpty())), "Missing guide ingredient");
-        helper.assertTrue(pages.stream().filter(page -> page.parts().size() == 6).count() == 101, "Missing bulk quantities");
-        helper.assertTrue(pages.stream().filter(page -> page.layers() > 0).count() == 64, "Missing phase requirement");
+        GuideChecks.verify(helper, 236);
         helper.succeed();
     }
 
     @GameTest(template = "empty")
     public static void optionalEquipment(GameTestHelper helper) {
         var mods = net.neoforged.fml.ModList.get();
-        var manual = helper.getLevel().getRecipeManager().byKey(RecipeGuide.key("field_manual"));
+        var manual = helper.getLevel().getRecipeManager().byKey(ModIds.key("field_manual"));
         helper.assertTrue(manual.isPresent() == mods.isLoaded("patchouli"), "Manual must follow Patchouli availability");
         if (manual.isPresent()) {
             var book = manual.get().value().getResultItem(helper.getLevel().registryAccess());

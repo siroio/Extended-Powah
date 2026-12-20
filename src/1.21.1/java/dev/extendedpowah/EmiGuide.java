@@ -13,7 +13,7 @@ import dev.emi.emi.api.widget.WidgetHolder;
 public final class EmiGuide implements EmiPlugin {
     @Override
     public void register(EmiRegistry registry) {
-        var category = new EmiRecipeCategory(RecipeGuide.CATEGORY, EmiStack.of(RecipeGuide.icon()));
+        var category = new EmiRecipeCategory(ModIds.key(RecipeGuide.CATEGORY), EmiStack.of(RecipeGuide.icon()));
         registry.addCategory(category);
         for (var page : RecipeGuide.all()) registry.addRecipe(new Recipe(category, page));
     }
@@ -22,7 +22,7 @@ public final class EmiGuide implements EmiPlugin {
         private final RecipeGuide page;
 
         Recipe(EmiRecipeCategory category, RecipeGuide page) {
-            super(category, RecipeGuide.key("/" + page.id().getPath()), RecipeGuide.WIDTH, RecipeGuide.HEIGHT);
+            super(category, ModIds.key("/" + page.id()), RecipeGuide.WIDTH, RecipeGuide.HEIGHT);
             this.page = page;
             for (var slot : page.slots()) {
                 switch (slot.role()) {

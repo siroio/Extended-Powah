@@ -30,13 +30,13 @@ final class MatrixShutters implements GeoAnimatable {
 
     private static final class Model extends GeoModel<MatrixShutters> {
         @Override public ResourceLocation getModelResource(MatrixShutters part) {
-            return RecipeGuide.key("geo/assembly_shutters.geo.json");
+            return ModIds.key("geo/assembly_shutters.geo.json");
         }
         @Override public ResourceLocation getTextureResource(MatrixShutters part) {
-            return RecipeGuide.key("textures/block/factory/fittings.png");
+            return ModIds.key("textures/block/factory/fittings.png");
         }
         @Override public ResourceLocation getAnimationResource(MatrixShutters part) {
-            return RecipeGuide.key("animations/assembly_shutters.animation.json");
+            return ModIds.key("animations/assembly_shutters.animation.json");
         }
     }
 

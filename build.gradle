@@ -103,9 +103,9 @@ dependencies {
         runtimeOnly files(insaneAeJar)
         add('packFiles', files(insaneAeJar))
     }
+    compileOnly "maven.modrinth:jei:${target.jei}"
     if (mc == '1.21.1') {
         compileOnly "maven.modrinth:cloth-config:${target.cloth}"
-        compileOnly "maven.modrinth:jei:${target.jei}"
         integrations.each { name, id ->
             def library = "maven.modrinth:$name:$id"
             if (!(name in ['patchouli', 'mega'])) compileOnly library
@@ -180,7 +180,7 @@ apply from: 'gradle/technology.gradle'
 apply from: 'gradle/recipe-html.gradle'
 
 processResources {
-    if (mc == '1.21.1') from('src/main/energizing.json') { into 'assets/extendedpowah/guide' }
+    from('src/main/energizing.json') { into 'assets/extendedpowah/guide' }
     def kernel = file('src/main/shaders/refraction.glsl')
     inputs.file kernel
     filesMatching('assets/extendedpowah/shaders/**/refraction.fsh') { expand refraction: kernel.text }

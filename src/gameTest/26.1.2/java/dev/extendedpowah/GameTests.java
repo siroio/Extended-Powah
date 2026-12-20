@@ -38,6 +38,7 @@ public final class GameTests {
     }
 
     static void verifyStorage(GameTestHelper helper, net.minecraft.core.BlockPos pos) {
+        GuideChecks.verify(helper, 232);
         helper.assertTrue(MachineEntity.qio(helper.getLevel(), pos, "mekanism:qio_dashboard") == null,
                 "Absent QIO must never supply any material");
     }

@@ -3,7 +3,6 @@ package dev.extendedpowah;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 import java.io.IOException;
@@ -14,11 +13,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
-record RecipeGuide(ResourceLocation id, List<ItemStack> inputs, List<ItemStack> machines, ItemStack output,
+record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, ItemStack output,
                    String cost, List<Fabrication.Part> parts, int coil, int layers) {
     static final int WIDTH = 164;
     static final int HEIGHT = 80;
-    static final ResourceLocation CATEGORY = key("production");
+    static final String CATEGORY = "production";
     static final Component TITLE = Component.translatable("guide.extendedpowah.production");
     enum Role { INPUT, MACHINE, OUTPUT }
     record Slot(int x, int y, Role role, List<ItemStack> choices) {
@@ -26,10 +25,6 @@ record RecipeGuide(ResourceLocation id, List<ItemStack> inputs, List<ItemStack> 
     }
     record Label(int x, int y, Component text) {}
     private record Orb(int energy, int count, List<String> ingredients) {}
-
-    static ResourceLocation key(String path) {
-        return ResourceLocation.fromNamespaceAndPath(ExtendedPowah.ID, path);
-    }
 
     static ItemStack icon() {
         return ExtendedPowah.MATRIX.toStack();
@@ -50,14 +45,14 @@ record RecipeGuide(ResourceLocation id, List<ItemStack> inputs, List<ItemStack> 
 
     private static RecipeGuide assembly(Technology.Spec spec, String input, String path) {
         var job = spec.manufactured() ? new Fabrication(spec) : null;
-        return new RecipeGuide(key("assembly/" + path),
+        return new RecipeGuide("assembly/" + path,
                 List.of(stack(input, spec.inputCount()), stack(spec.catalyst(), spec.catalystCount())),
                 List.of(icon()), Assembly.product(spec), price(spec.cost()), job == null ? List.of() : job.parts(),
                 job == null ? 0 : job.minimumCoil(), PhaseControl.program(spec, MachineEntity::hasItem).size());
     }
 
     private static RecipeGuide collision(String input, String output, Flux cost) {
-        return new RecipeGuide(key("accelerator/" + output), List.of(stack("extendedpowah:" + input, 1)),
+        return new RecipeGuide("accelerator/" + output, List.of(stack("extendedpowah:" + input, 1)),
                 List.of(ExtendedPowah.PRESS.toStack()), stack("extendedpowah:" + output, 1),
                 price(cost), List.of(), 0, 0);
     }
@@ -73,7 +68,7 @@ record RecipeGuide(ResourceLocation id, List<ItemStack> inputs, List<ItemStack> 
         }
         for (var recipe : Industry.RECIPES) {
             if (!MachineEntity.hasItem(recipe.input()) || !MachineEntity.hasItem(recipe.output())) continue;
-            pages.add(new RecipeGuide(key(recipe.machine() + "/" + recipe.input().replace(':', '/')),
+            pages.add(new RecipeGuide(recipe.machine() + "/" + recipe.input().replace(':', '/'),
                     List.of(stack(recipe.input(), 1)), family(recipe.machine()), stack(recipe.output(), recipe.count()),
                     Industry.fee(recipe.machine()) + " FE", List.of(), 0, 0));
         }
@@ -84,7 +79,7 @@ record RecipeGuide(ResourceLocation id, List<ItemStack> inputs, List<ItemStack> 
                 "/assets/extendedpowah/guide/energizing.json"), StandardCharsets.UTF_8)) {
             var recipes = new Gson().fromJson(reader, new TypeToken<Map<String, Orb>>() {});
             var orbs = Stream.concat(Stream.of(stack("powah:energizing_orb", 1)), family("energizing_orb").stream()).toList();
-            recipes.forEach((id, recipe) -> pages.add(new RecipeGuide(key("orb/" + id),
+            recipes.forEach((id, recipe) -> pages.add(new RecipeGuide("orb/" + id,
                     recipe.ingredients().stream().map(item -> stack(item, 1)).toList(), orbs,
                     stack("extendedpowah:" + id, recipe.count()), recipe.energy() + " FE", List.of(), 0, 0)));
         } catch (IOException ex) {

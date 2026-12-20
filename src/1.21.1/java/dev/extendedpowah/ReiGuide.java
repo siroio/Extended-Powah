@@ -22,7 +22,7 @@ import java.util.Optional;
 
 @REIPluginClient
 public final class ReiGuide implements REIClientPlugin {
-    private static final CategoryIdentifier<Page> TYPE = CategoryIdentifier.of(RecipeGuide.CATEGORY);
+    private static final CategoryIdentifier<Page> TYPE = CategoryIdentifier.of(ModIds.key(RecipeGuide.CATEGORY));
 
     @Override
     public void registerCategories(CategoryRegistry registry) {
@@ -40,7 +40,7 @@ public final class ReiGuide implements REIClientPlugin {
         Page(RecipeGuide guide) {
             super(guide.slots().stream().filter(slot -> slot.role() != RecipeGuide.Role.OUTPUT)
                             .map(slot -> EntryIngredients.ofItemStacks(slot.choices())).toList(),
-                    List.of(EntryIngredients.of(guide.output())), Optional.of(guide.id()));
+                    List.of(EntryIngredients.of(guide.output())), Optional.of(ModIds.key(guide.id())));
             this.guide = guide;
         }
 
