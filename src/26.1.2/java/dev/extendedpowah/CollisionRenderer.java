@@ -57,7 +57,7 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
 
     @Override
     public AABB getRenderBoundingBox(MachineEntity machine) {
-        return QuantumVisuals.bounds(machine.getBlockPos());
+        return QuantumVisuals.bounds(machine);
     }
 
     public static final class State extends BlockEntityRenderState {
@@ -73,13 +73,13 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
     public void extractRenderState(MachineEntity machine, State state, float partial, Vec3 camera,
                                    ModelFeatureRenderer.CrumblingOverlay overlay) {
         BlockEntityRenderer.super.extractRenderState(machine, state, partial, camera, overlay);
-        state.frame = QuantumVisuals.frame(machine.getBlockPos(), partial, camera);
+        state.frame = QuantumVisuals.frame(machine, partial, camera);
     }
 
     @Override
     public void submit(State state, PoseStack poses, SubmitNodeCollector collector, CameraRenderState camera) {
         if (state.frame == null) return;
-        collector.submitCustomGeometry(poses, RenderTypes.debugQuads(), state.frame::shadow);
-        collector.order(1).submitCustomGeometry(poses, PLASMA, state.frame::glow);
+        if (state.frame.stage() > 0) collector.submitCustomGeometry(poses, RenderTypes.debugQuads(), state.frame::casing);
+        if (state.frame.time() >= 0) collector.order(1).submitCustomGeometry(poses, PLASMA, state.frame::glow);
     }
 }

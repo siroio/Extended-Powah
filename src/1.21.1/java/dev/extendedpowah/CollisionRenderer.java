@@ -36,15 +36,15 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
 
     @Override
     public AABB getRenderBoundingBox(MachineEntity machine) {
-        return QuantumVisuals.bounds(machine.getBlockPos());
+        return QuantumVisuals.bounds(machine);
     }
 
     @Override
     public void render(MachineEntity machine, float partial, PoseStack poses, MultiBufferSource buffers, int light, int overlay) {
         var camera = Minecraft.getInstance().gameRenderer.getMainCamera();
-        var frame = QuantumVisuals.frame(machine.getBlockPos(), partial, camera.getPosition());
+        var frame = QuantumVisuals.frame(machine, partial, camera.getPosition());
         if (frame == null) return;
-        frame.shadow(poses.last(), buffers.getBuffer(RenderType.debugQuads()));
-        frame.glow(poses.last(), buffers.getBuffer(PLASMA));
+        if (frame.stage() > 0) frame.casing(poses.last(), buffers.getBuffer(RenderType.debugQuads()));
+        if (frame.time() >= 0) frame.glow(poses.last(), buffers.getBuffer(PLASMA));
     }
 }

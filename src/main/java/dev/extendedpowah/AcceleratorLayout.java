@@ -2,6 +2,7 @@ package dev.extendedpowah;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 final class AcceleratorLayout {
     enum Kind { PIPE, COIL, CORE, TACHYON }
@@ -9,6 +10,12 @@ final class AcceleratorLayout {
 
     static final List<Part> PARTS = stage(List.of(), 0, 10, 4, 8, Kind.CORE);
     static final List<Part> GIANT = stage(PARTS, 10, 64, 24, 52, Kind.TACHYON);
+
+    static int stage(Predicate<Part> present) {
+        for (var part : PARTS) if (!present.test(part)) return 0;
+        for (int i = PARTS.size(); i < GIANT.size(); i++) if (!present.test(GIANT.get(i))) return 1;
+        return 2;
+    }
 
     private static List<Part> stage(List<Part> inner, int start, int radius, int height, int diagonal, Kind core) {
         var parts = new ArrayList<>(inner);

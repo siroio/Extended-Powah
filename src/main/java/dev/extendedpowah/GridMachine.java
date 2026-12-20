@@ -16,6 +16,15 @@ import java.util.HashSet;
 abstract class GridMachine extends BlockEntity {
     private static final Direction[] SIDES = Direction.values();
     PowerGrid grid = new PowerGrid();
+    int casingStage = -1;
+
+    void checkCasing(net.minecraft.world.level.Level level) {
+        if (casingStage >= 0 && (level.getGameTime() + worldPosition.asLong()) % 20 != 0) return;
+        casingStage = AcceleratorLayout.stage(part -> {
+            var pos = worldPosition.offset(part.x(), part.y(), part.z());
+            return level.isLoaded(pos) && level.getBlockState(pos).is(Accelerator.block(part.kind()));
+        });
+    }
 
     GridMachine(BlockPos pos, BlockState state) {
         super(ExtendedPowah.MACHINE.get(), pos, state);

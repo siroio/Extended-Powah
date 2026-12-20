@@ -22,179 +22,154 @@ final class CollisionMesh {
         }
     }
 
-    private static final int SHADOW = 0x010106;
-    private static final int WHITE = 0xfff9dd;
-    private static final int FLAME = 0xff802f;
-    private static final int AMBER = 0xffb962;
-    private static final int ICE = 0x7fcaff;
-    private static final double[] RADIUS = {1.23, 1.39, 1.46, 1.51, 1.6, 1.69, 1.73, 1.82, 1.97,
-            2.01, 2.09, 2.25, 2.34, 2.5, 2.77, 3.1, 3.6, 4.2};
-    private static final double[] EMISSION = {0, 0.14, 0.64, 1, 0.93, 0.55, 0.92, 0.32, 0.59,
-            0.95, 0.32, 0.58, 0.21, 0.36, 0.15, 0.12, 0.06, 0};
-    private static final double[] HALO = {0.973, 0.998, 1.009, 1.034, 1.065, 1.13, 1.32, 1.65, 2.2, 3.2};
-    private static final double[] GLOW = {0, 0.25, 1, 0.8, 0.48, 0.28, 0.14, 0.081, 0.035, 0};
+    record Point(double x, double y, double z) {}
 
+    private static final int BLUE = 0x2278ff;
+    private static final int WHITE = 0xf7ffff;
+    private static final int ICE = 0x62e5ff;
     private final Vertex vertex;
     private final double tick;
+    private final boolean giant;
     private final double radius;
     private final double height;
     private final double scale;
     private final double power;
-    private final double center;
-    private final double horizon;
-    private final Axis eye;
-    private final Axis major;
-    private final Axis minor;
-    private final double inclination;
-    private final double depth;
-    private final double jetAngle;
+    private final Axis right;
+    private final Axis up;
 
     private CollisionMesh(Vertex vertex, double tick, boolean giant, double x, double y, double z) {
         this.vertex = vertex;
         this.tick = tick;
+        this.giant = giant;
         radius = giant ? 64 : 10;
         height = giant ? 24 : 4;
         scale = radius / 10;
-        power = min(1, min(tick / 12, (QuantumShow.COLLISION.duration - tick) / 12));
-        double rise = 1 - exp(-tick / 27);
-        center = scale * (0.85 + 5.8 * rise);
-        double impact = exp(-pow((tick - QuantumShow.IMPACT) / 8, 2));
-        horizon = scale * (0.1 + 2.85 * rise + impact * 0.55) * min(1, (144 - tick) / 18);
-        eye = new Axis(x, y - center, z).unit();
-        double yaw = tick * 0.046;
-        var axis = new Axis(0.54 * sin(yaw), 1, 0.42 * cos(yaw)).unit();
-        var tangent = axis.cross(eye);
-        major = tangent.dot(tangent) < 1e-7 ? new Axis(1, 0, 0).cross(eye).unit() : tangent.unit();
-        minor = eye.cross(major).unit();
-        jetAngle = max(-1, min(1, axis.dot(eye)));
-        inclination = 0.17 + 0.32 * jetAngle;
-        depth = sqrt(1 - inclination * inclination);
+        power = min(1, min(tick / 12, (QuantumShow.COLLISION.duration - tick) / 20));
+        var eye = new Axis(x, y - focus(giant), z).unit();
+        right = abs(eye.y) > 0.999 ? new Axis(1, 0, 0) : new Axis(0, 1, 0).cross(eye).unit();
+        up = eye.cross(right).unit();
     }
 
-    static void draw(double tick, boolean giant, double x, double y, double z, boolean shadow, Vertex out) {
+    static double phase(double tick) {
+        double t = tick / QuantumShow.IMPACT;
+        return TAU * (t + 3 * t * t);
+    }
+
+    static double focus(boolean giant) {
+        return giant ? 10 : 2.7;
+    }
+
+    static double strength(double tick) {
+        if (tick < 0 || tick >= QuantumShow.COLLISION.duration) return 0;
+        double dt = tick - QuantumShow.IMPACT;
+        return dt < 0 ? pow(tick / QuantumShow.IMPACT, 3.2)
+                : exp(-dt * 0.052) * min(1, (QuantumShow.COLLISION.duration - tick) / 12);
+    }
+
+    static Point trajectory(double f, int sign, boolean giant) {
+        if (f == 1) return new Point(0, focus(giant), 0);
+        double radius = giant ? 64 : 10;
+        double height = giant ? 24 : 4;
+        double center = focus(giant);
+        double smooth = f * f * (3 - 2 * f);
+        return new Point(radius * (1 - f) * sign, center + (sign * height - center) * (1 - smooth),
+                radius * 0.13 * sign * sin(f * TAU) * (1 - f));
+    }
+
+    static void draw(double tick, boolean giant, double x, double y, double z, Vertex out) {
         if (tick < 0 || tick >= QuantumShow.COLLISION.duration) return;
         var mesh = new CollisionMesh(out, tick, giant, x, y, z);
-        if (shadow) {
-            mesh.shadow();
-            return;
-        }
         mesh.lanes(1, giant);
         mesh.lanes(-1, giant);
-        mesh.disk(0, 112);
-        mesh.disk(1, 64);
-        mesh.disk(-1, 64);
-        mesh.corona();
-        if (tick >= QuantumShow.IMPACT) mesh.jets(giant);
+        mesh.bunches(-1);
+        mesh.bunches(1);
+        if (tick > 30) mesh.crossing();
     }
 
-    private void shadow() {
-        for (int i = 0; i < 112; i++) {
-            double a = TAU * i / 112;
-            double b = TAU * (i + 1) / 112;
-            point(0, 0, 0, SHADOW, 1);
-            point(cos(a), sin(a), 0, SHADOW, 1);
-            point(cos(b), sin(b), 0, SHADOW, 1);
-            point(0, 0, 0, SHADOW, 1);
+    private void bunches(int sign) {
+        double angle = phase(tick) * sign;
+        for (int bunch = 0; bunch < 2; bunch++) {
+            Point previous = null;
+            for (int i = 0; i < 22; i++) {
+                double a = angle + PI * bunch - i * 0.028 * sign;
+                double r = octagon(a, giant);
+                double y = height + (giant ? 1.94 : 0.92);
+                var p = new Point(r * cos(a), y * sign, r * sin(a));
+                double fade = 1 - i / 22.0;
+                if (i == 0) flash(p.x, p.y, p.z, scale * 0.58, scale * 0.58, ICE, 0.7);
+                if (previous != null) strand(previous, p, sqrt(scale) * 0.15 * fade, ICE);
+                previous = p;
+            }
         }
-    }
-
-    private void point(double x, double y, double z, int color, double intensity) {
-        vertex.put(horizon * (x * major.x + y * minor.x + z * eye.x),
-                center + horizon * (x * major.y + y * minor.y + z * eye.y),
-                horizon * (x * major.z + y * minor.z + z * eye.z), color, intensity * power);
-    }
-
-    private record Light(double x, double y, double z, int color, double alpha) {}
-
-    private void send(Light light) {
-        point(light.x, light.y, light.z, light.color, light.alpha);
-    }
-
-    private void patch(Light a, Light b, Light c, Light d) {
-        send(a);
-        send(b);
-        send(c);
-        send(d);
-    }
-
-    private void disk(int image, int steps) {
-        var row = new Light[RADIUS.length];
-        double span = image == 0 ? TAU : PI;
-        for (int i = 0; i <= steps; i++) {
-            double angle = span * i / steps;
-            double x = cos(angle), y = sin(angle);
-            Light previous = null;
-            for (int j = 0; j < row.length; j++) {
-                double r = RADIUS[j];
-                double phase = (image == 0 ? angle : -angle) - tick * 0.21 / (r * sqrt(r)) + 3.4 * log(r);
-                double eddy = sin(3 * phase + r * 6) * 0.42 + cos(7 * phase - r * 9) * 0.33 + sin(13 * phase + r) * 0.25;
-                double distance = r + 0.042 * eddy * (r - 1.23);
-                double glow = EMISSION[j] * (0.78 + 0.22 * eddy) * (0.85 + x * 0.15);
-                int color = r < 1.75 ? WHITE : (r < 2.1 ? AMBER : FLAME);
-                Light next;
-                if (image == 0) {
-                    double ripple = 0.036 * eddy * (r - 1);
-                    next = new Light(x * distance, -y * distance * inclination + ripple, y * distance * depth, color, glow);
-                } else {
-                    double bend = image == 1 ? 0.24 : 0.085;
-                    double lensed = 1.01 + (distance - 1) * (bend + (1 - bend) * pow(abs(x), 5));
-                    double flux = glow * (image == 1 ? 0.94 : 0.55) * min(1, 5 * y);
-                    next = new Light(x * lensed, y * lensed * image, -0.035, color, flux);
-                }
-                if (j > 0 && i > 0) patch(previous, row[j], next, row[j - 1]);
-                previous = row[j];
-                row[j] = next;
+        if (tick < 40) return;
+        double feed = min(1, (tick - 40) / 46);
+        for (int stream = -1; stream <= 1; stream++) {
+            Point last = null;
+            for (int i = 0; i <= 48; i++) {
+                double f = feed * i / 48;
+                var center = trajectory(f, sign, giant);
+                double envelope = (0.08 + 0.62 * (1 - f)) * scale;
+                double roll = 2.3 * TAU * f - tick * 0.19;
+                var p = new Point(center.x, center.y + stream * envelope * sin(roll),
+                        center.z + stream * envelope * cos(roll));
+                double intensity = pow(0.5 + 0.5 * cos(13 * f - tick * 0.44), 5);
+                double width = scale * (stream == 0 ? 0.088 : 0.028) * (0.62 + intensity);
+                if (last != null) strand(last, p, width, sign > 0 ? ICE : 0x99afff);
+                last = p;
             }
         }
     }
 
-    private void corona() {
-        var row = new Light[HALO.length];
-        for (int i = 0; i <= 112; i++) {
-            double angle = TAU * i / 112;
-            double x = cos(angle), y = sin(angle);
-            Light previous = null;
-            for (int j = 0; j < row.length; j++) {
-                int color = j < 4 ? WHITE : j < 6 ? AMBER : FLAME;
-                var next = new Light(x * HALO[j], y * HALO[j], 0.01, color, GLOW[j] * (0.84 + x * 0.16));
-                if (j > 0 && i > 0) patch(previous, row[j], next, row[j - 1]);
-                previous = row[j];
-                row[j] = next;
-            }
+    private void crossing() {
+        double amount = strength(tick);
+        double y = focus(giant);
+        double pulse = exp(-pow((tick - QuantumShow.IMPACT) / 4, 2));
+        double w = scale * (0.08 + amount * 0.93 + pulse * 0.52);
+        flash(0, y, 0, w * 4, w * 2.5, BLUE, 0.32);
+        flash(0, y, 0, w * 1.9, w * 1.9, ICE, 0.68);
+        flash(0, y, 0, w, w, WHITE, 1);
+        flash(0, y, 0, w * 0.52, w * 0.52, WHITE, 1);
+        flash(0, y, 0, w * 6, w * 0.09, ICE, 0.63);
+    }
+
+    private void strand(Point a, Point b, double w, int color) {
+        stroke(a, b, w * 6.0, BLUE, 0.15, 0.15);
+        stroke(a, b, w * 2.2, color, 0.55, 0.55);
+        stroke(a, b, w * 0.56, WHITE, 0.92, 0.92);
+    }
+
+    private void stroke(Point a, Point b, double w, int color, double head, double tail) {
+        double dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+        double u = dx * right.x + dy * right.y + dz * right.z;
+        double v = dx * up.x + dy * up.y + dz * up.z;
+        double k = w / max(0.00001, hypot(u, v));
+        double x = k * (right.x * v - up.x * u);
+        double y = k * (right.y * v - up.y * u);
+        double z = k * (right.z * v - up.z * u);
+        for (int s = -1; s <= 1; s += 2) {
+            vertex.put(a.x, a.y, a.z, color, head * power);
+            vertex.put(a.x + s * x, a.y + s * y, a.z + s * z, color, 0);
+            vertex.put(b.x + s * x, b.y + s * y, b.z + s * z, color, 0);
+            vertex.put(b.x, b.y, b.z, color, tail * power);
         }
     }
 
-    private void jets(boolean giant) {
-        double age = tick - QuantumShow.IMPACT;
-        double length = (giant ? 215 : 110) * min(1, age / 6);
-        double width = min(1, age / 3) * exp(-age * 0.039);
-        double projected = sqrt(1 - jetAngle * jetAngle);
-        for (int sign = -1; sign <= 1; sign += 2) {
-            for (int j = 0; j < 4; j++) {
-                double w = scale * width * (j == 0 ? 0.14 : j == 1 ? 0.53 : j == 2 ? 1.6 : 4.5);
-                int color = j == 0 ? WHITE : ICE;
-                double alpha = j == 0 ? 1 : j == 1 ? 0.78 : j == 2 ? 0.34 : 0.12;
-                for (int side = -1; side <= 1; side += 2) {
-                    Light a = null, b = null;
-                    for (int i = 0; i <= 4; i++) {
-                        double f = i / 4.0;
-                        double at = (1.11 + f * length / horizon) * sign;
-                        double reach = w * (1 + 1.2 * f) * side / horizon;
-                        var c = new Light(0, at * projected, at * jetAngle, color, alpha * (1 - f));
-                        var d = new Light(reach, at * projected, at * jetAngle, color, 0);
-                        if (i > 0) patch(a, b, d, c);
-                        a = c;
-                        b = d;
-                    }
-                }
-            }
+    private void flash(double x, double y, double z, double w, double h, int color, double alpha) {
+        for (int i = 0; i < 32; i++) {
+            double a = TAU * i / 32;
+            double b = TAU * (i + 1) / 32;
+            double x0 = w * cos(a), y0 = h * sin(a);
+            double x1 = w * cos(b), y1 = h * sin(b);
+            vertex.put(x, y, z, color, alpha * power);
+            vertex.put(x + right.x * x0 + up.x * y0, y + right.y * x0 + up.y * y0, z + right.z * x0 + up.z * y0, color, 0);
+            vertex.put(x + right.x * x1 + up.x * y1, y + right.y * x1 + up.y * y1, z + right.z * x1 + up.z * y1, color, 0);
+            vertex.put(x, y, z, color, alpha * power);
         }
     }
 
     private void lanes(int sign, boolean giant) {
-        double t = tick / 72;
-        double spin = TAU * (t + 1.7 * t * t) * sign;
-        double y = sign * (height + 0.58);
+        double spin = phase(tick) * sign;
+        double y = sign * (height + (giant ? 1.86 : 0.81));
         for (int i = 0; i < 128; i++) {
             double a = TAU * i / 128;
             double b = TAU * (i + 1) / 128;

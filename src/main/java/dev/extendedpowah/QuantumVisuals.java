@@ -15,6 +15,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import org.joml.Matrix4fc;
+import org.joml.Vector4f;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -32,33 +34,39 @@ public final class QuantumVisuals {
     private static Playback arrival;
     private static int budget;
 
-    record Frame(float time, boolean giant, double xCamera, double yCamera, double zCamera) {
-        void shadow(PoseStack.Pose pose, VertexConsumer buffer) {
-            render(pose, buffer, true);
+    record Frame(int stage, float time, boolean giant, double xCamera, double yCamera, double zCamera) {
+        void casing(PoseStack.Pose pose, VertexConsumer buffer) {
+            if (stage >= 1) shell(AcceleratorShell.INNER, pose, buffer);
+            if (stage == 2) shell(AcceleratorShell.OUTER, pose, buffer);
+        }
+
+        private void shell(AcceleratorShell shell, PoseStack.Pose pose, VertexConsumer buffer) {
+            for (var v : shell.vertices()) {
+                buffer.addVertex(pose, v.x(), v.y(), v.z()).setColor(0xff000000 | v.color());
+            }
         }
 
         void glow(PoseStack.Pose pose, VertexConsumer buffer) {
-            render(pose, buffer, false);
-        }
-
-        private void render(PoseStack.Pose pose, VertexConsumer buffer, boolean shadow) {
-            CollisionMesh.draw(time, giant, xCamera, yCamera, zCamera, shadow, (x, y, z, color, alpha) ->
+            CollisionMesh.draw(time, giant, xCamera, yCamera, zCamera, (x, y, z, color, alpha) ->
                     buffer.addVertex(pose, (float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F)
                             .setColor(color | ((int) (255 * alpha) << 24)));
         }
     }
 
-    static AABB bounds(BlockPos pos) {
-        var playback = machines.get(pos);
-        var block = new AABB(pos);
-        return playback != null && playback.show == COLLISION ? block.inflate(160, 240, 160) : block;
+    static AABB bounds(MachineEntity machine) {
+        int stage = machine.casingStage;
+        var block = new AABB(machine.getBlockPos());
+        if (stage == 2) return block.inflate(70);
+        return stage == 1 || machines.containsKey(machine.getBlockPos()) ? block.inflate(16) : block;
     }
 
-    static Frame frame(BlockPos pos, float partial, Vec3 camera) {
-        var playback = machines.get(pos);
-        if (playback == null || playback.show != COLLISION) return null;
+    static Frame frame(MachineEntity machine, float partial, Vec3 camera) {
+        var playback = machines.get(machine.getBlockPos());
+        int stage = machine.casingStage;
+        if (playback == null || playback.show != COLLISION)
+            return stage > 0 ? new Frame(stage, -1, false, 0, 0, 0) : null;
         var view = camera.subtract(playback.origin);
-        return new Frame(Math.max(0, playback.tick - 1 + partial), playback.giant, view.x, view.y, view.z);
+        return new Frame(stage, Math.max(0, playback.tick - 1 + partial), playback.giant, view.x, view.y, view.z);
     }
 
     static void start(Level level, BlockPos pos, QuantumShow show, boolean giant) {
@@ -94,6 +102,33 @@ public final class QuantumVisuals {
                 !player.blockPosition().closerThan(entry.getKey(), entry.getValue().show == COLLISION ? 192 : 52)
                         || !(level.getBlockState(entry.getKey()).getBlock() instanceof MachineBlock)
                         || entry.getValue().advance());
+    }
+
+    record Field(float u, float v, float radius, float strength, float nearDepth, float phase) {}
+
+    static Field field(Vec3 camera, Matrix4fc view, Matrix4fc projection, float partial) {
+        Field nearest = null;
+        float best = Float.MAX_VALUE;
+        for (var playback : machines.values()) {
+            if (playback.show != COLLISION) continue;
+            float time = playback.tick - 1 + partial;
+            float strength = (float) CollisionMesh.strength(time);
+            if (strength < 0.01F) continue;
+            Vec3 source = playback.origin.add(0, CollisionMesh.focus(playback.giant), 0).subtract(camera);
+            var eye = view.transform(new Vector4f((float) source.x, (float) source.y, (float) source.z, 1));
+            var clip = projection.transform(new Vector4f(eye));
+            if (clip.w <= 0.3F || clip.w >= best) continue;
+            float size = playback.giant ? 55 : 9;
+            float radius = Math.min(0.54F, size * projection.m11() * 0.5F / clip.w);
+            float u = 0.5F + 0.5F * clip.x / clip.w;
+            float v = 0.5F + 0.5F * clip.y / clip.w;
+            if (u < -radius || u > 1 + radius || v < -radius || v > 1 + radius) continue;
+            eye.z = Math.min(-0.1F, eye.z + 0.42F * size);
+            var front = projection.transform(eye);
+            best = clip.w;
+            nearest = new Field(u, v, radius, strength, front.z / front.w, time / 20);
+        }
+        return nearest;
     }
 
     private static void sky(Vec3 center, long time) {
