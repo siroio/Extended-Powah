@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="extendedpowah"
+version="${modVersion}"
+displayName="Extended Powah"
+description='''Beyond Nitro, channel the storms of the Rift into Powah! machines.'''
+
+[[dependencies.extendedpowah]]
+modId="minecraft"
+type="required"
+versionRange="[${minecraft}]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.extendedpowah]]
+modId="powah"
+type="required"
+versionRange="${powahRange}"
+ordering="AFTER"
+side="BOTH"

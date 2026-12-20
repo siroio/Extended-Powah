@@ -1,0 +1,68 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+def targets = [
+    '1.21.1': [java: 21, neo: '21.1.268', powah: '1prWLuga', cloth: 'hKRoaPL6', guide: 'QeYKsstN', range: '[6.2.10,6.3)'],
+    '26.1.2': [java: 25, neo: '26.1.2.130', powah: 'bymXTkIP', cloth: 'EacS3VTc', guide: 'OTeLaTlN', range: '[7.0.4-alpha,8)']
+]
+def mc = providers.gradleProperty('mc').getOrElse('1.21.1')
+def target = targets[mc]
+if (!target) throw new GradleException("Unsupported Minecraft version: $mc")
+
+group = 'dev.extendedpowah'
+version = '0.1.0'
+base.archivesName = "extended-powah-$mc"
+layout.buildDirectory = file("build/$mc")
+java.toolchain.languageVersion = JavaLanguageVersion.of(target.java)
+sourceSets.main.java.srcDir "src/$mc/java"
+sourceSets.main.resources.srcDir "src/$mc/resources"
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+    mavenCentral()
+}
+
+neoForge {
+    version = target.neo
+    runs {
+        client { client() }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'extendedpowah'
+        }
+        configureEach {
+            gameDirectory = file("${providers.gradleProperty('runRoot').getOrElse('run')}/$mc")
+        }
+    }
+    mods {
+        extendedpowah {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    implementation "maven.modrinth:powah:${target.powah}"
+    runtimeOnly "maven.modrinth:cloth-config:${target.cloth}"
+    runtimeOnly "maven.modrinth:guideme:${target.guide}"
+    testImplementation platform('org.junit:junit-bom:5.12.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test { useJUnitPlatform() }
+
+processResources {
+    def props = [modVersion: version, minecraft: mc, powahRange: target.range]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
