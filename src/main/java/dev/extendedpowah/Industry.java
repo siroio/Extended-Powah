@@ -1,0 +1,55 @@
+package dev.extendedpowah;
+
+import com.google.gson.Gson;
+
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.math.BigInteger;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+final class Industry {
+    record Product(String id) {}
+    record Recipe(String machine, String input, String output, int count) {}
+    private record Catalog(List<Product> products, List<Recipe> recipes) {}
+
+    private static final Catalog DATA = load();
+    static final List<Product> PRODUCTS = List.copyOf(DATA.products());
+    static final List<Recipe> RECIPES = List.copyOf(DATA.recipes());
+    private static final Map<String, Map<String, Recipe>> BY_MACHINE = RECIPES.stream().collect(
+            Collectors.groupingBy(Recipe::machine, Collectors.toUnmodifiableMap(Recipe::input, Function.identity())));
+    private static final long[] CAPACITY = {1_000_000L, 1_000_000_000L, 1_000_000_000_000L,
+            1_000_000_000_000_000L, 1_000_000_000_000_000_000L};
+
+    private static Catalog load() {
+        try (var reader = new InputStreamReader(Industry.class.getResourceAsStream("/extendedpowah-industry.json"),
+                StandardCharsets.UTF_8)) {
+            return new Gson().fromJson(reader, Catalog.class);
+        } catch (IOException ex) {
+            throw new ExceptionInInitializerError(ex);
+        }
+    }
+
+    static boolean isProduct(String id) { return PRODUCTS.stream().anyMatch(p -> p.id().equals(id)); }
+    static Recipe recipe(String machine, String item) { return BY_MACHINE.get(machine).get(item); }
+    static long limit(int tier) { return CAPACITY[tier - 1]; }
+
+    static BigInteger fee(String machine) {
+        return BigInteger.valueOf(switch (machine) {
+            case "electric_smelter" -> 2000;
+            case "impact_crusher" -> 4000;
+            case "rolling_mill" -> 8000;
+            case "centrifuge" -> 16000;
+            case "laser_etcher" -> 32000;
+            default -> throw new IllegalArgumentException(machine);
+        });
+    }
+
+    static long batches(Technology.Spec spec, BigInteger energy, int yield, long stock, long space) {
+        long limit = Math.min(limit(spec.tier()), Math.min(stock, space / yield));
+        return energy.divide(fee(spec.family())).min(BigInteger.valueOf(limit)).longValueExact();
+    }
+}

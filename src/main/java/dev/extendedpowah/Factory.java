@@ -1,0 +1,139 @@
+package dev.extendedpowah;
+
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+
+import static java.math.BigInteger.valueOf;
+
+final class Factory {
+    private String pending = "";
+    private long remaining;
+
+    void save(CompoundTag tag) {
+        if (remaining == 0) return;
+        tag.putString("factoryOutput", pending);
+        tag.putLong("factoryCount", remaining);
+    }
+
+    void load(CompoundTag tag) {
+        pending = MachineEntity.text(tag, "factoryOutput");
+        remaining = pending.isEmpty() ? 0 : Math.max(0, QuantumKey.readLong(tag, "factoryCount"));
+    }
+
+    static ItemStack recipe(ServerLevel level, String family, ItemStack input) {
+        if (input.isEmpty() || !input.getComponentsPatch().isEmpty()) return ItemStack.EMPTY;
+        String id = BuiltInRegistries.ITEM.getKey(input.getItem()).toString();
+        var recipe = Industry.recipe(family, id);
+        if (recipe != null) return new ItemStack(MachineEntity.item(recipe.output()), recipe.count());
+        if (!family.equals("electric_smelter")) return ItemStack.EMPTY;
+        var output = MachineEntity.smelt(level, input);
+        return output.getComponentsPatch().isEmpty() ? output : ItemStack.EMPTY;
+    }
+
+    void status(GridMachine machine, ServerPlayer player) {
+        var spec = machine.spec();
+        player.sendSystemMessage(Component.translatable("message.extendedpowah.factory",
+                Industry.fee(spec.family()).toString(), Industry.limit(spec.tier()),
+                machine.grid.stored().energy().toString()));
+        if (remaining > 0) player.sendSystemMessage(Component.translatable("message.extendedpowah.backlog",
+                new ItemStack(MachineEntity.item(pending)).getHoverName(), remaining));
+    }
+
+    void tick(ServerLevel level, GridMachine machine) {
+        var pos = machine.getBlockPos();
+        if (remaining == 0 && machine.grid.stored().energy().compareTo(Industry.fee(machine.spec().family())) < 0) return;
+        var source = level.getBlockEntity(pos.below()) instanceof BarrelBlockEntity barrel ? barrel : null;
+        if (source == null && remaining == 0) return;
+        boolean remote = level.hasNeighborSignal(pos);
+        MaterialStorage storage = null;
+        if (remote) {
+            for (var side : Direction.Plane.HORIZONTAL) {
+                storage = MaterialStorage.at(level, pos.relative(side), side.getOpposite());
+                if (storage != null) break;
+            }
+        } else if (level.getBlockEntity(pos.above()) instanceof BarrelBlockEntity output) {
+            storage = new Barrels(source, output);
+        }
+        if (storage == null) return;
+        if (remaining > 0) {
+            flush(machine, storage);
+            return;
+        }
+        for (int slot = 0; slot < (remote ? 1 : source.getContainerSize()); slot++) {
+            var input = source.getItem(slot);
+            if (input.isEmpty()) continue;
+            var output = recipe(level, machine.spec().family(), input);
+            if (output.isEmpty()) continue;
+            process(machine, storage, input.copyWithCount(1), output);
+            return;
+        }
+    }
+
+    void process(GridMachine machine, MaterialStorage storage, ItemStack input, ItemStack output) {
+        if (remaining > 0) {
+            flush(machine, storage);
+            return;
+        }
+        var spec = machine.spec();
+        int yield = output.getCount();
+        var result = output.copyWithCount(1);
+        long max = Math.min(Industry.limit(spec.tier()), Long.MAX_VALUE / yield);
+        long available = storage.extract(input, max, true);
+        if (available <= 0) return;
+        long space = storage.insert(result, Math.multiplyExact(available, yield), true);
+        long offer = Industry.batches(spec, machine.grid.stored().energy(), yield, available, space);
+        if (offer <= 0) return;
+        long taken = storage.extract(input, offer, false);
+        if (taken <= 0) return;
+        var fee = Industry.fee(spec.family()).multiply(valueOf(taken));
+        machine.grid.setEnergy(machine.grid.stored().energy().subtract(fee));
+        pending = BuiltInRegistries.ITEM.getKey(output.getItem()).toString();
+        remaining = Math.multiplyExact(taken, yield);
+        machine.setChanged();
+        flush(machine, storage);
+    }
+
+    private void flush(GridMachine machine, MaterialStorage storage) {
+        long moved = storage.insert(new ItemStack(MachineEntity.item(pending)), remaining, false);
+        if (moved <= 0) return;
+        remaining -= moved;
+        if (remaining == 0) pending = "";
+        machine.setChanged();
+    }
+
+    private record Barrels(BarrelBlockEntity input, BarrelBlockEntity output) implements MaterialStorage {
+        public long extract(ItemStack item, long count, boolean simulate) {
+            long taken = 0;
+            for (int slot = 0; slot < input.getContainerSize() && taken < count; slot++) {
+                var stack = input.getItem(slot);
+                if (!ItemStack.isSameItemSameComponents(item, stack)) continue;
+                int n = (int) Math.min(count - taken, stack.getCount());
+                if (!simulate) input.removeItem(slot, n);
+                taken += n;
+            }
+            if (!simulate && taken > 0) input.setChanged();
+            return taken;
+        }
+
+        public long insert(ItemStack item, long count, boolean simulate) {
+            long added = 0;
+            for (int slot = 0; slot < output.getContainerSize() && added < count; slot++) {
+                var stack = output.getItem(slot);
+                if (!stack.isEmpty() && !ItemStack.isSameItemSameComponents(item, stack)) continue;
+                int space = item.getMaxStackSize() - stack.getCount();
+                if (space <= 0) continue;
+                int n = (int) Math.min(count - added, space);
+                if (!simulate) output.setItem(slot, item.copyWithCount(stack.getCount() + n));
+                added += n;
+            }
+            if (!simulate && added > 0) output.setChanged();
+            return added;
+        }
+    }
+}

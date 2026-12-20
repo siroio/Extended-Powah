@@ -8,10 +8,11 @@ apply from: 'gradle/coolants.gradle'
 def generateTechnology = tasks.register('generateTechnology') {
     def catalog = file('src/main/resources/extendedpowah-progression.json')
     def atlas = file('src/main/tech-glyphs.json')
+    def industrial = file('src/main/resources/extendedpowah-industry.json')
     def templates = file('src/main/templates')
     def mc = providers.gradleProperty('mc').getOrElse('1.21.1')
     def output = layout.buildDirectory.dir('generated/equipment')
-    inputs.files(catalog, atlas, file('gradle/coolants.gradle'), file('gradle/powah-models.gradle'))
+    inputs.files(catalog, atlas, industrial, file('gradle/coolants.gradle'), file('gradle/powah-models.gradle'))
     inputs.dir templates
     inputs.property 'minecraft', mc
     outputs.dir output
@@ -60,6 +61,42 @@ def generateTechnology = tasks.register('generateTechnology') {
             dest.parentFile.mkdirs()
             ImageIO.write(pixels, 'png', dest)
             new File(dest.path + '.mcmeta').setText('{"animation":{"frametime":2,"interpolate":true}}', 'UTF-8')
+        }
+
+        def industry = parse(industrial)
+        industry.products.each { part ->
+            String id = part.id
+            int tint = Integer.parseInt(part.color,16)
+            def sprite = new BufferedImage(16,256,BufferedImage.TYPE_INT_ARGB)
+            def shape = id.endsWith('_dust') ? [
+                    '.............','......s......','...s.....t...','.....stt.....','....swttss...',
+                    '..sswtttts.s.','.swwtttttts..','stttttttttts.','sssttttsssdd.','..sdddddd....'] :
+                id == 'photonic_wafer' ? [
+                    '....sssss....','..sswwwwtss..','.sttwttwttts.','.sttttttttts.','swwwtwwwwttts',
+                    'stttwttwtttts','stttwttwtttts','.swwwwwtwwws.','.sddtddtddds.','..ssdtttdss..','....sssss....'] :
+                id == 'copper_foil' ? [
+                    '.......sss...','.....sswtts..','...sswttttts.','.sswwttttttts','swtttttttttds',
+                    'sttttttttdss.','sdtttttdss...','.sdttdss..ss.','..sdss..ss...','...s..ss.....'] :
+                ['........sss..','......sswwts.','....sswwtttts','..sswwtttddds','sswwtttdddtss',
+                 'sttttdddtts..','swdtddtts....','sdwtdds......','.sdds........','..ss.........']
+            for(int f=0; f<16; f++) for(int y=0;y<shape.size();y++) for(int x=0;x<shape[y].size();x++){
+                def ink = shape[y][x]
+                if(ink=='.') continue
+                int rgb = ink=='s' ? 0x172338 : ink=='d' ? (tint & 0xfefefe)>>1 : ink=='w' ? 0xe7ffff : tint
+                if(ink=='t' && (x+y+f)%16==2) rgb = tint | 0x989898
+                sprite.setRGB(x+1,y+3+f*16,(int)(0xff000000L|rgb))
+            }
+            def dest = new File(root,"$assets/textures/item/${id}.png")
+            dest.parentFile.mkdirs()
+            ImageIO.write(sprite,'png',dest)
+            new File(dest.path+'.mcmeta').text='{"animation":{"frametime":3,"interpolate":true}}'
+            write("$assets/models/item/$id",[parent:'minecraft:item/generated',textures:[layer0:"extendedpowah:item/$id"]])
+            if (mc != '1.21.1') write("$assets/items/$id", [model:[type:'minecraft:model', model:"extendedpowah:item/$id"]])
+            for (def locale : ['ja_jp','en_us']) {
+                def lang = files["$assets/lang/$locale".toString()]
+                lang["item.extendedpowah.$id".toString()] = locale == 'ja_jp' ? part.ja : part.en
+                lang["item.extendedpowah.${id}.hint".toString()] = locale == 'ja_jp' ? part.hint : part.enHint
+            }
         }
         def bucketRecipe = { family ->
             String id = family.id

@@ -121,7 +121,8 @@ class AssetsTest {
                 "particle_accelerator", "photon_collector", "quantum_pipe", "magnetic_coil", "quark_core", "higgs_core",
                 "tachyon_particle", "tachyon_core", "assembly_matrix"));
         Technology.ALL.forEach(spec -> ids.add(spec.id()));
-        assertEquals(157, ids.size());
+        Industry.PRODUCTS.forEach(product -> ids.add(product.id()));
+        assertEquals(188, ids.size());
         for (var id : ids) {
             var model = json("models/item/" + id);
             boolean block = getClass().getResource(ASSETS + "blockstates/" + id + ".json") != null;
@@ -138,7 +139,7 @@ class AssetsTest {
                     assertNotNull(stream, file);
                     var image = ImageIO.read(stream);
                     assertEquals(16, image.getWidth());
-                    if (Technology.byId(id) != null || id.equals("assembly_matrix")) {
+                    if (Technology.byId(id) != null || id.equals("assembly_matrix") || Industry.isProduct(id)) {
                         assertEquals(16 * 16, image.getHeight());
                         assertNotNull(getClass().getResource(file + ".mcmeta"));
                     } else assertEquals(16, image.getHeight());

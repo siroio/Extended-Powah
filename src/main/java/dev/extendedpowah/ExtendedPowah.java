@@ -60,6 +60,7 @@ public final class ExtendedPowah {
     public ExtendedPowah(IEventBus bus) {
         QuantumCoolant.register(bus, BLOCKS, ITEMS);
         ITEMS.registerItem("quantum_key", QuantumKey::new);
+        for (var product : Industry.PRODUCTS) ITEMS.registerSimpleItem(product.id());
         for (var block : List.of(QUANTUM_ORE, COLLECTOR, PRESS, MATRIX, PIPE, COIL, QUARK_CORE, TACHYON_CORE, HIGGS_CORE)) {
             ITEMS.registerSimpleBlockItem(block);
         }

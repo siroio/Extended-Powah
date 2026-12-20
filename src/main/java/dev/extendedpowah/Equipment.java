@@ -13,6 +13,10 @@ final class Equipment {
     static void use(ServerLevel level, MachineEntity machine, ServerPlayer player) {
         var held = player.getMainHandItem();
         var spec = machine.spec();
+        if (machine.factory != null) {
+            machine.factory.status(machine, player);
+            return;
+        }
         if (spec.line().bulkFluid()) {
             FluidMachine.use(machine, player);
             return;

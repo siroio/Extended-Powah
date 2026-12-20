@@ -20,6 +20,7 @@ abstract class GridMachine extends BlockEntity {
     CoolantTank tank = CoolantTank.EMPTY;
     PowerGrid grid = new PowerGrid();
     final AssemblyCrafter crafter;
+    final Factory factory;
     int casingStage = -1;
     int fuel;
     private boolean connectionsReady;
@@ -42,6 +43,7 @@ abstract class GridMachine extends BlockEntity {
     GridMachine(BlockPos pos, BlockState state) {
         super(ExtendedPowah.MACHINE.get(), pos, state);
         crafter = state.is(ExtendedPowah.MATRIX.get()) ? new AssemblyCrafter() : null;
+        factory = spec() != null && spec().kind().equals("factory") ? new Factory() : null;
     }
 
     MachineBlock block() { return (MachineBlock) getBlockState().getBlock(); }
@@ -72,6 +74,7 @@ abstract class GridMachine extends BlockEntity {
         if (block() == ExtendedPowah.MATRIX.get()) return true;
         if (spec() == null) return false;
         return switch (spec().kind()) {
+            case "factory" -> medium == Technology.Medium.POWER;
             case "storage" -> !level.hasNeighborSignal(worldPosition);
             case "charger", "processor", "wireless" -> medium == Technology.Medium.POWER
                     && !spec().family().equals("energy_discharger") && !spec().family().equals("ender_gate");
@@ -119,7 +122,8 @@ abstract class GridMachine extends BlockEntity {
             if (level.getGameTime() % 4 == 0) PipeNetwork.pump(level, this);
             return;
         }
-        Equipment.tick(level, this);
+        if (factory != null) factory.tick(level, this);
+        else Equipment.tick(level, this);
     }
 
     void output(ServerLevel level) {
@@ -144,6 +148,7 @@ abstract class GridMachine extends BlockEntity {
 
     void loadState(CompoundTag tag) {
         if (crafter != null) crafter.load(tag);
+        if (factory != null) factory.load(tag);
         if (FluidMachine.isTank(this)) liquid = BulkLiquid.restore(MachineEntity.text(tag, "fluidKind"), QuantumKey.readLong(tag, "fluidAmount"));
         tank = CoolantTank.restore(QuantumKey.readLong(tag, "coolantTier"), QuantumKey.readLong(tag, "coolantTicks"));
         owner = MachineEntity.text(tag, "owner");
@@ -180,6 +185,7 @@ abstract class GridMachine extends BlockEntity {
         tag.putLong("link", link.asLong());
         tag.putString("ingredients", String.join(",", ingredients));
         if (crafter != null) crafter.save(tag);
+        if (factory != null) factory.save(tag);
         return tag;
     }
 
