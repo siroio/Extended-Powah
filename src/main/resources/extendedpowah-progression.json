@@ -96,6 +96,7 @@
     },
     {
       "id": "solar_panel",
+      "materials": ["minecraft:glass", "minecraft:quartz", "minecraft:copper_ingot", "minecraft:redstone"],
       "ja": "ソーラーパネル",
       "en": "Solar Panel",
       "start": "powah:solar_panel_nitro",
@@ -105,6 +106,7 @@
     },
     {
       "id": "furnator",
+      "materials": ["minecraft:brick", "minecraft:iron_ingot", "minecraft:coal", "minecraft:redstone"],
       "ja": "ファーネター",
       "en": "Furnator",
       "start": "powah:furnator_nitro",
@@ -114,6 +116,7 @@
     },
     {
       "id": "magmator",
+      "materials": ["minecraft:obsidian", "minecraft:gold_ingot", "minecraft:magma_block", "minecraft:blaze_powder"],
       "ja": "マグマター",
       "en": "Magmator",
       "start": "powah:magmator_nitro",
@@ -123,6 +126,7 @@
     },
     {
       "id": "thermo_generator",
+      "materials": ["minecraft:copper_ingot", "minecraft:iron_ingot", "minecraft:quartz", "minecraft:blue_ice"],
       "ja": "熱発電機",
       "en": "Thermo Generator",
       "start": "powah:thermo_generator_nitro",
@@ -132,6 +136,7 @@
     },
     {
       "id": "reactor",
+      "materials": ["minecraft:iron_ingot", "minecraft:obsidian", "minecraft:diamond", "minecraft:netherite_scrap"],
       "ja": "リアクター",
       "en": "Reactor",
       "start": "powah:reactor_nitro",
@@ -141,6 +146,7 @@
     },
     {
       "id": "energy_cell",
+      "materials": ["minecraft:redstone", "minecraft:copper_ingot", "minecraft:gold_ingot", "minecraft:diamond"],
       "ja": "エネルギーセル",
       "en": "Energy Cell",
       "start": "powah:energy_cell_nitro",
@@ -150,6 +156,7 @@
     },
     {
       "id": "ender_cell",
+      "materials": ["minecraft:obsidian", "minecraft:redstone", "minecraft:ender_pearl", "minecraft:diamond"],
       "ja": "エンダーセル",
       "en": "Ender Cell",
       "start": "powah:ender_cell_nitro",
@@ -159,6 +166,7 @@
     },
     {
       "id": "ender_gate",
+      "materials": ["minecraft:quartz", "minecraft:gold_ingot", "minecraft:ender_pearl", "minecraft:amethyst_shard"],
       "ja": "エンダーゲート",
       "en": "Ender Gate",
       "start": "powah:ender_gate_nitro",
@@ -168,6 +176,7 @@
     },
     {
       "id": "player_transmitter",
+      "materials": ["minecraft:copper_ingot", "minecraft:gold_ingot", "minecraft:amethyst_shard", "minecraft:ender_pearl"],
       "ja": "プレイヤートランスミッター",
       "en": "Player Transmitter",
       "start": "powah:player_transmitter_nitro",
@@ -177,6 +186,7 @@
     },
     {
       "id": "battery",
+      "materials": ["minecraft:redstone", "minecraft:copper_ingot", "minecraft:quartz", "minecraft:gold_ingot"],
       "ja": "バッテリー",
       "en": "Battery",
       "start": "powah:battery_nitro",
@@ -186,6 +196,7 @@
     },
     {
       "id": "energy_hopper",
+      "materials": ["minecraft:iron_ingot", "minecraft:copper_ingot", "minecraft:redstone", "minecraft:quartz"],
       "ja": "エネルギーホッパー",
       "en": "Energy Hopper",
       "start": "powah:energy_hopper_nitro",
@@ -195,6 +206,7 @@
     },
     {
       "id": "energy_discharger",
+      "materials": ["minecraft:iron_ingot", "minecraft:redstone", "minecraft:quartz", "minecraft:amethyst_shard"],
       "ja": "エネルギーディスチャージャー",
       "en": "Energy Discharger",
       "start": "powah:energy_discharger_nitro",
@@ -204,6 +216,7 @@
     },
     {
       "id": "energizing_rod",
+      "materials": ["minecraft:quartz", "minecraft:gold_ingot", "minecraft:blaze_rod", "minecraft:diamond"],
       "ja": "エナジャイジングロッド",
       "en": "Energizing Rod",
       "start": "powah:energizing_rod_nitro",
@@ -213,6 +226,7 @@
     },
     {
       "id": "energizing_orb",
+      "materials": ["minecraft:glass", "minecraft:obsidian", "minecraft:amethyst_shard", "minecraft:diamond"],
       "ja": "エナジャイジングオーブ",
       "en": "Energizing Orb",
       "start": "powah:energizing_orb",
@@ -222,6 +236,7 @@
     },
     {
       "id": "photon_collector",
+      "materials": ["minecraft:glass", "minecraft:quartz", "minecraft:gold_ingot", "minecraft:amethyst_shard"],
       "ja": "光子集光器",
       "en": "Photon Collector",
       "start": "extendedpowah:photon_collector",
@@ -231,6 +246,7 @@
     },
     {
       "id": "particle_accelerator",
+      "materials": ["minecraft:iron_ingot", "minecraft:copper_ingot", "minecraft:diamond", "minecraft:netherite_scrap"],
       "ja": "粒子加速器",
       "en": "Particle Accelerator",
       "start": "extendedpowah:particle_accelerator",
@@ -343,6 +359,7 @@
     },
     {
       "id": "quantum_fluid_tank",
+      "materials": ["minecraft:glass", "minecraft:iron_ingot", "minecraft:obsidian", "minecraft:ender_pearl"],
       "ja": "量子流体タンク",
       "en": "Quantum Fluid Tank",
       "kind": "bulk_fluid",

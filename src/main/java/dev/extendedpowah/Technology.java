@@ -23,7 +23,7 @@ final class Technology {
         BigInteger rate() { return TEN.pow(power); }
     }
     record CraftingMaterial(String item, int count) {}
-    record Family(String id, String start, String kind, CraftingMaterial crafting) {
+    record Family(String id, String start, String kind, CraftingMaterial crafting, List<String> materials) {
         boolean bulkFluid() { return kind.equals("bulk_fluid"); }
     }
     private record Catalog(List<Stage> stages, List<Family> families) {}
@@ -52,6 +52,7 @@ final class Technology {
     static Spec upgrade(String input) { return BY_INPUT.get(input); }
 
     record Spec(Family line, int tier) {
+        boolean manufactured() { return line.materials() != null; }
         String family() { return line.id(); }
         String kind() { return line.kind(); }
         Stage stage() { return STAGES.get(tier - 1); }
