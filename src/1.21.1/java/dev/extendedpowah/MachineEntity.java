@@ -96,7 +96,7 @@ final class MachineEntity extends GridMachine {
             return orb.currRecipe() == null ? 0 : (int) orb.fillEnergy(offer);
         }
         var receiver = level.getCapability(Capabilities.EnergyStorage.BLOCK, target, side);
-        return receiver == null ? 0 : receiver.receiveEnergy(offer, false);
+        return receiver == null || !receiver.canReceive() ? 0 : receiver.receiveEnergy(offer, false);
     }
 
     @Override

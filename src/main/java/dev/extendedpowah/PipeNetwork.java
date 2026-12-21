@@ -27,30 +27,37 @@ final class PipeNetwork {
         return 0;
     }
 
+    private enum Access { INTERNAL, PUMP, INSERT, EXTRACT }
+
     static List<Port> routes(ServerLevel level, BlockPos origin, Medium medium, boolean external) {
-        return routes(level, origin, medium, external, false, false);
+        return routes(level, origin, medium, external ? Access.PUMP : Access.INTERNAL);
     }
 
     static List<Port> powerPorts(ServerLevel level, BlockPos cable, boolean extracting) {
-        return routes(level, cable, Medium.POWER, true, true, extracting);
+        return routes(level, cable, Medium.POWER, extracting ? Access.EXTRACT : Access.INSERT);
     }
 
     private record Exit(BlockPos pos, Direction face) {}
 
-    private static List<Port> routes(ServerLevel level, BlockPos origin, Medium medium, boolean external,
-                                     boolean bridge, boolean extracting) {
+    private static List<Port> routes(ServerLevel level, BlockPos origin, Medium medium, Access mode) {
+        boolean external = mode != Access.INTERNAL;
         var queue = new ArrayDeque<BlockPos>();
         var best = new HashMap<BlockPos, Integer>();
         var exits = new LinkedHashMap<Exit, Port>();
         queue.add(origin);
-        best.put(origin, external && rank(level.getBlockState(origin), medium) > 0 ? rank(level.getBlockState(origin), medium) : Technology.STAGES.size());
+        int initial = external ? rank(level.getBlockState(origin), medium) : 0;
+        best.put(origin, initial == 0 ? Technology.STAGES.size() : initial);
         boolean automatic = medium == Medium.FLUID && level.getBlockEntity(origin) instanceof MachineEntity device
                 && FluidMachine.isGenerator(device);
         while (!queue.isEmpty()) {
             var current = queue.remove();
             int tier = best.get(current);
-            boolean outlet = bridge && (current.equals(origin) || extracting)
-                    || !current.equals(origin) && (!external || automatic || !level.hasNeighborSignal(current));
+            boolean outlet = switch (mode) {
+                case INTERNAL -> !current.equals(origin);
+                case PUMP -> !current.equals(origin) && (automatic || !level.hasNeighborSignal(current));
+                case INSERT -> current.equals(origin) || !level.hasNeighborSignal(current);
+                case EXTRACT -> true;
+            };
             for (var side : SIDES) {
                 var next = current.relative(side);
                 if (!level.isLoaded(next) || best.getOrDefault(next, 0) >= tier) continue;

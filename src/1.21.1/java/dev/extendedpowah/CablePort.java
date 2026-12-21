@@ -13,7 +13,7 @@ record CablePort(PowerLink link) implements IEnergyStorage {
     public int receiveEnergy(int amount, boolean simulate) {
         return link.relay(false, amount, (level, port, limit) -> {
             var target = level.getCapability(Capabilities.EnergyStorage.BLOCK, port.pos(), port.face());
-            return target == null ? 0 : target.receiveEnergy(limit, simulate);
+            return target == null || !target.canReceive() ? 0 : target.receiveEnergy(limit, simulate);
         });
     }
 
@@ -21,7 +21,7 @@ record CablePort(PowerLink link) implements IEnergyStorage {
     public int extractEnergy(int amount, boolean simulate) {
         return link.relay(true, amount, (level, port, limit) -> {
             var target = level.getCapability(Capabilities.EnergyStorage.BLOCK, port.pos(), port.face());
-            return target == null ? 0 : target.extractEnergy(limit, simulate);
+            return target == null || !target.canExtract() ? 0 : target.extractEnergy(limit, simulate);
         });
     }
 }

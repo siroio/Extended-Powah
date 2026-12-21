@@ -34,6 +34,8 @@ final class EnergyChecks {
         var end = pos.east();
         var west = Direction.WEST;
         helper.assertTrue(EnergyProbe.has(level, end, west), "A cable exposes an FE port to external generators");
+        helper.assertTrue(EnergyProbe.insert(level, end, Direction.EAST, 2400, false) == 0
+                && cell.grid.stored().equals(Flux.EMPTY), "A cable cannot route a send back to its caller");
         helper.assertTrue(EnergyProbe.insert(level, end, west, 2400, true) == 2400
                 && cell.grid.stored().equals(Flux.EMPTY), "Simulation does not credit downstream receivers");
         helper.assertTrue(EnergyProbe.insert(level, end, west, 2400, false) == 2400
@@ -53,6 +55,14 @@ final class EnergyChecks {
         place(level, pos, "universal_pipe_photon");
         helper.assertTrue(EnergyProbe.insert(level, pos, west, Integer.MAX_VALUE, false) == 32768,
                 "Mixed cable paths respect the lowest FE transfer tier");
+        var beforeLoop = cell.grid.stored();
+        place(level, end.north(), "universal_pipe_graviton");
+        place(level, pos.north(), "energy_cable_graviton");
+        helper.assertTrue(EnergyProbe.insert(level, pos, west, 500, false) == 500
+                && cell.grid.stored().energy().equals(beforeLoop.energy().add(valueOf(500))),
+                "A cable ring charges a receiver only once");
+        level.setBlockAndUpdate(end.north(), Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(pos.north(), Blocks.AIR.defaultBlockState());
         place(level, end, "quark_pipe_graviton");
         helper.assertTrue(!EnergyProbe.has(level, end, west) && EnergyProbe.insert(level, pos, west, 100, false) == 0,
                 "Quark pipes split power networks");
