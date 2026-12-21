@@ -1,10 +1,10 @@
-# Extended Powah! 0.14.0 アイテム図鑑
+# Extended Powah! 0.15.0 アイテム図鑑
 
 [重力子以降の5施設と16工程](#5基の巨大施設と宇宙の種子) ・ [四方向の位相同期](crafting/phase.png) ・ [手引きの作り方](crafting/field-manual.png) ・ [計算例と自動化](../../README.md#四方向の位相同期)
 
 タキオン以上で実物納入が必要な169配合は、支払い前に四方向の信号を合わせます。炉に更新元を使うと、設定品、現在の値、目標が表示されます。
 
-クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全445種を検索できます。英語表示は「Ext. Powah!」です。 [初期5段階での「ウェハー」の検索例](creative-search.png)では、光子ウェハーとレーザー加工機5段階が並びます。
+クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全457種を検索できます。英語表示は「Ext. Powah!」です。 [初期5段階での「ウェハー」の検索例](creative-search.png)では、光子ウェハーとレーザー加工機5段階が並びます。
 
 [工業素材6種のアニメーション](materials.gif) では、183〜188の16×16ドット絵を8倍で見比べられます。
 
@@ -12,13 +12,55 @@
 
 [上位機器の設置例](../equipment.png) では Powah! の機器モデル、接続方向に伸びる配管、各段階の発光部を確認できます。
 
-[全445種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
+[全457種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
 
 [手持ちの2×2配置](crafting/fluids.png) ・ [組立炉の制御ブロック](recipes/assembly_matrix.png) ・ [組立炉の層別配置図](crafting/assembly.png) ・ [加工機60台の作り方](#加工機のクラフト)
 
 [無限生成と貯蔵](#無限生成と貯蔵) ・ [冷却液の性能表](coolant.png) ・ [冷却液の色見本](../coolants.png) ・ [プラズマ熱源の性能表](heat.png) ・ [熱源の設置例](../heat-sources.png) ・ [エンダーセルとエンダーゲートの一覧](ender.png) ・ [組立炉の建て方](../../README.md#量子組立炉) ・ [アイコンの原寸画像](items) ・ [レシピと採掘の画像](recipes)
 
 鉄インゴット3個でバケツを作ったら、[無限水生成機](recipes/infinite_water_generator.png)と[無限溶岩生成機](recipes/infinite_lava_generator.png)を手持ちの2×2欄で作れます。
+
+## 微量副産物と粒子再結合器
+
+[全11配合の早見表](crafting/traces.png) ・ [操作画面](crafting/recombiner.png) ・ [5施設の建設と測定](../frontier.md#副産物の搬出と再利用)
+
+T6からT10まで、各施設の第3工程を1回完了すると主産物16個と副産物1個が同時に出ます。抽選はありません。主産物を増幅しても、副産物は1個です。
+
+| 番号 | アイテム | 入手先とレシピ | 使える信号 |
+| --- | --- | --- | --- |
+| 446 | [粒子再結合器](items/particle_recombiner.png) | [Energizing Orb と 1,800,000,000 FE](recipes/particle_recombiner.png) | 1～11で固定 |
+| 447 | [側帯光子](items/sideband_photon.png) | [T6 アクシオン凝縮体と同時に回収](recipes/sideband_photon.png) | 1・6・10・11 |
+| 448 | [ドリフト電子束](items/drift_electron.png) | [T7 ニュートラリーノ残存核と同時に回収](recipes/drift_electron.png) | 2・6・7・11 |
+| 449 | [二次ミューオン](items/secondary_muon.png) | [T8 グラビティーノ崩壊残渣と同時に回収](recipes/secondary_muon.png) | 3・7・8・11 |
+| 450 | [残留真空泡](items/relic_bubble.png) | [T9 インフラトン凍結モードと同時に回収](recipes/relic_bubble.png) | 4・8・9・11 |
+| 451 | [計量揺らぎ](items/metric_fluctuation.png) | [T10 量子時空計量と同時に回収](recipes/metric_fluctuation.png) | 5・9・10・11 |
+
+### 信号1～5で前工程の素材を再生
+
+副産物1個と追加素材を再結合器に入れ、FEとQを供給します。信号番号からレシピ図が開けます。
+
+| 信号 | 投入 | 製品 | 1回の費用 |
+| --- | --- | --- | --- |
+| [1](crafting/recovery-1.png) | 側帯光子 ×1、光子カプセル ×8 | 光子格子 ×4、フォノン結晶 ×2 | 10^156 FE ＋ 10^78 Q |
+| [2](crafting/recovery-2.png) | ドリフト電子束 ×1、光子ウェハー ×4 | 電子ニュートリノスペクトル ×2、ミューニュートリノスペクトル ×2、タウニュートリノスペクトル ×2 | 10^212 FE ＋ 10^88 Q |
+| [3](crafting/recovery-3.png) | 二次ミューオン ×1、キラル基板 ×2 | 左巻き層 ×2、右巻き層 ×2 | 10^282 FE ＋ 10^94 Q |
+| [4](crafting/recovery-4.png) | 残留真空泡 ×1、鉄56試料 ×2 | 中性子縮退層 ×2、クォークプラズマ ×2 | 10^370 FE ＋ 10^102 Q |
+| [5](crafting/recovery-5.png) | 計量揺らぎ ×1、反陽子トラップ ×1 | 真空共振器 ×2 | 10^464 FE ＋ 10^116 Q |
+
+### 信号6～11で設備を強化
+
+各ブロックは設置中に効果を発揮します。1台につき1個です。ダイヤモンド以上のツルハシで回収し、別の設備に移せます。配合、電力、必要な素材の総数は強化ブロックの製造前にレシピ図で確認できます。
+
+| 番号 | ブロック | 信号とレシピ | 設置場所 | 効果 |
+| --- | --- | --- | --- | --- |
+| 452 | [光電子増倍管](items/photon_multiplier.png) | [信号6](recipes/photon_multiplier.png) | 干渉受信器の南隣 | 三光路干渉計の3製品と3スペクトルを4倍 |
+| 453 | [スピン整列器](items/spin_aligner.png) | [信号7](recipes/spin_aligner.png) | 量子積層炉の真上 | 基板・左右の層・ディラックコアを2倍 |
+| 454 | [中性子反射体](items/neutron_reflector.png) | [信号8](recipes/neutron_reflector.png) | 同位体分離塔・中性子圧縮機・恒星鍛造炉の真上 | 設置した1台の製品を2倍 |
+| 455 | [真空共振空洞](items/vacuum_cavity.png) | [信号9](recipes/vacuum_cavity.png) | 粒子再結合器の真上 | 単種再生（信号1～5）の製品だけを2倍 |
+| 456 | [対粒子トラップ](items/pair_trap.png) | [信号10](recipes/pair_trap.png) | 粒子対分離器・冷媒再生器の真上 | 電子束・陽電子束・フォノン結晶を8倍。カートリッジは等倍 |
+| 457 | [コヒーレンス増幅器](items/coherence_array.png) | [信号11](recipes/coherence_array.png) | T6～T10制御器の真上 | 第1～3工程の主産物を2倍。副産物と宇宙の種子は等倍 |
+
+信号がないときは手動です。信号12～15では材料から配合を自動判別して連続運転します。手動と自動判別で複数の配合が成立する場合は、信号1～11で指定するか、投入欄の材料を1配合分に絞ってください。
 
 ## 5基の巨大施設と宇宙の種子
 
