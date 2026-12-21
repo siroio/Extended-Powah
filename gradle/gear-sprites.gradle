@@ -1,0 +1,293 @@
+ext.gearSprites = [
+    resonance_drill: [
+        mirror: false,
+        shell: [
+            '...............+',
+            '.............hwl',
+            '............slhm',
+            '..........whcwc.',
+            '.........sh+wds.',
+            '......ghmdlwhb..',
+            '.....hsbgssml...',
+            '....hc+wdhlc....',
+            '...sm+wlcdb.....',
+            '..bhmcldsm......',
+            '..cghsm#ls......',
+            '...smdd.mc......',
+            '..shmd..sd......',
+            '..lmd...m.......',
+            '.hsm............',
+            '.bg.............'
+        ],
+        fittings: [
+            [2, 6, 'hs', 'mb'],
+            [4, 3, '..+h', '.hls', 'gm'],
+            [10, 7, '..h', '.hg', 'sm', 'cl', 'l'],
+            [0, 9, '.l+', 'lc', 'h']
+        ]
+    ],
+    phase_blade: [
+        mirror: false,
+        shell: [
+            '...............w',
+            '..............w+',
+            '.............w+l',
+            '............w+ld',
+            '...........w+lm.',
+            '..........w+lm..',
+            '.........w+lhd..',
+            '........w+lsd...',
+            '....h..w+lmd....',
+            '....gsh+lm......',
+            '....mh*ghh......',
+            '....scbdmbgg....',
+            '...shd...#m.....',
+            '..shd...........',
+            '.glm............',
+            '.bd.............'
+        ],
+        fittings: [
+            [3, 8, 'h', 's'],
+            [7, 11, '.hhg+', '..b'],
+            [7, 3, '...l', '..lc', '.lc', 'lc', 'g', 'm'],
+            [1, 6, '+l', 'ls', 'sg', 'd']
+        ]
+    ],
+    frame_projector: [
+        mirror: false,
+        shell: [
+            '.......++.......',
+            '.....ll..ll.....',
+            '...l+..++..+l...',
+            '...c.ll##ll.c...',
+            '.b.c.c.ll.c.c.b.',
+            '.gs.lc.ll.cl.hg.',
+            '.shd.cc++cc.shm.',
+            '.h+lh......hl+m.',
+            '.msclhg++ghlds..',
+            '..dssmhwwhmsd...',
+            '....dg+ll+bd....',
+            '.....shmmsd.....',
+            '.....md#dm......',
+            '.....sllld......',
+            '.....sggsm......',
+            '......ddd.......'
+        ],
+        fittings: [
+            [5, 11, 'gl', 'ld'],
+            [0, 5, 'h', 'cl', 'g'],
+            [14, 5, '.h', 'lc', '.g'],
+            [2, 1, '+.', 'l', 'c']
+        ]
+    ],
+    flux_probe: [
+        mirror: false,
+        shell: [
+            '......sshh......',
+            '..bghhsssshsb...',
+            '..hmdccllccdbm..',
+            '..shd######dhs..',
+            '..msd##+###dms..',
+            '..mlc##w#l#cld..',
+            '..shd+l#++ldhs..',
+            '..dmd######dmm..',
+            '...shmmmmmshm...',
+            '...db+lllgbsd...',
+            '....dmhssmd.....',
+            '.....smcdm......',
+            '.....mshgd......',
+            '.....hlldd......',
+            '.....shsmd......',
+            '......ddd.......'
+        ],
+        fittings: [
+            [1, 7, 'g', 'h', 'd'],
+            [10, 0, '..l', '..gh'],
+            [0, 2, '.h', 'sg', 'lc', 'h', 'b'],
+            [13, 4, '.h', 'lg', '.lc', '.h', '.b']
+        ]
+    ],
+    gravity_ring: [
+        mirror: false,
+        shell: [
+            '........ll......',
+            '......gh++hb....',
+            '.....h+w*+lgb...',
+            '....shl++lcds...',
+            '...hsgcccgbmsh..',
+            '..h+lsbghsd#dm..',
+            '.sgsmdd##...sd..',
+            '.hsd........hs..',
+            '.lcd........lc..',
+            '.sh........mds..',
+            '.mhg......shm...',
+            '..dslg..shlsd...',
+            '...dmshhhsm.....',
+            '.....dmmsd......'
+        ],
+        fittings: [
+            [4, 4, 'g+'],
+            [4, 1, 'h', 'sl', 'gh'],
+            [11, 1, '.h', 'lc', 'gh'],
+            [5, 0, 'l.++++l', 'hg....gh']
+        ]
+    ],
+    reach_bracelet: [
+        mirror: false,
+        shell: [
+            '......hshh......',
+            '....hggsmsgh....',
+            '..shldd##dchg...',
+            '.hlgm.....mdhm..',
+            '.shd.......dmh..',
+            '.gmm.......dmgs.',
+            'dshl......sglsm.',
+            'cmghm....hshbdd.',
+            'clmsghmmgllmbss.',
+            'mschsl++gsdhcld.',
+            '.hlmg+w*lhmlcm..',
+            '.mdhdhl+sgsgsm..',
+            '..slgclcddsd....',
+            '...dshggsm......',
+            '.....ddd........'
+        ],
+        fittings: [
+            [2, 8, 'hg', 'ls'],
+            [12, 6, 'hh', 'lg'],
+            [1, 6, 'h+l', 'mg'],
+            [5, 13, 'g+ll+g', '.hlld']
+        ]
+    ],
+    vitality_necklace: [
+        mirror: false,
+        shell: [
+            '.hg..........gh.',
+            '.bsh........hgb.',
+            '..gh........sb..',
+            '..msb......hgm..',
+            '...gh......sb...',
+            '...msb....hgm...',
+            '....ghg..ghb....',
+            '.....dshhgm.....',
+            '....bhgllgsb....',
+            '....hs+ww+sm....',
+            '....mlw++llm....',
+            '.....gl+clg.....',
+            '.....dhlcsm.....',
+            '......gllb......',
+            '.......gg.......',
+            '.......bd.......'
+        ],
+        fittings: [
+            [5, 6, 'gl', 'hg'],
+            [1, 7, 'l', 'hl', '.sg', '..l'],
+            [12, 7, '..l', '.lh', 'gs', 'l'],
+            [4, 11, 'l', 'gl', '.+', '..l']
+        ]
+    ],
+    field_helmet: [
+        mirror: true,
+        shell: [
+            '....shhm',
+            '...hssmd',
+            '..hhsmlg',
+            '.shmmcld',
+            '.shmmdms',
+            'gshhssmh',
+            'msd#####',
+            'ml#*w+++',
+            'gcdcllll',
+            'msb#ddcc',
+            '.shs##sm',
+            '.shmgdmg',
+            '..hsmc#s',
+            '...bms#d',
+            '.....hms'
+        ],
+        fittings: [
+            [1, 9, 'g', 'mc'],
+            [0, 4, 'h', 'gl', 'ml'],
+            [0, 0, '.l', '.sg', '..gs', '..lh'],
+            [4, 0, 'gh', 'lc', 'cs']
+        ]
+    ],
+    field_chestplate: [
+        mirror: true,
+        shell: [
+            '..hss...',
+            '.shsmg..',
+            'hsmlhsm#',
+            'hmlmhhsd',
+            'sgcmmdhg',
+            'lcd#dhb+',
+            'msd.dmlw',
+            '.d..dgsl',
+            '....dmgh',
+            '....scmd',
+            '...hmsld',
+            '...dhsdm',
+            '...gcsmb',
+            '...mbhgl',
+            '....dmsm'
+        ],
+        fittings: [
+            [1, 4, 'gg', 'lc'],
+            [0, 1, 'sh', 'lg', 'dc'],
+            [2, 0, 'h', 'gl', 'ml'],
+            [2, 7, 'l', '.h', '.l', '.g']
+        ]
+    ],
+    field_leggings: [
+        mirror: true,
+        shell: [
+            '..hsshhg',
+            '.shmdhmc',
+            '.gllhgsh',
+            '.shmcshm',
+            '.hsgsmdd',
+            '.mslddm#',
+            '.gmcdsm#',
+            '.smshmd.',
+            '.hghgmd.',
+            '.hllcmg.',
+            '.sghmsd.',
+            '.msmdmd.',
+            '.smldsd.',
+            '.hgsgms.',
+            '.dmsmd..'
+        ],
+        fittings: [
+            [1, 5, 'ls', 'mm'],
+            [0, 2, 'h', 'g', 'l'],
+            [0, 7, 'h', 'gl', 'mc'],
+            [3, 11, 'gh', 'l+', 'sm']
+        ]
+    ],
+    field_boots: [
+        mirror: true,
+        shell: [
+            '.shhsc..',
+            '.hgllb..',
+            '.mshms..',
+            '.sdgsm..',
+            '.hgcld..',
+            '.hslmd..',
+            '.dmclg..',
+            '.sggsd..',
+            '..shmd..',
+            '..lsms..',
+            '.slhgd..',
+            'hshgdg..',
+            'hllgms..',
+            'gsmdcd..',
+            'dshhlc..',
+            '.dmmm...'
+        ],
+        fittings: [
+            [1, 6, 'hs', 'ld'],
+            [0, 2, 'h', 'g', 'l'],
+            [0, 7, '+', 'gh', 'ml'],
+            [4, 8, 'gs', 'l+', 'hb']
+        ]
+    ]
+]

@@ -13,201 +13,6 @@ ext.gearHints = { ja, en, key, family, rating ->
 
 ext.generateGear = { catalog, File root, write, String mc ->
     def ranks = catalog.workshop + catalog.stages
-    def icons = [
-        resonance_drill: [
-            '__________####',
-            '_________#hlls#',
-            '_______##s#wmdm#',
-            '______#sm#+wlls#',
-            '_____#hls+#mms#',
-            '____#s#+ws#+##',
-            '____#mh#mls#d#',
-            '____##sllh#dm#',
-            '___#lh##s#_#d#',
-            '___#ss+##___#',
-            '__#hsd#',
-            '__#sls#',
-            '_#mmd#',
-            '_#sl#',
-            '#md#',
-            '##'
-        ],
-        phase_blade: [
-            '______________##',
-            '_____________#w#',
-            '____________#w+#',
-            '___________#w+l#',
-            '__________#w+l#',
-            '_________#w+l#',
-            '________#w+l#',
-            '___##__#w+l#',
-            '___#ls#w+l#',
-            '____#lwwm#',
-            '____#m+sh##',
-            '___#sd##lll#',
-            '__#lm#__###',
-            '_#sd#',
-            '#ls#',
-            '_##'
-        ],
-        frame_projector: [
-            '______+ww+',
-            '____++____++',
-            '___w+______+w',
-            '___l__+ww+__l',
-            '___l__+__+__l',
-            '___+w_+ww+_w+',
-            '_##__++__++__##',
-            '#sh#__+ww+__#hs#',
-            '#ms+#__ll__#+sm#',
-            '_#dw+######+wd#',
-            '__#shsw++wshs#',
-            '___##mllllm##',
-            '_____#hddh#',
-            '_____#smsm#',
-            '_____#llll#',
-            '______####'
-        ],
-        flux_probe: [
-            '______####',
-            '____##hwwh##',
-            '___#shl++lhs#',
-            '__#sh+d##d+hs#',
-            '__#ml#_ll_#lm#',
-            '__#m+#_w+_#+m#',
-            '__#ml#____#lm#',
-            '___#ml+ww+lm#',
-            '____#dsllsd#',
-            '_____#hmmh#',
-            '_____#s++s#',
-            '_____#hhms#',
-            '_____#mdms#',
-            '_____#mlls#',
-            '_____#mdds#',
-            '______####'
-        ],
-        gravity_ring: [
-            '______####',
-            '_____#swwh#',
-            '____#sw++wh#',
-            '___#hs+ww+s##',
-            '__#hlsm++mslh#',
-            '_#hsmmshhsmlsm#',
-            '_#lms######mml#',
-            '_#lm#______#ml#',
-            '_#sm#______#ms#',
-            '_#msm#____#msm#',
-            '__#lsm####sml#',
-            '__#mllhsshlld#',
-            '___#dmllllmd#',
-            '____##mssm##',
-            '______####'
-        ],
-        reach_bracelet: [
-            '_____#######',
-            '___##hhshhhs#',
-            '__#swllmml+wh#',
-            '_#hlmm####shls#',
-            '_#ss##____#mhl#',
-            '_#ml#______#sh#',
-            '_#lh#______#dl#',
-            '_#swl#____#mlm#',
-            '_#m+ws####shls#',
-            '_#dmlhshhshmlm#',
-            '__#mmmlwwlmmd#',
-            '__#slds++sdls#',
-            '___#hlswwslm#',
-            '____#msllsd#',
-            '_____######'
-        ],
-        vitality_necklace: [
-            '_##__________##',
-            '#hs#________#sh#',
-            '#lm#________#ml#',
-            '_#ms#______#sm#',
-            '_#hl#______#lh#',
-            '__#ms#____#sm#',
-            '__#hl#____#lh#',
-            '___#ms####sm#',
-            '____#hwllwh#',
-            '____#mlwwlm#',
-            '____#s+ww+s#',
-            '____#ml++lm#',
-            '_____#s++s#',
-            '______#ll#',
-            '______#ss#',
-            '_______##'
-        ],
-        field_helmet: [
-            '_____######',
-            '___##hhsshh##',
-            '__#hllhsshllh#',
-            '_#hlsmmssmmslh#',
-            '_#hsmmhwwhmmsh#',
-            '_#smhsssssshms#',
-            '#ld##########dl#',
-            '#ls+w++++++w+sl#',
-            '#mlsl++++++lslm#',
-            '#sm#ddmssmdd#ms#',
-            '#lm#ms#ll#sm#ml#',
-            '_#sl#d#ss#d#ls#',
-            '_#sm#l#mm#l#ms#',
-            '__##_#slls#_##',
-            '______####'
-        ],
-        field_chestplate: [
-            '__####____####',
-            '_#hlhs#__#shlh#',
-            '#hllms####smllh#',
-            '#ssmhshmmhshmss#',
-            '#llmdmhwwhmdmll#',
-            '#ss#sdw++wds#ss#',
-            '_##_#slwwls#_##',
-            '___#hlsllslh#',
-            '___#msmssmsm#',
-            '___#lsm##msl#',
-            '___#slshhsls#',
-            '___#mmhllhmm#',
-            '___#slmssmls#',
-            '___#mslwwlsm#',
-            '____########'
-        ],
-        field_leggings: [
-            '__############',
-            '_#hlsmmwwmmslh#',
-            '_#smshs++shsms#',
-            '_#llmhhsshhmll#',
-            '_#smmms##smmms#',
-            '_#shllm##mllhs#',
-            '_#hlsms##smslh#',
-            '_#mmdm#__#mdmm#',
-            '_#slhs#__#shls#',
-            '_#mllm#__#mllm#',
-            '_#shsm#__#mshs#',
-            '_#mdlm#__#mldm#',
-            '_#ssmm#__#mmss#',
-            '_#lwls#__#slwl#',
-            '__####____####'
-        ],
-        field_boots: [
-            '_',
-            '__####____####',
-            '_#hllh#__#hllh#',
-            '_#ssss#__#ssss#',
-            '_#lmms#__#smml#',
-            '_#smhl#__#lhms#',
-            '_#shlm#__#mlhs#',
-            '_#mhls#__#slhm#',
-            '_#slhm#__#mhls#',
-            '_#mmls#__#slmm#',
-            '_#shss#__#sshs#',
-            '#hl+wm#__#mw+lh#',
-            '#ssllm#__#mllss#',
-            '#msssd#__#dsssm#',
-            '#lllls#__#sllll#',
-            '_#####____#####'
-        ]
-    ]
     def assets = 'assets/extendedpowah'
     def save = { String path, BufferedImage image ->
         def file = new File(root, "$assets/textures/${path}.png")
@@ -221,7 +26,7 @@ ext.generateGear = { catalog, File root, write, String mc ->
         def namespace = tag in ['ring','bracelet','necklace'] ? 'curios' : 'minecraft'
         write("data/$namespace/tags/item/$tag", [replace:false, values:ranks.collect { "extendedpowah:${family}_${it.id}" }])
     }
-    ranks.each { stage ->
+    ranks.eachWithIndex { stage, rank ->
         int tint = Integer.parseInt(stage.color, 16)
         def shade = { int rgb, int target, int percent ->
             int result = -16777216
@@ -232,24 +37,48 @@ ext.generateGear = { catalog, File root, write, String mc ->
             }
             result
         }
-        def paint = ['#':0x101422, d:0x1f273c, m:0x344158, s:0x657995, h:0xb9cde0, w:0xf8ffff,
-                     l:tint, '+':shade(tint,0xffffff,48)]
-        def palette = paint.collectEntries { key, value ->
-            [(key):shade(value, tint, key in ['s','h','m'] ? 15 : 0)]
-        }
-        icons.each { family, rows ->
+        int finish = rank < 4 ? 0 : rank < 7 ? 1 : rank < 12 ? 2 : rank < 16 ? 3 : 4
+        int trim = [0xc58047,0xf6b350,0xf29853,0xffca68,0xee9456][finish]
+        int steel = [0x87939c,0x8ca5c2,0xa3b9d9,0xa89bd0,0x9cb6d8][finish]
+        int edge = shade(steel, tint, finish == 4 ? 4 : 14)
+        def palette = ['#':0xff090d19 as int, d:shade(edge,0x04071b,86), m:shade(edge,0x101326,72),
+                       s:shade(edge,0x0c1331,41), h:shade(edge,0xf8fcff,36), w:0xfff4ffff as int,
+                       b:shade(trim,0x301427,58), g:shade(trim,0xffda95,9),
+                       c:shade(tint,0x100f29,54), l:shade(tint,0xffffff,2),
+                       '+':shade(tint,0xf4ffff,48), '*':0xffffffff as int]
+        def light = [0,0,7,23,54,22,8,0,0,0,0,0,0,0,0,0]
+        gearSprites.each { family, pattern ->
             String id = family + '_' + stage.id
+            int width = pattern.mirror ? 8 : 16
+            def shape = (0..<16).collect { y -> new StringBuilder(y < pattern.shell.size() ? pattern.shell[y] : '.' * width) }
+            pattern.fittings.take(finish).each { part ->
+                part.drop(2).eachWithIndex { line, y ->
+                    for (int x = 0; x < line.size(); x++) {
+                        if (line[x] != '.') shape[part[1] + y].setCharAt(part[0] + x, line.charAt(x))
+                    }
+                }
+            }
+            def pixels = shape.collect { line ->
+                String side = line.toString()
+                side + (pattern.mirror ? side.reverse() : '')
+            }
             def icon = new BufferedImage(16, 256, BufferedImage.TYPE_INT_ARGB)
-            rows.eachWithIndex { row, y ->
-                for (int x = 0; x < row.size(); x++) {
-                    def key = row[x]
-                    if (key == '_') continue
+            for (int y = 0; y < 16; y++) {
+                for (int x = 0; x < 16; x++) {
+                    String key = pixels[y][x]
+                    if (key == '.') {
+                        if ((x == 0 || pixels[y][x-1] == '.') && (x == 15 || pixels[y][x+1] == '.') &&
+                                (y == 0 || pixels[y-1][x] == '.') && (y == 15 || pixels[y+1][x] == '.')) continue
+                        key = '#'
+                    }
                     int base = palette[key]
+                    boolean live = key in ['+', 'l', 'c']
+                    int offset = pattern.mirror ? Math.abs(2*x-15).intdiv(2) + y : family in ['phase_blade','resonance_drill'] ? y - x : x + y
                     for (int f = 0; f < 16; f++) {
-                        int wave = (x + y - f + 16) % 16
+                        int wave = (f + offset) & 15
                         int color = base
-                        if (key == 'l' || key == '+') color = shade(base, 0xffffff, [75,45,20,8][Math.min(3,wave)])
-                        if (key == 'h' && wave == 0) color = palette.w
+                        if (live) color = shade(base, 0xffffff, light[wave])
+                        if ((key == 'h' || key == 'g') && wave == 4) color = shade(base, 0xffffff, 58)
                         icon.setRGB(x, f * 16 + y, color)
                     }
                 }
@@ -274,27 +103,59 @@ ext.generateGear = { catalog, File root, write, String mc ->
             }
             if (!inner) {
                 caps(8,8,8,0)
-                panel(8,0,['msllllsm','smsmmshs','smhssmhs','smhmmshs','smhmmshs','smhssmhs','smsmmshs','msllllsm'])
-                panel(8,8,['sllhhlls','hsmssmsh','d######d','+ww++ww+','dl++++ld','m#dssd#m','slmllmls','dsdssdsd'])
-                panel(24,8,['sshmmhss','lshmmhsl','mssllssm','lmshhsml','mdsllsdm','ddmddmdd','mmlsslmm','ddmddmdd'])
-                [0,16].each { x -> panel(x,8,['smhllhms','msmssmsm','dshmmhsd','llmllmll','mdshhsdm','msmllmsm','slmddmls','dsmssmsd']) }
+                panel(8,0,['hsmggmsh','smchhcms','dmshhsmd','dscmmcsd','dscmmcsd','dmshhsmd','ssgmmgss','hdcllcdh'])
+                panel(8,8,['hsgmmgsh','smcggcms','d######d','l*wllw*l','#cl++lc#','sb#dd#bs','mhgddghm','dmcllcmd'])
+                panel(24,8,['hsmllmsh','smhgghms','dcshhscd','mgmddmgm','sldssdls','dmdssdmd','mmcglcmm','ddmddmdd'])
+                panel(0,8,['hsmssmhg','msghhsgm','gmdccmd#','clg++gcl','mshllhsm','dmsggsdd','mccsmgmd','dmsmmddd'])
+                panel(16,8,['ghmssmsh','mgshhgsm','#dmccmdg','lcg++glc','mshllhsm','ddsggsmd','dmgmsccm','dddmmsmd'])
                 caps(20,8,4,16)
-                panel(20,20,['smdssdms','lsmhhmsl','hhlwwlhh','shw++whs','mslwwlsm','dmsllsmd','mlmssmlm','shmddmhs','msllllsm','dshsshsd','smhllhms','ddmssmdd'])
-                panel(32,20,['smhllhms','lsmssmsl','hmhllhmh','smh++hms','lmhllhml','dshmmhsd','mshllhsm','dsmllmsd','sdhmmhds','mshllhsm','dmshhsmd','smdssdms'])
-                [16,28].each { x -> panel(x,20,['smms','lhhl','mssm','dssd','mllm','ssss','dssd','mllm','ssss','dssd','mssm','dddd']) }
+                panel(20,20,['gmd##dmg','hssddssh','mghmmhgm','dms++smd','sdlwwlds','hmdlldmh','dsmggmsd','mdshhsdm','dsmddmsd','mdsggsdm','dhlmmlhd','ddmggmdd'])
+                panel(32,20,['hmdssdmh','slhmmhls','clhgghlc','dmhllhmd','csh++hsc','gmdlldmg','slmhhmls','dcshhscd','sgdssdgs','smhllhms','mdlggldm','dmsddsmd'])
+                [16,28].each { x -> panel(x,20,['smms','gshg','dlcd','dscd','hmds','mghm','d#dd','slcs','mdms','ghsg','sdmd','dddd']) }
                 caps(44,4,4,16)
-                [40,44,48,52].each { x -> panel(x,20,['hssh','llll','smmh','lhhl','mssm','dddd','msms','shhs','mllm','shhs','dssd','____']) }
-                panel(40,22,['hssh','mllm','hssh'])
-                panel(44,21,['l++l','slls','dssd'])
-                panel(8,16,['llll','dddd','mssm','dddd'])
-                [0,4,8,12].each { x -> panel(x,26,['slls','shhs','mslm','slls','hhhh','dddd']) }
-                panel(4,28,['shhs','l++l','sshh','dddd'])
+                [40,48].each { x -> panel(x,20,['hssh','gllg','dlcd','shhs','msmd','d##d','smhd','hgls','mlcd','gssg','d##d','____']) }
+                [44,52].each { x -> panel(x,20,['hgsd','lshm','clsd','hmcd','mgmd','#dd#','dmhd','ghsm','clld','mgsm','dddd','____']) }
+                panel(8,16,['slls','gmsg','mdms','ddmd'])
+                [0,8,12].each { x -> panel(x,26,['sgms','dlcm','mshg','dmsl','bmsg','ddmd']) }
+                panel(4,26,['shgd','mlcd','hmmd','s+ld','ghm#','ddd#'])
+                if (finish >= 1) {
+                    panel(8,1,['gc____cg'])
+                    panel(40,21,['bggh','hmlg','shcl'])
+                    panel(4,28,['hshd','c++d'])
+                }
+                if (finish >= 2) {
+                    panel(8,8,['glshhslg','mscllcsm'])
+                    panel(20,22,['llsddsll','dmg++gmd'])
+                    panel(44,27,['lcgd','gl+d'])
+                    panel(32,24,['glh**hlg','slg++gls'])
+                }
+                if (finish >= 3) {
+                    panel(8,11,['*+c##c+*','cl+ww+lc','dhg##ghd'])
+                    panel(0,11,['shl**lgs','mggllggd'])
+                    panel(16,11,['sgl**lhs','dggllggm'])
+                    panel(40,20,['hllh','g++g','slcs'])
+                    panel(20,26,['ldmggmdl','dcshhscd','sgcddcgs'])
+                }
+                if (finish == 4) {
+                    panel(8,8,['ghdggdhg','sdcllcds'])
+                    panel(20,21,['slcddcls','dglcclgd'])
+                    panel(44,20,['gl+g','mcld','ggmh'])
+                }
             } else {
                 caps(4,4,4,16)
                 panel(16,29,['m' * 24,'s' * 24,'d' * 24])
-                panel(20,29,['smhllhms','dml++lmd','smhllhms'])
-                [0,4,8,12].each { x -> panel(x,20,['mssm','smms','slls','hssh','mlls','slls','hssh','mssm','dddd','slls','hssh','dddd']) }
-                panel(4,20,['hssh','shhm','sllm','msmd','hssl','sl+h','mshs','dsmd','dssd','mslm','hssh','dddd'])
+                panel(20,29,['shgddghs','mgc++cgm','dmhllhmd'])
+                [0,8,12].each { x -> panel(x,20,['mdms','sggm','cldm','msms','dghm','hlsd','smcd','mgmd','d#dd','mlcs','hsmd','ddmd']) }
+                panel(4,20,['hsgd','mlcd','sgm#','msd#','shmd','glc#','shg#','dmsd','mdmd','clhs','dmms','dddd'])
+                if (finish >= 2) {
+                    panel(0,21,['lghs','sllc','mhgd'])
+                    panel(4,24,['ghsd','h+l#','mlc#'])
+                }
+                if (finish >= 3) {
+                    panel(4,20,['gllm','hcld','dls#'])
+                    panel(8,24,['gscl','mhlg','mhdc'])
+                    panel(20,29,['hllggllh','gbh**hbg'])
+                }
             }
             image
         }

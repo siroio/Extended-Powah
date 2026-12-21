@@ -192,6 +192,35 @@ class AssetsTest {
     }
 
     @Test
+    void allGearSpritesAnimateWithinOneFixedSixteenPixelSilhouette() throws IOException {
+        var seen = new HashSet<String>();
+        for (var spec : Technology.ALL) {
+            if (!spec.gear()) continue;
+            var path = ASSETS + "textures/item/" + spec.id() + ".png";
+            try (var input = getClass().getResourceAsStream(path)) {
+                assertNotNull(input, path);
+                var sprite = ImageIO.read(input);
+                assertEquals(16, sprite.getWidth());
+                assertEquals(256, sprite.getHeight());
+                var colors = new HashSet<Integer>();
+                var glints = new BitSet(256);
+                for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) {
+                    int base = sprite.getRGB(x, y);
+                    colors.add(base);
+                    for (int f = 1; f < 16; f++) {
+                        int pixel = sprite.getRGB(x, y + f * 16);
+                        assertEquals(base >>> 24, pixel >>> 24, path);
+                        if (base != pixel) glints.set(y * 16 + x);
+                    }
+                }
+                assertTrue(colors.size() >= 10 && glints.cardinality() >= 8, spec.id());
+                assertTrue(seen.add(java.util.Arrays.toString(sprite.getRGB(0, 0, 16, 16, null, 0, 16))), path);
+            }
+        }
+        assertEquals(187, seen.size());
+    }
+
+    @Test
     void everyStageIncludesTwoWearableArmorLayersAndTheCorrectCuriosTags() throws IOException {
         for (var spec : Technology.ALL) {
             if (!spec.family().equals("field_helmet")) continue;
