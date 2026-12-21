@@ -242,7 +242,7 @@ final class CollisionMesh {
         double pulse = FieldOptics.envelope(age, 32);
         double spin = TAU * clock / 240;
         double a = cos(3*spin), b = sin(3*spin), c = cos(2*spin), d = sin(2*spin);
-        double size = (1.35+r*.092) * (1-.62*pulse);
+        double size = (1.35+r*.092) * (1-.34*pulse);
         int tint = program == CosmicProgram.STAR ? 0xffaa58 : program == CosmicProgram.COSMOS ? 0xae9dff : ICE;
         var mesh = new CollisionMesh(out, 30, false, x, y + focus(false) - h, z);
         var corners = new Point[16];
@@ -264,15 +264,15 @@ final class CollisionMesh {
         for (int sx : SIGNS) for (int sz : SIGNS) {
             var terminal = new Point(sx*(r*.76-1), r*.64+1, sz*(r*.76-1));
             mesh.stroke(terminal,focus,.014*r,ICE,.35,.02);
-            if (pulse > .001) mesh.flow(terminal, focus, min(1, age/17), .025*r, tint, pulse);
+            if (pulse > .001) mesh.flow(terminal, focus, min(1, age/17), .009*r, tint, pulse*.6);
         }
-        double flare = (1.6+.11*r)*(.5+2*pulse);
-        mesh.flash(0,h,0,flare*2,flare,tint,.42+.44*pulse);
-        mesh.flash(0,h,0,flare*.3,flare*.3,WHITE,.96);
+        double flare = (1.1+.075*r)*(.5+.54*pulse);
+        mesh.flash(0,h,0,flare*2,flare,tint,.21+.21*pulse);
+        mesh.flash(0,h,0,flare*.18,flare*.18,WHITE,.78);
         if (program == CosmicProgram.COSMOS) {
             var seed = new Point(0,32,0);
             mesh.stroke(focus,seed,.7,WHITE,.63,.23);
-            if (pulse > 0) mesh.flow(focus,seed,Math.clamp((age-14)/16,0,1),1.4,tint,pulse);
+            if (pulse > 0) mesh.flow(focus,seed,Math.clamp((age-14)/16,0,1),.48,tint,pulse*.56);
         }
     }
 

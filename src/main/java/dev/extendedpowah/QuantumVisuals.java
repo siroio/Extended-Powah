@@ -316,7 +316,7 @@ public final class QuantumVisuals {
             if (station == Beamline.Station.CONTROL && mount.grade > 0) {
                 double r = CosmicProgram.ALL.get(mount.grade - 1).radius;
                 best = project(best, camera, view, projection, zeroToOne,
-                        origin.add(0, r*.34+2, 0), 4 + .31*r, FieldOptics.envelope(t,32), t*.12, .78, .52);
+                        origin.add(0, r*.34+2, 0), 4 + .31*r, FieldOptics.envelope(t,32), t*.12, .54, .32);
             } else if (station == Beamline.Station.PULSAR && mount.grade > 0) {
                 best = project(best, camera, view, projection, zeroToOne,
                         origin.add(0,CollisionMesh.CONVERGENCE,0), 8.1, FieldOptics.envelope(t, Degeneracy.PERIOD),
