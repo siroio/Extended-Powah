@@ -64,6 +64,43 @@ final class HarvestChecks {
         amplifier.loadState(snapshot);
         helper.assertTrue(machine.powder && machine.focus.equals(ore), "Amplifier selection survives reload");
 
+        var player = GameTests.player(helper);
+        var home = player.position();
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        player.setPos(pos.getCenter().add(0, 1, 0));
+        var menu = new HarvestMenu(22, player, extractor);
+        var crystal = MachineEntity.item(Extraction.crystal(1)).getDefaultInstance();
+        player.getInventory().setItem(0, crystal);
+        helper.assertTrue(!menu.clickMenuButton(player, HarvestMenu.UPGRADE) && !crystal.isEmpty()
+                && !menu.clickMenuButton(player, HarvestMenu.MODE), "Unpaid upgrades and early filters remain locked");
+        vault.store(ore, TEN, false);
+        helper.assertTrue(menu.clickMenuButton(player, HarvestMenu.UPGRADE) && menu.level() == 1
+                && crystal.isEmpty() && vault.count(ore).intValueExact() == 8
+                && !menu.clickMenuButton(player, HarvestMenu.UPGRADE), "A stale click never buys a second rank");
+        helper.assertTrue(menu.clickMenuButton(player, HarvestMenu.DOWN) && menu.level() == 0
+                && menu.installed() == 1 && extractor.inputLimit().equals(cost), "Lowering demand preserves the installed rank");
+        extractor.grid.credit(cost);
+        helper.assertTrue(menu.clickMenuButton(player, HarvestMenu.RUN) && !menu.output(0).isEmpty()
+                && menu.status().equals("power"), "Manual run synchronizes the draw and next power requirement");
+        for (int next = 2; next <= Extraction.MAX; next++) {
+            var rank = Extraction.RANKS.get(next);
+            vault.store(rank.feed(), HarvestMachine.upgradeAmount(next), false);
+            player.getInventory().setItem(0, MachineEntity.item(Extraction.crystal(next)).getDefaultInstance());
+            helper.assertTrue(menu.clickMenuButton(player, HarvestMenu.UPGRADE + next - 1) && menu.level() == next
+                    && !menu.clickMenuButton(player, HarvestMenu.UPGRADE + next - 1), "Paid upgrade " + next);
+        }
+        helper.assertTrue(!menu.canUpgrade() && !menu.clickMenuButton(player, HarvestMenu.UP)
+                && menu.clickMenuButton(player, HarvestMenu.MODE) && menu.mode().equals("ores")
+                && extractor.harvest.prioritize(ore), "Band selection and priority unlock at high ranks");
+        var saved = extractor.contents();
+        extractor.harvest.setLevel(0);
+        extractor.loadState(saved);
+        helper.assertTrue(extractor.harvest.level == Extraction.MAX && ore.equals(extractor.harvest.focus)
+                && extractor.harvest.used != 0, "Reload preserves rank, priority and draw history");
+        player.setPos(pos.above(12).getCenter());
+        helper.assertTrue(!menu.clickMenuButton(player, HarvestMenu.CLEAR), "A remote player cannot change a lock");
+        player.setPos(home);
+
         var cosmos = world.getServer().getLevel(QuantumTravel.COSMOS);
         var center = new BlockPos(0, 110, 0);
         for (int i = 0; i <= 1; i++) cosmos.setBlock(center.east(i), Blocks.AIR.defaultBlockState(), 2);

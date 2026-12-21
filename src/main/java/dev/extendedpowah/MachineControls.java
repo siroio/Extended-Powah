@@ -52,6 +52,25 @@ final class MachineControls {
         }
         if (block instanceof LineBlock line) {
             if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
+            if ((line.station == Beamline.Station.EXTRACTOR || line.station == Beamline.Station.AMPLIFIER)
+                    && !event.getEntity().isShiftKeyDown()) {
+                String sample = item.isEmpty() ? "" : ResourceVault.key(item);
+                if (!sample.isEmpty() && !Extraction.ITEMS.contains(sample)) return;
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.SUCCESS);
+                if (level instanceof ServerLevel server && event.getEntity() instanceof ServerPlayer player
+                        && !player.isSpectator() && server.getBlockEntity(event.getPos()) instanceof MachineEntity machine) {
+                    if (!sample.isEmpty()) {
+                        if (!machine.harvest.prioritize(sample)) {
+                            player.sendSystemMessage(Component.translatable("harvest.extendedpowah.sample"));
+                            return;
+                        }
+                        machine.setChanged();
+                    }
+                    HarvestMenu.open(machine, player);
+                }
+                return;
+            }
             boolean vault = line.station == Beamline.Station.VAULT;
             boolean drill = line.station == Beamline.Station.DRILL;
             if (vault || drill && !item.isEmpty()) {
