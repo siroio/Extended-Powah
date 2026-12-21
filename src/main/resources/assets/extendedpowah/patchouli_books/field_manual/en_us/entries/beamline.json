@@ -8,7 +8,7 @@
       "type": "patchouli:spotlight",
       "item": "extendedpowah:pair_separator",
       "title": "1  Separation",
-      "text": "Energize your first cold cartridge. Put it below the separator with a Graviton Crystal and eight Photon Capsules. Collect six electron bunches, six positron bunches and a hot cartridge above."
+      "text": "Energize your first cold cartridge. Put it in the separator with a Graviton Crystal and eight Photon Capsules. Collect six electron bunches, six positron bunches and a hot cartridge."
     },
     {
       "type": "patchouli:spotlight",
@@ -19,13 +19,13 @@
     {
       "type": "patchouli:text",
       "title": "Feeds and power",
-      "text": "Keep the rest of each beam path clear. Supply FE and quarks to both ends. Barrels go below the splitter (electrons), below the receiver (positrons) and south of it (output).$(br2)Use empty-handed to inspect. Sneak and use to run once. Apply redstone for continuous production."
+      "text": "Keep the rest of each beam path clear. Supply FE and quarks to both ends. Insert electrons at the splitter and positrons at the receiver. Collect at the receiver.$(br2)Open empty-handed. Sneak and use to run once. Apply redstone for continuous production."
     },
     {
       "type": "patchouli:spotlight",
       "item": "extendedpowah:beam_prism",
       "title": "3  Phase shifts",
-      "text": "Phase equals the span plus twice the arm reach, crystal tier (1–5) and redstone shifts, modulo 12. Span is 8–128. Reach is 2–64 per arm. Power the near prism for +4 or the far prism for +8."
+      "text": "Phase equals the span plus twice the arm reach, crystal tier (1–10) and redstone shifts, modulo 12. Span is 8–128. Reach is 2–64 per arm. Power the near prism for +4 or the far prism for +8."
     },
     {
       "type": "patchouli:text",
@@ -36,7 +36,7 @@
       "type": "patchouli:spotlight",
       "item": "extendedpowah:cryostat",
       "title": "4  Recovery",
-      "text": "Send the hot cartridge and one lattice to the lower barrel. Supply 250 mB of Graviton coolant by pipe or bucket. Route the cold cartridge back to the separator and the phonon crystal to the laminator."
+      "text": "Send the hot cartridge and one lattice to the inputs. Supply 250 mB of Graviton coolant by pipe or bucket. Route the cold cartridge back to the separator and the phonon crystal to the laminator."
     },
     {
       "type": "patchouli:spotlight",
@@ -47,18 +47,18 @@
     {
       "type": "patchouli:text",
       "title": "Lamination order",
-      "text": "Input below, products above.$(br2)Phonon crystal, lattice and 8 wafers yield two substrates. Combine one with a muon catalyst and 4 superconductors. Use the other with a tau condensate and 4 copper foils.$(br2)Join both layers with a lattice and a Vacuum Resonator."
+      "text": "Use input slots or projectors.$(br2)Phonon crystal, lattice and 8 wafers yield two substrates. Combine one with a muon catalyst and 4 superconductors. Use the other with a tau condensate and 4 copper foils.$(br2)Join both layers with a lattice and a Vacuum Resonator."
     },
     {
       "type": "patchouli:spotlight",
       "item": "extendedpowah:dirac_core",
       "title": "6  Power generation",
-      "text": "Leave the top free. Feed one muon catalyst and one tau condensate below for 10^100 FE and 10^96 quarks. Export both with a suitable pipe. The next burn waits until both buffers are empty."
+      "text": "Leave the sample slot empty. Feed one muon catalyst and one tau condensate for 10^100 FE and 10^96 quarks. Export both with a suitable pipe. The next burn waits until both buffers are empty."
     },
     {
       "type": "patchouli:text",
       "title": "Matter synthesis",
-      "text": "Place a sample in the first slot of a barrel above. Connect a vault, ME or public QIO (1.21.1) on a side. Feed a lattice and phonon crystal below.$(br2)Pay 10^92 FE and 10^88 Q for 10^20 items. A paid batch keeps its original material until delivered."
+      "text": "Place a sample in the sample slot. Connect a vault, ME or public QIO (1.21.1) on a side. Feed a lattice and phonon crystal.$(br2)Pay 10^92 FE and 10^88 Q for 10^20 items. A paid batch keeps its original material until delivered."
     },
     {
       "type": "patchouli:text",

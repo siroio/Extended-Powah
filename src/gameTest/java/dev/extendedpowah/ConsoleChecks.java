@@ -13,6 +13,52 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import static dev.extendedpowah.TechnologyChecks.place;
 
 final class ConsoleChecks {
+    static void matrix(GameTestHelper helper, MachineEntity matrix, net.minecraft.server.level.ServerPlayer player) {
+        var level = helper.getLevel();
+        var center = matrix.getBlockPos();
+        var original = player.position();
+        player.setPos(center.getCenter().add(0, 1, 0));
+        level.setBlockAndUpdate(center.below(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        var spec = Technology.byId("energy_cell_planck");
+        AssemblyChecks.synchronize(level, center, spec);
+        for (var side : PhaseStation.SIDES) {
+            var pos = center.relative(side, 2);
+            var old = (net.minecraft.world.Container) level.getBlockEntity(pos);
+            var saved = new ItemStack[5];
+            for (int i = 0; i < saved.length; i++) saved[i] = old.removeItemNoUpdate(i);
+            var stand = place(level, pos, "phase_pedestal");
+            for (int i = 0; i < saved.length; i++) stand.inventory.auxiliary.setItem(i, saved[i]);
+        }
+        var north = PhaseStation.projector(level, center, Direction.NORTH);
+        var east = PhaseStation.projector(level, center, Direction.EAST);
+        north.inventory.setItem(0, new ItemStack(MachineEntity.item(spec.input())));
+        east.inventory.setItem(0, new ItemStack(MachineEntity.item(spec.catalyst())));
+        matrix.grid = new PowerGrid(spec.cost(), java.math.BigInteger.ONE, 0);
+        var menu = new ConsoleMenu(9, player.getInventory(), matrix);
+        helper.assertTrue(!menu.getSlot(9).mayPlace(new ItemStack(Items.DIRT))
+                && !menu.getSlot(12).mayPickup(player) && menu.quickMoveStack(player, 12).isEmpty(),
+                "Projected stacks are read-only and output slots reject insertions");
+        helper.assertTrue(!menu.clickMenuButton(player, 1) && menu.clickMenuButton(player, 0)
+                && matrix.crafter.job != null && matrix.grid.stored().equals(Flux.EMPTY)
+                && north.inventory.input.isEmpty() && east.inventory.input.isEmpty(),
+                "The start button consumes both projections only with all five rows synchronized");
+        AssemblyChecks.supply(matrix.crafter.job);
+        Assembly.tick(level, matrix);
+        helper.assertTrue(menu.getSlot(9).getItem().is(MachineEntity.item("extendedpowah:energy_cell_planck"))
+                && !menu.quickMoveStack(player, 9).isEmpty() && menu.getSlot(9).getItem().isEmpty(),
+                "A finished Planck product can be shift-clicked out of the matrix");
+        player.setPos(center.getCenter().add(12, 0, 0));
+        helper.assertTrue(!menu.stillValid(player) && !menu.clickMenuButton(player, 0), "Remote button press rejected");
+        var splitter = place(level, center.above(5), "beam_splitter");
+        splitter.grid.credit(Beamline.GENERATION);
+        player.setPos(splitter.getBlockPos().getCenter().add(0, 1, 0));
+        var screen = new ConsoleMenu(10, player.getInventory(), splitter);
+        helper.assertTrue(screen.clickMenuButton(player, 1) && screen.readings.get(11) == 2
+                && splitter.grid.stored().equals(Beamline.GENERATION),
+                "Optical diagnostics locate the missing prism without firing the beam");
+        player.setPos(original);
+    }
+
     static void verify(GameTestHelper helper) {
         var level = helper.getLevel();
         var center = helper.absolutePos(new BlockPos(2, 201, 2));

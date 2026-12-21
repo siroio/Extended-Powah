@@ -69,7 +69,7 @@ final class ConsolePanel {
         for (int i = 0; i < 3; i++) rect(233 + 3 * i, 8, 2, 8, i == 2 ? CYAN : STEEL);
         print(font.plainSubstrByWidth(title.getString(), 180), 13, 8, WHITE);
         String signal = menu.readings.get(5) == 1 ? "RS  ON" : "RS  OFF";
-        if (!pedestal) print(signal, 197, 8, menu.readings.get(5) == 1 ? GOLD : MUTED);
+        if (!pedestal) print(signal, 192, 8, menu.readings.get(5) == 1 ? GOLD : MUTED);
         if (pedestal) center(label("dial"), 124, 26, CYAN);
         else {
             print("FE", 15, 26, CYAN);
@@ -89,7 +89,7 @@ final class ConsolePanel {
             if (menu.linked()) {
                 for (int i = 0; i < 4; i++) center(label("side" + i), 94 + 20 * i, 41,
                         (menu.readings.get(6) & 1 << i) == 0 ? MUTED : CYAN);
-            } else {
+            } else if (layout != Layout.SOURCE) {
                 rect(86, 67, 76, 1, STEEL);
                 for (int i = 0; i < 5; i++) rect(157 + i, 63 + i, 1, 9 - 2 * i, CYAN);
                 if (!menu.canStart()) center(label("auto"), 124, 78, CYAN);

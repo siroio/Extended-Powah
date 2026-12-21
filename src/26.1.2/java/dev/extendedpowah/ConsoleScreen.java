@@ -25,8 +25,13 @@ public final class ConsoleScreen extends AbstractContainerScreen<ConsoleMenu> {
     protected void init() {
         super.init();
         if (!menu.canStart()) return;
-        addRenderableWidget(new Button(leftPos + 84, topPos + 80, 80, 20, ConsoleMenu.label("start"),
-                button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0), name -> name.get()) {
+        addControl(0, 80, "start");
+        if (menu.layout == ConsoleInventory.Layout.SOURCE) addControl(1, 50, "check");
+    }
+
+    private void addControl(int id, int y, String label) {
+        addRenderableWidget(new Button(leftPos + 84, topPos + y, 80, 20, ConsoleMenu.label(label),
+                button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id), name -> name.get()) {
             @Override
             protected void extractContents(GuiGraphicsExtractor graphics, int x, int y, float partial) {
                 panel(graphics, getX(), getY()).button(getMessage(), isHoveredOrFocused());

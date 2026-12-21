@@ -7,7 +7,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "extendedpowah:photonic_wafer",
-      "text": "For bulk assembly from Tachyon onward, place four barrels two blocks north, east, south and west of the matrix at its height. Use a base item on the matrix to read targets. Put 1–16 items in each indicated slot. Input is count minus one. Dials are kept."
+      "text": "For bulk assembly from Tachyon onward, place four phase projectors two blocks north, east, south and west of the matrix at its height. Use a base item on the matrix to read targets. Put 1–16 items in each indicated slot. Input is count minus one. Dials are kept."
     },
     {
       "type": "patchouli:text",

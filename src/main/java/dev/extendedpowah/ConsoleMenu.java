@@ -26,7 +26,7 @@ final class ConsoleMenu extends AbstractContainerMenu {
             "field_plasma", "field_pulsar", "baseline", "awaiting", "winding_fuel");
     final Layout layout;
     final int playerStart;
-    final SimpleContainerData readings = new SimpleContainerData(11);
+    final SimpleContainerData readings = new SimpleContainerData(15);
     private final MachineEntity machine;
     private final SimpleContainer projections = new SimpleContainer(4);
     private long nextRefresh;
@@ -85,7 +85,10 @@ final class ConsoleMenu extends AbstractContainerMenu {
             addSlot(new Slot(player, index, 45 + i % 9 * 18, 144 + i / 9 * 18 + (i >= 27 ? 4 : 0)));
         }
         addDataSlots(readings);
-        if (owner != null) refresh();
+        if (owner != null) {
+            if (layout == Layout.SOURCE) scan((ServerLevel) owner.getLevel(), false);
+            refresh();
+        }
     }
 
     boolean linked() {
@@ -110,6 +113,11 @@ final class ConsoleMenu extends AbstractContainerMenu {
         int id = readings.get(4);
         if (readings.get(7) > 0 && (id == 0 || id == RESULTS.indexOf("job")))
             return label("working", readings.get(7) - 1, amount(8));
+        if (layout == Layout.SOURCE && id > 0 && readings.get(11) != 0) {
+            var prefix = readings.get(11) == 1 ? LineOperations.message("phase", readings.get(12), readings.get(13), readings.get(14))
+                    : label("offset", readings.get(12), readings.get(13), readings.get(14)).copy();
+            return prefix.append("\n").append(LineOperations.message(RESULTS.get(id)));
+        }
         if (id > 0) return id <= RESULTS.indexOf("job") ? label(RESULTS.get(id)) : LineOperations.message(RESULTS.get(id));
         if (readings.get(10) > 0) return label("external");
         if (layout == Layout.FACTORY && readings.get(5) != 0) return label("network");
@@ -152,14 +160,35 @@ final class ConsoleMenu extends AbstractContainerMenu {
         super.broadcastChanges();
     }
 
+    private void scan(ServerLevel level, boolean execute) {
+        var result = LineOperations.run(level, machine, execute);
+        var path = result.path();
+        var fault = result.fault();
+        readings.set(11, 0);
+        if (fault != null) {
+            var delta = fault.subtract(machine.getBlockPos());
+            readings.set(11, 2);
+            readings.set(12, delta.getX());
+            readings.set(13, delta.getY());
+            readings.set(14, delta.getZ());
+        } else if (path != null) {
+            readings.set(11, 1);
+            readings.set(12, path.west().phase());
+            readings.set(13, path.up().phase());
+            readings.set(14, path.east().phase());
+        }
+        readings.set(4, Math.max(0, RESULTS.indexOf(result.status())));
+        clearMessage = level.getGameTime() + 160;
+    }
+
     @Override
     public boolean clickMenuButton(Player player, int button) {
-        if (button != 0 || !canStart() || machine == null || !stillValid(player)) return false;
+        if ((button != 0 && (button != 1 || layout != Layout.SOURCE)) || !canStart() || machine == null || !stillValid(player)) return false;
         var level = (ServerLevel) machine.getLevel();
-        var status = layout == Layout.MATRIX ? Assembly.poll(level, machine, true)
-                : LineOperations.run(level, machine, true).status();
-        clearMessage = level.getGameTime() + 80;
-        readings.set(4, Math.max(0, RESULTS.indexOf(status)));
+        if (layout == Layout.MATRIX) {
+            clearMessage = level.getGameTime() + 80;
+            readings.set(4, Math.max(0, RESULTS.indexOf(Assembly.poll(level, machine, true))));
+        } else scan(level, button == 0);
         refresh();
         broadcastChanges();
         return true;

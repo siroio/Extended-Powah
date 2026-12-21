@@ -43,6 +43,8 @@ class MachineBlock extends Block implements EntityBlock {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         if (spec != null && spec.family().equals("solar_panel")) return box(0, 0, 0, 16, 1, 16);
+        if (this instanceof LineBlock line && line.station == Beamline.Station.PEDESTAL)
+            return box(1, 0, 1, 15, 14.25, 15);
         return super.getShape(state, level, pos, context);
     }
 

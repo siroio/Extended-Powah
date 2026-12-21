@@ -11,7 +11,17 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Place the base in your main hand and the reagent in your off hand. Supply FE and quarks, then use the matrix. Feed six bulk materials to a barrel directly below. Multiply all six lower counts by the displayed factor. Q means quarks."
+      "text": "Place the base in your main hand and the reagent in your off hand. Supply FE and quarks, then use the matrix. Feed six bulk materials to the console or use an adjacent vault. Multiply all six lower counts by the displayed factor. Q means quarks."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:phase_pedestal",
+      "text": "Open the matrix empty-handed. Place the base and catalyst in slots 1 and 2, or project them from the north and east. Start the job. Sneak with an empty hand to retrieve a projected stack. The five settings stay."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:crystal_planck",
+      "text": "From T6, use eight coils of at least the preceding tier. Upgrade crystals with a photonic lattice, chiral substrate, Dirac core, neutron lamella and pulsar core in order. Tuning reaches level 18."
     }
   ]
 }

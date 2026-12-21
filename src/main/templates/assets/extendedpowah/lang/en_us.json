@@ -1,5 +1,7 @@
 {
   "console.extendedpowah.coil": "Coils   8 × T%s or higher",
+  "console.extendedpowah.check": "Scan path",
+  "console.extendedpowah.offset": "Fault offset   %s / %s / %s",
   "console.extendedpowah.start": "Start",
   "console.extendedpowah.input": "Input",
   "console.extendedpowah.output": "Output",

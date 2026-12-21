@@ -31,7 +31,7 @@
       "type": "patchouli:spotlight",
       "item": "extendedpowah:isotope_column",
       "title": "Isotope separation",
-      "text": "Supply an electron spectrum below. Collect two iron-56 samples above. Pull 8, 4 and 2 lots of iron, quartz and copper foil. Pillars at ±3 on both axes. Unpowered Higgs core at machine height, Graviton coil above and below."
+      "text": "Supply an electron spectrum. Collect two iron-56 samples. Pull 8, 4 and 2 lots of iron, quartz and copper foil. Pillars at ±3 on both axes. Unpowered Higgs core at machine height, Graviton coil above and below."
     },
     {
       "type": "patchouli:spotlight",
@@ -54,7 +54,12 @@
       "type": "patchouli:spotlight",
       "item": "extendedpowah:pulsar_core",
       "title": "Pulsar ignition",
-      "text": "Feed one left and one right layer below. Generate 10^128 FE and 10^124 quarks. Both balances must empty before another ignition. Also works as the final drill base."
+      "text": "Feed one left and one right layer. Generate 10^128 FE and 10^124 quarks. Both balances must empty before another ignition. Also works as a drill base."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:plasma_source_planck",
+      "text": "Use T8, T9 or T10 plasma sources as drill bases for 10^30, 10^32 or 10^34 items at a time. Power processors with redstone to work inside the vault."
     }
   ]
 }

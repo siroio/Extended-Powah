@@ -17,7 +17,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "extendedpowah:vacuum_resonator",
-      "text": "Tune the matrix to level 13 with eight Graviton coils. Keep four phase barrels at distance 2. Place four Graviton Energy Cells at distance 4, on the same axes and level."
+      "text": "Tune the matrix to level 13 with eight Graviton coils. Keep four phase projectors at distance 2. Place four Graviton Energy Cells at distance 4, on the same axes and level."
     },
     {
       "type": "patchouli:text",
@@ -33,7 +33,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Place barrels directly above and below the matrix. Put the Antiproton Trap in the first slot below and the Positron Trap in the second. Apply redstone to the matrix.$(br2)Production requires a free slot above. Refill all sites to repeat the batch."
+      "text": "Open the matrix. Put the Antiproton Trap in the first input slot and the Positron Trap in the second. Apply redstone to the matrix.$(br2)Production requires a free output slot. Refill all sites to repeat the batch."
     }
   ]
 }

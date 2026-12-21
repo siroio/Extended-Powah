@@ -117,6 +117,7 @@ final class TechnologyChecks {
         upgraded.applyComponentsFromItemStack(player.getMainHandItem());
         helper.assertTrue(upgraded.fuel == original.fuel && upgraded.grid.stored().equals(Flux.GAI)
                 && upgraded.grid.multiplier().equals(original.grid.multiplier()), "An upgraded generator must retain its state");
+        ConsoleChecks.matrix(helper, machine, player);
     }
 
     private static void verifyCreativeTab(GameTestHelper helper, ServerLevel level) {
