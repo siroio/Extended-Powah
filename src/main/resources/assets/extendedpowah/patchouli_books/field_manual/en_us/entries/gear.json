@@ -1,0 +1,56 @@
+{
+  "name": "Field Gear and Flight",
+  "icon": "extendedpowah:field_helmet_graviton",
+  "category": "extendedpowah:engineering",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:resonance_drill_starter",
+      "title": "Start at a workbench",
+      "text": "Put an iron pickaxe between two tiny basic capacitors. Add iron ingots in the corners, redstone above and a dielectric casing below. Replace the center with your gear and use the next capacitors to reach Nitro. Mining obsidian requires Niotic or higher."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:resonance_drill_photon",
+      "title": "Building gear",
+      "text": "Use a Quantum Assembly Matrix. Hold the Nitro gear or a base item in your main hand and a Photon Capacitor in your offhand. Continue with the next capacitor up to Graviton. Names and enchantments carry over. No fuel needed."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:phase_blade_gluon",
+      "title": "Dig and fight",
+      "text": "Start with a diamond pickaxe for a Resonance Drill. Mine, dig and fell trees at Netherite harvest level. A diamond sword becomes a Phase Blade. Each tier increases attack damage, speed and melee reach."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:frame_projector_graviton",
+      "title": "Building frames",
+      "text": "Upgrade scaffolding. Hold the projector to preview unfinished T6–T10 structures. Use it on a controller to place iron blocks from inventory into empty frame positions. Sneak to inspect. Place special parts yourself."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:flux_probe_planck",
+      "title": "Checking balances",
+      "text": "Upgrade a spyglass to read FE and Q on a machine. Sneak-use on any block to total nearby loaded machines. A Planck probe surveys up to 20 blocks in each direction."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:gravity_ring_tachyon",
+      "title": "Curios slots",
+      "text": "An ender pearl becomes a ring that collects loose items. Sneak to pause. An iron ingot becomes a bracelet for longer block reach. A golden apple becomes a necklace that heals every two seconds. Only the strongest of each applies."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:field_chestplate_graviton",
+      "title": "Field armor",
+      "text": "Upgrade each diamond armor piece for breathing and mining underwater, extra health, faster movement or safer falls. Wear all four pieces at Graviton or higher and double-tap jump to fly. Mixed tiers work."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:metric_fluctuation",
+      "title": "Trace upgrades",
+      "text": "From T6 use a trace from the third process of each facility. Fit coils of at least the previous tier.$(br2)T6 Sideband Photon$(br)T7 Drift Electron$(br)T8 Secondary Muon$(br)T9 Relic Bubble$(br)T10 Metric Fluctuation$(br2)Use one per item, plus FE and Q."
+    }
+  ]
+}

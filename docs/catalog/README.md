@@ -1,10 +1,10 @@
-# Extended Powah! 0.15.0 アイテム図鑑
+# Extended Powah! 0.16.0 アイテム図鑑
 
 [重力子以降の5施設と16工程](#5基の巨大施設と宇宙の種子) ・ [四方向の位相同期](crafting/phase.png) ・ [手引きの作り方](crafting/field-manual.png) ・ [計算例と自動化](../../README.md#四方向の位相同期)
 
 タキオン以上で実物納入が必要な169配合は、支払い前に四方向の信号を合わせます。炉に更新元を使うと、設定品、現在の値、目標が表示されます。
 
-クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全457種を検索できます。英語表示は「Ext. Powah!」です。 [初期5段階での「ウェハー」の検索例](creative-search.png)では、光子ウェハーとレーザー加工機5段階が並びます。
+クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全644種を検索できます。英語表示は「Ext. Powah!」です。 [初期5段階での「ウェハー」の検索例](creative-search.png)では、光子ウェハーとレーザー加工機5段階が並びます。
 
 [工業素材6種のアニメーション](materials.gif) では、183〜188の16×16ドット絵を8倍で見比べられます。
 
@@ -12,13 +12,94 @@
 
 [上位機器の設置例](../equipment.png) では Powah! の機器モデル、接続方向に伸びる配管、各段階の発光部を確認できます。
 
-[全457種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
+[全644種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
 
-[手持ちの2×2配置](crafting/fluids.png) ・ [組立炉の制御ブロック](recipes/assembly_matrix.png) ・ [組立炉の層別配置図](crafting/assembly.png) ・ [加工機60台の作り方](#加工機のクラフト)
+[手持ちの2×2配置](crafting/fluids.png) ・ [組立炉の制御ブロック](recipes/assembly_matrix.png) ・ [組立炉の層別配置図](crafting/assembly.png) ・ [加工機85台の作り方](#加工機のクラフト)
 
 [無限生成と貯蔵](#無限生成と貯蔵) ・ [冷却液の性能表](coolant.png) ・ [冷却液の色見本](../coolants.png) ・ [プラズマ熱源の性能表](heat.png) ・ [熱源の設置例](../heat-sources.png) ・ [エンダーセルとエンダーゲートの一覧](ender.png) ・ [組立炉の建て方](../../README.md#量子組立炉) ・ [アイコンの原寸画像](items) ・ [レシピと採掘の画像](recipes)
 
 鉄インゴット3個でバケツを作ったら、[無限水生成機](recipes/infinite_water_generator.png)と[無限溶岩生成機](recipes/infinite_lava_generator.png)を手持ちの2×2欄で作れます。
+
+## 現場装備と飛行
+
+[通常7段階の性能表](crafting/gear-workshop.png) ・ [光子からプランクまでの性能表](crafting/gear.png) ・ [場制御防具の着用例](crafting/field-armor.png)
+
+装備名からアイコン、番号から製作画像を開けます。全11系統を17段階ずつ強化できます。改名とエンチャントは更新後も残ります。使用中の充電や修理は不要です。
+
+### ツールと武器
+
+- **共振ドリル** はツルハシ・斧・シャベルに対応。ブレイジングまでは鉄、ニオティックからニトロまではダイヤ、光子以降はネザライト相当の採掘レベルです。
+- **位相ブレード** は上位ほど威力、攻撃速度、間合いが伸びます。プランクで攻撃力＋316、攻撃距離＋3ブロックです。
+- **骨格施工器** を主手に持つと建設中の[巨大施設5種](../frontier.md)に完成形を投影します。制御器をShift＋右クリックで空き・障害・未読込の数を確認し、通常の右クリックで手持ちの鉄ブロックを施工します。設置済みのブロックは残り、鉄骨以外の部品は別途必要です。プランクでは1回最大256個です。
+- **量子診断器** で機械を右クリックすると残高を表示します。任意のブロックをShift＋右クリックすると、読み込まれている範囲で周囲の機械の台数とFE・Qを合算します。プランクでは各軸±20ブロックです。組立炉で副手に正しい触媒を持った通常クリックは装備の更新になります。
+
+### Curiosと場制御防具
+
+指輪・腕輪・首飾りをCuriosの対応する枠に装備します。量子転移鍵のチャーム枠と併用できます。同じ種類は一番強い効果が有効です。
+
+| 装備 | 効果 | プランクの性能 |
+| --- | --- | --- |
+| 重力制御リング | 拾得可能なドロップを回収。Shiftで一時停止 | 半径21ブロック。5 tickに最大32スタックを対象にする |
+| 空間拡張ブレスレット | ブロックを操作する距離が伸びる | ＋10ブロック |
+| 生体再生ネックレス | 2秒ごとに回復 | 体力10（ハート5個） |
+| 場制御ヘルメット | 水中呼吸と水中採掘を補助 | 酸素ボーナス＋10 |
+| 場制御チェストプレート | 最大体力が増える | ＋20 |
+| 場制御レギンス | 移動速度が上がる | ＋40% |
+| 場制御ブーツ | 安全な落下距離が伸びる | ＋40ブロック |
+
+**4部位がすべて重力子以上**なら、ジャンプを2回押して飛行できます。異なる段階を混ぜられます。飛行中に防具を外すと効果が切れるため、交換は着地してから行ってください。
+
+### 作業台で作る77点
+
+四隅に鉄インゴット、上にレッドストーンダスト、下に誘電体ケーシング、左右に対応するキャパシタを置きます。中央は初回のみ元の道具や素材、2段階目からは前段の装備です。
+
+| 装備 | スターター | ベーシック | ハーデンド | ブレイジング | ニオティック | スピリテッド | ニトロ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [共振ドリル](items/resonance_drill_nitro.png) | [568](recipes/resonance_drill_starter.png) | [569](recipes/resonance_drill_basic.png) | [570](recipes/resonance_drill_hardened.png) | [571](recipes/resonance_drill_blazing.png) | [572](recipes/resonance_drill_niotic.png) | [573](recipes/resonance_drill_spirited.png) | [574](recipes/resonance_drill_nitro.png) |
+| [位相ブレード](items/phase_blade_nitro.png) | [575](recipes/phase_blade_starter.png) | [576](recipes/phase_blade_basic.png) | [577](recipes/phase_blade_hardened.png) | [578](recipes/phase_blade_blazing.png) | [579](recipes/phase_blade_niotic.png) | [580](recipes/phase_blade_spirited.png) | [581](recipes/phase_blade_nitro.png) |
+| [骨格施工器](items/frame_projector_nitro.png) | [582](recipes/frame_projector_starter.png) | [583](recipes/frame_projector_basic.png) | [584](recipes/frame_projector_hardened.png) | [585](recipes/frame_projector_blazing.png) | [586](recipes/frame_projector_niotic.png) | [587](recipes/frame_projector_spirited.png) | [588](recipes/frame_projector_nitro.png) |
+| [量子診断器](items/flux_probe_nitro.png) | [589](recipes/flux_probe_starter.png) | [590](recipes/flux_probe_basic.png) | [591](recipes/flux_probe_hardened.png) | [592](recipes/flux_probe_blazing.png) | [593](recipes/flux_probe_niotic.png) | [594](recipes/flux_probe_spirited.png) | [595](recipes/flux_probe_nitro.png) |
+| [重力制御リング](items/gravity_ring_nitro.png) | [596](recipes/gravity_ring_starter.png) | [597](recipes/gravity_ring_basic.png) | [598](recipes/gravity_ring_hardened.png) | [599](recipes/gravity_ring_blazing.png) | [600](recipes/gravity_ring_niotic.png) | [601](recipes/gravity_ring_spirited.png) | [602](recipes/gravity_ring_nitro.png) |
+| [空間拡張ブレスレット](items/reach_bracelet_nitro.png) | [603](recipes/reach_bracelet_starter.png) | [604](recipes/reach_bracelet_basic.png) | [605](recipes/reach_bracelet_hardened.png) | [606](recipes/reach_bracelet_blazing.png) | [607](recipes/reach_bracelet_niotic.png) | [608](recipes/reach_bracelet_spirited.png) | [609](recipes/reach_bracelet_nitro.png) |
+| [生体再生ネックレス](items/vitality_necklace_nitro.png) | [610](recipes/vitality_necklace_starter.png) | [611](recipes/vitality_necklace_basic.png) | [612](recipes/vitality_necklace_hardened.png) | [613](recipes/vitality_necklace_blazing.png) | [614](recipes/vitality_necklace_niotic.png) | [615](recipes/vitality_necklace_spirited.png) | [616](recipes/vitality_necklace_nitro.png) |
+| [場制御ヘルメット](items/field_helmet_nitro.png) | [617](recipes/field_helmet_starter.png) | [618](recipes/field_helmet_basic.png) | [619](recipes/field_helmet_hardened.png) | [620](recipes/field_helmet_blazing.png) | [621](recipes/field_helmet_niotic.png) | [622](recipes/field_helmet_spirited.png) | [623](recipes/field_helmet_nitro.png) |
+| [場制御チェストプレート](items/field_chestplate_nitro.png) | [624](recipes/field_chestplate_starter.png) | [625](recipes/field_chestplate_basic.png) | [626](recipes/field_chestplate_hardened.png) | [627](recipes/field_chestplate_blazing.png) | [628](recipes/field_chestplate_niotic.png) | [629](recipes/field_chestplate_spirited.png) | [630](recipes/field_chestplate_nitro.png) |
+| [場制御レギンス](items/field_leggings_nitro.png) | [631](recipes/field_leggings_starter.png) | [632](recipes/field_leggings_basic.png) | [633](recipes/field_leggings_hardened.png) | [634](recipes/field_leggings_blazing.png) | [635](recipes/field_leggings_niotic.png) | [636](recipes/field_leggings_spirited.png) | [637](recipes/field_leggings_nitro.png) |
+| [場制御ブーツ](items/field_boots_nitro.png) | [638](recipes/field_boots_starter.png) | [639](recipes/field_boots_basic.png) | [640](recipes/field_boots_hardened.png) | [641](recipes/field_boots_blazing.png) | [642](recipes/field_boots_niotic.png) | [643](recipes/field_boots_spirited.png) | [644](recipes/field_boots_nitro.png) |
+
+### 量子組立炉で作る110点
+
+主手に前段の装備、副手に触媒を1個持って[量子組立炉](../../README.md#量子組立炉)を右クリックします。光子はニトロ品か各画像にある元の道具・素材を選べます。光子から重力子までは同段階のキャパシタを使います。
+
+T6～T10ではコイル8本を前段階以上にし、対応する施設の第3工程で得た[微量副産物](#微量副産物と粒子再結合器)を使います。順に側帯光子、ドリフト電子束、二次ミューオン、残留真空泡、計量揺らぎです。必要なFEとQを組立炉に用意すると完成します。
+
+| 装備 | 光子 | グルーオン | タキオン | ヒッグス | 重力子 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [共振ドリル](items/resonance_drill_graviton.png) | [458](recipes/resonance_drill_photon.png) | [459](recipes/resonance_drill_gluon.png) | [460](recipes/resonance_drill_tachyon.png) | [461](recipes/resonance_drill_higgs.png) | [462](recipes/resonance_drill_graviton.png) |
+| [位相ブレード](items/phase_blade_graviton.png) | [468](recipes/phase_blade_photon.png) | [469](recipes/phase_blade_gluon.png) | [470](recipes/phase_blade_tachyon.png) | [471](recipes/phase_blade_higgs.png) | [472](recipes/phase_blade_graviton.png) |
+| [骨格施工器](items/frame_projector_graviton.png) | [478](recipes/frame_projector_photon.png) | [479](recipes/frame_projector_gluon.png) | [480](recipes/frame_projector_tachyon.png) | [481](recipes/frame_projector_higgs.png) | [482](recipes/frame_projector_graviton.png) |
+| [量子診断器](items/flux_probe_graviton.png) | [488](recipes/flux_probe_photon.png) | [489](recipes/flux_probe_gluon.png) | [490](recipes/flux_probe_tachyon.png) | [491](recipes/flux_probe_higgs.png) | [492](recipes/flux_probe_graviton.png) |
+| [重力制御リング](items/gravity_ring_graviton.png) | [498](recipes/gravity_ring_photon.png) | [499](recipes/gravity_ring_gluon.png) | [500](recipes/gravity_ring_tachyon.png) | [501](recipes/gravity_ring_higgs.png) | [502](recipes/gravity_ring_graviton.png) |
+| [空間拡張ブレスレット](items/reach_bracelet_graviton.png) | [508](recipes/reach_bracelet_photon.png) | [509](recipes/reach_bracelet_gluon.png) | [510](recipes/reach_bracelet_tachyon.png) | [511](recipes/reach_bracelet_higgs.png) | [512](recipes/reach_bracelet_graviton.png) |
+| [生体再生ネックレス](items/vitality_necklace_graviton.png) | [518](recipes/vitality_necklace_photon.png) | [519](recipes/vitality_necklace_gluon.png) | [520](recipes/vitality_necklace_tachyon.png) | [521](recipes/vitality_necklace_higgs.png) | [522](recipes/vitality_necklace_graviton.png) |
+| [場制御ヘルメット](items/field_helmet_graviton.png) | [528](recipes/field_helmet_photon.png) | [529](recipes/field_helmet_gluon.png) | [530](recipes/field_helmet_tachyon.png) | [531](recipes/field_helmet_higgs.png) | [532](recipes/field_helmet_graviton.png) |
+| [場制御チェストプレート](items/field_chestplate_graviton.png) | [538](recipes/field_chestplate_photon.png) | [539](recipes/field_chestplate_gluon.png) | [540](recipes/field_chestplate_tachyon.png) | [541](recipes/field_chestplate_higgs.png) | [542](recipes/field_chestplate_graviton.png) |
+| [場制御レギンス](items/field_leggings_graviton.png) | [548](recipes/field_leggings_photon.png) | [549](recipes/field_leggings_gluon.png) | [550](recipes/field_leggings_tachyon.png) | [551](recipes/field_leggings_higgs.png) | [552](recipes/field_leggings_graviton.png) |
+| [場制御ブーツ](items/field_boots_graviton.png) | [558](recipes/field_boots_photon.png) | [559](recipes/field_boots_gluon.png) | [560](recipes/field_boots_tachyon.png) | [561](recipes/field_boots_higgs.png) | [562](recipes/field_boots_graviton.png) |
+
+| 装備 | アクシオン | ニュートラリーノ | グラビティーノ | インフラトン | プランク |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [共振ドリル](items/resonance_drill_planck.png) | [463](recipes/resonance_drill_axion.png) | [464](recipes/resonance_drill_neutralino.png) | [465](recipes/resonance_drill_gravitino.png) | [466](recipes/resonance_drill_inflaton.png) | [467](recipes/resonance_drill_planck.png) |
+| [位相ブレード](items/phase_blade_planck.png) | [473](recipes/phase_blade_axion.png) | [474](recipes/phase_blade_neutralino.png) | [475](recipes/phase_blade_gravitino.png) | [476](recipes/phase_blade_inflaton.png) | [477](recipes/phase_blade_planck.png) |
+| [骨格施工器](items/frame_projector_planck.png) | [483](recipes/frame_projector_axion.png) | [484](recipes/frame_projector_neutralino.png) | [485](recipes/frame_projector_gravitino.png) | [486](recipes/frame_projector_inflaton.png) | [487](recipes/frame_projector_planck.png) |
+| [量子診断器](items/flux_probe_planck.png) | [493](recipes/flux_probe_axion.png) | [494](recipes/flux_probe_neutralino.png) | [495](recipes/flux_probe_gravitino.png) | [496](recipes/flux_probe_inflaton.png) | [497](recipes/flux_probe_planck.png) |
+| [重力制御リング](items/gravity_ring_planck.png) | [503](recipes/gravity_ring_axion.png) | [504](recipes/gravity_ring_neutralino.png) | [505](recipes/gravity_ring_gravitino.png) | [506](recipes/gravity_ring_inflaton.png) | [507](recipes/gravity_ring_planck.png) |
+| [空間拡張ブレスレット](items/reach_bracelet_planck.png) | [513](recipes/reach_bracelet_axion.png) | [514](recipes/reach_bracelet_neutralino.png) | [515](recipes/reach_bracelet_gravitino.png) | [516](recipes/reach_bracelet_inflaton.png) | [517](recipes/reach_bracelet_planck.png) |
+| [生体再生ネックレス](items/vitality_necklace_planck.png) | [523](recipes/vitality_necklace_axion.png) | [524](recipes/vitality_necklace_neutralino.png) | [525](recipes/vitality_necklace_gravitino.png) | [526](recipes/vitality_necklace_inflaton.png) | [527](recipes/vitality_necklace_planck.png) |
+| [場制御ヘルメット](items/field_helmet_planck.png) | [533](recipes/field_helmet_axion.png) | [534](recipes/field_helmet_neutralino.png) | [535](recipes/field_helmet_gravitino.png) | [536](recipes/field_helmet_inflaton.png) | [537](recipes/field_helmet_planck.png) |
+| [場制御チェストプレート](items/field_chestplate_planck.png) | [543](recipes/field_chestplate_axion.png) | [544](recipes/field_chestplate_neutralino.png) | [545](recipes/field_chestplate_gravitino.png) | [546](recipes/field_chestplate_inflaton.png) | [547](recipes/field_chestplate_planck.png) |
+| [場制御レギンス](items/field_leggings_planck.png) | [553](recipes/field_leggings_axion.png) | [554](recipes/field_leggings_neutralino.png) | [555](recipes/field_leggings_gravitino.png) | [556](recipes/field_leggings_inflaton.png) | [557](recipes/field_leggings_planck.png) |
+| [場制御ブーツ](items/field_boots_planck.png) | [563](recipes/field_boots_axion.png) | [564](recipes/field_boots_neutralino.png) | [565](recipes/field_boots_gravitino.png) | [566](recipes/field_boots_inflaton.png) | [567](recipes/field_boots_planck.png) |
 
 ## 微量副産物と粒子再結合器
 

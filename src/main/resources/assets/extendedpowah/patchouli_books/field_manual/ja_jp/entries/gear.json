@@ -1,0 +1,56 @@
+{
+  "name": "現場装備と飛行",
+  "icon": "extendedpowah:field_helmet_graviton",
+  "category": "extendedpowah:engineering",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:resonance_drill_starter",
+      "title": "作業台から始める",
+      "text": "鉄のツルハシを中央に置き、左右に基本型キャパシタ（小型）、四隅に鉄インゴット、上にレッドストーン、下に誘電体ケーシングを置く。$(br2)次は中央に完成品を置き、左右のキャパシタを更新。ニオティックから黒曜石を採掘できる。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:resonance_drill_photon",
+      "title": "光子からプランクへ",
+      "text": "量子組立炉で作れる装備は11系統。主手にニトロの装備か元の道具、副手に光子キャパシタを持つ。次は完成品と次段のキャパシタを組み合わせる。$(br2)名前とエンチャントを引き継ぐ。装備中の電力補給は不要。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:phase_blade_gluon",
+      "title": "採掘と戦闘",
+      "text": "ダイヤのツルハシから作る共振ドリルは、ネザライト相当の採掘に加え、伐採と整地にも使える。$(br2)ダイヤの剣から作る位相ブレードは昇級ごとに攻撃力・攻撃速度・近接攻撃の射程が伸びる。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:frame_projector_graviton",
+      "title": "鉄骨をまとめて施工",
+      "text": "足場を骨格施工器に加工。主手に持ってT6～T10の建設中の施設に近づくと完成形が浮かぶ。制御器を右クリックすると空いている鉄骨位置に手持ちの鉄ブロックを置く。$(br2)Shift併用で検査だけ行う。特殊な部品は自分で配置しよう。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:flux_probe_planck",
+      "title": "蓄電量と粒子残高",
+      "text": "望遠鏡から作った量子診断器で機械を右クリックすると残高が分かる。$(br2)Shiftを押しながらブロックを右クリックすると、そこを中心に周囲の機械を集計。未読込の範囲は対象外。プランクなら各軸±20ブロック。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:gravity_ring_tachyon",
+      "title": "Curiosの3枠",
+      "text": "指輪はエンダーパールから。拾える落下アイテムを自動回収し、Shiftで停止できる。$(br2)鉄インゴットから作る腕輪はブロック操作距離を伸ばす。金のリンゴから作る首飾りは2秒ごとに体力を回復。同じ種類は最も強い効果だけが有効。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:field_chestplate_graviton",
+      "title": "場制御防具",
+      "text": "ダイヤの防具を部位ごとに強化。頭は呼吸と水中採掘、胸は最大体力、脚は移動速度、足は安全な落下距離を強化する。$(br2)全4部位が重力子以上ならジャンプを2回押して飛行。異なる段階を混ぜてもよい。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:metric_fluctuation",
+      "title": "副産物で昇級する",
+      "text": "T6以降は巨大施設の第3工程の副産物を触媒に使う。コイルは前の段階以上が必要。$(br2)T6 側帯光子$(br)T7 ドリフト電子束$(br)T8 二次ミューオン$(br)T9 残留真空泡$(br)T10 計量揺らぎ$(br2)各1個。必要なFEとQはレシピ表示で確認しよう。"
+    }
+  ]
+}
