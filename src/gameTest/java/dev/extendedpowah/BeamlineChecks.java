@@ -76,6 +76,12 @@ final class BeamlineChecks {
         LineOperations.run(level, emitter, true);
         helper.assertTrue(products.isEmpty() && end.grid.stored().equals(GENERATION), "The beam cannot cross a wall");
         level.setBlockAndUpdate(remote.west(4).south(2), Blocks.AIR.defaultBlockState());
+        for (int i = 0; i < products.getContainerSize(); i++) products.setItem(i, new ItemStack(Items.STONE, 64));
+        var blocked = LineOperations.run(level, emitter, true);
+        helper.assertTrue(blocked.status().equals("full") && electrons.getItem(0).getCount() == 6
+                && positrons.getItem(0).getCount() == 6 && emitter.grid.stored().equals(GENERATION)
+                && end.grid.stored().equals(GENERATION), "A full receiver must preserve both beams and both balances");
+        products.clearContent();
         for (int i = 0; i < 3; i++) LineOperations.run(level, emitter, true);
         level.setBlockAndUpdate(remote.above(5), Blocks.REDSTONE_BLOCK.defaultBlockState());
         LineOperations.run(level, emitter, true);
@@ -178,5 +184,16 @@ final class BeamlineChecks {
         LineOperations.run(level, core, true);
         helper.assertTrue(core.grid.stored().equals(GENERATION) && input.getItem(0).getCount() == 1,
                 "Do not burn a second pair while the first is buffered");
+        place(level, pos.east(), "phase_pipe_graviton");
+        var receiver = place(level, pos.east(2), "beam_receiver");
+        var splitter = place(level, pos.east().north(), "beam_splitter");
+        core.output(level);
+        var half = new Flux(BigInteger.TEN.pow(99).multiply(BigInteger.valueOf(5)),
+                BigInteger.TEN.pow(95).multiply(BigInteger.valueOf(5)));
+        helper.assertTrue(core.grid.stored().equals(Flux.EMPTY) && receiver.grid.stored().equals(half)
+                && splitter.grid.stored().equals(half), "One pipe can power both ends without a 64-bit cutoff");
+        LineOperations.run(level, core, true);
+        helper.assertTrue(core.grid.stored().equals(GENERATION) && input.isEmpty(),
+                "Exporting both balances allows the next fuel pair to ignite");
     }
 }
