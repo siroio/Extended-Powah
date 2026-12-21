@@ -55,6 +55,8 @@ public final class QuantumVisuals {
             hull = new BeamHull(size.span, size.west, size.up, size.east, size.westLens, size.upLens, size.eastLens);
         }
     }
+    private static final Map<Frontier, BeamHull> completed = new java.util.EnumMap<>(Frontier.class);
+    private static final Map<Frontier, BeamHull> blueprints = new java.util.EnumMap<>(Frontier.class);
     private static Level world;
     private static Playback arrival;
     private static int budget;
@@ -80,7 +82,9 @@ public final class QuantumVisuals {
             CollisionMesh.Vertex draw = (x, y, z, color, alpha) ->
                     buffer.addVertex(pose, (float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F)
                             .setColor(color | ((int) (255 * alpha) << 24));
-            if (path != null) CollisionMesh.beamline(time, path.span, path.west, path.up,
+            if (hull != null && hull.facility != null)
+                CollisionMesh.experiment(time, hull.facility, xCamera, yCamera, zCamera, draw);
+            else if (path != null) CollisionMesh.beamline(time, path.span, path.west, path.up,
                     path.east, xCamera, yCamera, zCamera, draw);
             else if (stage == AcceleratorShell.ASSEMBLY_STAGE) CollisionMesh.assemble(time, xCamera, yCamera, zCamera, draw);
             else CollisionMesh.draw(time, giant, xCamera, yCamera, zCamera, draw);
@@ -95,6 +99,8 @@ public final class QuantumVisuals {
     static AABB bounds(MachineEntity machine) {
         int stage = machine.casingStage;
         var block = new AABB(machine.getBlockPos());
+        var facility = Frontier.of(machine.station());
+        if (facility != null) return block.inflate(facility.x + 5, facility.y + 5, facility.z + 5);
         if (machine.station() == Beamline.Station.PEDESTAL) return block.inflate(2.5);
         if (machine.station() == Beamline.Station.SPLITTER)
             return block.inflate(BeamOptics.MAX_OFFSET + 6, BeamOptics.MAX_OFFSET + 6, 6)
@@ -105,6 +111,28 @@ public final class QuantumVisuals {
     }
 
     static Frame frame(MachineEntity machine, float partial, Vec3 camera) {
+        var line = Frontier.of(machine.station());
+        if (line != null) {
+            if (world == null || world != machine.getLevel()) return null;
+            var mount = mounts.computeIfAbsent(machine, key -> new Mount());
+            if (world.getGameTime() >= mount.checked + 20) {
+                mount.checked = world.getGameTime();
+                var check = FrontierRig.inspect(world, machine.getBlockPos(), line);
+                mount.hull = check.error() == null ? completed.computeIfAbsent(line, k -> new BeamHull(k, false)) : null;
+            }
+            var model = mount.hull;
+            if (model == null) {
+                var player = Minecraft.getInstance().player;
+                if (player == null || !(player.getMainHandItem().getItem() instanceof QuantumKey)
+                        && !(player.getOffhandItem().getItem() instanceof QuantumKey)) return null;
+                model = blueprints.computeIfAbsent(line, k -> new BeamHull(k, true));
+            }
+            var pulse = beams.get(machine.getBlockPos());
+            float time = model.preview ? -1 : pulse == null ? 60 + world.getGameTime() % 240 + partial
+                    : world.getGameTime() - pulse.started + partial;
+            var eye = camera.subtract(Vec3.atCenterOf(machine.getBlockPos()));
+            return new Frame(BeamHull.STAGE, time, false, eye.x, eye.y, eye.z, null, model);
+        }
         if (machine.station() == Beamline.Station.SPLITTER) {
             if (world == null || world != machine.getLevel()) return null;
             var mount = mounts.computeIfAbsent(machine, key -> new Mount());
@@ -149,7 +177,7 @@ public final class QuantumVisuals {
         var player = mc.player;
         if (mc.isPaused() || level == null || player == null) return;
         budget = 144;
-        if (!beams.isEmpty()) beams.values().removeIf(beam -> level.getGameTime() - beam.started >= 16);
+        if (!beams.isEmpty()) beams.values().removeIf(beam -> level.getGameTime() - beam.started >= 60);
         if (arrival != null && mc.screen == null) {
             if (arrival.origin == null) arrival.origin = player.position();
             if (arrival.advance()) arrival = null;

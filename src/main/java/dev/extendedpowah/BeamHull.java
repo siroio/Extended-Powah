@@ -22,7 +22,65 @@ final class BeamHull {
         P unit() { return scale(1 / length()); }
     }
 
+    final Frontier facility;
+    final boolean preview;
+
+    BeamHull(Frontier line, boolean guide) {
+        facility = line;
+        preview = guide;
+        span = 0;
+        s = 1;
+        int tint = Integer.parseInt(Technology.STAGES.get(line.tier - 1).color(), 16);
+        for (var rail : line.frame.rails()) {
+            var a = new P(rail.a().x(), rail.a().y(), rail.a().z());
+            var b = new P(rail.b().x(), rail.b().y(), rail.b().z());
+            if (guide) {
+                bar(a, b, .14, .14, CYAN);
+                continue;
+            }
+            var axis = b.sub(a).unit();
+            var side = abs(axis.z) > .9 ? new P(1, 0, 0) : new P(0, 0, 1);
+            var normal = axis.cross(side);
+            bar(a, b, 1.64, 1.64, CARBON);
+            int count = (int) ceil(b.sub(a).length() / 12);
+            double pitch = b.sub(a).length() / count;
+            for (int sign : new int[]{-1, 1}) {
+                var edge = side.scale(sign * .96);
+                bar(a.add(edge), b.add(edge), .42, 1.91, ALLOY);
+                var track = normal.scale(sign * .86);
+                bar(a.add(track), b.add(track), 1.16, .12, NAVY);
+                bar(a.add(track), b.add(track), .27, .16, tint);
+            }
+            for (int j = 0; j <= count; j++) {
+                var p = a.add(axis.scale(j * pitch));
+                bar(p.sub(axis.scale(.84)), p.add(axis.scale(.84)), 2.65, 2.65, NAVY);
+                bar(p.sub(axis.scale(.48)), p.add(axis.scale(.48)), 2.79, 2.79, ALLOY);
+                bar(p.sub(axis.scale(.14)), p.add(axis.scale(.14)), 2.84, 2.84, j % 4 == 0 ? AMBER : tint);
+            }
+        }
+        for (var part : line.frame.parts()) {
+            if (part.kind() == Megastructure.Kind.IRON) continue;
+            var pos = part.point();
+            var center = new P(pos.x(), pos.y(), pos.z());
+            boolean cell = part.kind() == Megastructure.Kind.CELL;
+            if (guide) {
+                var half = new P(0, .5, 0);
+                bar(center.sub(half), center.add(half), 1, 1,
+                        cell ? AMBER : part.kind() == Megastructure.Kind.LAMP ? 0xff3030 : 0xc1acff);
+            } else if (part.kind() != Megastructure.Kind.LAMP) {
+                for (int i : new int[]{-1, 1}) {
+                    var up = new P(0, i, 0);
+                    bar(center.add(up.scale(1.65)), center.add(up.scale(3.75)), 4.4, 4.4, CARBON);
+                    bar(center.add(up.scale(2.25)), center.add(up.scale(3.35)), 4.65, 4.65, EDGE);
+                    bar(center.add(up.scale(2.62)), center.add(up.scale(2.98)), 4.7, 4.7, cell ? AMBER : tint);
+                }
+            }
+        }
+    }
+
     BeamHull(int span, int west, int up, int east, int westLens, int upLens, int eastLens) {
+        facility = null;
+        preview = false;
         this.span = span;
         s = min(2.7, min(span / 7.5, min(up, min(west, east)) / 3.8));
         int bays = 2 * max(1, min(4, (int) round(span / (11 * s))));

@@ -50,6 +50,82 @@ final class CollisionMesh {
         up = eye.cross(right).unit();
     }
 
+    static void experiment(double time, Frontier line, double x, double y, double z, Vertex out) {
+        var mesh = new CollisionMesh(out, 30, false, x, y + focus(false), z);
+        int color = Integer.parseInt(Technology.STAGES.get(line.tier - 1).color(), 16);
+        boolean live = time < 60;
+        double t = live ? time / 60 : (time - 60) / 240;
+        double sweep = .5 - .5 * cos(TAU * t);
+        double width = live ? .15 + .22 * sweep : .05;
+        for (int a : new int[]{-1, 1}) for (int b : new int[]{-1, 1}) {
+            var bank = new Point(line.x * a, 0, line.z * b);
+            var focus = new Point(0, 4, 0);
+            mesh.stroke(bank, focus, .23, color, .38, .12);
+            if (live) {
+                double fraction = max(0, 1 - time / 34);
+                var head = new Point(bank.x * fraction, 4 * (1 - fraction), bank.z * fraction);
+                mesh.strand(head, new Point(head.x + a * 7, head.y, head.z + b * 7), width, color);
+                mesh.flash(head.x, head.y, head.z, 2.4, 2.4, color, .85);
+            }
+        }
+        switch (line) {
+            case HALOSCOPE -> {
+                for (int sign : new int[]{-1, 1}) {
+                    double u = (2 * sweep - 1) * line.x * sign;
+                    for (int i = -3; i <= 3; i++) {
+                        double offset = 1.8 * i + sign * 12;
+                        mesh.strand(new Point(-line.x, 0, offset), new Point(line.x, 0, offset), width * .4, color);
+                        mesh.flash(u, 0, offset, width * 10, width * 5, color, .75);
+                    }
+                }
+            }
+            case TPC -> {
+                double h = (2 * sweep - 1) * line.y;
+                for (int i = -3; i <= 3; i++) {
+                    mesh.strand(new Point(-64, h, i * 16), new Point(64, h, i * 16), width * .45, color);
+                    mesh.strand(new Point(i * 16, -h, -64), new Point(i * 16, -h, 64), width * .45, ICE);
+                }
+            }
+            case COLLIDER -> {
+                for (int i = 0; i < 64; i++) {
+                    double angle = i * TAU / 64;
+                    double u = angle + TAU / 64;
+                    double r = 7 + sweep * 4;
+                    for (int sign : new int[]{-1, 1}) {
+                        var a = new Point(72 * sin(angle), 57 * cos(angle), r * sin(2 * angle + sign * t * TAU));
+                        var b = new Point(72 * sin(u), 57 * cos(u), r * sin(2 * u + sign * t * TAU));
+                        if (sign < 0) mesh.strand(a, b, width, color);
+                        else mesh.strand(new Point(a.z, a.y, a.x), new Point(b.z, b.y, b.x), width, ICE);
+                    }
+                }
+            }
+            case INFLATOR -> {
+                for (int j = 0; j < 3; j++) {
+                    double r = 3 + 70 * ((t + j / 3.0) % 1);
+                    for (int a : new int[]{-1, 1}) for (int b : new int[]{-1, 1}) {
+                        mesh.strand(new Point(-r, a*r*.6, b*r), new Point(r, a*r*.6, b*r), width, color);
+                        mesh.strand(new Point(a*r, -r*.6, b*r), new Point(a*r, r*.6, b*r), width, color);
+                        mesh.strand(new Point(a*r, b*r*.6, -r), new Point(a*r, b*r*.6, r), width, color);
+                    }
+                }
+            }
+            case OBSERVATORY -> {
+                double angle = TAU * t;
+                var apex = new Point(19 * sin(angle), 64 * cos(angle), 19 * sin(2 * angle));
+                for (int a : new int[]{-1, 1}) for (int b : new int[]{-1, 1})
+                    for (int h : new int[]{-80, 80})
+                        mesh.strand(new Point(a * 96, h, b * 96), apex, width, color);
+                mesh.strand(new Point(0,-80,0), new Point(0,80,0), width * 2, WHITE);
+                mesh.flash(apex.x, apex.y, apex.z, 9, 9, color, .9);
+            }
+        }
+        if (live) {
+            double flash = exp(-abs(time - 34) * .17);
+            mesh.flash(0, 4, 0, 36, 1.1, WHITE, flash);
+            mesh.flash(0, 4, 0, 12, 12, color, flash * .82);
+        }
+    }
+
     static void assemble(double time, double x, double y, double z, Vertex out) {
         if (time < 0 || time >= QuantumShow.CONDENSE.duration) return;
         var mesh = new CollisionMesh(out, time, false, x, y + focus(false) - 1.12, z);
