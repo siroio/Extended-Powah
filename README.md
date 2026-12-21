@@ -1,5 +1,7 @@
 # Extended Powah!
 
+**0.20.0** で[時空制御盤と人工宇宙](docs/spacetime.md)を追加しました。双極縮退炉など5施設の出力を集め、カシミール極板、人工恒星核、宇宙アンカーを作ります。人工宇宙では地層掘削量が16倍になります。[建設図](docs/catalog/crafting/spacetime.png) ・ [資源庫の搬出画面](docs/catalog/crafting/vault-ledger.png) ・ [共振ドリルの採掘モード](docs/catalog/crafting/drill-mode.png)
+
 **0.19.0** で[現場装備187点の外観](docs/catalog/gear-animation.gif)と[着用時の防具](docs/catalog/crafting/field-armor.png)を更新しました。全段階の共振ドリルで全ブロックに採掘適正が付きます。主手に装備を持ち、空中で **Shift＋右クリック** すると[装備強化](docs/catalog/README.md#装備強化)を開けます。[画面と必要素材](docs/catalog/crafting/gear-tuning.png)
 
 **0.18.0** で[双極縮退炉](docs/degeneracy.md)を追加しました。パルサーコアの両側に圧縮器を建て、上位5施設の副産物を使って次の実験に必要なFEとクォークを発生させます。[配置図と5段階の点火表](docs/catalog/crafting/degeneracy.png) ・ [8秒の実機映像](docs/degeneracy.mp4)（発光と歪みあり）
@@ -10,7 +12,7 @@
 
 **0.15.0** で[微量副産物5種と粒子再結合器](docs/catalog/README.md#微量副産物と粒子再結合器)を追加しました。上位施設の第3工程で1個ずつ回収できます。[信号1～11の配合](docs/catalog/crafting/traces.png)を選び、前工程の材料を再生したり、設備の収量を2～8倍に強化したりできます。既存の自動化では[副産物の搬出](docs/frontier.md#副産物の搬出と再利用)も設定してください。
 
-**0.14.0** で、重力子の先に[専用の巨大施設5基と16工程](docs/frontier.md)を追加しました。二重導波管から時空干渉天文台までをつなぎ、各施設の製品で次の結晶を作ります。最終目標は[宇宙の種子](docs/catalog/recipes/universe_seed.png)です。13個の進捗で攻略の道筋を追えます。
+**0.14.0** で、重力子の先に[専用の巨大施設5基と16工程](docs/frontier.md)を追加しました。二重導波管から時空干渉天文台までをつなぎ、各施設の製品で次の結晶を作ります。この段階の目標は[宇宙の種子](docs/catalog/recipes/universe_seed.png)です。13個の進捗で攻略の道筋を追えます。
 
 [5施設の建設図とアイテム一覧](docs/catalog/README.md#5基の巨大施設と宇宙の種子) ・ [T6の最初の信号設定](docs/frontier.md#最初の試運転) ・ [更新時の注意](docs/frontier.md#既存のワールド)
 
@@ -24,13 +26,13 @@
 
 [開発状況と検証範囲](docs/development.md) ・ [位相の配置と計算例](docs/catalog/crafting/phase.png) ・ [実験ノートの作り方](docs/catalog/crafting/field-manual.png)
 
-[全644種のレシピ・採掘画像](docs/catalog/README.md) ・ [加工機85台の作り方](docs/catalog/README.md#加工機のクラフト) ・ [手持ちの2×2配置](docs/catalog/crafting/fluids.png) ・ [量子組立炉の層別配置図](docs/catalog/crafting/assembly.png)
+[全651種のレシピ・採掘画像](docs/catalog/README.md) ・ [加工機85台の作り方](docs/catalog/README.md#加工機のクラフト) ・ [手持ちの2×2配置](docs/catalog/crafting/fluids.png) ・ [量子組立炉の層別配置図](docs/catalog/crafting/assembly.png)
 
 **0.8.0** で作業台から始められる通常7段階の加工機35台を追加しました。ニトロ型は量子組立炉で光子型に更新できます。従来の道具から直接作るレシピも使えます。[通常ランクの配合表](docs/catalog/README.md#加工機のクラフト) ・ [Powah! 本体の機器](docs/catalog/powah/README.md)
 
 **0.7.2** では、電気精錬炉、衝撃粉砕機、精密圧延機、遠心分離機、レーザー加工機の全5段階を立体化しました。[5機種を比較](docs/catalog/factories.png) ・ [設置例](docs/catalog/factory-floor.png) ・ [稼働中](docs/catalog/factory-running.png)
 
-**0.7.1** で[工業素材6種](docs/catalog/materials.gif)のドット絵を16×16で描き直しました。クリエイティブでは紫色のタキオン粒子が目印の「Powah! 拡張」タブ（英語表示は「Ext. Powah!」）で全644種を検索できます。従来の「材料」タブからも取り出せます。
+**0.7.1** で[工業素材6種](docs/catalog/materials.gif)のドット絵を16×16で描き直しました。クリエイティブでは紫色のタキオン粒子が目印の「Powah! 拡張」タブ（英語表示は「Ext. Powah!」）で全651種を検索できます。従来の「材料」タブからも取り出せます。
 
 Powah! に序盤の流体供給とニトロ到達後の発電・加工設備を追加する NeoForge アドオンです。Powah! 本体のレシピはそのままです。新次元「量子真空」で光子パルスを捕まえ、発電した電力とクォークを再投資し、大型粒子加速器でタキオン粒子を生成します。さらに外周を増設すると、超大型加速器でヒッグス場コアを合成できます。
 
@@ -52,7 +54,7 @@ Powah! の素材に付ける光のアニメーションは、クライアント�
 
 配管の継ぎ手は運ぶ資源ごとに形が異なり、隣接する接続先に向かって伸びます。オーブ、ロッド、エンダーゲートは設置した面に沿って向きが変わります。プレイヤートランスミッターは上に空間があるとアンテナを展開します。
 
-[全644種の画像とレシピ](docs/catalog/README.md) ・ [検索できるローカル図鑑](docs/catalog/index.html) ・ [量子組立炉](#量子組立炉) ・ [加速器の建設図](docs/accelerator.svg) ・ [開発とビルド](#開発とビルド)
+[全651種の画像とレシピ](docs/catalog/README.md) ・ [検索できるローカル図鑑](docs/catalog/index.html) ・ [量子組立炉](#量子組立炉) ・ [加速器の建設図](docs/accelerator.svg) ・ [開発とビルド](#開発とビルド)
 
 | [大型粒子加速器の動画](docs/particle-accelerator.mp4) | [超大型加速器の動画](docs/giant-collider.mp4) |
 | --- | --- |
@@ -92,9 +94,9 @@ Minecraft の版に対応する Extended Powah の JAR を1個選び、下表の
 
 導入用ZIPは1種類を選び、ゲームの `mods` に同名・同種のJARが重複しないように入れます。基本セットには必須MODが入っています。手引き付きセットには、さらにPatchouliと指定のレシピ表示MODが入ります。既存の環境では手引きとレシピ表示を個別に導入できます。
 
-- **Patchouli** は [1.21.1-93](https://modrinth.com/mod/patchouli/version/BIogJv2D) と [26.1-94-beta](https://modrinth.com/mod/patchouli/version/2CsnFLom) で確認しました。本と誘電ペースト各1個で[粒子工学実験ノート](docs/catalog/crafting/field-manual.png)を入手できます。現場装備と飛行の章を含め、日英各11章です。
-- **1.21.1** は [JEI](https://modrinth.com/mod/jei/version/Eynzc0hl) ＋ [MezzConfig](https://modrinth.com/mod/mezzconfig/version/SRjy4ICI)、[REI](https://modrinth.com/mod/rei/version/b8gfS9Je)、[EMI](https://modrinth.com/mod/emi/version/5sIPA1To) のいずれかを選べます。「粒子工学と組立」には装備の組立110件とニトロ装備からの更新11件を含む計631件を表示します。
-- **26.1.2** は [JEI](https://modrinth.com/mod/jei/version/dptdI3yM) ＋ [MezzConfig](https://modrinth.com/mod/mezzconfig/version/lAPeodig) を推奨します。[REI](https://modrinth.com/mod/rei/version/isd1MxO2) も選べます。Mekanism原料の加工4件を除く627件を表示します。
+- **Patchouli** は [1.21.1-93](https://modrinth.com/mod/patchouli/version/BIogJv2D) と [26.1-94-beta](https://modrinth.com/mod/patchouli/version/2CsnFLom) で確認しました。本と誘電ペースト各1個で[粒子工学実験ノート](docs/catalog/crafting/field-manual.png)を入手できます。場の制御と人工宇宙の章を含め、日英各12章です。
+- **1.21.1** は [JEI](https://modrinth.com/mod/jei/version/Eynzc0hl) ＋ [MezzConfig](https://modrinth.com/mod/mezzconfig/version/SRjy4ICI)、[REI](https://modrinth.com/mod/rei/version/b8gfS9Je)、[EMI](https://modrinth.com/mod/emi/version/5sIPA1To) のいずれかを選べます。「粒子工学と組立」には装備の組立110件とニトロ装備からの更新11件を含む計634件を表示します。
+- **26.1.2** は [JEI](https://modrinth.com/mod/jei/version/dptdI3yM) ＋ [MezzConfig](https://modrinth.com/mod/mezzconfig/version/lAPeodig) を推奨します。[REI](https://modrinth.com/mod/rei/version/isd1MxO2) も選べます。Mekanism原料の加工4件を除く630件を表示します。
 
 26.1.2 の REI 版は専用の [config.json5](src/26.1.2/distribution/config/roughlyenoughitems/config.json5) を同梱します。新規環境ではZIP内の `config` もゲームのフォルダーに入れてください。既存設定がある場合はファイルを上書きせず、`advanced.search.asyncSearch` と `advanced.miscellaneous.registerRecipesInAnotherThread` を `false` にすると、GuideMEの説明文を別スレッドで描画する際の例外を回避できます。開発環境ではREIの `@OnlyIn` に関する起動警告が残ります。
 
@@ -609,7 +611,7 @@ IntelliJ IDEA でこのフォルダーを開き、Gradle プロジェクトと�
 
 [共有実行構成](.run) から対象版の `build`、`runClient`、`runGameTestServer` を実行できます。開発用の依存ファイルは Gradle が取得します。`runClient` の既定は JEI、MezzConfig、LambDynamicLights 付きです。追加分を外すには `-Pextras=false` を指定します。
 
-配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.19.0.html` に出力できます。794枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
+配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.20.0.html` に出力できます。807枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
 
 `modsZip` は `build/` に手元の導入用ZIPを作ります。標準は必須MOD入りです。`-Pintegrations=true` でPatchouliを追加し、`-Pviewer=jei`（標準）、`rei`、`emi`（1.21.1のみ）、`none` を選択できます。アドオン単体は `build` で作成できます。
 
