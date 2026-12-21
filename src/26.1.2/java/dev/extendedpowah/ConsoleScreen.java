@@ -25,6 +25,11 @@ public final class ConsoleScreen extends AbstractContainerScreen<ConsoleMenu> {
     protected void init() {
         super.init();
         if (!menu.canStart()) return;
+        if (menu.layout == ConsoleInventory.Layout.ARRAY) {
+            addControl(1, 71, "probe");
+            addControl(0, 92, "start");
+            return;
+        }
         addControl(0, 80, "start");
         if (menu.layout == ConsoleInventory.Layout.SOURCE) addControl(1, 50, "check");
     }

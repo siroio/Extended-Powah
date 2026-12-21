@@ -14,6 +14,7 @@ import dev.extendedpowah.Beamline.Station;
 import static dev.extendedpowah.PowerGrid.compact;
 
 final class LineOperations {
+    private static final Flux UNIVERSE = Beamline.flux(1000);
     private static final List<Process> LAYERS = List.of(Process.CORE, Process.LEFT, Process.RIGHT, Process.SUBSTRATE);
 
     record Result(String status, BlockPos fault, Process process, BeamOptics.Layout path) {
@@ -48,7 +49,7 @@ final class LineOperations {
         }
         var balance = device.grid.stored();
         player.sendSystemMessage(message("balance", compact(balance.energy()), compact(balance.particles())));
-        if (result.status.equals("power") && device.station() != Station.DRILL) MachineControls.cost(player,
+        if ((result.status.equals("power") || result.status.equals("bank")) && device.station() != Station.DRILL) MachineControls.cost(player,
                 result.process == null ? Beamline.SYNTHESIS : result.process.cost);
     }
 
@@ -59,6 +60,19 @@ final class LineOperations {
     static Result run(ServerLevel level, MachineEntity device, boolean execute) {
         var pos = device.getBlockPos();
         var station = device.station();
+        if (station == Station.UNIVERSE) {
+            if (!execute) return new Result("universe");
+            var stored = device.grid.stored();
+            var refill = new Flux(UNIVERSE.energy().subtract(stored.energy()).max(java.math.BigInteger.ZERO),
+                    UNIVERSE.particles().subtract(stored.particles()).max(java.math.BigInteger.ZERO));
+            if (!refill.equals(Flux.EMPTY)) {
+                device.grid.credit(refill);
+                device.setChanged();
+            }
+            return new Result("success");
+        }
+        var line = Frontier.of(station);
+        if (line != null) return experiment(level, device, line, execute);
         if (station == Station.VAULT) return new Result(execute ? device.vault.export(level) : "vault_idle");
         if (station == Station.DRILL) return new Result(ResourceVault.drill(level, device, execute));
         if (station == Station.RECEIVER) return new Result("passive");
@@ -97,6 +111,37 @@ final class LineOperations {
             return finish(level, device, null, recipe, output, null, List.of(batch), execute);
         }
         return new Result("ingredients");
+    }
+
+    private static Result experiment(ServerLevel level, MachineEntity machine, Frontier line, boolean execute) {
+        var center = machine.getBlockPos();
+        var recipe = FrontierRig.dial(level, center).process(line);
+        var order = machine.delivery.plan();
+        ItemBatch feed = null;
+        if (execute && recipe == null) return new Result("detuned");
+        if (recipe != null && order != null && recipe != order.recipe) return new Result("locked", null, order.recipe, null);
+        if (recipe != null) {
+            feed = new ItemBatch(PhaseStation.ingredients(level, machine));
+            if (!feed.take(recipe.inputs)) {
+                if (execute) return new Result("ingredients", null, recipe, null);
+                feed = null;
+            }
+        }
+        var check = FrontierRig.inspect(level, center, line);
+        if (check.error() != null) return new Result(check.error(), check.fault(), recipe, null);
+        if (recipe == null) return new Result("detuned");
+        if (feed == null) return new Result("ingredients", null, recipe, null);
+        for (var bank : check.cells()) {
+            if (!bank.grid.stored().covers(recipe.cost)) return new Result("bank", bank.getBlockPos(), recipe, null);
+        }
+        var result = finish(level, machine, null, recipe, machine.inventory.destination(level), null, List.of(feed), execute);
+        if (result.status.equals("success")) {
+            for (var bank : check.cells()) {
+                bank.grid.spend(recipe.cost);
+                bank.setChanged();
+            }
+        }
+        return result;
     }
 
     private static BlockPos towerFault(ServerLevel level, BlockPos pos, int radius, int mask) {
@@ -151,8 +196,8 @@ final class LineOperations {
             return new Result("power", receiver.getBlockPos(), recipe, path);
         var products = new ItemBatch(output);
         if (!products.give(recipe.outputs)) return new Result("full", (receiver == null ? source : receiver).getBlockPos(), recipe, path);
-        if (source.delivery != null && !source.delivery.complete()) {
-            var plan = Stellar.from(recipe);
+        var plan = Stellar.from(recipe);
+        if (plan != null && !source.delivery.complete()) {
             var storage = MaterialStorage.adjacent(level, source.getBlockPos());
             if (storage == null) return new Result("warehouse", null, recipe, null);
             if (!execute) return new Result("awaiting", null, recipe, null);
@@ -173,11 +218,11 @@ final class LineOperations {
         if (recipe == Process.RECOVER) source.tank = source.tank.drain(Beamline.COOLANT);
         inputs.forEach(ItemBatch::commit);
         products.commit();
-        if (source.delivery != null) source.delivery.clear();
+        if (plan != null) source.delivery.clear();
         source.setChanged();
         if (level.getGameTime() >= source.nextLineFlash) {
-            source.nextLineFlash = level.getGameTime() + 12;
-            if (path != null) {
+            source.nextLineFlash = level.getGameTime() + (Frontier.of(recipe.station) == null ? 12 : 60);
+            if (path != null || Frontier.of(recipe.station) != null) {
                 var packet = new net.minecraft.network.protocol.game.ClientboundBlockEventPacket(
                         source.getBlockPos(), source.block(), LineBlock.BEAM, 0);
                 for (var player : level.players())

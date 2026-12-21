@@ -24,7 +24,7 @@ final class LineBlock extends MachineBlock {
                 target.inventory.project(PhaseStation.SIDES.get(data).getOpposite(), level.getGameTime());
             return true;
         }
-        if (id != BEAM || station != Beamline.Station.SPLITTER) return super.triggerEvent(state, level, pos, id, data);
+        if (id != BEAM || station != Beamline.Station.SPLITTER && Frontier.of(station) == null) return super.triggerEvent(state, level, pos, id, data);
         if (level.isClientSide()) QuantumVisuals.illuminate(level, pos);
         return true;
     }
@@ -35,7 +35,7 @@ final class LineBlock extends MachineBlock {
                 || station == Beamline.Station.RECEIVER || station == Beamline.Station.PEDESTAL) return null;
         return (world, pos, block, entity) -> {
             var machine = (MachineEntity) entity;
-            if ((station == Beamline.Station.CORE || station == Beamline.Station.PULSAR) && machine.emitting())
+            if ((station == Beamline.Station.CORE || station == Beamline.Station.PULSAR || station == Beamline.Station.UNIVERSE) && machine.emitting())
                 machine.output(server);
             if (server.hasNeighborSignal(pos) && server.getGameTime() >= machine.nextLineCheck) {
                 var result = LineOperations.run(server, machine, true);

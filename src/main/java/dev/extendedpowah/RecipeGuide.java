@@ -149,7 +149,7 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
     }
 
     private int exponent() {
-        if (line() != null) return 20;
+        if (line() != null && Frontier.of(line().station) == null) return 20;
         return parts.getLast().amount().toString().length() - 1;
     }
 
@@ -161,7 +161,12 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
             captions.add(new Label(4, 42, Component.translatable("guide.extendedpowah.drill")));
             captions.add(new Label(4, 56, Component.translatable("guide.extendedpowah.drill_lot")));
         }
-        if (recipe != null && !parts.isEmpty()) {
+        var facility = recipe == null ? null : Frontier.of(recipe.station);
+        if (facility != null) {
+            var target = facility.run(recipe).target();
+            captions.add(new Label(4, 58, Component.translatable("guide.extendedpowah.readout", target.a(), target.b())));
+            if (!parts.isEmpty()) captions.add(new Label(4, 70, Component.translatable("guide.extendedpowah.shipment", exponent())));
+        } else if (recipe != null && !parts.isEmpty()) {
             captions.add(new Label(4, 58, Component.translatable("guide.extendedpowah." + id.substring(9))));
             captions.add(new Label(4, 70, Component.translatable("guide.extendedpowah.stellar_bill")));
         } else if (recipe != null) {
@@ -173,7 +178,9 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
             captions.add(new Label(4, 40, Component.translatable("guide.extendedpowah.sample")));
             captions.add(new Label(4, 54, Component.translatable("guide.extendedpowah.lot")));
         }
-        captions.add(new Label(4, inputs.size() > 3 ? 46 : 26, Component.literal(cost)));
+        if (facility != null && inputs.size() > 3)
+            captions.add(new Label(62, 25, Component.literal(cost.replace("10^", "E").replace(" + ", " "))));
+        else captions.add(new Label(4, inputs.size() > 3 ? 46 : 26, Component.literal(cost)));
         if (id.equals("accelerator/antiproton_trap"))
             captions.add(new Label(4, 40, Component.literal("129 × 129 × 49")));
         if (id.equals("assembly/vacuum_resonator")) {

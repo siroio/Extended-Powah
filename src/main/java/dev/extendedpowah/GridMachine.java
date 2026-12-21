@@ -56,7 +56,7 @@ abstract class GridMachine extends BlockEntity {
         synthesis = station() == Beamline.Station.CORE ? new MatterSynthesis() : null;
         vault = station() == Beamline.Station.VAULT ? new ResourceVault(this) : null;
         delivery = station() == Beamline.Station.COLUMN || station() == Beamline.Station.COMPRESSOR
-                || station() == Beamline.Station.FORGE ? new Stellar.Delivery() : null;
+                || station() == Beamline.Station.FORGE || Frontier.of(station()) != null ? new Stellar.Delivery() : null;
     }
 
     Beamline.Station station() { return block() instanceof LineBlock line ? line.station : null; }
@@ -77,7 +77,7 @@ abstract class GridMachine extends BlockEntity {
     boolean isPipe() { return spec() != null && spec().kind().equals("pipe"); }
 
     boolean emitting() {
-        if (station() == Beamline.Station.PULSAR) return true;
+        if (station() == Beamline.Station.PULSAR || station() == Beamline.Station.UNIVERSE) return true;
         if (synthesis != null) return level != null && !synthesis.pending() && inventory.auxiliary.isEmpty()
                 && !level.getBlockState(worldPosition.above()).is(net.minecraft.world.level.block.Blocks.BARREL);
         if (spec() != null && (spec().kind().equals("generator") || spec().family().equals("ender_gate")

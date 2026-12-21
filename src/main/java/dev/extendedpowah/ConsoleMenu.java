@@ -23,10 +23,11 @@ final class ConsoleMenu extends AbstractContainerMenu {
             "resonance", "job", "unloaded", "prism", "obstruction", "span", "lens", "receiver", "incoherent",
             "tower", "ingredients", "coolant", "electron", "positron", "power", "full", "ready", "success",
             "warehouse", "sample", "reagents", "pending", "buffered", "fuel", "field_isotope", "field_neutron",
-            "field_plasma", "field_pulsar", "baseline", "awaiting", "winding_fuel");
+            "field_plasma", "field_pulsar", "baseline", "awaiting", "winding_fuel", "iron", "coil", "cell", "lamp",
+            "detuned", "bank", "locked");
     final Layout layout;
     final int playerStart;
-    final SimpleContainerData readings = new SimpleContainerData(15);
+    final SimpleContainerData readings = new SimpleContainerData(18);
     private final MachineEntity machine;
     private final SimpleContainer projections = new SimpleContainer(4);
     private long nextRefresh;
@@ -86,13 +87,13 @@ final class ConsoleMenu extends AbstractContainerMenu {
         }
         addDataSlots(readings);
         if (owner != null) {
-            if (layout == Layout.SOURCE) scan((ServerLevel) owner.getLevel(), false);
             refresh();
+            if (layout == Layout.SOURCE || layout == Layout.ARRAY) scan((ServerLevel) owner.getLevel(), false);
         }
     }
 
     boolean linked() {
-        return layout == Layout.LINE || layout == Layout.CORE || layout == Layout.PULSAR || layout == Layout.MATRIX;
+        return layout == Layout.ARRAY || layout == Layout.LINE || layout == Layout.CORE || layout == Layout.PULSAR || layout == Layout.MATRIX;
     }
 
     boolean canStart() { return linked() || layout == Layout.SOURCE; }
@@ -113,7 +114,14 @@ final class ConsoleMenu extends AbstractContainerMenu {
         int id = readings.get(4);
         if (readings.get(7) > 0 && (id == 0 || id == RESULTS.indexOf("job")))
             return label("working", readings.get(7) - 1, amount(8));
-        if (layout == Layout.SOURCE && id > 0 && readings.get(11) != 0) {
+        if (layout == Layout.ARRAY && (id == 0 || readings.get(11) != 2)) {
+            int mode = readings.get(17);
+            var head = mode == 0 ? label("measure", readings.get(15), readings.get(16))
+                    : label("operation", readings.get(15), readings.get(16),
+                    ItemBatch.stack(Beamline.Process.values()[mode - 1].outputs.getFirst()).getHoverName());
+            return id <= 0 ? head : head.copy().append("\n").append(LineOperations.message(RESULTS.get(id)));
+        }
+        if ((layout == Layout.SOURCE || layout == Layout.ARRAY) && id > 0 && readings.get(11) != 0) {
             var prefix = readings.get(11) == 1 ? LineOperations.message("phase", readings.get(12), readings.get(13), readings.get(14))
                     : label("offset", readings.get(12), readings.get(13), readings.get(14)).copy();
             return prefix.append("\n").append(LineOperations.message(RESULTS.get(id)));
@@ -138,6 +146,16 @@ final class ConsoleMenu extends AbstractContainerMenu {
         readings.set(5, level.hasNeighborSignal(center) ? 1 : 0);
         readings.set(10, machine.inventory.destination(level) != machine.inventory.auxiliary
                 || machine.inventory.feed(level) != machine.inventory.input ? 1 : 0);
+        if (layout == Layout.ARRAY) {
+            var line = Frontier.of(machine.station());
+            var dial = FrontierRig.dial(level, center);
+            var reading = dial.reading(line);
+            var mode = dial.process(line);
+            if (readings.get(15) != reading.a() || readings.get(16) != reading.b()) readings.set(4, 0);
+            readings.set(15, reading.a());
+            readings.set(16, reading.b());
+            readings.set(17, mode == null ? 0 : mode.ordinal() + 1);
+        }
         if (layout == Layout.MATRIX) {
             var job = machine.crafter.job;
             readings.set(7, job == null ? 0 : 1 + job.percent());
@@ -183,7 +201,7 @@ final class ConsoleMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int button) {
-        if ((button != 0 && (button != 1 || layout != Layout.SOURCE)) || !canStart() || machine == null || !stillValid(player)) return false;
+        if ((button != 0 && (button != 1 || layout != Layout.SOURCE && layout != Layout.ARRAY)) || !canStart() || machine == null || !stillValid(player)) return false;
         var level = (ServerLevel) machine.getLevel();
         if (layout == Layout.MATRIX) {
             clearMessage = level.getGameTime() + 80;
