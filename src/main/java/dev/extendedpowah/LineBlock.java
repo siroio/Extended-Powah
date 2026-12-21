@@ -40,7 +40,8 @@ final class LineBlock extends MachineBlock {
                 machine.output(server);
             if (server.hasNeighborSignal(pos) && server.getGameTime() >= machine.nextLineCheck) {
                 var result = LineOperations.run(server, machine, true);
-                if (!result.status().equals("success")) machine.nextLineCheck = server.getGameTime() + 4;
+                if (station == Beamline.Station.FIELD_CELL) machine.nextLineCheck = server.getGameTime() + 10;
+                else if (!result.status().equals("success")) machine.nextLineCheck = server.getGameTime() + 4;
             }
         };
     }

@@ -25,6 +25,7 @@ final class FieldBank {
     static FieldBank forStation(Beamline.Station station) {
         if (station == null) return null;
         return switch (station) {
+            case FIELD_CELL -> new FieldBank(CELL_LIMIT);
             case CORE, PULSAR, COLLIDER, INFLATOR, OBSERVATORY -> new FieldBank(SOURCE_LIMIT);
             default -> null;
         };

@@ -23,6 +23,7 @@ final class Beamline {
         COLLIDER("gravitino_collider"),
         INFLATOR("inflaton_chamber"),
         OBSERVATORY("planck_observatory"),
+        FIELD_CELL("field_cell"),
         UNIVERSE("universe_seed"), RECOMBINER("particle_recombiner");
 
         final String id;

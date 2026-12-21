@@ -71,6 +71,8 @@ public final class ExtendedPowah {
     static final DeferredItem<Item> RESONATOR = ITEMS.registerSimpleItem("vacuum_resonator");
     static final DeferredBlock<Block> BUS = BLOCKS.registerBlock("matter_bus",
             p -> new Block(p.noOcclusion().strength(5, 12).requiresCorrectToolForDrops().lightLevel(s -> 7)));
+    static final DeferredBlock<Block> FIELD_CONDUIT = BLOCKS.registerBlock("field_conduit",
+            p -> new Block(p.noOcclusion().strength(5, 12).requiresCorrectToolForDrops().lightLevel(s -> 10)));
     static final EnumMap<LineUpgrade, DeferredBlock<Block>> UPGRADES = new EnumMap<>(LineUpgrade.class);
     static final DeferredBlock<Block> DETECTOR = BLOCKS.registerBlock("flavor_detector",
             p -> new Block(p.noOcclusion().strength(6, 1200).requiresCorrectToolForDrops().lightLevel(s -> 12)));
@@ -88,6 +90,7 @@ public final class ExtendedPowah {
         for (var product : Industry.PRODUCTS) ITEMS.registerSimpleItem(product.id());
         ITEMS.registerSimpleBlockItem(PRISM);
         ITEMS.registerSimpleBlockItem(BUS);
+        ITEMS.registerSimpleBlockItem(FIELD_CONDUIT);
         ITEMS.registerSimpleBlockItem(DETECTOR);
         for (var upgrade : LineUpgrade.values()) {
             var block = BLOCKS.registerBlock(upgrade.id,

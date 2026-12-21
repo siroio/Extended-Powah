@@ -18,7 +18,7 @@ ext.beamlineModels = { register, write ->
         parts.add(part)
     }
     def publish = { id ->
-        register(id, id, 5, '', (id in ['beam_prism','matter_bus','flavor_detector',
+        register(id, id, 5, '', (id in ['beam_prism','matter_bus','field_conduit','flavor_detector',
                 'photon_multiplier','spin_aligner','neutron_reflector','vacuum_cavity','pair_trap','coherence_array']) ? 'solid' : 'line')
         def key = "extendedpowah:block/$id"
         def textures = metal.collectEntries { name -> [(name):"extendedpowah:block/beam_$name"] }
@@ -367,6 +367,30 @@ ext.beamlineModels = { register, write ->
     box('violet',6,3,6,10,15,10,'y')
     box('light',5,12,5,11,16,11,'y')
     publish('coherence_array')
+
+    box('case', 3,3,3,13,13,13)
+    for (a in [0,12]) {
+        box('steel',a,5,5,a+4,11,11)
+        box('steel',5,a,5,11,a+4,11)
+        box('steel',5,5,a,11,11,a+4)
+        def h = a==0 ? 1 : 14
+        box('violet',h,4.5,4.5,h+1,11.5,11.5)
+        box('light',4.5,h,4.5,11.5,h+1,11.5)
+        box('gold',4.5,4.5,h,11.5,11.5,h+1)
+    }
+    publish('field_conduit')
+
+    base()
+    box('case',1,14,1,15,16,15)
+    box('steel',4,2,4,12,14,12)
+    for (i in [1,13]) for (j in [1,13]) box('copper',i,2,j,i+2,14,j+2)
+    for (i in 0..5) {
+        def y = 3+i*1.8
+        box('case',2,y,2,14,y+.7,14)
+        box(['gold','violet','light'][i%3],2.5,y+.7,2.5,13.5,y+1.65,13.5)
+    }
+    box('light',6,15,6,10,16.1,10,'y')
+    publish('field_cell')
 
     def specimen = { id ->
         register(id, id, 5, '', 'item')

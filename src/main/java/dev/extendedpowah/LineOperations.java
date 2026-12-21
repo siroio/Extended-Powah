@@ -67,6 +67,7 @@ final class LineOperations {
     static Result run(ServerLevel level, MachineEntity device, boolean execute) {
         var pos = device.getBlockPos();
         var station = device.station();
+        if (station == Station.FIELD_CELL) return FieldNetwork.collect(level, device, execute);
         if (station == Station.UNIVERSE) {
             if (!execute) return new Result("universe");
             var stored = device.grid.stored();

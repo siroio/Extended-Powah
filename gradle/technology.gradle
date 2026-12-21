@@ -131,6 +131,18 @@ def generateTechnology = tasks.register('generateTechnology') {
         }
         register('assembly_matrix', 'assembly_matrix', 5, '48ffce', 'assembly')
         beamlineModels(register, write)
+        def fieldRecipe = { id, amount, rows, materials ->
+            write("data/extendedpowah/recipe/$id", [type:'minecraft:crafting_shaped', category:'misc',
+                pattern:rows, key:materials.collectEntries { k, v ->
+                    def name = "extendedpowah:$v"
+                    [(k):mc == '1.21.1' ? [item:name] : name]
+                }, result:[id:"extendedpowah:$id", count:amount]])
+            unlock(id, 'has_coil', 'extendedpowah:magnetic_coil')
+        }
+        fieldRecipe('field_conduit', 32, ['AAA','BMB','AAA'],
+                [A:'quantum_alloy', B:'photonic_lattice', M:'magnetic_coil'])
+        fieldRecipe('field_cell', 1, ['CMC','LPL','CMC'],
+                [C:'field_conduit', M:'magnetic_coil', L:'neutron_lamella', P:'phonon_crystal'])
         generateGear(catalogData, root, write, mc)
         catalogData.families.each { family ->
             if (family.kind == 'bulk_fluid') {
