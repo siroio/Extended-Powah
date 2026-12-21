@@ -1,5 +1,7 @@
 # Extended Powah!
 
+**0.18.0** で[双極縮退炉](docs/degeneracy.md)を追加しました。パルサーコアの両側に圧縮器を建て、上位5施設の副産物を使って次の実験に必要なFEとクォークを発生させます。[配置図と5段階の点火表](docs/catalog/crafting/degeneracy.png) ・ [8秒の実機映像](docs/degeneracy.mp4)（発光と歪みあり）
+
 **0.17.0** で[マルチブロックの外装と光学演出](docs/optics.md)を更新しました。インフラトン真空膨張槽では4次元、プランク時空干渉天文台では5次元の超立方体が回転して収束します。ディラックコアは上下の円錐が一点で接する形です。既存の設備はそのまま使えます。[実機動画を開く](docs/quantum-optics.mp4)（発光と歪みあり）
 
 **0.16.0** で[ツール・武器、Curiosアクセサリ、場制御防具の全187点](docs/catalog/README.md#現場装備と飛行)を追加しました。スターターの共振ドリルから始めて、巨大施設の鉄骨施工や重力子防具での飛行に進めます。[通常7段階の性能表](docs/catalog/crafting/gear-workshop.png) ・ [光子～プランクの性能表](docs/catalog/crafting/gear.png) ・ [光子防具の着用例](docs/catalog/crafting/field-armor.png)
@@ -597,13 +599,15 @@ Powah! 本体の熱発電機にも直下の熱源として使えます。本体�
 
 完成した**パルサーコア**の投入欄に左巻き層と右巻き層を1枚ずつ入れると、1組で **10^128 FEと10^124 Q** を発生します。両方を出し切ってから次の組を使います。量子地層掘削機の台座としても使えます。
 
+アクシオンの側帯光子を手に入れたら、このコアを中心に[双極縮退炉](docs/degeneracy.md)を建設できます。副産物を入れなければ従来の巻き層で運転できます。
+
 ## 開発とビルド
 
 IntelliJ IDEA でこのフォルダーを開き、Gradle プロジェクトとして同期します。Gradle の配布元には Wrapper を選択します。両版を開発する場合は JDK 21 と JDK 25 を用意してください。IDE から参照するソースは標準で 1.21.1 です。26.1.2 のソースを編集する場合は `gradle.properties` に `mc=26.1.2` を設定し、Gradle を再同期できます。
 
 [共有実行構成](.run) から対象版の `build`、`runClient`、`runGameTestServer` を実行できます。開発用の依存ファイルは Gradle が取得します。`runClient` の既定は JEI、MezzConfig、LambDynamicLights 付きです。追加分を外すには `-Pextras=false` を指定します。
 
-配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.17.0.html` に出力できます。792枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
+配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.18.0.html` に出力できます。793枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
 
 `modsZip` は `build/` に手元の導入用ZIPを作ります。標準は必須MOD入りです。`-Pintegrations=true` でPatchouliを追加し、`-Pviewer=jei`（標準）、`rei`、`emi`（1.21.1のみ）、`none` を選択できます。アドオン単体は `build` で作成できます。
 

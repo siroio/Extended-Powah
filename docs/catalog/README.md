@@ -1,4 +1,6 @@
-# Extended Powah! 0.17.0 アイテム図鑑
+# Extended Powah! 0.18.0 アイテム図鑑
+
+[双極縮退炉の配置図と点火表](crafting/degeneracy.png) ・ [建設から最初の発電まで](../degeneracy.md)
 
 [重力子以降の5施設と16工程](#5基の巨大施設と宇宙の種子) ・ [四方向の位相同期](crafting/phase.png) ・ [手引きの作り方](crafting/field-manual.png) ・ [計算例と自動化](../../README.md#四方向の位相同期)
 
