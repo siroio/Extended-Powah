@@ -66,6 +66,16 @@ final class ResourceVault implements MaterialStorage {
         return used;
     }
 
+    long available(int level, int band, BigInteger amount) {
+        return Extraction.available(stock, level, band, amount);
+    }
+
+    boolean hasOre(String focus) { return Extraction.hasOre(stock, focus); }
+
+    Extraction.Conversion selectOre(int cursor, String focus, boolean powder, BigInteger amount) {
+        return Extraction.select(stock, cursor, focus, powder, amount);
+    }
+
     BigInteger count(String id) { return stock.count(id); }
 
     BigInteger store(String id, BigInteger count, boolean simulate) {
@@ -150,11 +160,7 @@ final class ResourceVault implements MaterialStorage {
         var stratum = base(level, drill);
         if (stratum == null) return "base";
         if (!Strata.SAMPLES.contains(drill.sample)) return "select";
-        ResourceVault vault = null;
-        for (var dir : Direction.Plane.HORIZONTAL) {
-            vault = find(level, drill.getBlockPos().relative(dir));
-            if (vault != null) break;
-        }
+        ResourceVault vault = HarvestMachine.vault(level, drill);
         if (vault == null) return "missing_vault";
         var price = stratum.fee(drill.sample);
         if (!drill.grid.stored().covers(price)) return "power";

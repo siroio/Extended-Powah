@@ -1,4 +1,9 @@
 {
+  "block.extendedpowah.vacuum_extractor": "Vacuum Fluctuation Extractor",
+  "block.extendedpowah.vacuum_extractor.hint": "Connect a vault to a side. Use empty-handed to configure, power to extract. Bands at Lv.2, preferred samples at Lv.5.",
+  "block.extendedpowah.ore_amplifier": "Quantum Ore Amplifier",
+  "block.extendedpowah.ore_amplifier.hint": "Consume one real ore in an adjacent vault for 10^6–10^36 products. Use a sample to lock or empty hand to configure.",
+  "line.extendedpowah.no_ore": "No matching ore in the vault.",
   "vault.extendedpowah.previous": "Previous",
   "vault.extendedpowah.next": "Next",
   "vault.extendedpowah.stop": "Clear export",

@@ -57,7 +57,7 @@ final class LineOperations {
         var balance = device.grid.stored();
         player.sendSystemMessage(message("balance", compact(balance.energy()), compact(balance.particles())));
         if ((result.status.equals("power") || result.status.equals("bank")) && device.station() != Station.DRILL) MachineControls.cost(player,
-                device.program != null ? device.program.cost : result.process == null ? Beamline.SYNTHESIS : result.process.cost);
+                device.inputLimit() != null ? device.inputLimit() : result.process == null ? Beamline.SYNTHESIS : result.process.cost);
     }
 
     static net.minecraft.network.chat.MutableComponent message(String key, Object... args) {
@@ -67,6 +67,7 @@ final class LineOperations {
     static Result run(ServerLevel level, MachineEntity device, boolean execute) {
         var pos = device.getBlockPos();
         var station = device.station();
+        if (device.harvest != null) return new Result(device.harvest.run(level, device, execute));
         if (station == Station.CONTROL) return CosmicRig.run(level, device, execute);
         if (station == Station.FIELD_CELL) return FieldNetwork.collect(level, device, execute);
         if (station == Station.UNIVERSE) {

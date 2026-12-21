@@ -139,6 +139,10 @@ def generateTechnology = tasks.register('generateTechnology') {
                 }, result:[id:"extendedpowah:$id", count:amount]])
             unlock(id, 'has_coil', 'extendedpowah:magnetic_coil')
         }
+        fieldRecipe('vacuum_extractor', 1, ['AMA','POP','AMA'],
+                [A:'quantum_alloy', M:'magnetic_coil', P:'photon_capsule', O:'quantum_ore'])
+        fieldRecipe('ore_amplifier', 1, ['MAM','OPO','AAA'],
+                [A:'quantum_alloy', M:'magnetic_coil', P:'photon_capsule', O:'quantum_ore'])
         fieldRecipe('field_conduit', 32, ['AAA','BMB','AAA'],
                 [A:'quantum_alloy', B:'photonic_lattice', M:'magnetic_coil'])
         fieldRecipe('field_cell', 1, ['CMC','LPL','CMC'],

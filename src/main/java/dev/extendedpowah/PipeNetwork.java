@@ -90,8 +90,8 @@ final class PipeNetwork {
                 var offer = port.stage().limit(share);
                 if (offer.signum() == 0) break;
                 var target = (MachineEntity) level.getBlockEntity(port.pos());
-                if (target.program != null) {
-                    var price = target.program.cost;
+                var price = target.inputLimit();
+                if (price != null) {
                     var balance = target.grid.stored();
                     offer = offer.min(power ? price.energy().subtract(balance.energy()) : price.particles().subtract(balance.particles()));
                     if (offer.signum() <= 0) continue;

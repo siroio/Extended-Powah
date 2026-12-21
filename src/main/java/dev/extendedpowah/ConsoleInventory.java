@@ -42,7 +42,7 @@ final class ConsoleInventory extends SimpleContainer implements WorldlyContainer
                 case PULSAR -> PULSAR;
                 case SPLITTER -> SOURCE;
                 case RECEIVER -> RECEIVER;
-                case VAULT, DRILL, UNIVERSE, FIELD_CELL -> null;
+                case VAULT, DRILL, UNIVERSE, FIELD_CELL, EXTRACTOR, AMPLIFIER -> null;
                 default -> LINE;
             };
         }

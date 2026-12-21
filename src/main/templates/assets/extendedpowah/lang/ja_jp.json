@@ -1,4 +1,9 @@
 {
+  "block.extendedpowah.vacuum_extractor": "真空ゆらぎ抽出機",
+  "block.extendedpowah.vacuum_extractor.hint": "量子資源庫を側面に接続。素手で設定、通電で連続抽出。Lv.2で系統、Lv.5で見本を優先。",
+  "block.extendedpowah.ore_amplifier": "量子鉱石増幅機",
+  "block.extendedpowah.ore_amplifier.hint": "側面の量子資源庫で実物の鉱石1個を10⁶～10³⁶倍に増幅。見本で固定、素手で設定。",
+  "line.extendedpowah.no_ore": "資源庫に増幅できる鉱石がありません。",
   "vault.extendedpowah.previous": "前へ",
   "vault.extendedpowah.next": "次へ",
   "vault.extendedpowah.stop": "搬出選択を解除",

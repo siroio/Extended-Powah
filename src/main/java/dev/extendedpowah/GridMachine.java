@@ -26,6 +26,7 @@ abstract class GridMachine extends BlockEntity {
     final ResourceVault vault;
     final Stellar.Delivery delivery;
     final FieldBank fields;
+    final HarvestMachine harvest;
     String sample = "";
     CosmicProgram program;
     int sensorBits = -1;
@@ -57,6 +58,7 @@ abstract class GridMachine extends BlockEntity {
         factory = spec() != null && spec().kind().equals("factory") ? new Factory() : null;
         if (station() == Beamline.Station.CONTROL) program = CosmicProgram.CASIMIR;
         fields = FieldBank.forStation(station());
+        harvest = HarvestMachine.create(station());
         inventory = ConsoleInventory.create(this);
         synthesis = station() == Beamline.Station.CORE ? new MatterSynthesis() : null;
         vault = station() == Beamline.Station.VAULT ? new ResourceVault(this) : null;
@@ -91,11 +93,17 @@ abstract class GridMachine extends BlockEntity {
                 && level != null && level.hasNeighborSignal(worldPosition);
     }
 
+    Flux inputLimit() {
+        if (harvest != null) return Extraction.power(harvest.level);
+        return program == null ? null : program.cost;
+    }
+
     boolean accepts(ServerLevel level, Technology.Medium medium) {
         if (vault != null || station() == Beamline.Station.FIELD_CELL || station() == Beamline.Station.PEDESTAL) return false;
-        if (program != null) return switch (medium) {
-            case POWER -> grid.stored().energy().compareTo(program.cost.energy()) < 0;
-            case QUARKS -> grid.stored().particles().compareTo(program.cost.particles()) < 0;
+        var limit = inputLimit();
+        if (limit != null) return switch (medium) {
+            case POWER -> grid.stored().energy().compareTo(limit.energy()) < 0;
+            case QUARKS -> grid.stored().particles().compareTo(limit.particles()) < 0;
             default -> false;
         };
         if (block().isPress() || station() != null) return !emitting();
@@ -182,6 +190,7 @@ abstract class GridMachine extends BlockEntity {
         if (synthesis != null) synthesis.load(tag);
         if (vault != null) vault.load(tag);
         if (fields != null) fields.load(tag);
+        if (harvest != null) harvest.load(tag);
         if (program != null) program = CosmicProgram.ALL.get(Math.clamp(QuantumKey.readLong(tag, "cosmicProgram"), 0, CosmicProgram.ALL.size() - 1));
         if (vault != null || station() == Beamline.Station.DRILL) {
             String id = MachineEntity.text(tag, "sample");
@@ -237,6 +246,7 @@ abstract class GridMachine extends BlockEntity {
         if (synthesis != null) synthesis.save(tag);
         if (vault != null) vault.save(tag);
         if (fields != null) fields.save(tag);
+        if (harvest != null) harvest.save(tag);
         if (program != null) tag.putLong("cosmicProgram", program.ordinal());
         if (!sample.isEmpty()) tag.putString("sample", sample);
         if (delivery != null && delivery.plan() != null) {

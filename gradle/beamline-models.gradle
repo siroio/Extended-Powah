@@ -418,6 +418,52 @@ ext.beamlineModels = { register, write ->
     }
     publish('spacetime_controller')
 
+    base()
+    box('case',1,3,1,15,4,15)
+    box('copper',2,4,2,14,5,14)
+    for (x in [0.75,12.25]) for (z in [0.75,12.25]) {
+        box('steel',x,3,z,x+3,14,z+3)
+        box('case',x+.3,6,z+.3,x+2.7,13,z+2.7)
+        box('light',x-.1,8,z-.1,x+3.1,9,z+3.1)
+        box('copper',x+.55,13,z+.55,x+2.45,16,z+2.45)
+    }
+    for (axis in ['x','y','z']) {
+        box('violet',5.7,5.7,5.7,10.3,10.3,10.3,axis)
+    }
+    box('light',6.2,6.2,6.2,9.8,9.8,9.8,'y')
+    for (j in [3,11.2]) {
+        box('case',j,12,3,j+1.8,14,13,'y')
+        box('steel',3,12,j,13,14,j+1.8,'y')
+        box('light',j+.4,14,4,j+1.4,14.45,12,'y')
+        box('light',4,14,j+.4,12,14.45,j+1.4,'y')
+    }
+    box('light',7,3,7,9,15,9,'y')
+    box('violet',6.4,13,6.4,9.6,15.8,9.6,'y')
+    publish('vacuum_extractor')
+
+    base()
+    box('case',1,2,1,15,6,15)
+    for (j in [1,12]) {
+        box('steel',j,4,2,j+3,13,14)
+        box('copper',j+.45,5,1,j+2.55,12,15)
+        for (k in [3,6,9,12]) box('case',j-.28,7,k,j+3.28,11,k+1.5)
+        box('gold',j+.7,6,.8,j+2.3,10,15.2)
+    }
+    for (i in [0,1,2]) {
+        def z = 2+i*4.5
+        box('gold',4.1,6,z+.6,11.9,10,z+2.7,'z')
+        box('copper',4.5,5,z,11.5,11,z+.65,'z')
+        box('steel',4.5,5,z+2.7,11.5,11,z+3.3,'z')
+    }
+    box('light',6.6,6.6,1,9.4,9.4,15,'z')
+    box('case',4,11,4,12,13,12)
+    box('gold',5,13,5,11,13.5,11)
+    for (n in [2,12]) {
+        box('steel',n,13.5,2,n+2,16,14)
+        box('steel',4,13.5,n,12,16,n+2)
+    }
+    publish('ore_amplifier')
+
     def specimen = { id ->
         register(id, id, 5, '', 'item')
         def textures = metal.collectEntries { name -> [(name):"extendedpowah:block/beam_$name"] }
