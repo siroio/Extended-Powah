@@ -60,6 +60,21 @@
       "type": "patchouli:spotlight",
       "item": "extendedpowah:plasma_source_planck",
       "text": "Use T8, T9 or T10 plasma sources as drill bases for 10^30, 10^32 or 10^34 items at a time. Power processors with redstone to work inside the vault."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Degeneracy Reactor",
+      "text": "Center a Pulsar Core. Build a mirror pair along X. Place energy cells at ±24 and Dirac Cores at ±18. Set a Higgs Field Core six blocks above each Dirac Core and drive it with an independent redstone signal."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Compression banks",
+      "text": "At X = ±12 place eight coils per plane. Use Y,Z pairs (±12,0), (0,±12) and all four (±8,±8). Match or exceed the trace grade with both cells and every coil. Feed one neutron lamella, one quark plasma and one trace into the Pulsar Core."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Signal west / east",
+      "text": "T6 Sideband Photon 2 / 13$(br)T7 Drift Electron 11 / 4$(br)T8 Secondary Muon 3 / 12$(br)T9 Relic Bubble 10 / 5$(br)T10 Metric Fluctuation 7 / 8$(br2)Inspect the core. Pay the displayed cost in each cell. Start and extract both FE and quarks from the center before refueling."
     }
   ]
 }
