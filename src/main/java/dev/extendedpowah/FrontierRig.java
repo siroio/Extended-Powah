@@ -20,7 +20,7 @@ final class FrontierRig {
                 signal(level, center.south(4)), signal(level, center.west(4)));
     }
 
-    private static int signal(Level level, BlockPos pos) {
+    static int signal(Level level, BlockPos pos) {
         for (var side : PhaseStation.SIDES)
             if (!level.isLoaded(pos.relative(side))) return 0;
         return level.getBestNeighborSignal(pos);

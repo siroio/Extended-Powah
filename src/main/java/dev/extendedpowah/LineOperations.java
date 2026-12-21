@@ -220,6 +220,13 @@ final class LineOperations {
         return upgrade.products(recipe);
     }
 
+    static void flash(ServerLevel level, MachineEntity source) {
+        var packet = new net.minecraft.network.protocol.game.ClientboundBlockEventPacket(
+                source.getBlockPos(), source.block(), LineBlock.BEAM, 0);
+        for (var player : level.players())
+            if (player.blockPosition().closerThan(source.getBlockPos(), 192)) player.connection.send(packet);
+    }
+
     private static Result finish(ServerLevel level, MachineEntity source, MachineEntity receiver, Process recipe,
                                  Container output, BeamOptics.Layout path, List<ItemBatch> inputs, boolean execute) {
         if (!source.grid.stored().covers(recipe.cost))
@@ -255,12 +262,7 @@ final class LineOperations {
         source.setChanged();
         if (level.getGameTime() >= source.nextLineFlash) {
             source.nextLineFlash = level.getGameTime() + (Frontier.of(recipe.station) == null ? 12 : 60);
-            if (path != null || Frontier.of(recipe.station) != null) {
-                var packet = new net.minecraft.network.protocol.game.ClientboundBlockEventPacket(
-                        source.getBlockPos(), source.block(), LineBlock.BEAM, 0);
-                for (var player : level.players())
-                    if (player.blockPosition().closerThan(source.getBlockPos(), 192)) player.connection.send(packet);
-            }
+            if (path != null || Frontier.of(recipe.station) != null) flash(level, source);
             else source.signal(level, recipe == Process.CORE ? QuantumShow.CONDENSE : QuantumShow.HARVEST);
         }
         return new Result("success", null, recipe, path);
@@ -288,6 +290,9 @@ final class LineOperations {
         if (!device.grid.stored().equals(Flux.EMPTY)) return new Result("buffered");
         var fuel = new ItemBatch(input);
         if (pulsar) {
+            var modes = CompressionRig.modes(input);
+            if (modes.size() > 1) return new Result("compression_mixed");
+            if (!modes.isEmpty()) return CompressionRig.ignite(level, device, input, modes.getFirst(), execute);
             if (!fuel.take(List.of(new Beamline.Part("left_winding"), new Beamline.Part("right_winding"))))
                 return new Result("winding_fuel");
         } else if (!fuel.take(MatterSynthesis.FUEL)) return new Result("fuel");

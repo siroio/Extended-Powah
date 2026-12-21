@@ -24,7 +24,8 @@ final class LineBlock extends MachineBlock {
                 target.inventory.project(PhaseStation.SIDES.get(data).getOpposite(), level.getGameTime());
             return true;
         }
-        if (id != BEAM || station != Beamline.Station.SPLITTER && Frontier.of(station) == null) return super.triggerEvent(state, level, pos, id, data);
+        if (id != BEAM || station != Beamline.Station.SPLITTER
+                && station != Beamline.Station.PULSAR && Frontier.of(station) == null) return super.triggerEvent(state, level, pos, id, data);
         if (level.isClientSide()) QuantumVisuals.illuminate(level, pos);
         return true;
     }
