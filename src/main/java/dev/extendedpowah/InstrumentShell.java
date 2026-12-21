@@ -293,6 +293,19 @@ final class InstrumentShell {
     }
 
     private void observatory() {
+        for (V side : List.of(X, Z)) for (int hand : SIDES) for (int mirror : SIDES) {
+            V axis = side.scaled(hand);
+            V tangent = axis.cross(Y).scaled(mirror);
+            var base = axis.scaled(96).along(tangent, 48);
+            var detector = axis.scaled(48).along(tangent, 48);
+            nozzle(base, axis.scaled(-1), 12, 34);
+            spar(base,detector,3.1,3.1,CHANNEL);
+            for (int sign : SIDES) {
+                V end = base.along(Y,sign*40);
+                vane(base.along(axis,-16),end,tangent,9);
+                spar(detector.along(Y,sign*3),base.along(axis,-22).along(Y,sign*5),.71,.71,light);
+            }
+        }
         for (int sign : SIDES) {
             V axis = new V(0,-sign,0);
             var cap = new V(0,sign*72,0);
