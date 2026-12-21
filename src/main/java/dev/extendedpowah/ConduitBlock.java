@@ -23,7 +23,7 @@ final class ConduitBlock extends NeighborMachine {
     private static final VoxelShape[] SHAPES = shapes();
 
     ConduitBlock(Properties properties, Technology.Spec spec) {
-        super(properties, spec);
+        super(properties.forceSolidOn(), spec);
         var state = defaultBlockState();
         for (var side : SIDES) state = state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(side), false);
         registerDefaultState(state);

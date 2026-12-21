@@ -27,6 +27,11 @@ public final class GameTests {
         QuantumChecks.verify(helper);
     }
 
+    static void tickFluid(GameTestHelper helper, net.minecraft.core.BlockPos pos) {
+        var level = helper.getLevel();
+        level.getFluidState(pos).tick(level, pos);
+    }
+
     static ServerPlayer player(GameTestHelper helper) {
         var level = helper.getLevel();
         var cookie = CommonListenerCookie.createInitial(new GameProfile(java.util.UUID.randomUUID(), "assembly-test"), false);
