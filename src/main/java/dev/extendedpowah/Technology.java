@@ -25,7 +25,8 @@ final class Technology {
         BigInteger rate() { return TEN.pow(power); }
     }
     record CraftingMaterial(String item, int count) {}
-    record Family(String id, String start, String kind, CraftingMaterial crafting, List<String> materials, String component, List<Integer> ratings) {
+    record Family(String id, String start, String kind, CraftingMaterial crafting, List<String> materials, String component,
+                  String workshopStart, List<Double> workshopRatings, List<Integer> ratings) {
         boolean bulkFluid() { return kind.equals("bulk_fluid"); }
     }
     record Workshop(String id, String capacitor, long limit) {}
@@ -55,7 +56,7 @@ final class Technology {
     private static Stream<Spec> variants(Family family) {
         var stages = (family.bulkFluid() ? IntStream.of(GRAVITON) : IntStream.rangeClosed(1, STAGES.size()))
                 .mapToObj(tier -> new Spec(family, tier));
-        if (!family.kind().equals("factory")) return stages;
+        if (!family.kind().equals("factory") && !family.kind().equals("gear")) return stages;
         return Stream.concat(CATALOG.workshop().stream().map(rank -> new Spec(family, 0, rank)), stages);
     }
 
@@ -76,7 +77,10 @@ final class Technology {
 
     record Spec(Family line, int tier, Workshop workshop) {
         Spec(Family line, int tier) { this(line, tier, null); }
-        int rating() { return line.ratings().get(tier - 1); }
+        int workshopIndex() { return CATALOG.workshop().indexOf(workshop); }
+        double rating() { return workshop == null ? line.ratings().get(tier - 1) : line.workshopRatings().get(workshopIndex()); }
+        double gearGrade() { return workshop == null ? tier : (workshopIndex() + 1.0) / (CATALOG.workshop().size() + 1.0); }
+        String rankId() { return workshop == null ? stage().id() : workshop.id(); }
         boolean gear() { return kind().equals("gear"); }
         boolean manufactured() { return line.materials() != null && (!kind().equals("factory") || tier > 1); }
         String family() { return line.id(); }
@@ -84,12 +88,13 @@ final class Technology {
         Stage stage() { return STAGES.get(tier - 1); }
         String id() {
             if (line.bulkFluid()) return family();
-            return family() + "_" + (workshop == null ? stage().id() : workshop.id());
+            return family() + "_" + rankId();
         }
         String input() {
             if (workshop != null) {
-                int index = CATALOG.workshop().indexOf(workshop);
-                return index == 0 ? line.start() : "extendedpowah:" + family() + "_" + CATALOG.workshop().get(index - 1).id();
+                int index = workshopIndex();
+                if (index == 0) return gear() ? line.workshopStart() : line.start();
+                return "extendedpowah:" + family() + "_" + CATALOG.workshop().get(index - 1).id();
             }
             return tier == 1 || line.bulkFluid() ? line.start() : "extendedpowah:" + family() + "_" + STAGES.get(tier - 2).id();
         }

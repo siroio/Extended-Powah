@@ -143,16 +143,17 @@ def generateTechnology = tasks.register('generateTechnology') {
                 en[key + '.hint'] = family.enHint
                 return
             }
-            if (family.kind == 'factory') {
-                String input = family.start
-                catalogData.workshop.each { rank ->
+            if (family.kind in ['factory', 'gear']) {
+                boolean gear = family.kind == 'gear'
+                String input = gear ? family.workshopStart : family.start
+                catalogData.workshop.eachWithIndex { rank, index ->
                     String id = family.id + '_' + rank.id
-                    String key = "block.extendedpowah.$id"
-                    register(id, family.id, 0, rank.color, family.kind, false)
+                    def type = register(id, family.id, 0, rank.color, family.kind, false)
+                    String key = "${type}.extendedpowah.$id"
                     def ingredients = [I:'minecraft:iron_ingot', R:'minecraft:redstone',
                             C:rank.capacitor, M:input, D:'powah:dielectric_casing']
                     write("data/extendedpowah/recipe/$id", [
-                        type:input == family.start ? 'minecraft:crafting_shaped' : 'extendedpowah:factory_upgrade', category:'misc',
+                        type:!gear && index == 0 ? 'minecraft:crafting_shaped' : 'extendedpowah:factory_upgrade', category:'misc',
                         pattern:['IRI','CMC','IDI'],
                         key:ingredients.collectEntries { k, v -> [(k):mc == '1.21.1' ? [item:v] : v] },
                         result:[id:"extendedpowah:$id", count:1]
@@ -162,8 +163,12 @@ def generateTechnology = tasks.register('generateTechnology') {
                     def en = files["$assets/lang/en_us".toString()]
                     ja[key] = rank.ja + '・' + family.ja
                     en[key] = rank.en + ' ' + family.en
-                    ja[key + '.hint'] = family.hint + "　最大 ${rank.limit} 個/t"
-                    en[key + '.hint'] = family.enHint + "  Up to ${rank.limit} items/t"
+                    if (gear) {
+                        gearHints(ja, en, key, family, family.workshopRatings[index])
+                    } else {
+                        ja[key + '.hint'] = family.hint + "　最大 ${rank.limit} 個/t"
+                        en[key + '.hint'] = family.enHint + "  Up to ${rank.limit} items/t"
+                    }
                     input = "extendedpowah:$id"
                 }
             }
@@ -177,14 +182,7 @@ def generateTechnology = tasks.register('generateTechnology') {
                 ja[key + '.hint'] = family.hint
                 en[key] = stage.en + ' ' + family.en
                 en[key + '.hint'] = family.enHint
-                if (family.kind == 'gear') {
-                    ja[key + '.hint'] = String.format(Locale.ROOT, family.hint, family.ratings[index])
-                    en[key + '.hint'] = String.format(Locale.ROOT, family.enHint, family.ratings[index])
-                    if (family.id.startsWith('field_')) {
-                        ja[key + '.hint'] += '。全4部位が重力子以上で飛行可能'
-                        en[key + '.hint'] += ' Fly with all four pieces at Graviton or above.'
-                    }
-                }
+                if (family.kind == 'gear') gearHints(ja, en, key, family, family.ratings[index])
                 if (family.kind == 'bucket') {
                     generateCoolant(root, write, stage, id)
                     def fluid = "coolant_${stage.id}"

@@ -29,4 +29,30 @@ class FieldGearTest {
             }
         }
     }
+
+    @Test
+    void workbenchGearProgressesThroughAllSevenPowahRanksBeforePhoton() {
+        var ranks = List.of("starter", "basic", "hardened", "blazing", "niotic", "spirited", "nitro");
+        var families = Technology.ALL.stream().filter(s -> s.gear() && s.tier() == 1).toList();
+        assertEquals(11, families.size());
+        assertEquals(187, Technology.ALL.stream().filter(Technology.Spec::gear).count());
+        for (var photon : families) {
+            String previous = null;
+            double rating = 0;
+            for (var rank : ranks) {
+                var gear = Technology.byId(photon.family() + "_" + rank);
+                assertNotNull(gear, rank);
+                assertTrue(gear.gear() && gear.workshop() != null);
+                assertEquals(Flux.EMPTY, gear.cost());
+                assertEquals(2, gear.catalystCount());
+                if (previous != null) assertEquals(previous, gear.input());
+                assertTrue(gear.rating() > rating, gear.id());
+                rating = gear.rating();
+                previous = "extendedpowah:" + gear.id();
+            }
+            assertTrue(photon.rating() > rating);
+            assertSame(photon, Technology.upgrade(previous));
+            assertSame(photon, Technology.upgrade(photon.input()));
+        }
+    }
 }

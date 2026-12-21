@@ -49,6 +49,6 @@ final class GuideChecks {
         helper.assertTrue(pages.stream().allMatch(page -> page.labels().stream().allMatch(label ->
                 label.x() >= 0 && label.y() >= 0 && label.y() + 9 <= RecipeGuide.HEIGHT)), "Caption outside the guide");
         helper.assertTrue(pages.stream().filter(page -> page.id().startsWith("assembly/from_"))
-                .count() == 5, "Every Nitro processor needs a direct Photon upgrade");
+                .count() == 16, "Five processors and eleven gear lines need Nitro to Photon upgrades");
     }
 }

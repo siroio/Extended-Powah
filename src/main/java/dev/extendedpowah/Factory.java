@@ -42,6 +42,8 @@ final class Factory {
     }
 
     static ItemStack upgrade(ItemStack source, ItemStack result) {
+        var spec = ExtendedPowah.spec(result.getItem());
+        if (spec != null && spec.gear()) return FieldGear.upgrade(source, result);
         var data = source.get(DataComponents.CUSTOM_DATA);
         if (data != null) result.set(DataComponents.CUSTOM_DATA, data);
         var inventory = source.get(DataComponents.CONTAINER);

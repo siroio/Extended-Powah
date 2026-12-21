@@ -11,6 +11,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
@@ -33,7 +35,34 @@ final class FieldGearChecks {
         return total[0];
     }
 
+    private static void workbench(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var recipes = level.getServer().getRecipeManager();
+        var iron = new ItemStack(Items.IRON_INGOT);
+        var casing = new ItemStack(MachineEntity.item("powah:dielectric_casing"));
+        int count = 0;
+        for (var spec : Technology.ALL) {
+            if (!spec.gear() || spec.workshop() == null) continue;
+            var part = new ItemStack(MachineEntity.item(spec.input()));
+            part.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Arc"));
+            var capacitor = new ItemStack(MachineEntity.item(spec.catalyst()));
+            var grid = CraftingInput.of(3, 3, java.util.List.of(iron, new ItemStack(Items.REDSTONE), iron,
+                    capacitor, part, capacitor, iron, casing, iron));
+            var match = recipes.getRecipeFor(RecipeType.CRAFTING, grid, level).orElseThrow();
+            var result = GameTests.assemble(helper, match.value(), grid);
+            helper.assertTrue(result.is(MachineEntity.item("extendedpowah:" + spec.id()))
+                    && result.getHoverName().getString().equals("Arc"), "Workbench " + spec.id());
+            if (spec.family().equals("resonance_drill")) {
+                helper.assertTrue(result.isCorrectToolForDrops(Blocks.OBSIDIAN.defaultBlockState())
+                        == (spec.workshopIndex() >= 4), "Harvest level " + spec.id());
+            }
+            count++;
+        }
+        helper.assertTrue(count == 77, "All workshop gear");
+    }
+
     static void verify(GameTestHelper helper) {
+        workbench(helper);
         var player = GameTests.player(helper);
         var level = helper.getLevel();
         player.setGameMode(GameType.SURVIVAL);
@@ -108,31 +137,31 @@ final class FieldGearChecks {
                 .map(p -> center.offset(p.point().x(), p.point().y(), p.point().z())).toList();
         level.setBlockAndUpdate(iron.getFirst(), Blocks.GLASS.defaultBlockState());
         player.getInventory().setItem(2, new ItemStack(Items.IRON_BLOCK, 3));
-        player.setItemInHand(InteractionHand.MAIN_HAND, gear("frame_projector_photon"));
+        player.setItemInHand(InteractionHand.MAIN_HAND, gear("frame_projector_basic"));
         var hit = new BlockHitResult(center.getCenter(), Direction.UP, center, false);
         var result = FieldTools.construct(level, player, center, line, 1, true);
         helper.assertTrue(result.placed() == 0 && player.getInventory().getItem(2).getCount() == 3, "Preview is free");
         var click = new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, center, hit);
         MachineControls.use(click);
         helper.assertTrue(click.isCanceled() && player.getInventory().getItem(2).getCount() == 1
-                && player.getMainHandItem().is(gear("frame_projector_photon").getItem()),
-                "Photon projector places two blocks per use");
-        result = FieldTools.construct(level, player, center, line, 10, false);
+                && player.getMainHandItem().is(gear("frame_projector_basic").getItem()),
+                "Basic projector places two blocks per use");
+        result = FieldTools.construct(level, player, center, line, 256, false);
         helper.assertTrue(result.placed() == 1 && player.getInventory().getItem(2).isEmpty()
                 && level.getBlockState(iron.getFirst()).is(Blocks.GLASS)
                 && level.getBlockState(iron.get(3)).is(Blocks.IRON_BLOCK), "Only place real stock into empty cells");
-        var other = place(level, center.east(5), "energy_cell_planck");
+        var other = place(level, center.east(9), "energy_cell_planck");
         controller.grid.credit(Beamline.GENERATION);
         other.grid.credit(Beamline.flux(1000));
         player.setItemInHand(InteractionHand.MAIN_HAND, gear("flux_probe_planck"));
         var probe = new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, center, hit);
         MachineControls.use(probe);
         helper.assertTrue(probe.isCanceled() && controller.grid.stored().equals(Beamline.GENERATION), "Non-consuming probe");
-        helper.assertTrue(FieldTools.survey(level, center, 1).balance().equals(Beamline.GENERATION), "Small survey");
-        helper.assertTrue(FieldTools.survey(level, center, 10).balance().equals(Beamline.GENERATION.plus(Beamline.flux(1000))),
+        helper.assertTrue(FieldTools.survey(level, center, 8).balance().equals(Beamline.GENERATION), "Small survey");
+        helper.assertTrue(FieldTools.survey(level, center, 20).balance().equals(Beamline.GENERATION.plus(Beamline.flux(1000))),
                 "Arbitrary precision machine balance");
         for (var p : iron) level.setBlockAndUpdate(p, Blocks.AIR.defaultBlockState());
-        level.setBlockAndUpdate(center.east(5), Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(center.east(9), Blocks.AIR.defaultBlockState());
         level.setBlockAndUpdate(center, Blocks.AIR.defaultBlockState());
     }
 }

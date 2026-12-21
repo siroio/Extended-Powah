@@ -90,6 +90,20 @@ final class TechnologyChecks {
             helper.assertTrue(machine.grid.stored().equals(Flux.EMPTY) && input.isEmpty() && catalyst.isEmpty(), "Wrong cost " + spec.id());
         }
         player.getInventory().clearContent();
+        for (var spec : Technology.ASSEMBLY) {
+            if (!spec.gear() || spec.tier() != 1) continue;
+            player.getInventory().clearContent();
+            var source = MachineEntity.item("extendedpowah:" + spec.family() + "_nitro").getDefaultInstance();
+            player.setItemInHand(InteractionHand.MAIN_HAND, source);
+            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(MachineEntity.item(spec.catalyst())));
+            machine.grid = new PowerGrid(spec.cost(), BigInteger.ONE, 0);
+            var hit = new BlockHitResult(pos.getCenter(), Direction.UP, pos, false);
+            MachineControls.use(new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, pos, hit));
+            helper.assertTrue(player.getMainHandItem().is(Assembly.product(spec).getItem())
+                    && player.getOffhandItem().isEmpty() && machine.grid.stored().equals(Flux.EMPTY),
+                    "Direct Nitro upgrade " + spec.family());
+        }
+        player.getInventory().clearContent();
         var nitro = place(level, pos.above(39), "impact_crusher_nitro");
         nitro.grid.setEnergy(BigInteger.TEN.pow(30));
         var crusher = net.minecraft.world.level.block.Block.getDrops(nitro.getBlockState(), level,
@@ -140,7 +154,7 @@ final class TechnologyChecks {
         var registry = BuiltInRegistries.ITEM;
         var expected = registry.stream().filter(item -> ExtendedPowah.ID.equals(registry.getKey(item).getNamespace())).toList();
         var visible = tab.getDisplayItems().stream().map(ItemStack::getItem).toList();
-        helper.assertTrue(visible.size() == 567 && visible.size() == expected.size() && visible.containsAll(expected),
+        helper.assertTrue(visible.size() == 644 && visible.size() == expected.size() && visible.containsAll(expected),
                 "Each registered item must be available once without operator permissions");
         var searchable = tab.getSearchTabDisplayItems().stream().map(ItemStack::getItem).toList();
         helper.assertTrue(searchable.containsAll(expected), "All Extended Powah items must be searchable");

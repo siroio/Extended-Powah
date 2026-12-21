@@ -1,6 +1,7 @@
 package dev.extendedpowah;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -27,24 +28,35 @@ final class FieldGear {
         };
     }
 
-    static int defense(EquipmentSlot slot, int tier) {
+    static ItemStack upgrade(ItemStack source, ItemStack result) {
+        if (source.has(DataComponents.CUSTOM_NAME)) result.set(DataComponents.CUSTOM_NAME, source.get(DataComponents.CUSTOM_NAME));
+        if (source.has(DataComponents.ENCHANTMENTS)) result.set(DataComponents.ENCHANTMENTS, source.get(DataComponents.ENCHANTMENTS));
+        return result;
+    }
+
+    static int defense(EquipmentSlot slot, double tier) {
         int base = switch (slot) {
             case HEAD, FEET -> 3;
             case CHEST -> 8;
             case LEGS -> 6;
             default -> throw new IllegalArgumentException(slot.name());
         };
-        return base + (tier - 1) / 3;
+        if (tier < 1) return Math.max(1, (int) (base * (.4 + .6 * tier)));
+        return base + ((int) tier - 1) / 3;
     }
 
-    static int rank(ItemStack stack, String family) {
+    static double toughness(double tier) {
+        return tier < 1 ? 2 * tier : 2 + tier * .5;
+    }
+
+    static double rank(ItemStack stack, String family) {
         if (stack.isEmpty()) return 0;
         var spec = ExtendedPowah.spec(stack.getItem());
-        return spec != null && spec.family().equals(family) ? spec.tier() : 0;
+        return spec != null && spec.family().equals(family) ? spec.gearGrade() : 0;
     }
 
     static ItemAttributeModifiers attributes(Technology.Spec spec) {
-        int tier = spec.tier();
+        double tier = spec.gearGrade();
         var builder = ItemAttributeModifiers.builder();
         var slot = slot(spec.family());
         var id = ModIds.key(spec.family());
@@ -56,7 +68,7 @@ final class FieldGear {
         } else {
             var group = EquipmentSlotGroup.bySlot(slot);
             builder.add(Attributes.ARMOR, new AttributeModifier(id, defense(slot, tier), ADD_VALUE), group);
-            builder.add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id, 2 + tier * .5, ADD_VALUE), group);
+            builder.add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id, toughness(tier), ADD_VALUE), group);
             builder.add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(id, .02 * tier, ADD_VALUE), group);
             switch (slot) {
                 case HEAD -> {
@@ -77,7 +89,7 @@ final class FieldGear {
     }
 
     static void update(ServerPlayer player, int tick) {
-        int reach = 0, magnet = 0, healing = 0;
+        double reach = 0, magnet = 0, healing = 0;
         boolean active = player.isAlive() && !player.isSpectator();
         var handler = CuriosApi.getCuriosInventory(player);
         if (active && handler.isPresent()) {
@@ -99,11 +111,11 @@ final class FieldGear {
                 && rank(player.getItemBySlot(EquipmentSlot.LEGS), "field_leggings") >= Technology.GRAVITON
                 && rank(player.getItemBySlot(EquipmentSlot.FEET), "field_boots") >= Technology.GRAVITON;
         modify(player, NeoForgeMod.CREATIVE_FLIGHT, "field_flight", flight ? 1 : 0);
-        if (healing > 0 && tick % 40 == 0 && player.getHealth() < player.getMaxHealth()) player.heal(healing);
+        if (healing > 0 && tick % 40 == 0 && player.getHealth() < player.getMaxHealth()) player.heal((float) healing);
         if (magnet > 0 && !player.isShiftKeyDown()) collect(player, magnet);
     }
 
-    private static void modify(ServerPlayer player, Holder<Attribute> attribute, String name, int amount) {
+    private static void modify(ServerPlayer player, Holder<Attribute> attribute, String name, double amount) {
         var stat = player.getAttribute(attribute);
         if (stat == null) return;
         var id = ModIds.key(name);
@@ -113,7 +125,7 @@ final class FieldGear {
         if (amount > 0) stat.addTransientModifier(new AttributeModifier(id, amount, ADD_VALUE));
     }
 
-    private static void collect(ServerPlayer player, int radius) {
+    private static void collect(ServerPlayer player, double radius) {
         int budget = 32;
         for (var drop : player.level().getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(radius),
                 item -> item.isAlive() && !item.hasPickUpDelay() && item.distanceToSqr(player) <= radius * radius

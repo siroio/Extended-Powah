@@ -2,7 +2,17 @@ import groovy.json.JsonOutput
 import java.awt.image.BufferedImage
 import javax.imageio.ImageIO
 
+ext.gearHints = { ja, en, key, family, rating ->
+    ja[key + '.hint'] = String.format(Locale.ROOT, family.hint, rating)
+    en[key + '.hint'] = String.format(Locale.ROOT, family.enHint, rating)
+    if (family.id.startsWith('field_')) {
+        ja[key + '.hint'] += '。全4部位が重力子以上で飛行可能'
+        en[key + '.hint'] += ' Fly with all four pieces at Graviton or above.'
+    }
+}
+
 ext.generateGear = { catalog, File root, write, String mc ->
+    def ranks = catalog.workshop + catalog.stages
     def icons = [
         resonance_drill: [
             '__________####',
@@ -209,9 +219,9 @@ ext.generateGear = { catalog, File root, write, String mc ->
      head_armor:'field_helmet', chest_armor:'field_chestplate', leg_armor:'field_leggings',
      foot_armor:'field_boots', swords:'phase_blade', pickaxes:'resonance_drill'].each { tag, family ->
         def namespace = tag in ['ring','bracelet','necklace'] ? 'curios' : 'minecraft'
-        write("data/$namespace/tags/item/$tag", [replace:false, values:catalog.stages.collect { "extendedpowah:${family}_${it.id}" }])
+        write("data/$namespace/tags/item/$tag", [replace:false, values:ranks.collect { "extendedpowah:${family}_${it.id}" }])
     }
-    catalog.stages.each { stage ->
+    ranks.each { stage ->
         int tint = Integer.parseInt(stage.color, 16)
         def shade = { int rgb, int target, int percent ->
             int result = -16777216

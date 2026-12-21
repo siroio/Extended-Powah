@@ -41,12 +41,12 @@ final class FieldTools {
         if (event.getLevel() instanceof ServerLevel level && event.getEntity() instanceof ServerPlayer player
                 && !player.isSpectator()) {
             if (!probe) {
-                var result = construct(level, player, pos, line, spec.tier(), sneak);
+                var result = construct(level, player, pos, line, (int) spec.rating(), sneak);
                 player.sendSystemMessage(Component.translatable("message.extendedpowah.construction",
                         result.placed, result.remaining, result.blocked, result.unloaded), true);
             } else if (sneak) {
-                var result = survey(level, pos, spec.tier());
-                player.sendSystemMessage(Component.translatable("message.extendedpowah.survey", spec.rating(),
+                var result = survey(level, pos, (int) spec.rating());
+                player.sendSystemMessage(Component.translatable("message.extendedpowah.survey", (int) spec.rating(),
                         result.count, compact(result.balance.energy()), compact(result.balance.particles())), true);
             } else {
                 Assembly.balance(target, player);
@@ -66,10 +66,9 @@ final class FieldTools {
         return ItemStack.isSameItemSameComponents(offhand, plain) ? offhand : ItemStack.EMPTY;
     }
 
-    static Construction construct(ServerLevel level, ServerPlayer player, BlockPos center, Frontier line, int tier, boolean preview) {
+    static Construction construct(ServerLevel level, ServerPlayer player, BlockPos center, Frontier line, int limit, boolean preview) {
         int placed = 0, remaining = 0, blocked = 0, unloaded = 0;
-        int attempts = preview || !player.getAbilities().mayBuild || player.isSpectator() ? 0
-                : Technology.byId("frame_projector_" + Technology.STAGES.get(tier - 1).id()).rating();
+        int attempts = preview || !player.getAbilities().mayBuild || player.isSpectator() ? 0 : limit;
         var stack = ItemStack.EMPTY;
         for (var part : line.frame.parts()) {
             if (part.kind() != Megastructure.Kind.IRON) continue;
@@ -107,8 +106,7 @@ final class FieldTools {
         return new Construction(placed, remaining, blocked, unloaded);
     }
 
-    static Survey survey(ServerLevel level, BlockPos center, int tier) {
-        int radius = Technology.byId("flux_probe_" + Technology.STAGES.get(tier - 1).id()).rating();
+    static Survey survey(ServerLevel level, BlockPos center, int radius) {
         int count = 0;
         var balance = Flux.EMPTY;
         for (int x = (center.getX() - radius) >> 4; x <= (center.getX() + radius) >> 4; x++) {

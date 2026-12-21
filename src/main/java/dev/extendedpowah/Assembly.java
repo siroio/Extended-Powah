@@ -1,7 +1,6 @@
 package dev.extendedpowah;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -214,10 +213,7 @@ final class Assembly {
             AssemblyFeed.deliver(source, job, automatic ? 2 : 0);
         }
         var result = job == null ? product(spec) : ItemStack.EMPTY;
-        if (spec.gear()) {
-            if (input.has(DataComponents.CUSTOM_NAME)) result.set(DataComponents.CUSTOM_NAME, input.get(DataComponents.CUSTOM_NAME));
-            if (input.has(DataComponents.ENCHANTMENTS)) result.set(DataComponents.ENCHANTMENTS, input.get(DataComponents.ENCHANTMENTS));
-        }
+        if (spec.gear()) FieldGear.upgrade(input, result);
         if (job == null && spec.kind().equals("factory") && ExtendedPowah.spec(input.getItem()) != null)
             Factory.upgrade(input, result);
         if (automatic) {

@@ -22,7 +22,7 @@ final class GearItems {
         props.stacksTo(1).fireResistant();
         var slot = FieldGear.slot(spec.family());
         if (slot != null) {
-            var asset = ResourceKey.create(EquipmentAssets.ROOT_ID, ModIds.key("field_" + spec.stage().id()));
+            var asset = ResourceKey.create(EquipmentAssets.ROOT_ID, ModIds.key("field_" + spec.rankId()));
             var suit = Equippable.builder(slot).setAsset(asset).setEquipSound(SoundEvents.ARMOR_EQUIP_NETHERITE)
                     .setDamageOnHurt(false).build();
             props.component(DataComponents.EQUIPPABLE, suit).attributes(FieldGear.attributes(spec));
@@ -32,8 +32,10 @@ final class GearItems {
                     .component(DataComponents.UNBREAKABLE, Unit.INSTANCE);
         if (spec.family().equals("resonance_drill")) {
             var blocks = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
-            float speed = spec.rating();
-            var tool = new Tool(List.of(Tool.Rule.deniesDrops(blocks.getOrThrow(BlockTags.INCORRECT_FOR_NETHERITE_TOOL)),
+            float speed = (float) spec.rating();
+            var insufficient = spec.workshop() == null ? BlockTags.INCORRECT_FOR_NETHERITE_TOOL
+                    : spec.workshopIndex() < 4 ? BlockTags.INCORRECT_FOR_IRON_TOOL : BlockTags.INCORRECT_FOR_DIAMOND_TOOL;
+            var tool = new Tool(List.of(Tool.Rule.deniesDrops(blocks.getOrThrow(insufficient)),
                     Tool.Rule.minesAndDrops(blocks.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), speed),
                     Tool.Rule.minesAndDrops(blocks.getOrThrow(BlockTags.MINEABLE_WITH_AXE), speed),
                     Tool.Rule.minesAndDrops(blocks.getOrThrow(BlockTags.MINEABLE_WITH_SHOVEL), speed)), 1, 0, true);

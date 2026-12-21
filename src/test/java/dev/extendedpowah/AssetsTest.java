@@ -162,7 +162,7 @@ class AssetsTest {
         for (var station : Beamline.Station.values()) ids.add(station.id);
         ids.addAll(List.of("flavor_detector", "matter_bus"));
         for (var upgrade : LineUpgrade.values()) ids.add(upgrade.id);
-        assertEquals(567, ids.size());
+        assertEquals(644, ids.size());
         for (var id : ids) {
             var model = json("models/item/" + id);
             boolean block = getClass().getResource(ASSETS + "blockstates/" + id + ".json") != null;
@@ -193,8 +193,10 @@ class AssetsTest {
 
     @Test
     void everyStageIncludesTwoWearableArmorLayersAndTheCorrectCuriosTags() throws IOException {
-        for (var stage : Technology.STAGES) {
-            var name = "field_" + stage.id();
+        for (var spec : Technology.ALL) {
+            if (!spec.family().equals("field_helmet")) continue;
+            var stageId = spec.id().substring("field_helmet_".length());
+            var name = "field_" + stageId;
             boolean legacy = getClass().getResource(ASSETS + "equipment/" + name + ".json") == null;
             for (int layer : List.of(1, 2)) {
                 String path = legacy ? "models/armor/" + name + "_layer_" + layer
@@ -213,7 +215,7 @@ class AssetsTest {
                     assertNotNull(input, slot);
                     assertTrue(JsonParser.parseReader(new InputStreamReader(input, StandardCharsets.UTF_8))
                             .getAsJsonObject().getAsJsonArray("values").contains(
-                                    new com.google.gson.JsonPrimitive("extendedpowah:" + kind + "_" + stage.id())));
+                                    new com.google.gson.JsonPrimitive("extendedpowah:" + kind + "_" + stageId)));
                 }
             }
         }
