@@ -1,5 +1,7 @@
 # Extended Powah!
 
+**0.21.0** で[真空ゆらぎ抽出機と量子鉱石増幅機](docs/extraction.md)を追加しました。初期は毎回10億個をランダムに抽出し、鉱石1個から100万個へ増幅します。どちらも10段階強化でき、人工宇宙では出力がさらに16倍です。[強化表](docs/catalog/crafting/extraction.png) ・ [全抽出候補](docs/catalog/crafting/extraction-pool.png) ・ [鉱石の変換表](docs/catalog/crafting/amplification.png) ・ [MekanismとAE2へのFE配線](#外部modとのfe配線)
+
 **0.20.0** で[時空制御盤と人工宇宙](docs/spacetime.md)を追加しました。双極縮退炉など5施設の出力を集め、カシミール極板、人工恒星核、宇宙アンカーを作ります。人工宇宙では地層掘削量が16倍になります。[建設図](docs/catalog/crafting/spacetime.png) ・ [資源庫の搬出画面](docs/catalog/crafting/vault-ledger.png) ・ [共振ドリルの採掘モード](docs/catalog/crafting/drill-mode.png)
 
 **0.19.0** で[現場装備187点の外観](docs/catalog/gear-animation.gif)と[着用時の防具](docs/catalog/crafting/field-armor.png)を更新しました。全段階の共振ドリルで全ブロックに採掘適正が付きます。主手に装備を持ち、空中で **Shift＋右クリック** すると[装備強化](docs/catalog/README.md#装備強化)を開けます。[画面と必要素材](docs/catalog/crafting/gear-tuning.png)
@@ -26,13 +28,13 @@
 
 [開発状況と検証範囲](docs/development.md) ・ [位相の配置と計算例](docs/catalog/crafting/phase.png) ・ [実験ノートの作り方](docs/catalog/crafting/field-manual.png)
 
-[全651種のレシピ・採掘画像](docs/catalog/README.md) ・ [加工機85台の作り方](docs/catalog/README.md#加工機のクラフト) ・ [手持ちの2×2配置](docs/catalog/crafting/fluids.png) ・ [量子組立炉の層別配置図](docs/catalog/crafting/assembly.png)
+[全653種のレシピ・採掘画像](docs/catalog/README.md) ・ [加工機85台の作り方](docs/catalog/README.md#加工機のクラフト) ・ [手持ちの2×2配置](docs/catalog/crafting/fluids.png) ・ [量子組立炉の層別配置図](docs/catalog/crafting/assembly.png)
 
 **0.8.0** で作業台から始められる通常7段階の加工機35台を追加しました。ニトロ型は量子組立炉で光子型に更新できます。従来の道具から直接作るレシピも使えます。[通常ランクの配合表](docs/catalog/README.md#加工機のクラフト) ・ [Powah! 本体の機器](docs/catalog/powah/README.md)
 
 **0.7.2** では、電気精錬炉、衝撃粉砕機、精密圧延機、遠心分離機、レーザー加工機の全5段階を立体化しました。[5機種を比較](docs/catalog/factories.png) ・ [設置例](docs/catalog/factory-floor.png) ・ [稼働中](docs/catalog/factory-running.png)
 
-**0.7.1** で[工業素材6種](docs/catalog/materials.gif)のドット絵を16×16で描き直しました。クリエイティブでは紫色のタキオン粒子が目印の「Powah! 拡張」タブ（英語表示は「Ext. Powah!」）で全651種を検索できます。従来の「材料」タブからも取り出せます。
+**0.7.1** で[工業素材6種](docs/catalog/materials.gif)のドット絵を16×16で描き直しました。クリエイティブでは紫色のタキオン粒子が目印の「Powah! 拡張」タブ（英語表示は「Ext. Powah!」）で全653種を検索できます。従来の「材料」タブからも取り出せます。
 
 Powah! に序盤の流体供給とニトロ到達後の発電・加工設備を追加する NeoForge アドオンです。Powah! 本体のレシピはそのままです。新次元「量子真空」で光子パルスを捕まえ、発電した電力とクォークを再投資し、大型粒子加速器でタキオン粒子を生成します。さらに外周を増設すると、超大型加速器でヒッグス場コアを合成できます。
 
@@ -54,7 +56,7 @@ Powah! の素材に付ける光のアニメーションは、クライアント�
 
 配管の継ぎ手は運ぶ資源ごとに形が異なり、隣接する接続先に向かって伸びます。オーブ、ロッド、エンダーゲートは設置した面に沿って向きが変わります。プレイヤートランスミッターは上に空間があるとアンテナを展開します。
 
-[全651種の画像とレシピ](docs/catalog/README.md) ・ [検索できるローカル図鑑](docs/catalog/index.html) ・ [量子組立炉](#量子組立炉) ・ [加速器の建設図](docs/accelerator.svg) ・ [開発とビルド](#開発とビルド)
+[全653種の画像とレシピ](docs/catalog/README.md) ・ [検索できるローカル図鑑](docs/catalog/index.html) ・ [量子組立炉](#量子組立炉) ・ [加速器の建設図](docs/accelerator.svg) ・ [開発とビルド](#開発とビルド)
 
 | [大型粒子加速器の動画](docs/particle-accelerator.mp4) | [超大型加速器の動画](docs/giant-collider.mp4) |
 | --- | --- |
@@ -94,9 +96,9 @@ Minecraft の版に対応する Extended Powah の JAR を1個選び、下表の
 
 導入用ZIPは1種類を選び、ゲームの `mods` に同名・同種のJARが重複しないように入れます。基本セットには必須MODが入っています。手引き付きセットには、さらにPatchouliと指定のレシピ表示MODが入ります。既存の環境では手引きとレシピ表示を個別に導入できます。
 
-- **Patchouli** は [1.21.1-93](https://modrinth.com/mod/patchouli/version/BIogJv2D) と [26.1-94-beta](https://modrinth.com/mod/patchouli/version/2CsnFLom) で確認しました。本と誘電ペースト各1個で[粒子工学実験ノート](docs/catalog/crafting/field-manual.png)を入手できます。場の制御と人工宇宙の章を含め、日英各12章です。
-- **1.21.1** は [JEI](https://modrinth.com/mod/jei/version/Eynzc0hl) ＋ [MezzConfig](https://modrinth.com/mod/mezzconfig/version/SRjy4ICI)、[REI](https://modrinth.com/mod/rei/version/b8gfS9Je)、[EMI](https://modrinth.com/mod/emi/version/5sIPA1To) のいずれかを選べます。「粒子工学と組立」には装備の組立110件とニトロ装備からの更新11件を含む計634件を表示します。
-- **26.1.2** は [JEI](https://modrinth.com/mod/jei/version/dptdI3yM) ＋ [MezzConfig](https://modrinth.com/mod/mezzconfig/version/lAPeodig) を推奨します。[REI](https://modrinth.com/mod/rei/version/isd1MxO2) も選べます。Mekanism原料の加工4件を除く630件を表示します。
+- **Patchouli** は [1.21.1-93](https://modrinth.com/mod/patchouli/version/BIogJv2D) と [26.1-94-beta](https://modrinth.com/mod/patchouli/version/2CsnFLom) で確認しました。本と誘電ペースト各1個で[粒子工学実験ノート](docs/catalog/crafting/field-manual.png)を入手できます。真空からの資材調達を含め、日英各13章です。
+- **1.21.1** は [JEI](https://modrinth.com/mod/jei/version/Eynzc0hl) ＋ [MezzConfig](https://modrinth.com/mod/mezzconfig/version/SRjy4ICI)、[REI](https://modrinth.com/mod/rei/version/b8gfS9Je)、[EMI](https://modrinth.com/mod/emi/version/5sIPA1To) のいずれかを選べます。「粒子工学と組立」には装備の組立110件とニトロ装備からの更新11件を含む計728件を表示します。
+- **26.1.2** は [JEI](https://modrinth.com/mod/jei/version/dptdI3yM) ＋ [MezzConfig](https://modrinth.com/mod/mezzconfig/version/lAPeodig) を推奨します。[REI](https://modrinth.com/mod/rei/version/isd1MxO2) も選べます。Mekanismの加工・抽出・増幅23件を除く705件を表示します。
 
 26.1.2 の REI 版は専用の [config.json5](src/26.1.2/distribution/config/roughlyenoughitems/config.json5) を同梱します。新規環境ではZIP内の `config` もゲームのフォルダーに入れてください。既存設定がある場合はファイルを上書きせず、`advanced.search.asyncSearch` と `advanced.miscellaneous.registerRecipesInAnotherThread` を `false` にすると、GuideMEの説明文を別スレッドで描画する際の例外を回避できます。開発環境ではREIの `@OnlyIn` に関する起動警告が残ります。
 
@@ -493,8 +495,24 @@ Powah! 本体の熱発電機にも直下の熱源として使えます。本体�
 
 - 電力専用のエネルギーケーブル、クォーク管、両方を扱う量子複合管、アイテム管、流体管、4種類に対応する万能管があります。基礎の量子パイプは従来通り電力とクォークの一括転送に対応します。
 - 専用設備間では出力元と受信側の間に1個以上の対応する管を置きます。複数経路がある場合は接続先ごとに最も太い経路を選び、分岐では残高を分配します。低段階の管の上限を超えた分は送信側に残ります。
-- 一般のコンテナ、液体タンク、大釜、外部 FE 機器では、取り出し側の管にレッドストーン信号を入れ、送り先の管を無信号にします。たとえば「チェスト → 通電したアイテム管 → 無信号の万能管 → チェスト」の順で並べます。4 tick ごとに転送します。
+- 一般のコンテナ、液体タンク、大釜では、取り出し側の管にレッドストーン信号を入れ、送り先の管を無信号にします。たとえば「チェスト → 通電したアイテム管 → 無信号の万能管 → チェスト」の順で並べます。4 tick ごとに転送します。
 - 重力子以上の設備同士の電力とクォークは1回で全量を転送できます。通常の FE、外部アイテム、液体には NeoForge の整数範囲、接続先の受け入れ量、スロットやタンクの空き容量が適用されます。チャンクの強制読み込みは行いません。
+
+### 外部MODとのFE配線
+
+![画面右の拡張セルから左のAE2までの送電例](docs/fe-network.png)
+
+1.21.1の実機例です。**右から左へ**、重力子・エネルギーセル、エネルギーケーブル、Mekanismの基本エネルギーキューブ、基本ユニバーサルケーブル、量子複合管、AE2のエネルギーアクセプタ、MEエネルギーセルを並べました。右端のセルには下からレッドストーン信号を入れています。
+
+| やりたいこと | 配線と設定 |
+| --- | --- |
+| 他MODから受電 | 相手の出力面を機械に直結するか、エネルギーケーブル、量子複合管、万能管、基礎の量子パイプでつなぎます。相手が自動搬出する場合は配管への信号は不要です。拡張セルは無信号で受電します。 |
+| 自動搬出しない蓄電器から取り出す | 出力面に接する上位のケーブル、量子複合管または万能管に信号を入れます。4 tickごとに取り出します。拡張機械までなら1本で届きます。外部機器どうしをつなぐときは送り先側に無信号の管を追加します。 |
+| 拡張セル・加速器から送電 | 送電元を通電します。送り先は他MODの受電面に接続します。専用の受電機と外部機器が同じネットワークにある場合は専用側にも半分を確保し、外部で受け取れなかった分も専用側に回します。 |
+| Mekanismと接続 | エネルギーの側面設定で入力面と出力面を指定します。実機例のキューブは背面を入力、正面を出力にして自動搬出を有効にしました。ユニバーサルケーブルの接続設定も確認してください。 |
+| AE2に給電 | エネルギーアクセプタへFEを送り、同じMEネットワークにエネルギーセルか消費機器を接続します。実機例ではAE2側の蓄電量が59,950 AEから124,950 AEに増えました。 |
+
+FEの窓口は1.21.1で[NeoForgeのブロックCapability](https://docs.neoforged.net/docs/1.21.1/inventories/capabilities/)、26.1.2で[EnergyHandlerとトランザクション](https://docs.neoforged.net/docs/inventories/transactions/)を使用します。追加の前提MODはありません。外部FEの受け渡しはクォークの残量に影響しません。FEとQが必要な設備にはクォークの供給経路も用意してください。
 
 ## 三光路干渉計とディラックコア
 
@@ -611,7 +629,7 @@ IntelliJ IDEA でこのフォルダーを開き、Gradle プロジェクトと�
 
 [共有実行構成](.run) から対象版の `build`、`runClient`、`runGameTestServer` を実行できます。開発用の依存ファイルは Gradle が取得します。`runClient` の既定は JEI、MezzConfig、LambDynamicLights 付きです。追加分を外すには `-Pextras=false` を指定します。
 
-配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.20.0.html` に出力できます。807枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
+配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.21.0.html` に出力できます。815枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
 
 `modsZip` は `build/` に手元の導入用ZIPを作ります。標準は必須MOD入りです。`-Pintegrations=true` でPatchouliを追加し、`-Pviewer=jei`（標準）、`rei`、`emi`（1.21.1のみ）、`none` を選択できます。アドオン単体は `build` で作成できます。
 
