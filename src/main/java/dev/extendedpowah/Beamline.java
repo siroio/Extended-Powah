@@ -4,6 +4,7 @@ import java.math.BigInteger;
 import java.util.List;
 
 import static java.math.BigInteger.TEN;
+import static java.math.BigInteger.TWO;
 
 final class Beamline {
     static final BigInteger LOT = TEN.pow(20);
@@ -13,7 +14,9 @@ final class Beamline {
 
     enum Station {
         SEPARATOR("pair_separator"), SPLITTER("beam_splitter"), RECEIVER("beam_receiver"),
-        CRYOSTAT("cryostat"), LAMINATOR("quantum_laminator"), CORE("dirac_core");
+        CRYOSTAT("cryostat"), LAMINATOR("quantum_laminator"), CORE("dirac_core"),
+        VAULT("resource_vault"), DRILL("strata_drill"), COLUMN("isotope_column"),
+        COMPRESSOR("neutron_compressor"), FORGE("stellar_forge"), PULSAR("pulsar_core");
 
         final String id;
 
@@ -22,7 +25,8 @@ final class Beamline {
 
     static final List<String> ITEMS = List.of("cold_cartridge", "electron_bunch", "positron_bunch", "hot_cartridge",
             "photonic_lattice", "muon_catalyst", "tau_condensate", "phonon_crystal", "chiral_substrate",
-            "left_winding", "right_winding");
+            "left_winding", "right_winding", "electron_spectrum", "muon_spectrum", "tau_spectrum",
+            "iron_isotope", "neutron_lamella", "quark_plasma");
 
     private static final List<String> MATERIALS = List.of("minecraft:iron_ingot", "minecraft:gold_ingot",
             "minecraft:copper_ingot", "minecraft:glass", "minecraft:redstone", "minecraft:quartz",
@@ -43,6 +47,9 @@ final class Beamline {
         LATTICE(75, "photonic_lattice"),
         MUON(76, "muon_catalyst"),
         TAU(77, "tau_condensate"),
+        ELECTRON_SCAN(99, "electron_spectrum"),
+        MUON_SCAN(99, "muon_spectrum"),
+        TAU_SCAN(99, "tau_spectrum"),
         RECOVER(Station.CRYOSTAT, 74, List.of(new Part("hot_cartridge"), new Part("photonic_lattice")),
                 new Part("cold_cartridge"), new Part("phonon_crystal")),
         SUBSTRATE(Station.LAMINATOR, 78,
@@ -56,7 +63,14 @@ final class Beamline {
                 new Part("right_winding")),
         CORE(Station.LAMINATOR, 84,
                 List.of(new Part("left_winding"), new Part("right_winding"), new Part("photonic_lattice"),
-                        new Part("vacuum_resonator")), new Part("dirac_core"));
+                        new Part("vacuum_resonator")), new Part("dirac_core")),
+        ISOTOPE(Station.COLUMN, 100, List.of(new Part("electron_spectrum")), new Part("iron_isotope", 2)),
+        NEUTRON(Station.COMPRESSOR, GENERATION.times(TWO),
+                List.of(new Part("iron_isotope"), new Part("muon_spectrum")), new Part("neutron_lamella")),
+        PLASMA(Station.COMPRESSOR, GENERATION.times(TWO),
+                List.of(new Part("iron_isotope"), new Part("tau_spectrum")), new Part("quark_plasma")),
+        PULSAR(Station.FORGE, 101, List.of(new Part("neutron_lamella"), new Part("quark_plasma"),
+                new Part("dirac_core")), new Part("pulsar_core"));
 
         final Station station;
         final Flux cost;
@@ -69,14 +83,18 @@ final class Beamline {
         }
 
         Process(Station station, int exponent, List<Part> inputs, Part... outputs) {
+            this(station, flux(exponent), inputs, outputs);
+        }
+
+        Process(Station station, Flux cost, List<Part> inputs, Part... outputs) {
             this.station = station;
-            this.cost = flux(exponent);
+            this.cost = cost;
             this.inputs = inputs;
             this.outputs = List.of(outputs);
         }
     }
 
-    private static Flux flux(int exponent) {
+    static Flux flux(int exponent) {
         return new Flux(TEN.pow(exponent), TEN.pow(exponent - 4));
     }
 
