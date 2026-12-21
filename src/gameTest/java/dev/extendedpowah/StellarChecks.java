@@ -67,6 +67,30 @@ final class StellarChecks {
                 && drill.grid.stored().equals(Strata.PULSAR.cost), "Do not pay when the vault is full");
         var input = barrel(level, pos.below());
         var output = barrel(level, pos.above());
+        var origin = pos.north(14);
+        var core = place(level, origin, "dirac_core");
+        var feed = barrel(level, origin.below());
+        var sample = barrel(level, origin.above());
+        for (int i=1; i<=14; i++) place(level, origin.east(2).south(i-1), "matter_bus");
+        place(level, origin.east(), "matter_bus");
+        for (int x : new int[]{-2,2}) for (int z : new int[]{-2,2}) {
+            if (x == 2 && z == 2) {
+                for (int dz = 1; dz <= 3; dz++) place(level, origin.east(3).south(dz), "matter_bus");
+            }
+            var pillar = origin.offset(x,0,z);
+            place(level, pillar, "higgs_core");
+            place(level, pillar.above(), "magnetic_coil_graviton");
+            place(level, pillar.below(), "magnetic_coil_graviton");
+        }
+        for (var processor : java.util.List.of("ae2:engineering_processor", "ae2:logic_processor")) {
+            feed.setItem(0, BarrelBatch.stack(new Part("photonic_lattice")));
+            feed.setItem(1, BarrelBatch.stack(new Part("phonon_crystal")));
+            sample.setItem(0, MachineEntity.item(processor).getDefaultInstance());
+            core.grid.credit(SYNTHESIS);
+            var result = LineOperations.run(level, core, true);
+            helper.assertTrue(result.status().equals("success") && feed.isEmpty() && sample.getItem(0).getCount() == 1
+                    && core.grid.stored().equals(Flux.EMPTY), "Synthesize the processor lot into the production vault");
+        }
         var intermediate = new java.util.HashMap<String, ItemStack>();
         for (var plan : Stellar.values()) {
             var recipe = plan.recipe;
@@ -78,7 +102,8 @@ final class StellarChecks {
                 input.setItem(recipe.inputs.indexOf(part), stock == null ? BarrelBatch.stack(part) : stock.split(1));
             }
             frame(level, pos, plan, plan.mask ^ 1);
-            for (var part : plan.parts) vault.vault.store(part.item(), part.amount().subtract(ONE), false);
+            for (var part : plan.parts) if (!part.item().startsWith("ae2:"))
+                vault.vault.store(part.item(), part.amount().subtract(ONE), false);
             helper.assertTrue(LineOperations.run(level, machine, true).status().startsWith("field_")
                     && machine.delivery.plan() == null, "Wrong polarity must not pull inventory");
             frame(level, pos, plan, plan.mask);
@@ -89,9 +114,10 @@ final class StellarChecks {
             machine = place(level, pos, recipe.station.id);
             machine.restore(state);
             for (var part : plan.parts) {
-                helper.assertTrue(machine.delivery.missing(part).equals(ONE)
+                var deficit = part.item().startsWith("ae2:") ? ZERO : ONE;
+                helper.assertTrue(machine.delivery.missing(part).equals(deficit)
                         && vault.vault.take(part.item(), LOT).equals(ZERO), "Preserve exact delivery after reload");
-                vault.vault.store(part.item(), ONE, false);
+                vault.vault.store(part.item(), deficit, false);
             }
             for (int i=0; i<output.getContainerSize(); i++) output.setItem(i, new ItemStack(Items.STONE, 64));
             helper.assertTrue(LineOperations.run(level, machine, true).status().equals("full")
@@ -108,7 +134,7 @@ final class StellarChecks {
         }
         helper.assertTrue(intermediate.get("iron_isotope").isEmpty() && intermediate.get("neutron_lamella").isEmpty()
                 && intermediate.get("quark_plasma").isEmpty(), "Both branches feed a single forge");
-        var core = place(level, pos, "pulsar_core");
+        core = place(level, pos, "pulsar_core");
         input.setItem(0, BarrelBatch.stack(new Part("left_winding")));
         input.setItem(1, BarrelBatch.stack(new Part("right_winding")));
         LineOperations.run(level, core, true);
