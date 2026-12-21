@@ -18,7 +18,19 @@ enum Stellar {
     PLASMA(Process.PLASMA, 5, 12, lots("minecraft:gold_ingot", 6),
             lots("extendedpowah:photonic_wafer", 2), lots("ae2:logic_processor", 1)),
     PULSAR(Process.PULSAR, 7, 9, lots("minecraft:redstone", 64),
-            lots("minecraft:glass", 16), lots("minecraft:diamond", 4));
+            lots("minecraft:glass", 16), lots("minecraft:diamond", 4)),
+    AXION(Process.AXION, 22,
+            "minecraft:copper_ingot", "extendedpowah:copper_foil", "minecraft:glass", "extendedpowah:photonic_wafer"),
+    NEUTRALINO(Process.NEUTRALINO, 24,
+            "minecraft:gold_ingot", "minecraft:quartz", "minecraft:obsidian", "extendedpowah:superconductor"),
+    GRAVITINO(Process.GRAVITINO, 26,
+            "extendedpowah:iron_dust", "extendedpowah:gold_dust", "extendedpowah:copper_dust", "minecraft:diamond"),
+    INFLATON(Process.INFLATON, 28,
+            "minecraft:glass", "minecraft:ender_pearl", "minecraft:blaze_powder", "extendedpowah:superconductor"),
+    PLANCK(Process.PLANCK, 30,
+            "extendedpowah:photonic_wafer", "extendedpowah:copper_foil", "extendedpowah:superconductor", "minecraft:netherite_scrap"),
+    GENESIS(Process.GENESIS, 34,
+            "minecraft:diamond", "minecraft:obsidian", "extendedpowah:superconductor", "extendedpowah:photonic_wafer");
 
     final Process recipe;
     final int radius;
@@ -30,6 +42,12 @@ enum Stellar {
         this.radius = radius;
         this.mask = mask;
         this.parts = List.of(parts);
+    }
+
+    Stellar(Process recipe, int exponent, String a, String b, String c, String d) {
+        this(recipe, 0, 0, new Part(a, TEN.pow(exponent).multiply(BigInteger.valueOf(8))),
+                new Part(b, TEN.pow(exponent).multiply(BigInteger.valueOf(4))),
+                new Part(c, TEN.pow(exponent).multiply(TWO)), new Part(d, TEN.pow(exponent)));
     }
 
     private static Part lots(String item, long count) {

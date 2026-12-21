@@ -304,5 +304,65 @@
       "minecraft:netherite_ingot",
       "minecraft:crafting_table"
     ]
+  },
+  "axion_haloscope": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:photonic_lattice",
+      "extendedpowah:magnetic_coil_graviton",
+      "extendedpowah:beam_prism",
+      "extendedpowah:photonic_wafer",
+      "extendedpowah:vacuum_resonator",
+      "ae2:singularity"
+    ]
+  },
+  "neutralino_chamber": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:chiral_substrate",
+      "extendedpowah:magnetic_coil_axion",
+      "extendedpowah:beam_prism",
+      "extendedpowah:photonic_wafer",
+      "extendedpowah:vacuum_resonator",
+      "ae2:singularity"
+    ]
+  },
+  "gravitino_collider": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:dirac_core",
+      "extendedpowah:magnetic_coil_neutralino",
+      "extendedpowah:beam_prism",
+      "extendedpowah:photonic_wafer",
+      "extendedpowah:vacuum_resonator",
+      "ae2:singularity"
+    ]
+  },
+  "inflaton_chamber": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:neutron_lamella",
+      "extendedpowah:magnetic_coil_gravitino",
+      "extendedpowah:beam_prism",
+      "extendedpowah:photonic_wafer",
+      "extendedpowah:vacuum_resonator",
+      "ae2:singularity"
+    ]
+  },
+  "planck_observatory": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:pulsar_core",
+      "extendedpowah:magnetic_coil_inflaton",
+      "extendedpowah:beam_prism",
+      "extendedpowah:photonic_wafer",
+      "extendedpowah:vacuum_resonator",
+      "ae2:singularity"
+    ]
   }
 }

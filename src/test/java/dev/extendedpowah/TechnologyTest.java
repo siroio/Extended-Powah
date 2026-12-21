@@ -29,7 +29,11 @@ class TechnologyTest {
 
     @Test
     void eachStageAfterGravitonRequiresAProductOfTheParticleLineAndRetainsFullBandwidth() {
-        var cores = java.util.List.of("photonic_lattice", "chiral_substrate", "dirac_core", "neutron_lamella", "pulsar_core");
+        var cores = java.util.List.of("axion_condensate",
+                "neutralino_relic",
+                "gravitino_residue",
+                "inflaton_mode",
+                "planck_metric");
         var transfer = TEN.pow(640);
         for (int tier = 5; tier <= 10; tier++) {
             var stage = Technology.STAGES.get(tier - 1);

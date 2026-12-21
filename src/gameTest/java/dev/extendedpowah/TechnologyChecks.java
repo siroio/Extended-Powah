@@ -130,7 +130,7 @@ final class TechnologyChecks {
         var registry = BuiltInRegistries.ITEM;
         var expected = registry.stream().filter(item -> ExtendedPowah.ID.equals(registry.getKey(item).getNamespace())).toList();
         var visible = tab.getDisplayItems().stream().map(ItemStack::getItem).toList();
-        helper.assertTrue(visible.size() == 424 && visible.size() == expected.size() && visible.containsAll(expected),
+        helper.assertTrue(visible.size() == 445 && visible.size() == expected.size() && visible.containsAll(expected),
                 "Each registered item must be available once without operator permissions");
         var searchable = tab.getSearchTabDisplayItems().stream().map(ItemStack::getItem).toList();
         helper.assertTrue(searchable.containsAll(expected), "All Extended Powah items must be searchable");

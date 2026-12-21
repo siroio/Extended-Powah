@@ -161,7 +161,7 @@ class AssetsTest {
         ids.add("beam_prism");
         for (var station : Beamline.Station.values()) ids.add(station.id);
         ids.addAll(List.of("flavor_detector", "matter_bus"));
-        assertEquals(424, ids.size());
+        assertEquals(445, ids.size());
         for (var id : ids) {
             var model = json("models/item/" + id);
             boolean block = getClass().getResource(ASSETS + "blockstates/" + id + ".json") != null;

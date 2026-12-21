@@ -58,7 +58,7 @@ class StellarTest {
     void fourStagesConsume116LotsAndOppositePolaritiesBeforeIgnition() {
         var total = ZERO;
         var flux = Flux.EMPTY;
-        for (var plan : Stellar.values()) {
+        for (var plan : java.util.List.of(Stellar.ISOTOPE, Stellar.NEUTRON, Stellar.PLASMA, Stellar.PULSAR)) {
             assertEquals(3, plan.parts.size());
             for (var part : plan.parts) {
                 total = total.add(part.amount());

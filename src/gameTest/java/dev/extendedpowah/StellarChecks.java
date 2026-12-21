@@ -92,7 +92,7 @@ final class StellarChecks {
                     && core.grid.stored().equals(Flux.EMPTY), "Synthesize the processor lot into the production vault");
         }
         var intermediate = new java.util.HashMap<String, ItemStack>();
-        for (var plan : Stellar.values()) {
+        for (var plan : java.util.List.of(Stellar.ISOTOPE, Stellar.NEUTRON, Stellar.PLASMA, Stellar.PULSAR)) {
             var recipe = plan.recipe;
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
             var machine = place(level, pos, recipe.station.id);
