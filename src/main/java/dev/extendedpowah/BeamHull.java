@@ -32,7 +32,7 @@ final class BeamHull {
         preview = false;
         span = 0;
         s = 1;
-        new InstrumentShell(mesh, distant, chamber.tint).tower(chamber.radius, chamber.radius == 2);
+        new InstrumentShell(mesh, distant, chamber.tint).tower(chamber);
     }
 
     BeamHull(Frontier line, boolean guide) {

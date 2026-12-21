@@ -338,7 +338,8 @@ final class InstrumentShell {
         }
     }
 
-    void tower(int radius, boolean compact) {
+    void tower(Chamber chamber) {
+        int radius = chamber.radius;
         int half = radius / 2;
         double width = min(1.46, .73 + .09 * radius);
         for (int x : SIDES) for (int z : SIDES) {
@@ -366,13 +367,77 @@ final class InstrumentShell {
                 }
             }
         }
-        double aperture = compact ? 1.09 : .53 * radius;
+        double aperture = radius == 2 ? 1.09 : .53 * radius;
         for (int sign : SIDES) {
             V axis = new V(0,sign,0);
             V seat = axis.scaled(half + .13);
             magnet(seat, Y, aperture, .31);
             for (int x : SIDES) for (int z : SIDES)
                 spar(seat.along(new V(x,0,z), aperture*.65), new V(x*radius,sign*half,z*radius), .32,.21, RIM);
+        }
+        switch (chamber) {
+            case DIRAC -> {
+                for (int side : SIDES) {
+                    V dir = Y.scaled(side);
+                    revolve(dir.scaled(.55), dir, .97, .58, distant ? 8 : 16, .96,
+                            new Section(0,.37,0), new Section(.17,.48,light), new Section(.63,.79,CHANNEL),
+                            new Section(.71,.85,COPPER), new Section(.92,.94,ALLOY));
+                }
+            }
+            case LAMINATOR -> {
+                for (int side : SIDES) {
+                    for (int layer = -2; layer <= 2; layer++) {
+                        double x = side * (1.48 + .09 * abs(layer));
+                        V shelf = new V(x, layer * .37, 0);
+                        spar(shelf.along(Z, -2), shelf.along(Z, 2), .84, .13, layer == 0 ? light : RIM);
+                        if (!distant) {
+                            V lip = shelf.along(X,side*.43);
+                            spar(lip.along(Z,-1.52),lip.along(Z,1.52),.06,.09, layer == 0 ? TILE : COPPER);
+                        }
+                    }
+                    V sled = new V(side * .81, 0, 0);
+                    spar(sled.along(Z,-1.3),sled.along(Z,1.3),.65,.48,CHANNEL);
+                }
+            }
+            case COLUMN -> {
+                for (int i = -2; i <= 2; i++) {
+                    V electrode = Y.scaled(.41*i);
+                    revolve(electrode, Y, 1.42, .26, distant ? 6 : 14, .975,
+                            new Section(-.5,.71,0), new Section(-.32,1,COPPER), new Section(.13,1,CHANNEL),
+                            new Section(.32,1,light), new Section(.5,.73,RIM));
+                }
+                for (int sign : SIDES) {
+                    V arm = X.scaled(3*sign);
+                    spar(arm.along(Z,-3),arm.along(Z,3),.58,.32,ALLOY);
+                    spar(arm,X.scaled(sign),.46,.29,light);
+                }
+            }
+            case COMPRESSOR -> {
+                for (V side : List.of(X,Z)) for (int sign : SIDES) {
+                    V axis = side.scaled(-sign);
+                    V bank = axis.scaled(-5);
+                    V piston = bank.along(Y,2);
+                    spar(bank.along(Y,-2), piston, 1.2, 1.2, CHANNEL);
+                    revolve(piston,axis,1.3,3.12, distant ? 6 : 12, .97,
+                            new Section(0,.95,0), new Section(.16,1,ALLOY), new Section(.3,1,CHANNEL),
+                            new Section(.32,.62,COPPER), new Section(.82,.62,RIM),
+                            new Section(.84,.91,light), new Section(1,.91,CHANNEL), new Section(1,.21,TILE));
+                    spar(bank, axis.scaled(-.57),.57,.78,ALLOY);
+                }
+            }
+            case FORGE -> {
+                for (int x : SIDES) for (int z : SIDES) {
+                    V axis = new V(x,0,z).unit();
+                    V pedestal = new V(7*x,3,7*z);
+                    V collector = axis.scaled(3.7).along(Y,3.28);
+                    V mirror = axis.scaled(6.4).along(Y,6);
+                    vane(collector, mirror, axis, 1.67);
+                    vane(pedestal, mirror, axis.scaled(-1), 1.43);
+                    spar(collector.along(axis,-.41),mirror.along(axis,-.41),.17,.17,light);
+                    V feed = new V(7*x,-3,7*z);
+                    vane(feed, axis.scaled(1), Y, 1.86);
+                }
+            }
         }
     }
 
