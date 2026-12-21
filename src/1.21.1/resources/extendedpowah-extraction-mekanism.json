@@ -1,0 +1,16 @@
+{
+  "pool": [
+    {"item":"mekanism:raw_osmium","band":1,"min":0},
+    {"item":"mekanism:raw_tin","band":1,"min":0},
+    {"item":"mekanism:raw_lead","band":1,"min":0},
+    {"item":"mekanism:raw_uranium","band":1,"min":0},
+    {"item":"mekanism:fluorite_ore","band":1,"min":0}
+  ],
+  "ores": [
+    {"result":"mekanism:ingot_osmium","inputs":["mekanism:raw_osmium","mekanism:osmium_ore","mekanism:deepslate_osmium_ore"]},
+    {"result":"mekanism:ingot_tin","inputs":["mekanism:raw_tin","mekanism:tin_ore","mekanism:deepslate_tin_ore"]},
+    {"result":"mekanism:ingot_lead","inputs":["mekanism:raw_lead","mekanism:lead_ore","mekanism:deepslate_lead_ore"]},
+    {"result":"mekanism:ingot_uranium","inputs":["mekanism:raw_uranium","mekanism:uranium_ore","mekanism:deepslate_uranium_ore"]},
+    {"result":"mekanism:fluorite_gem","inputs":["mekanism:fluorite_ore","mekanism:deepslate_fluorite_ore"]}
+  ]
+}

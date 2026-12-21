@@ -16,6 +16,7 @@ final class BulkStock {
     private static Set<String> supported() {
         var ids = new HashSet<>(Strata.SAMPLES);
         ids.addAll(Beamline.materials());
+        ids.addAll(Extraction.ITEMS);
         return Set.copyOf(ids);
     }
 
