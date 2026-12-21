@@ -25,6 +25,7 @@ abstract class GridMachine extends BlockEntity {
     final MatterSynthesis synthesis;
     final ResourceVault vault;
     final Stellar.Delivery delivery;
+    final FieldBank fields;
     String sample = "";
     long nextLineCheck;
     long nextLineFlash;
@@ -52,6 +53,7 @@ abstract class GridMachine extends BlockEntity {
         super(ExtendedPowah.MACHINE.get(), pos, state);
         crafter = state.is(ExtendedPowah.MATRIX.get()) ? new AssemblyCrafter() : null;
         factory = spec() != null && spec().kind().equals("factory") ? new Factory() : null;
+        fields = FieldBank.forStation(station());
         inventory = ConsoleInventory.create(this);
         synthesis = station() == Beamline.Station.CORE ? new MatterSynthesis() : null;
         vault = station() == Beamline.Station.VAULT ? new ResourceVault(this) : null;
@@ -171,6 +173,7 @@ abstract class GridMachine extends BlockEntity {
         if (factory != null) factory.load(tag);
         if (synthesis != null) synthesis.load(tag);
         if (vault != null) vault.load(tag);
+        if (fields != null) fields.load(tag);
         if (vault != null || station() == Beamline.Station.DRILL) {
             String id = MachineEntity.text(tag, "sample");
             sample = BulkStock.ALLOWED.contains(id) ? id : "";
@@ -224,6 +227,7 @@ abstract class GridMachine extends BlockEntity {
         if (factory != null) factory.save(tag);
         if (synthesis != null) synthesis.save(tag);
         if (vault != null) vault.save(tag);
+        if (fields != null) fields.save(tag);
         if (!sample.isEmpty()) tag.putString("sample", sample);
         if (delivery != null && delivery.plan() != null) {
             tag.putString("stellar", delivery.plan().name());

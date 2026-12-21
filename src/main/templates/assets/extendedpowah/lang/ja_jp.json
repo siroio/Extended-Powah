@@ -1,4 +1,5 @@
 {
+  "field.extendedpowah.balance": "%s　%s / %s 束",
   "console.extendedpowah.coil": "必要なコイル　T%s以上 ×8",
   "console.extendedpowah.check": "光路検査",
   "console.extendedpowah.offset": "異常位置 ΔXYZ　%s / %s / %s",

@@ -23,6 +23,13 @@ final class LineOperations {
 
     static void inspect(ServerLevel level, MachineEntity device, ServerPlayer player, boolean execute) {
         var result = run(level, device, execute);
+        if (device.fields != null) {
+            for (var channel : FieldBank.CHANNELS) {
+                int stored = device.fields.stored(channel);
+                if (stored > 0) player.sendSystemMessage(Component.translatable("field.extendedpowah.balance",
+                        channel.symbol, stored, device.fields.capacity));
+            }
+        }
         var path = result.path;
         if (path != null) player.sendSystemMessage(message("phase", path.west().phase(), path.up().phase(), path.east().phase()));
         if (result.process != null)
@@ -158,6 +165,12 @@ final class LineOperations {
         }
         var result = finish(level, machine, null, recipe, machine.inventory.destination(level), null, List.of(feed), execute);
         if (result.status.equals("success")) {
+            switch (recipe) {
+                case GRAVITINO -> machine.fields.receive(FieldBank.Channel.GRAVITY, 4);
+                case INFLATON -> machine.fields.receive(FieldBank.Channel.VACUUM, 4);
+                case PLANCK -> machine.fields.receive(FieldBank.Channel.CURVATURE, 4);
+                default -> {}
+            }
             for (var bank : check.cells()) {
                 bank.grid.spend(recipe.cost);
                 bank.setChanged();
@@ -298,6 +311,7 @@ final class LineOperations {
         } else if (!fuel.take(MatterSynthesis.FUEL)) return new Result("fuel");
         if (!execute) return new Result("generate");
         fuel.commit();
+        if (!pulsar) device.fields.receive(FieldBank.Channel.ANTIMATTER, 4);
         device.grid.credit(pulsar ? Beamline.flux(128) : Beamline.GENERATION);
         device.setChanged();
         if (level.getGameTime() >= device.nextLineFlash) {

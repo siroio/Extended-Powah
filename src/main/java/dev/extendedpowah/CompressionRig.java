@@ -73,6 +73,7 @@ final class CompressionRig {
         }
         batch.commit();
         device.grid.credit(mode.output);
+        device.fields.receive(FieldBank.Channel.DEGENERACY, 1 << (mode.tier - 6));
         device.setChanged();
         if (level.getGameTime() >= device.nextLineFlash) {
             device.nextLineFlash = level.getGameTime() + Degeneracy.PERIOD;

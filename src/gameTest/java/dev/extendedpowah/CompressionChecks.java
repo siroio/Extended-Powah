@@ -60,12 +60,16 @@ final class CompressionChecks {
                     && !feed.getItem(0).isEmpty(), "Inspection leaves both banks and the fuel intact");
             helper.assertTrue(menu.clickMenuButton(player, 0) && feed.isEmpty() && west.grid.stored().equals(Flux.EMPTY)
                     && east.grid.stored().equals(Flux.EMPTY) && main.grid.stored().equals(mode.output), "Exact energy payout for " + grade);
+            int bundles = 1 << (mode.tier - 6);
+            helper.assertTrue(main.fields.stored(FieldBank.Channel.DEGENERACY) == bundles, "Only successful compression emits DE");
             for (int i = 0; i < 3; i++) feed.setItem(i, ItemBatch.stack(mode.fuel.get(i)));
             west.grid.credit(mode.ignition);
             east.grid.credit(mode.ignition);
             var restored = main.contents();
             main.grid = new PowerGrid();
+            main.fields.debit(FieldBank.Channel.DEGENERACY, bundles);
             main.restore(restored);
+            helper.assertTrue(main.fields.stored(FieldBank.Channel.DEGENERACY) == bundles, "Saved reactor charge");
             helper.assertTrue(LineOperations.run(level, main, true).status().equals("buffered")
                     && main.grid.stored().equals(mode.output) && west.grid.stored().equals(mode.ignition)
                     && !feed.getItem(0).isEmpty(), "Restored generator holds at most one burn");
