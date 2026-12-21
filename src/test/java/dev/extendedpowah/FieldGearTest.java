@@ -8,6 +8,28 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class FieldGearTest {
     @Test
+    void eitherTrackCanBeFullyTunedWithoutSkippingATierOrSpendingMoreThanOneStack() {
+        var buttons = new java.util.HashSet<Integer>();
+        for (var track : GearTuning.TRACKS) {
+            for (int step = 0; step < GearTuning.MAX; step++) {
+                assertTrue(buttons.add(track.button(step)));
+                assertEquals(4 << step, GearTuning.cost(step));
+                assertTrue(GearTuning.cost(step) <= 64);
+            }
+        }
+        assertEquals(10, buttons.size());
+        for (var family : Technology.ALL.stream().filter(Technology.Spec::gear).toList()) {
+            for (var track : GearTuning.TRACKS)
+                for (int step = 0; step < GearTuning.MAX; step++)
+                    assertTrue(track.value(family, step + 1) > track.value(family, step), family.id());
+        }
+        assertEquals(910, GearTuning.OUTPUT.value(Technology.byId("resonance_drill_planck"), 5));
+        assertEquals(2.5, GearTuning.CONTROL.value(Technology.byId("resonance_drill_starter"), 5));
+        assertEquals(30, GearTuning.OUTPUT.value(Technology.byId("flux_probe_planck"), 5));
+        assertEquals(72, GearTuning.CONTROL.value(Technology.byId("gravity_ring_planck"), 5));
+    }
+
+    @Test
     void elevenEquipmentLinesReachPlanckWithoutChangingExistingPhaseCodes() {
         var gear = Technology.ASSEMBLY.stream().filter(spec -> spec.kind().equals("gear")).toList();
         assertEquals(110, gear.size());

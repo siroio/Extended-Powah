@@ -40,13 +40,14 @@ final class FieldTools {
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (event.getLevel() instanceof ServerLevel level && event.getEntity() instanceof ServerPlayer player
                 && !player.isSpectator()) {
+            int rating = (int) GearTuning.OUTPUT.equippedValue(spec, event.getItemStack());
             if (!probe) {
-                var result = construct(level, player, pos, line, (int) spec.rating(), sneak);
+                var result = construct(level, player, pos, line, rating, sneak);
                 player.sendSystemMessage(Component.translatable("message.extendedpowah.construction",
                         result.placed, result.remaining, result.blocked, result.unloaded), true);
             } else if (sneak) {
-                var result = survey(level, pos, (int) spec.rating());
-                player.sendSystemMessage(Component.translatable("message.extendedpowah.survey", (int) spec.rating(),
+                var result = survey(level, pos, rating);
+                player.sendSystemMessage(Component.translatable("message.extendedpowah.survey", rating,
                         result.count, compact(result.balance.energy()), compact(result.balance.particles())), true);
             } else {
                 Assembly.balance(target, player);

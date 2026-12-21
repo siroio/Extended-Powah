@@ -15,6 +15,7 @@ public final class ConsoleScreen extends AbstractContainerScreen<ConsoleMenu> {
     @SubscribeEvent
     public static void register(RegisterMenuScreensEvent event) {
         event.register(ExtendedPowah.CONSOLE.get(), ConsoleScreen::new);
+        event.register(ExtendedPowah.TUNING.get(), GearScreen::new);
     }
 
     private ConsoleScreen(ConsoleMenu menu, Inventory inventory, Component title) {

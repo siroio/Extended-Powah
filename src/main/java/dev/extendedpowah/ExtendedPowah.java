@@ -36,6 +36,8 @@ public final class ExtendedPowah {
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ID);
     static final Supplier<MenuType<ConsoleMenu>> CONSOLE = MENUS.register("console",
             () -> IMenuTypeExtension.create(ConsoleMenu::new));
+    static final Supplier<MenuType<GearMenu>> TUNING = MENUS.register("gear_tuning",
+            () -> IMenuTypeExtension.create(GearMenu::new));
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, ID);
     private static final DeferredRegister<RecipeSerializer<?>> RECIPES = DeferredRegister.create(Registries.RECIPE_SERIALIZER, ID);
@@ -80,6 +82,7 @@ public final class ExtendedPowah {
 
     public ExtendedPowah(IEventBus bus) {
         QuantumCoolant.register(bus, BLOCKS, ITEMS);
+        GearTuning.register(bus);
         GearItems.register(bus);
         ITEMS.registerItem("quantum_key", QuantumKey::new);
         for (var product : Industry.PRODUCTS) ITEMS.registerSimpleItem(product.id());
@@ -128,6 +131,7 @@ public final class ExtendedPowah {
         RECIPES.register(bus);
         SOUNDS.register(bus);
         NeoForge.EVENT_BUS.addListener(MachineControls::use);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, GearMenu::use);
         bus.addListener(ExtendedPowah::creativeTab);
         bus.addListener(Transfer::register);
         NeoForge.EVENT_BUS.addListener(QuantumTravel::registerCommands);
@@ -173,6 +177,11 @@ public final class ExtendedPowah {
                     });
                 }
                 event.getToolTip().add(Component.translatable("message.extendedpowah." + key, String.join(" / ", limits)));
+            }
+            if (spec != null && spec.gear()) {
+                var stack = event.getItemStack();
+                event.getToolTip().add(GearMenu.label("hint", GearTuning.OUTPUT.level(stack), GearTuning.CONTROL.level(stack))
+                        .withStyle(ChatFormatting.GOLD));
             }
             event.getToolTip().add(Component.translatable(item.getDescriptionId() + ".hint").withStyle(ChatFormatting.AQUA));
         }

@@ -22,7 +22,6 @@ import java.util.ArrayList;
 import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.*;
 
 final class FieldGear {
-    private static final int PICKUP_LIMIT = 32;
     private static final EntityTypeTest<Entity, ItemEntity> DROPS = EntityTypeTest.forClass(ItemEntity.class);
 
     static EquipmentSlot slot(String family) {
@@ -38,6 +37,11 @@ final class FieldGear {
     static ItemStack upgrade(ItemStack source, ItemStack result) {
         if (source.has(DataComponents.CUSTOM_NAME)) result.set(DataComponents.CUSTOM_NAME, source.get(DataComponents.CUSTOM_NAME));
         if (source.has(DataComponents.ENCHANTMENTS)) result.set(DataComponents.ENCHANTMENTS, source.get(DataComponents.ENCHANTMENTS));
+        var spec = ExtendedPowah.spec(result.getItem());
+        for (var track : GearTuning.TRACKS) {
+            int level = track.level(source);
+            if (level > 0) track.install(result, spec, level);
+        }
         return result;
     }
 
@@ -97,6 +101,8 @@ final class FieldGear {
 
     static void update(ServerPlayer player, int tick) {
         double reach = 0, magnet = 0, healing = 0;
+        double attackReach = 0, health = 0;
+        int limit = 0;
         boolean active = player.isAlive() && !player.isSpectator();
         var handler = CuriosApi.getCuriosInventory(player);
         if (active && handler.isPresent()) {
@@ -105,21 +111,34 @@ final class FieldGear {
                 return spec != null && spec.gear();
             })) {
                 var spec = ExtendedPowah.spec(curio.stack().getItem());
+                double power = GearTuning.OUTPUT.equippedValue(spec, curio.stack());
+                double control = GearTuning.CONTROL.equippedValue(spec, curio.stack());
                 switch (spec.family()) {
-                    case "reach_bracelet" -> reach = Math.max(reach, spec.rating());
-                    case "gravity_ring" -> magnet = Math.max(magnet, spec.rating());
-                    case "vitality_necklace" -> healing = Math.max(healing, spec.rating());
+                    case "reach_bracelet" -> {
+                        reach = Math.max(reach, power);
+                        attackReach = Math.max(attackReach, control);
+                    }
+                    case "gravity_ring" -> {
+                        magnet = Math.max(magnet, power);
+                        limit = Math.max(limit, (int) control);
+                    }
+                    case "vitality_necklace" -> {
+                        healing = Math.max(healing, power);
+                        health = Math.max(health, control);
+                    }
                 }
             }
         }
         modify(player, Attributes.BLOCK_INTERACTION_RANGE, "reach_bracelet", reach);
+        modify(player, Attributes.ENTITY_INTERACTION_RANGE, "bracelet_targeting", attackReach);
+        modify(player, Attributes.MAX_HEALTH, "necklace_health", health);
         boolean flight = active && rank(player.getItemBySlot(EquipmentSlot.HEAD), "field_helmet") >= Technology.GRAVITON
                 && rank(player.getItemBySlot(EquipmentSlot.CHEST), "field_chestplate") >= Technology.GRAVITON
                 && rank(player.getItemBySlot(EquipmentSlot.LEGS), "field_leggings") >= Technology.GRAVITON
                 && rank(player.getItemBySlot(EquipmentSlot.FEET), "field_boots") >= Technology.GRAVITON;
         modify(player, NeoForgeMod.CREATIVE_FLIGHT, "field_flight", flight ? 1 : 0);
         if (healing > 0 && tick % 40 == 0 && player.getHealth() < player.getMaxHealth()) player.heal((float) healing);
-        if (magnet > 0 && !player.isShiftKeyDown()) collect(player, magnet);
+        if (magnet > 0 && !player.isShiftKeyDown()) collect(player, magnet, limit);
     }
 
     private static void modify(ServerPlayer player, Holder<Attribute> attribute, String name, double amount) {
@@ -132,12 +151,12 @@ final class FieldGear {
         if (amount > 0) stat.addTransientModifier(new AttributeModifier(id, amount, ADD_VALUE));
     }
 
-    private static void collect(ServerPlayer player, double radius) {
-        var nearby = new ArrayList<ItemEntity>(PICKUP_LIMIT);
+    private static void collect(ServerPlayer player, double radius, int limit) {
+        var nearby = new ArrayList<ItemEntity>(limit);
         player.level().getEntities(DROPS, player.getBoundingBox().inflate(radius),
                 item -> item.isAlive() && !item.hasPickUpDelay() && item.distanceToSqr(player) <= radius * radius
                         && (item.getTarget() == null || item.getTarget().equals(player.getUUID())),
-                nearby, PICKUP_LIMIT);
+                nearby, limit);
         for (var drop : nearby) drop.playerTouch(player);
     }
 }

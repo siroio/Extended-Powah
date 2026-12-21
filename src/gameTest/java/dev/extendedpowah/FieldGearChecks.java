@@ -44,6 +44,11 @@ final class FieldGearChecks {
         for (var spec : Technology.ALL) {
             if (!spec.gear() || spec.workshop() == null) continue;
             var part = new ItemStack(MachineEntity.item(spec.input()));
+            if (spec.workshopIndex() > 0) {
+                var source = ExtendedPowah.spec(part.getItem());
+                GearTuning.OUTPUT.install(part, source, 2);
+                GearTuning.CONTROL.install(part, source, 1);
+            }
             part.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Arc"));
             var capacitor = new ItemStack(MachineEntity.item(spec.catalyst()));
             var grid = CraftingInput.of(3, 3, java.util.List.of(iron, new ItemStack(Items.REDSTONE), iron,
@@ -52,6 +57,9 @@ final class FieldGearChecks {
             var result = GameTests.assemble(helper, match.value(), grid);
             helper.assertTrue(result.is(MachineEntity.item("extendedpowah:" + spec.id()))
                     && result.getHoverName().getString().equals("Arc"), "Workbench " + spec.id());
+            if (spec.workshopIndex() > 0)
+                helper.assertTrue(GearTuning.OUTPUT.level(result) == 2 && GearTuning.CONTROL.level(result) == 1,
+                        "Crafting preserves calibration " + spec.id());
             count++;
         }
         helper.assertTrue(count == 77, "All workshop gear");
@@ -80,6 +88,7 @@ final class FieldGearChecks {
         var player = GameTests.player(helper);
         var level = helper.getLevel();
         player.setGameMode(GameType.SURVIVAL);
+        TuningChecks.verify(helper, player);
         var center = new BlockPos(0, 194, 0);
         player.setPos(1.5, 194, 0.5);
         float speed = 0;
