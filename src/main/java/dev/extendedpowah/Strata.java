@@ -6,7 +6,10 @@ import java.util.stream.Stream;
 
 enum Strata {
     QUARK("quark_core", 12, 20), TACHYON("tachyon_core", 16, 32),
-    HIGGS("higgs_core", 20, 56), PULSAR("pulsar_core", 28, 104);
+    HIGGS("higgs_core", 20, 56), PULSAR("pulsar_core", 28, 104),
+    GRAVITINO("plasma_source_gravitino", 30, 116),
+    INFLATON("plasma_source_inflaton", 32, 132),
+    PLANCK("plasma_source_planck", 34, 156);
 
     static final List<String> SAMPLES = Stream.concat(
             Stream.of("iron_ingot", "gold_ingot", "copper_ingot", "raw_iron", "raw_gold", "raw_copper",

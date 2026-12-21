@@ -22,6 +22,14 @@ final class BulkStock {
     Set<String> keys() { return Set.copyOf(stock.keySet()); }
     BigInteger count(String item) { return stock.getOrDefault(item, ZERO); }
 
+    BigInteger process(String input, String output, int yield, BigInteger limit) {
+        if (input.equals(output) || yield <= 0 || !ALLOWED.contains(output)) return ZERO;
+        var space = LIMIT.subtract(count(output)).divide(valueOf(yield));
+        var used = extract(input, limit.min(space), false);
+        if (used.signum() > 0) insert(output, used.multiply(valueOf(yield)), false);
+        return used;
+    }
+
     BigInteger insert(String item, BigInteger request, boolean simulate) {
         if (!ALLOWED.contains(item) || request.signum() <= 0) return ZERO;
         var before = count(item);

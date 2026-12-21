@@ -44,14 +44,20 @@ final class Factory {
     static ItemStack upgrade(ItemStack source, ItemStack result) {
         var data = source.get(DataComponents.CUSTOM_DATA);
         if (data != null) result.set(DataComponents.CUSTOM_DATA, data);
+        var inventory = source.get(DataComponents.CONTAINER);
+        if (inventory != null) result.set(DataComponents.CONTAINER, inventory);
         return result;
+    }
+
+    static java.math.BigInteger capacity(GridMachine machine) {
+        var base = Industry.capacity(machine.spec());
+        return machine.resonant ? base.max(valueOf(Long.MAX_VALUE)).multiply(valueOf(Resonator.PASSES)) : base;
     }
 
     void status(GridMachine machine, ServerPlayer player) {
         var spec = machine.spec();
         player.sendSystemMessage(Component.translatable("message.extendedpowah.factory",
-                Industry.fee(spec.family()).toString(), machine.resonant
-                        ? valueOf(Long.MAX_VALUE).multiply(valueOf(Resonator.PASSES)).toString() : Industry.limit(spec),
+                Industry.fee(spec.family()).toString(), capacity(machine).toString(),
                 machine.grid.stored().energy().toString()));
         if (remaining > 0) player.sendSystemMessage(Component.translatable("message.extendedpowah.backlog",
                 new ItemStack(MachineEntity.item(pending)).getHoverName(), remaining));
@@ -100,6 +106,17 @@ final class Factory {
             return;
         }
         var spec = machine.spec();
+        if (storage instanceof ResourceVault vault) {
+            var fee = Industry.fee(spec.family());
+            var available = machine.grid.stored().energy();
+            var used = vault.process(input, output, capacity(machine).min(available.divide(fee)));
+            if (used.signum() > 0) {
+                machine.grid.setEnergy(available.subtract(used.multiply(fee)));
+                displayTicks = WORK_DISPLAY_TICKS;
+                machine.setChanged();
+            }
+            return;
+        }
         int yield = output.getCount();
         var result = output.copyWithCount(1);
         long max = Math.min(machine.resonant ? Long.MAX_VALUE : Industry.limit(spec), Long.MAX_VALUE / yield);

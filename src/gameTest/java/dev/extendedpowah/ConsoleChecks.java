@@ -64,6 +64,24 @@ final class ConsoleChecks {
         factory.factory.tick(level, factory);
         helper.assertTrue(factory.inventory.input.isEmpty() && !factory.inventory.auxiliary.isEmpty(),
                 "A local factory processes ore without a separate container");
+        var planck = place(level, center.above(6), "impact_crusher_planck");
+        var vault = place(level, planck.getBlockPos().east(), "resource_vault").vault;
+        var amount = java.math.BigInteger.TEN.pow(33);
+        var bill = amount.multiply(Industry.fee("impact_crusher"));
+        var ore = new ItemStack(Items.RAW_IRON);
+        var dust = new ItemStack(MachineEntity.item("extendedpowah:iron_dust"), 2);
+        vault.store("minecraft:raw_iron", amount, false);
+        planck.grid.setEnergy(bill);
+        planck.factory.process(planck, vault, ore, dust);
+        helper.assertTrue(planck.grid.stored().equals(Flux.EMPTY) && vault.take("minecraft:raw_iron", amount).signum() == 0
+                && vault.take("extendedpowah:iron_dust", amount.shiftLeft(1)).equals(amount.shiftLeft(1)),
+                "Planck factories debit and deliver a complete 10^33 batch in one vault transaction");
+        var job = new Fabrication(Technology.byId("energy_cell_planck"));
+        for (var part : job.parts()) vault.store(part.item(), part.amount(), false);
+        helper.assertTrue(AssemblyFeed.withdraw(level, planck.getBlockPos(), job) && job.missing().signum() == 0,
+                "The matrix can draw every paid item from a vault beyond signed long range");
+        for (var part : job.parts()) helper.assertTrue(vault.take(part.item(), amount).signum() == 0,
+                "Real vault stock is exhausted after the matrix withdraws all six ingredients");
         var core = place(level, center.above(8), "dirac_core");
         helper.assertTrue(core.emitting(), "The core starts in generator mode");
         core.inventory.auxiliary.setItem(0, new ItemStack(Items.IRON_INGOT));

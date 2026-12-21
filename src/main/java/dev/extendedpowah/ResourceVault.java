@@ -60,6 +60,12 @@ final class ResourceVault implements MaterialStorage {
         return BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
     }
 
+    BigInteger process(ItemStack input, ItemStack output, BigInteger limit) {
+        var used = stock.process(key(input), key(output), output.getCount(), limit);
+        if (used.signum() > 0) device.setChanged();
+        return used;
+    }
+
     BigInteger store(String id, BigInteger count, boolean simulate) {
         var added = stock.insert(id, count, simulate);
         if (!simulate && added.signum() > 0) device.setChanged();

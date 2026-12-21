@@ -34,7 +34,12 @@ final class AssemblyFeed {
         for (var side : Direction.Plane.HORIZONTAL) {
             if (job.missing().signum() == 0) break;
             var store = MaterialStorage.at(level, pos.relative(side), side.getOpposite());
-            if (store != null) changed |= job.withdraw((id, requested) ->
+            if (store instanceof ResourceVault vault) {
+                for (var part : job.parts()) {
+                    var request = part.amount().subtract(job.stored(part.item()));
+                    if (request.signum() > 0) changed |= job.accept(part.item(), vault.take(part.item(), request)).signum() > 0;
+                }
+            } else if (store != null) changed |= job.withdraw((id, requested) ->
                     store.extract(MachineEntity.item(id).getDefaultInstance(), requested, false));
         }
         return changed;
