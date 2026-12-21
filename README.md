@@ -1,5 +1,7 @@
 # Extended Powah!
 
+**0.17.0** で[マルチブロックの外装と光学演出](docs/optics.md)を更新しました。インフラトン真空膨張槽では4次元、プランク時空干渉天文台では5次元の超立方体が回転して収束します。ディラックコアは上下の円錐が一点で接する形です。既存の設備はそのまま使えます。[実機動画を開く](docs/quantum-optics.mp4)（発光と歪みあり）
+
 **0.16.0** で[ツール・武器、Curiosアクセサリ、場制御防具の全187点](docs/catalog/README.md#現場装備と飛行)を追加しました。スターターの共振ドリルから始めて、巨大施設の鉄骨施工や重力子防具での飛行に進めます。[通常7段階の性能表](docs/catalog/crafting/gear-workshop.png) ・ [光子～プランクの性能表](docs/catalog/crafting/gear.png) ・ [光子防具の着用例](docs/catalog/crafting/field-armor.png)
 
 **0.15.0** で[微量副産物5種と粒子再結合器](docs/catalog/README.md#微量副産物と粒子再結合器)を追加しました。上位施設の第3工程で1個ずつ回収できます。[信号1～11の配合](docs/catalog/crafting/traces.png)を選び、前工程の材料を再生したり、設備の収量を2～8倍に強化したりできます。既存の自動化では[副産物の搬出](docs/frontier.md#副産物の搬出と再利用)も設定してください。
@@ -52,7 +54,7 @@ Powah! の素材に付ける光のアニメーションは、クライアント�
 | --- | --- |
 | ![量子真空に建設した一体型の加速器](docs/assembled.png) | ![超大型加速器のビーム衝突と屈折](docs/collision.png) |
 
-Minecraft 1.21.1 のテストワールドで撮影した映像です。各動画は約8秒で、ゲームに収録した加速音と衝突音を重ねています。中央に強い発光と画面の歪みが生じます。
+上の加速器2本は外装更新前に Minecraft 1.21.1 のテストワールドで撮影した映像です。各動画は約8秒で、ゲームに収録した加速音と衝突音を重ねています。中央に強い発光と画面の歪みが生じます。
 
 ## 導入
 
@@ -167,7 +169,7 @@ Minecraft の版に対応する Extended Powah の JAR を1個選び、下表の
 
 タキオン粒子またはヒッグス場コアの合成成功時に、上下のビームが逆方向に加速して合流します。5秒後の衝突に合わせ、背後の設備や地形の像が約2秒かけて元に戻ります。合成結果は操作時に確定します。演出による地形破壊や巻き込みダメージはありません。
 
-[加速器でのビームの偏向と集束](https://home.cern/science/accelerators/how-accelerator-works) をモチーフにしています。肉眼で見えるビーム、強い光学的な歪み、タキオン生成や発電倍率はゲーム上の創作です。画面の歪みには専用のシェーダーを使用します。外部のシェーダーパックとの併用は未検証です。
+[加速器でのビームの偏向と集束](https://home.cern/science/accelerators/how-accelerator-works) をモチーフにしています。肉眼で見えるビーム、強い光学的な歪み、タキオン生成や発電倍率はゲーム上の創作です。画面の歪みには専用のシェーダーを使用します。Irisなどを検出すると歪みを自動で止めます。[対応環境と軽量化設定](docs/optics.md#描画設定)を参照してください。
 
 ### 大きな数の扱い
 
@@ -601,7 +603,7 @@ IntelliJ IDEA でこのフォルダーを開き、Gradle プロジェクトと�
 
 [共有実行構成](.run) から対象版の `build`、`runClient`、`runGameTestServer` を実行できます。開発用の依存ファイルは Gradle が取得します。`runClient` の既定は JEI、MezzConfig、LambDynamicLights 付きです。追加分を外すには `-Pextras=false` を指定します。
 
-配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.16.0.html` に出力できます。792枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
+配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.17.0.html` に出力できます。792枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
 
 `modsZip` は `build/` に手元の導入用ZIPを作ります。標準は必須MOD入りです。`-Pintegrations=true` でPatchouliを追加し、`-Pviewer=jei`（標準）、`rei`、`emi`（1.21.1のみ）、`none` を選択できます。アドオン単体は `build` で作成できます。
 
