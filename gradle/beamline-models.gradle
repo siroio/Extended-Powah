@@ -1,7 +1,8 @@
 ext.beamlineModels = { register, write ->
     def root = 'assets/extendedpowah'
     def products = ['cold_cartridge','electron_bunch','positron_bunch','hot_cartridge','photonic_lattice',
-                    'muon_catalyst','tau_condensate','phonon_crystal','chiral_substrate','left_winding','right_winding']
+                    'muon_catalyst','tau_condensate','phonon_crystal','chiral_substrate','left_winding','right_winding',
+                    'electron_spectrum','muon_spectrum','tau_spectrum','iron_isotope','neutron_lamella','quark_plasma']
     products.each { id ->
         register(id, id, 5, '', 'item')
         write("$root/models/item/$id", [parent:'minecraft:item/generated', textures:[layer0:"extendedpowah:item/$id"]])
@@ -17,7 +18,7 @@ ext.beamlineModels = { register, write ->
         parts.add(part)
     }
     def publish = { id ->
-        register(id, id, 5, '', id == 'beam_prism' ? 'solid' : 'line')
+        register(id, id, 5, '', (id in ['beam_prism','matter_bus','flavor_detector']) ? 'solid' : 'line')
         def key = "extendedpowah:block/$id"
         def textures = metal.collectEntries { name -> [(name):"extendedpowah:block/beam_$name"] }
         textures.particle = textures.steel
@@ -112,4 +113,96 @@ ext.beamlineModels = { register, write ->
     }
     box('light',6,12,6,10,15,10)
     publish('dirac_core')
+    base()
+    for (x in [1,12]) for (z in [1,12]) {
+        box('steel',x,3,z,x+3,14,z+3)
+        box('gold',x-.1,5,z-.1,x+3.1,7,z+3.1)
+    }
+    box('case',.5,13,.5,15.5,16,15.5)
+    box('light',4,15,4,12,16.15,12)
+    box('steel',6,2,6,10,13,10)
+    for (i in 0..3) {
+        def r = 2 + i
+        box(i%2 ? 'copper':'gold',8-r,3+i*2.5,8-r,8+r,4+i*2.5,8+r,i%2?'y':null)
+    }
+    publish('strata_drill')
+    base()
+    box('case',.5,3,.5,15.5,15.8,15.5)
+    for (y in [4,8,12]) {
+        box('steel',1,y,0,15,y+3,2)
+        box('case',3,y+.5,-.15,12,y+2.5,0)
+        box('light',12,y+.5,-.25,14,y+2.5,0)
+        box('copper',15,y,2,16,y+2,14)
+    }
+    box('steel',3,15.8,3,13,16,13)
+    box('light',6,16,6,10,16.1,10)
+    publish('resource_vault')
+    box('case',2.5,2.5,2.5,13.5,13.5,13.5)
+    for (i in [0,12]) {
+        box('steel',i,4,4,i+4,12,12)
+        box('steel',4,i,4,12,i+4,12)
+        box('steel',4,4,i,12,12,i+4)
+        def o=i==0?-.04:12.04
+        box('light',o,6,6,o+4,10,10)
+        box('light',6,o,6,10,o+4,10)
+        box('light',6,6,o,10,10,o+4)
+    }
+    publish('matter_bus')
+    base()
+    box('case',2,3,2,14,14,14)
+    for (i in 0..2) {
+        def x=3+i*4
+        box('steel',x-.45,4,.5,x+3.45,13,15.5)
+        box(['light','violet','gold'][i],x,5,0,x+3,12,16)
+        box('copper',x,14,3,x+3,15,13)
+    }
+    publish('flavor_detector')
+    base()
+    for (x in [2,9]) {
+        box('steel',x,3,3,x+5,15,13)
+        for (i in 0..3) {
+            def y=4+i*2.7
+            box('case',x-.4,y,2,x+5.4,y+2,14)
+            box(i%2?'copper':'light',x+.2,y+.4,1.7,x+4.8,y+1.6,14.3)
+        }
+        box('gold',x+.5,15,5,x+4.5,16,11)
+    }
+    publish('isotope_column')
+    base()
+    for (x in [0,12]) {
+        box('steel',x,3,1,x+4,15,15)
+        box('case',x-.08,5,2,x+4.08,13,14)
+        box('violet',x+.65,6,1,x+3.35,12,2)
+        box('gold',x-.14,7,3,x+4.14,9,13)
+    }
+    box('case',4,12,3,12,16,13)
+    box('copper',5,9,4,11,12,12)
+    box('steel',4,7,3,12,9,13)
+    box('light',5,4,4,11,6,12)
+    box('case',4,3,3,12,4,13)
+    publish('neutron_compressor')
+    base()
+    box('case',2,3,2,14,6,14)
+    box('copper',3,6,3,13,7,13)
+    for (x in [1,12]) for (z in [1,12]) {
+        box('steel',x,3,z,x+3,15,z+3)
+        box('gold',x-.14,8,z-.14,x+3.14,11,z+3.14)
+    }
+    box('light',4,7,4,12,13,12,'y')
+    box('case',2,12,2,14,15,14)
+    box('copper',3,15,3,13,16,13)
+    box('gold',5,16,5,11,16.15,11)
+    publish('stellar_forge')
+    base()
+    for (z in [1,12]) {
+        box('case',1,3,z,4,14,z+3)
+        box('case',12,3,z,15,14,z+3)
+        box('steel',1,14,z,15,16,z+3)
+        box('violet',5,14,z-.1,11,16,z+3.1)
+    }
+    box('violet',3.5,4,3.5,12.5,13,12.5,'y')
+    box('light',4,4,4,12,12,12,'z')
+    box('gold',1,7.6,1,15,8.4,15,'y')
+    box('light',7,1,7,9,16,9)
+    publish('pulsar_core')
 }

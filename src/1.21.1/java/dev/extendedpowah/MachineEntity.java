@@ -117,7 +117,7 @@ final class MachineEntity extends GridMachine {
         if (data != null) restore(data.copyTag());
     }
 
-    private void restore(CompoundTag data) {
+    void restore(CompoundTag data) {
         loadState(data);
         fuel = Math.max(0, data.getInt("fuel"));
         grid = new PowerGrid(new Flux(amount(data, "energy"), amount(data, "particles")),

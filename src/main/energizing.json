@@ -199,6 +199,88 @@
       "powah:crystal_nitro"
     ]
   },
+  "strata_drill": {
+    "energy": 240000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:quantum_alloy",
+      "extendedpowah:magnetic_coil",
+      "extendedpowah:photon_capsule",
+      "minecraft:diamond_pickaxe",
+      "minecraft:piston",
+      "powah:crystal_nitro"
+    ]
+  },
+  "resource_vault": {
+    "energy": 160000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:quantum_alloy",
+      "extendedpowah:photon_capsule",
+      "minecraft:barrel",
+      "ae2:engineering_processor",
+      "ae2:logic_processor",
+      "minecraft:obsidian"
+    ]
+  },
+  "matter_bus": {
+    "energy": 40000000,
+    "count": 16,
+    "ingredients": [
+      "extendedpowah:quantum_pipe",
+      "extendedpowah:quantum_alloy",
+      "minecraft:copper_ingot",
+      "minecraft:glass"
+    ]
+  },
+  "flavor_detector": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:dirac_core",
+      "extendedpowah:beam_prism",
+      "extendedpowah:magnetic_coil_graviton",
+      "extendedpowah:photonic_lattice",
+      "extendedpowah:photonic_wafer",
+      "ae2:singularity"
+    ]
+  },
+  "isotope_column": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:vacuum_resonator",
+      "extendedpowah:pair_separator",
+      "extendedpowah:magnetic_coil_graviton",
+      "extendedpowah:superconductor",
+      "extendedpowah:cryogel",
+      "ae2:engineering_processor"
+    ]
+  },
+  "neutron_compressor": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:vacuum_resonator",
+      "extendedpowah:quantum_laminator",
+      "extendedpowah:magnetic_coil_graviton",
+      "extendedpowah:higgs_core",
+      "extendedpowah:superconductor",
+      "ae2:singularity"
+    ]
+  },
+  "stellar_forge": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:dirac_core",
+      "extendedpowah:quantum_laminator",
+      "extendedpowah:left_winding",
+      "extendedpowah:right_winding",
+      "extendedpowah:magnetic_coil_graviton",
+      "ae2:singularity"
+    ]
+  },
   "assembly_matrix": {
     "energy": 1600000000,
     "count": 1,

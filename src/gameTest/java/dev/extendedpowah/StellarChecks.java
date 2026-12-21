@@ -1,0 +1,117 @@
+package dev.extendedpowah;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+
+import static dev.extendedpowah.Beamline.*;
+import static dev.extendedpowah.TechnologyChecks.place;
+import static java.math.BigInteger.*;
+
+final class StellarChecks {
+    private static BarrelBlockEntity barrel(ServerLevel level, BlockPos pos) {
+        level.setBlockAndUpdate(pos, Blocks.BARREL.defaultBlockState());
+        return (BarrelBlockEntity) level.getBlockEntity(pos);
+    }
+
+    private static void frame(ServerLevel level, BlockPos pos, Stellar plan, int signals) {
+        int r = plan.radius;
+        int bit = 1;
+        for (int x : new int[]{-r, r}) for (int z : new int[]{-r, r}) {
+            var center = pos.offset(x, 0, z);
+            for (int i = -r / 2; i <= r / 2; i++)
+                place(level, center.above(i), i == 0 ? "higgs_core" : "magnetic_coil_graviton");
+            level.setBlockAndUpdate(center.east(), ((signals & bit) == 0 ? Blocks.AIR : Blocks.REDSTONE_BLOCK).defaultBlockState());
+            bit <<= 1;
+        }
+    }
+
+    static void verify(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(new BlockPos(1, 168, 1));
+        for (var id : java.util.List.of("resource_vault", "strata_drill", "matter_bus", "flavor_detector",
+                "isotope_column", "neutron_compressor", "stellar_forge"))
+            helper.assertTrue(GameTests.hasRecipe(helper, id), "Missing orb recipe " + id);
+
+        var vault = place(level, pos.east(2), "resource_vault");
+        place(level, pos.east(), "matter_bus");
+        place(level, pos.east().north(), "matter_bus");
+        place(level, pos.east(2).north(), "matter_bus");
+        place(level, pos.below(), "quark_core");
+        var drill = place(level, pos, "strata_drill");
+        var id = "minecraft:raw_iron";
+        drill.sample = id;
+        drill.grid.credit(Strata.QUARK.cost);
+        helper.assertTrue(LineOperations.run(level, drill, false).status().equals("ready"), "Check a deposit");
+        helper.assertTrue(vault.vault.take(id, LOT).signum() == 0, "Inspection must not produce resources");
+        LineOperations.run(level, drill, true);
+        helper.assertTrue(vault.vault.take(id, LOT).equals(TEN.pow(12)) && drill.grid.stored().equals(Flux.EMPTY),
+                "The first drill must deliver a trillion items without a barrel");
+        place(level, pos.below(), "pulsar_core");
+        drill.grid.credit(Strata.PULSAR.cost);
+        LineOperations.run(level, drill, true);
+        helper.assertTrue(vault.vault.insert(new ItemStack(Items.DIAMOND), 9, false) == 9, "Mixed materials");
+        var saved = vault.contents();
+        level.setBlockAndUpdate(pos.east(2), Blocks.AIR.defaultBlockState());
+        vault = place(level, pos.east(2), "resource_vault");
+        vault.restore(saved);
+        helper.assertTrue(vault.vault.take(id, BulkStock.LIMIT).equals(TEN.pow(28))
+                && vault.vault.take("minecraft:diamond", LOT).equals(valueOf(9)), "A moved vault retains all stock");
+        vault.vault.store(id, BulkStock.LIMIT, false);
+        drill.grid.credit(Strata.PULSAR.cost);
+        helper.assertTrue(LineOperations.run(level, drill, true).status().equals("full")
+                && drill.grid.stored().equals(Strata.PULSAR.cost), "Do not pay when the vault is full");
+        var input = barrel(level, pos.below());
+        var output = barrel(level, pos.above());
+        var intermediate = new java.util.HashMap<String, ItemStack>();
+        for (var plan : Stellar.values()) {
+            var recipe = plan.recipe;
+            level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+            var machine = place(level, pos, recipe.station.id);
+            machine.grid.credit(recipe.cost);
+            for (var part : recipe.inputs) {
+                var stock = intermediate.get(part.id());
+                input.setItem(recipe.inputs.indexOf(part), stock == null ? BarrelBatch.stack(part) : stock.split(1));
+            }
+            frame(level, pos, plan, plan.mask ^ 1);
+            for (var part : plan.parts) vault.vault.store(part.item(), part.amount().subtract(ONE), false);
+            helper.assertTrue(LineOperations.run(level, machine, true).status().startsWith("field_")
+                    && machine.delivery.plan() == null, "Wrong polarity must not pull inventory");
+            frame(level, pos, plan, plan.mask);
+            helper.assertTrue(LineOperations.run(level, machine, true).status().equals("awaiting")
+                    && machine.grid.stored().equals(recipe.cost) && !input.isEmpty(), "Wait for actual materials");
+            var state = machine.contents();
+            level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+            machine = place(level, pos, recipe.station.id);
+            machine.restore(state);
+            for (var part : plan.parts) {
+                helper.assertTrue(machine.delivery.missing(part).equals(ONE)
+                        && vault.vault.take(part.item(), LOT).equals(ZERO), "Preserve exact delivery after reload");
+                vault.vault.store(part.item(), ONE, false);
+            }
+            for (int i=0; i<output.getContainerSize(); i++) output.setItem(i, new ItemStack(Items.STONE, 64));
+            helper.assertTrue(LineOperations.run(level, machine, true).status().equals("full")
+                    && !machine.delivery.complete(), "Stop before extracting more when output is full");
+            output.clearContent();
+            helper.assertTrue(LineOperations.run(level, machine, true).status().equals("success")
+                    && machine.grid.stored().equals(Flux.EMPTY) && input.isEmpty() && machine.delivery.plan() == null,
+                    "Pay once and consume the small batch");
+            var product = recipe.outputs.getFirst();
+            var result = output.removeItem(0, 64);
+            helper.assertTrue(result.is(BarrelBatch.stack(product).getItem()) && result.getCount() == product.count(),
+                    "Missing stellar product " + product.id());
+            intermediate.put(product.id(), result);
+        }
+        helper.assertTrue(intermediate.get("iron_isotope").isEmpty() && intermediate.get("neutron_lamella").isEmpty()
+                && intermediate.get("quark_plasma").isEmpty(), "Both branches feed a single forge");
+        var core = place(level, pos, "pulsar_core");
+        input.setItem(0, BarrelBatch.stack(new Part("left_winding")));
+        input.setItem(1, BarrelBatch.stack(new Part("right_winding")));
+        LineOperations.run(level, core, true);
+        helper.assertTrue(core.grid.stored().equals(Beamline.flux(128)) && input.isEmpty(), "Pulsar ignition");
+    }
+}

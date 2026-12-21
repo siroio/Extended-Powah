@@ -22,6 +22,9 @@ abstract class GridMachine extends BlockEntity {
     final AssemblyCrafter crafter;
     final Factory factory;
     final MatterSynthesis synthesis;
+    final ResourceVault vault;
+    final Stellar.Delivery delivery;
+    String sample = "";
     long nextLineCheck;
     long nextLineFlash;
     int casingStage = -1;
@@ -49,6 +52,9 @@ abstract class GridMachine extends BlockEntity {
         crafter = state.is(ExtendedPowah.MATRIX.get()) ? new AssemblyCrafter() : null;
         factory = spec() != null && spec().kind().equals("factory") ? new Factory() : null;
         synthesis = station() == Beamline.Station.CORE ? new MatterSynthesis() : null;
+        vault = station() == Beamline.Station.VAULT ? new ResourceVault(this) : null;
+        delivery = station() == Beamline.Station.COLUMN || station() == Beamline.Station.COMPRESSOR
+                || station() == Beamline.Station.FORGE ? new Stellar.Delivery() : null;
     }
 
     Beamline.Station station() { return block() instanceof LineBlock line ? line.station : null; }
@@ -69,6 +75,7 @@ abstract class GridMachine extends BlockEntity {
     boolean isPipe() { return spec() != null && spec().kind().equals("pipe"); }
 
     boolean emitting() {
+        if (station() == Beamline.Station.PULSAR) return true;
         if (synthesis != null) return level != null && !level.getBlockState(worldPosition.above()).is(net.minecraft.world.level.block.Blocks.BARREL);
         if (spec() != null && (spec().kind().equals("generator") || spec().family().equals("ender_gate")
                 || spec().family().equals("energy_discharger"))) return true;
@@ -77,6 +84,7 @@ abstract class GridMachine extends BlockEntity {
     }
 
     boolean accepts(ServerLevel level, Technology.Medium medium) {
+        if (vault != null) return false;
         if (block().isPress() || station() != null) return !emitting();
         if (block() == ExtendedPowah.MATRIX.get()) return true;
         if (spec() == null) return false;
@@ -159,6 +167,20 @@ abstract class GridMachine extends BlockEntity {
         if (crafter != null) crafter.load(tag);
         if (factory != null) factory.load(tag);
         if (synthesis != null) synthesis.load(tag);
+        if (vault != null) vault.load(tag);
+        if (vault != null || station() == Beamline.Station.DRILL) {
+            String id = MachineEntity.text(tag, "sample");
+            sample = BulkStock.ALLOWED.contains(id) ? id : "";
+        }
+        if (delivery != null) {
+            delivery.clear();
+            String id = MachineEntity.text(tag, "stellar");
+            for (var plan : Stellar.values()) {
+                if (!plan.name().equals(id) || plan.recipe.station != station()) continue;
+                for (var part : plan.parts)
+                    delivery.receive(plan, part, MachineEntity.amount(tag, "delivered/" + part.item()));
+            }
+        }
         if (FluidMachine.isTank(this)) liquid = BulkLiquid.restore(MachineEntity.text(tag, "fluidKind"), QuantumKey.readLong(tag, "fluidAmount"));
         tank = CoolantTank.restore(QuantumKey.readLong(tag, "coolantTier"), QuantumKey.readLong(tag, "coolantTicks"));
         owner = MachineEntity.text(tag, "owner");
@@ -198,6 +220,13 @@ abstract class GridMachine extends BlockEntity {
         if (crafter != null) crafter.save(tag);
         if (factory != null) factory.save(tag);
         if (synthesis != null) synthesis.save(tag);
+        if (vault != null) vault.save(tag);
+        if (!sample.isEmpty()) tag.putString("sample", sample);
+        if (delivery != null && delivery.plan() != null) {
+            tag.putString("stellar", delivery.plan().name());
+            for (var part : delivery.plan().parts)
+                tag.putByteArray("delivered/" + part.item(), delivery.received(part).toByteArray());
+        }
         return tag;
     }
 

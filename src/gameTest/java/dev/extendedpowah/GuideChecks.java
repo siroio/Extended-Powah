@@ -22,7 +22,11 @@ final class GuideChecks {
                 "The viewer must expose both bunches and the spent cartridge");
         helper.assertTrue(pages.stream().filter(page -> page.id().startsWith("synthesis/")).count() == 16,
                 "All synthesis samples need a lookup page");
-        helper.assertTrue(pages.stream().filter(page -> page.id().startsWith("beamline/")).count() == 9,
+        helper.assertTrue(pages.stream().filter(page -> page.id().startsWith("strata/")).count() == 26,
+                "Every resource sample needs an acquisition route");
+        helper.assertTrue(pages.stream().filter(page -> page.parts().size() == 3).count() == 4,
+                "All four stellar loads must list the inventory quantities");
+        helper.assertTrue(pages.stream().filter(page -> page.id().startsWith("beamline/")).count() == 16,
                 "Each optical and recycling step must be visible");
         helper.assertTrue(pages.size() == expected && pages.stream().map(RecipeGuide::id).distinct().count() == expected,
                 "Each assembly path, process, collision and orb recipe needs its own page");

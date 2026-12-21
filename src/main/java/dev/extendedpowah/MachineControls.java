@@ -20,6 +20,24 @@ final class MachineControls {
         var item = event.getItemStack();
         if (block instanceof LineBlock line) {
             if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
+            boolean vault = line.station == Beamline.Station.VAULT;
+            boolean drill = line.station == Beamline.Station.DRILL;
+            if (vault || drill && !item.isEmpty()) {
+                if (item.getItem() instanceof net.minecraft.world.item.BlockItem && !item.isEmpty()
+                        && !BulkStock.ALLOWED.contains(ResourceVault.key(item))) return;
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.SUCCESS);
+                if (level instanceof ServerLevel server && event.getEntity() instanceof ServerPlayer player
+                        && !player.isSpectator() && server.getBlockEntity(event.getPos()) instanceof MachineEntity machine) {
+                    if (vault) machine.vault.interact(player, item);
+                    else if (Strata.SAMPLES.contains(ResourceVault.key(item))) {
+                        machine.sample = ResourceVault.key(item);
+                        machine.setChanged();
+                        LineOperations.inspect(server, machine, player, false);
+                    } else player.sendSystemMessage(LineOperations.message("unsupported"));
+                }
+                return;
+            }
             boolean coolant = line.station == Beamline.Station.CRYOSTAT && (item.is(net.minecraft.world.item.Items.BUCKET)
                     || item.is(QuantumCoolant.ALL.getLast().bucket.get()));
             if (!item.isEmpty() && !coolant) return;

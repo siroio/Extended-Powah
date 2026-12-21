@@ -29,7 +29,8 @@ final class LineBlock extends MachineBlock {
                 || station == Beamline.Station.RECEIVER) return null;
         return (world, pos, block, entity) -> {
             var machine = (MachineEntity) entity;
-            if (station == Beamline.Station.CORE && machine.emitting()) machine.output(server);
+            if ((station == Beamline.Station.CORE || station == Beamline.Station.PULSAR) && machine.emitting())
+                machine.output(server);
             if (server.hasNeighborSignal(pos) && server.getGameTime() >= machine.nextLineCheck) {
                 var result = LineOperations.run(server, machine, true);
                 if (!result.status().equals("success")) machine.nextLineCheck = server.getGameTime() + 4;
