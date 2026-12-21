@@ -1,0 +1,59 @@
+{
+  "name": "Fields and spacetime",
+  "icon": "extendedpowah:cosmic_anchor",
+  "category": "extendedpowah:engineering",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:field_cell",
+      "title": "Collecting fields",
+      "text": "Use field conduits to link sources to a cell. Power the cell to collect every 10 ticks or sneak and use with an empty hand. Each field holds 4096 units."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Field sources",
+      "text": "Bipolar burns T6–10 yield 1, 2, 4, 8 or 16 DE. A Dirac power cycle gives 4 AM. The third runs of T8, T9 and T10 yield 4 GW, VE and SC respectively. Produce NE in the controller."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:spacetime_controller",
+      "title": "Spacetime rig",
+      "text": "Cell directly below. Probes 4 blocks east and west. Place a northbound comparator just north of each probe. The input two blocks north must match the target."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Nested frames",
+      "text": "At X,Z ±8 and Y +4 place four vacuum cavities. Add neutron reflectors at ±24 and +12. Add coherence arrays at ±64 and +32. Keep the inner stages. Scan the rig for missing parts and offsets."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:casimir_plate",
+      "title": "Casimir extraction",
+      "text": "Use 1 axion condensate, 1 neutralino relic and 4 phonon crystals. Spend 2 DE, 1 AM and 1 VE for four plates and 4 NE. Leave room in the cell."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:stellar_nucleus",
+      "title": "Stellar nucleus",
+      "text": "Use 1 plate, 8 neutron lamellae and 8 quark plasma. Supply 4 DE, 2 AM, 2 GW, 1 VE and 1 NE. Reserve three plates and 3 NE for the last run."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:cosmic_anchor",
+      "title": "A new universe",
+      "text": "Power a universe seed 32 blocks above the rig. Connect a quantum pipe. Use 1 nucleus, 3 plates, 8 modes, 8 metrics and 1 Planck crystal."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Final calibration",
+      "text": "Spend 8 DE, 2 AM, 2 GW, 2 VE, 4 SC, 3 NE and 10^960 FE plus 10^956 Q. Use the anchor in the Overworld. Drills yield 16× in the new dimension. Return with the anchor or /quantumreturn."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:resource_vault",
+      "title": "Vault and drill",
+      "text": "Open the vault empty-handed. Select a row and power to export. Sneak-use a drill in air. Control 2 unlocks a 3×3 face, 4 unlocks veins. Sneak to mine one block."
+    }
+  ]
+}

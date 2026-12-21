@@ -1,0 +1,59 @@
+{
+  "name": "場の制御と人工宇宙",
+  "icon": "extendedpowah:cosmic_anchor",
+  "category": "extendedpowah:engineering",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:field_cell",
+      "title": "場の回収",
+      "text": "中央の場蓄積セルへ場エネルギー導管で発生源を接続。セルを通電すると10 tickごとに回収。Shift＋素手で即時回収。1種4096まで。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "発生源と収量",
+      "text": "双極縮退炉 T6～10でDE 1、2、4、8、16。ディラックコアの対消滅発電でAM 4。$(br2)T8、T9、T10の第3工程で順にGW、VE、SCを各4。負エネルギーNEは制御盤で作る。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:spacetime_controller",
+      "title": "時空制御盤",
+      "text": "制御盤の直下に場蓄積セル。東西4に位相検出器。その北隣に北向きのコンパレーター。検出器の北2で入力を測る。$(br2)WとEの入力と目標が合うまで消費しない。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "入れ子の構造",
+      "text": "制御盤からXとZを±8、Yを＋4の四隅に真空共振空洞。第2工程は±24、＋12に中性子反射体を追加。第3工程は±64、＋32にコヒーレンス増幅器も追加。$(br2)構造検査で不足部品と相対位置を確認できる。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:casimir_plate",
+      "title": "負エネルギー",
+      "text": "アクシオン凝縮体1、ニュートラリーノ残存核1、フォノン結晶4。DE 2、AM 1、VE 1。$(br2)極板4枚とNE 4を得る。NEの空きが4未満なら停止。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:stellar_nucleus",
+      "title": "人工恒星核",
+      "text": "極板1、中性子縮退層8、クォークプラズマ8。DE 4、AM 2、GW 2、VE 1、NE 1。$(br2)極板とNEは3ずつ残し、最終工程に回す。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:cosmic_anchor",
+      "title": "人工宇宙へ",
+      "text": "宇宙の種子を制御盤の32ブロック上に置き、通電して量子パイプで接続。恒星核1、極板3、凍結モード8、計量8、プランク結晶1。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "最終同期",
+      "text": "DE 8、AM 2、GW 2、VE 2、SC 4、NE 3。制御盤で10^960 FEと10^956 Qを消費。$(br2)地上でアンカーを使う。人工宇宙の地層掘削量は16倍。帰還はアンカーか /quantumreturn。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:resource_vault",
+      "title": "在庫と掘削",
+      "text": "素手で資源庫を開き行を選んで搬出。見本も使える。通電で自動搬出。$(br2)共振ドリルは空中でShift＋右クリック。制御Lv.2で面、4で鉱脈を選択。Shift中は単体採掘。"
+    }
+  ]
+}
