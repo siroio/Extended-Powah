@@ -1,0 +1,27 @@
+{
+  "downfall": 0,
+  "has_precipitation": false,
+  "temperature": 0.2,
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "extendedpowah:quantum_ore"
+    ],
+    [],
+    [],
+    [
+      "extendedpowah:stellar_spire"
+    ]
+  ],
+  "spawn_costs": {},
+  "spawners": {},
+  "carvers": [],
+  "effects": {
+    "water_color": "#6fbefb"
+  }
+}

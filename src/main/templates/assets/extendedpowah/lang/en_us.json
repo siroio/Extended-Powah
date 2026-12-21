@@ -1,4 +1,7 @@
 {
+  "message.extendedpowah.cosmic_arrival": "Strata drills yield 16× here. Return with the anchor or /quantumreturn.",
+  "dimension.extendedpowah.artificial_universe": "Artificial Universe",
+  "biome.extendedpowah.artificial_universe": "Luminous Archipelago",
   "console.extendedpowah.control": "W and E show input / target",
   "console.extendedpowah.program": "Next stage",
   "block.extendedpowah.field_probe": "Phase Probe",
@@ -244,7 +247,7 @@
   "dimension.extendedpowah.quantum_vacuum": "Quantum Vacuum",
   "message.extendedpowah.arrival": "Quantum Vacuum • Shelter under a solid roof every 30 seconds. Use the key or /quantumreturn to leave.",
   "message.extendedpowah.unavailable": "Quantum Vacuum is missing. Check the world's data packs.",
-  "message.extendedpowah.wrong_world": "The key links the Overworld to Quantum Vacuum.",
+  "message.extendedpowah.wrong_world": "Depart from the Overworld. You can return from either the Quantum Vacuum or the artificial universe.",
   "message.extendedpowah.no_landing": "Travel stopped. No safe landing found.",
   "message.extendedpowah.incoming": "✦ Photon pulse in %s s • Take cover!",
   "message.extendedpowah.sheltered": "◆ Photon pulse in %s s • Sheltered",

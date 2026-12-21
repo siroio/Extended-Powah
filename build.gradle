@@ -127,10 +127,11 @@ test { useJUnitPlatform() }
 
 processGameTestResources {
     def vacuum = file('src/main/resources/data/extendedpowah/dimension/quantum_vacuum.json')
-    inputs.file vacuum
+    def cosmos = file('src/main/resources/data/extendedpowah/dimension/artificial_universe.json')
+    inputs.files vacuum, cosmos
     filesMatching('data/minecraft/worldgen/world_preset/flat.json.template') {
         name = 'flat.json'
-        expand quantumVacuum: vacuum.text
+        expand quantumVacuum: vacuum.text, artificialUniverse: cosmos.text
     }
 }
 

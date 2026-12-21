@@ -1,4 +1,7 @@
 {
+  "message.extendedpowah.cosmic_arrival": "人工宇宙に到着。地層掘削量は16倍です。帰還はアンカーか /quantumreturn で。",
+  "dimension.extendedpowah.artificial_universe": "人工宇宙",
+  "biome.extendedpowah.artificial_universe": "光柱の群島",
   "console.extendedpowah.control": "W・Eは入力 / 目標。検出器の北2で測定",
   "console.extendedpowah.program": "工程切替",
   "block.extendedpowah.field_probe": "位相検出器",
@@ -244,7 +247,7 @@
   "dimension.extendedpowah.quantum_vacuum": "量子真空",
   "message.extendedpowah.arrival": "量子真空では30秒ごとに光子パルスが起きます。屋根の下に避難してください。帰還は鍵か /quantumreturn で。",
   "message.extendedpowah.unavailable": "量子真空が見つかりません。データパックを確認してください。",
-  "message.extendedpowah.wrong_world": "この鍵はオーバーワールドと量子真空を結びます。",
+  "message.extendedpowah.wrong_world": "地上から出発してください。量子真空・人工宇宙からも帰還できます。",
   "message.extendedpowah.no_landing": "安全な足場が見つからないため転移を中止しました。",
   "message.extendedpowah.incoming": "✦ 光子パルスまであと%s秒。屋根の下へ！",
   "message.extendedpowah.sheltered": "◆ 光子パルスまであと%s秒。遮蔽中",

@@ -13,6 +13,8 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 final class QuantumTravel {
+    static final net.minecraft.resources.ResourceKey<Level> COSMOS = net.minecraft.resources.ResourceKey.create(
+            net.minecraft.core.registries.Registries.DIMENSION, ModIds.key("artificial_universe"));
     private static final String HOME = "extendedpowah:home";
     static final String GRACE_END = "extendedpowah:grace_end";
 
@@ -21,18 +23,26 @@ final class QuantumTravel {
                 .executes(context -> leave(context.getSource().getPlayerOrException()) ? 1 : 0));
     }
 
+    static boolean remote(Level level) {
+        return level.dimension().equals(QuantumKey.DESTINATION) || level.dimension().equals(COSMOS);
+    }
+
     static void useKey(ServerPlayer player) {
+        useKey(player, false);
+    }
+
+    static void useKey(ServerPlayer player, boolean anchor) {
         var source = player.level();
-        if (source.dimension().equals(QuantumKey.DESTINATION)) {
+        if (remote(source)) {
             leave(player);
         } else if (source.dimension().equals(Level.OVERWORLD)) {
-            var vacuum = source.getServer().getLevel(QuantumKey.DESTINATION);
+            var destination = source.getServer().getLevel(anchor ? COSMOS : QuantumKey.DESTINATION);
             var home = player.blockPosition();
-            if (vacuum != null && move(player, vacuum, BlockPos.ZERO)) {
+            if (destination != null && move(player, destination, BlockPos.ZERO)) {
                 player.getPersistentData().putLong(HOME, home.asLong());
-                player.getPersistentData().putLong(GRACE_END, vacuum.getGameTime() + 140);
-                player.sendSystemMessage(Component.translatable("message.extendedpowah.arrival"));
-            } else if (vacuum == null) {
+                player.getPersistentData().putLong(GRACE_END, destination.getGameTime() + 140);
+                player.sendSystemMessage(Component.translatable(anchor ? "message.extendedpowah.cosmic_arrival" : "message.extendedpowah.arrival"));
+            } else if (destination == null) {
                 player.sendSystemMessage(Component.translatable("message.extendedpowah.unavailable"));
             }
         } else {
@@ -41,7 +51,7 @@ final class QuantumTravel {
     }
 
     private static boolean leave(ServerPlayer player) {
-        if (!player.level().dimension().equals(QuantumKey.DESTINATION)) {
+        if (!remote(player.level())) {
             player.sendSystemMessage(Component.translatable("message.extendedpowah.wrong_world"), true);
             return false;
         }

@@ -68,6 +68,23 @@ final class QuantumChecks {
         commands.performPrefixedCommand(player.createCommandSourceStack(), "quantumreturn");
         helper.assertTrue(player.level().dimension().equals(overworld.dimension())
                 && player.blockPosition().equals(home), "Emergency return failed");
+        QuantumTravel.useKey(player, true);
+        var cosmos = overworld.getServer().getLevel(QuantumTravel.COSMOS);
+        helper.assertTrue(cosmos != null && player.level() == cosmos, "The anchor enters the artificial universe");
+        var pos = new BlockPos(0, 130, 0);
+        var drill = TechnologyChecks.place(cosmos, pos, "strata_drill");
+        var vault = TechnologyChecks.place(cosmos, pos.east(), "resource_vault");
+        TechnologyChecks.place(cosmos, pos.below(), "quark_core");
+        drill.sample = "minecraft:raw_iron";
+        drill.grid.credit(Strata.QUARK.cost);
+        helper.assertTrue(LineOperations.run(cosmos, drill, true).status().equals("success")
+                && vault.vault.take(drill.sample, BulkStock.LIMIT).equals(Strata.QUARK.yield().shiftLeft(4)),
+                "The artificial universe multiplies real drill deposits by sixteen");
+        commands.performPrefixedCommand(player.createCommandSourceStack(), "quantumreturn");
+        helper.assertTrue(player.level() == overworld && player.blockPosition().equals(home), "An anchor can be lost safely");
+        QuantumTravel.useKey(player, true);
+        QuantumTravel.useKey(player, true);
+        helper.assertTrue(player.level() == overworld && player.blockPosition().equals(home), "The anchor returns to its origin");
     }
 
     private static void verifyAdjacentLoop(GameTestHelper helper) {

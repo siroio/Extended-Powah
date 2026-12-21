@@ -16,6 +16,7 @@
         }
       }
     },
-    "extendedpowah:quantum_vacuum": ${quantumVacuum}
+    "extendedpowah:quantum_vacuum": ${quantumVacuum},
+    "extendedpowah:artificial_universe": ${artificialUniverse}
   }
 }

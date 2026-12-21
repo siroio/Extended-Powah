@@ -142,6 +142,10 @@ final class ResourceVault implements MaterialStorage {
         return null;
     }
 
+    static BigInteger production(ServerLevel level, Strata stratum) {
+        return level.dimension().equals(QuantumTravel.COSMOS) ? stratum.yield().shiftLeft(4) : stratum.yield();
+    }
+
     static String drill(ServerLevel level, GridMachine drill, boolean execute) {
         var stratum = base(level, drill);
         if (stratum == null) return "base";
@@ -154,7 +158,7 @@ final class ResourceVault implements MaterialStorage {
         if (vault == null) return "missing_vault";
         var price = stratum.fee(drill.sample);
         if (!drill.grid.stored().covers(price)) return "power";
-        var quantity = stratum.yield();
+        var quantity = production(level, stratum);
         if (!vault.store(drill.sample, quantity, true).equals(quantity)) return "full";
         if (!execute) return "ready";
         drill.grid.spend(price);

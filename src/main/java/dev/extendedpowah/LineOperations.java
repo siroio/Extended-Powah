@@ -44,7 +44,7 @@ final class LineOperations {
             var base = ResourceVault.base(level, device);
             var name = MachineEntity.item(device.sample).getDefaultInstance().getHoverName();
             if (base != null) {
-                player.sendSystemMessage(message("yield", name, base.yield().toString()));
+                player.sendSystemMessage(message("yield", name, ResourceVault.production(level, base).toString()));
                 MachineControls.cost(player, base.fee(device.sample));
             }
         }
