@@ -1,10 +1,10 @@
-# Extended Powah! 0.13.0 アイテム図鑑
+# Extended Powah! 0.14.0 アイテム図鑑
 
-[四方向の位相同期](crafting/phase.png) ・ [手引きの作り方](crafting/field-manual.png) ・ [計算例と自動化](../../README.md#四方向の位相同期)
+[重力子以降の5施設と16工程](#5基の巨大施設と宇宙の種子) ・ [四方向の位相同期](crafting/phase.png) ・ [手引きの作り方](crafting/field-manual.png) ・ [計算例と自動化](../../README.md#四方向の位相同期)
 
 タキオン以上で実物納入が必要な169配合は、支払い前に四方向の信号を合わせます。炉に更新元を使うと、設定品、現在の値、目標が表示されます。
 
-クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全424種を検索できます。英語表示は「Ext. Powah!」です。 [初期5段階での「ウェハー」の検索例](creative-search.png)では、光子ウェハーとレーザー加工機5段階が並びます。
+クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全445種を検索できます。英語表示は「Ext. Powah!」です。 [初期5段階での「ウェハー」の検索例](creative-search.png)では、光子ウェハーとレーザー加工機5段階が並びます。
 
 [工業素材6種のアニメーション](materials.gif) では、183〜188の16×16ドット絵を8倍で見比べられます。
 
@@ -12,13 +12,51 @@
 
 [上位機器の設置例](../equipment.png) では Powah! の機器モデル、接続方向に伸びる配管、各段階の発光部を確認できます。
 
-[全424種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
+[全445種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
 
 [手持ちの2×2配置](crafting/fluids.png) ・ [組立炉の制御ブロック](recipes/assembly_matrix.png) ・ [組立炉の層別配置図](crafting/assembly.png) ・ [加工機60台の作り方](#加工機のクラフト)
 
 [無限生成と貯蔵](#無限生成と貯蔵) ・ [冷却液の性能表](coolant.png) ・ [冷却液の色見本](../coolants.png) ・ [プラズマ熱源の性能表](heat.png) ・ [熱源の設置例](../heat-sources.png) ・ [エンダーセルとエンダーゲートの一覧](ender.png) ・ [組立炉の建て方](../../README.md#量子組立炉) ・ [アイコンの原寸画像](items) ・ [レシピと採掘の画像](recipes)
 
 鉄インゴット3個でバケツを作ったら、[無限水生成機](recipes/infinite_water_generator.png)と[無限溶岩生成機](recipes/infinite_lava_generator.png)を手持ちの2×2欄で作れます。
+
+## 5基の巨大施設と宇宙の種子
+
+[建設手順・16工程の必要量・信号の設定例](../frontier.md)をまとめました。第3工程の製品を1個ずつ[量子組立炉](../../README.md#量子組立炉)で使って、前段階の結晶を更新します。
+
+| 段階 | 施設の実機画像 | 建設図と測定目標 | 骨格の鉄ブロック |
+| --- | --- | --- | ---: |
+| T6 | [アクシオン暗黒物質望遠鏡](structures/axion_haloscope.png) | [161 × 33 × 49](crafting/frontier-6.png) | 2,648 |
+| T7 | [ニュートラリーノ二相検出槽](structures/neutralino_chamber.png) | [129 × 65 × 129](crafting/frontier-7.png) | 4,566 |
+| T8 | [グラビティーノ交差衝突器](structures/gravitino_collider.png) | [145 × 129 × 145](crafting/frontier-8.png) | 4,870 |
+| T9 | [インフラトン真空膨張槽](structures/inflaton_chamber.png) | [161 × 97 × 161](crafting/frontier-9.png) | 5,306 |
+| T10 | [プランク時空干渉天文台](structures/planck_observatory.png) | [193 × 161 × 193](crafting/frontier-10.png) | 8,304 |
+
+制御器5台はPowah!のオーブで作ります。各工程のFEとQは中央と四隅の計5か所にそれぞれ必要です。素材はレシピ図に記載の個数を中央に納めてください。
+
+| 番号 | アイテム | 製造設備 | 材料と消費量 |
+| --- | --- | --- | --- |
+| 425 | [アクシオン暗黒物質望遠鏡](items/axion_haloscope.png) | Energizing Orb | [2,000,000,000 FE](recipes/axion_haloscope.png) |
+| 426 | [ニュートラリーノ二相検出槽](items/neutralino_chamber.png) | Energizing Orb | [2,000,000,000 FE](recipes/neutralino_chamber.png) |
+| 427 | [グラビティーノ交差衝突器](items/gravitino_collider.png) | Energizing Orb | [2,000,000,000 FE](recipes/gravitino_collider.png) |
+| 428 | [インフラトン真空膨張槽](items/inflaton_chamber.png) | Energizing Orb | [2,000,000,000 FE](recipes/inflaton_chamber.png) |
+| 429 | [プランク時空干渉天文台](items/planck_observatory.png) | Energizing Orb | [2,000,000,000 FE](recipes/planck_observatory.png) |
+| 430 | [軸性光子束](items/axial_photon.png) ×6 | アクシオン暗黒物質望遠鏡 | [各 10^160 FE ＋ 10^80 Q](recipes/axial_photon.png) |
+| 431 | [再生光エコー](items/axion_echo.png) ×4 | アクシオン暗黒物質望遠鏡 | [各 10^164 FE ＋ 10^82 Q](recipes/axion_echo.png) |
+| 432 | [アクシオン凝縮体](items/axion_condensate.png) ×16 | アクシオン暗黒物質望遠鏡 | [各 10^172 FE ＋ 10^88 Q](recipes/axion_condensate.png) |
+| 433 | [原子核反跳記録](items/nuclear_recoil.png) ×3 | ニュートラリーノ二相検出槽 | [各 10^210 FE ＋ 10^88 Q](recipes/nuclear_recoil.png) |
+| 434 | [背景事象記録](items/veto_trace.png) ×2 | ニュートラリーノ二相検出槽 | [各 10^214 FE ＋ 10^90 Q](recipes/veto_trace.png) |
+| 435 | [ニュートラリーノ残存核](items/neutralino_relic.png) ×16 | ニュートラリーノ二相検出槽 | [各 10^232 FE ＋ 10^92 Q](recipes/neutralino_relic.png) |
+| 436 | [スレプトン束](items/slepton_bunch.png) ×4 | グラビティーノ交差衝突器 | [各 10^280 FE ＋ 10^94 Q](recipes/slepton_bunch.png) |
+| 437 | [反スレプトン束](items/antislepton_bunch.png) ×4 | グラビティーノ交差衝突器 | [各 10^290 FE ＋ 10^96 Q](recipes/antislepton_bunch.png) |
+| 438 | [グラビティーノ崩壊残渣](items/gravitino_residue.png) ×16 | グラビティーノ交差衝突器 | [各 10^312 FE ＋ 10^98 Q](recipes/gravitino_residue.png) |
+| 439 | [偽真空気泡](items/vacuum_bubble.png) ×3 | インフラトン真空膨張槽 | [各 10^362 FE ＋ 10^100 Q](recipes/vacuum_bubble.png) |
+| 440 | [膨張真空ドメイン](items/expanded_domain.png) ×2 | インフラトン真空膨張槽 | [各 10^380 FE ＋ 10^106 Q](recipes/expanded_domain.png) |
+| 441 | [インフラトン凍結モード](items/inflaton_mode.png) ×16 | インフラトン真空膨張槽 | [各 10^400 FE ＋ 10^110 Q](recipes/inflaton_mode.png) |
+| 442 | [プランク時間標準器](items/planck_clock.png) ×2 | プランク時空干渉天文台 | [各 10^462 FE ＋ 10^116 Q](recipes/planck_clock.png) |
+| 443 | [プランク長基準器](items/planck_ruler.png) ×2 | プランク時空干渉天文台 | [各 10^480 FE ＋ 10^118 Q](recipes/planck_ruler.png) |
+| 444 | [量子時空計量](items/planck_metric.png) ×16 | プランク時空干渉天文台 | [各 10^500 FE ＋ 10^122 Q](recipes/planck_metric.png) |
+| 445 | [宇宙の種子](items/universe_seed.png) | プランク時空干渉天文台 | [各 10^650 FE ＋ 10^154 Q](recipes/universe_seed.png) |
 
 ## 位相投射台と上位5段階
 
