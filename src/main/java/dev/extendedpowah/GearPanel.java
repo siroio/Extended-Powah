@@ -59,6 +59,18 @@ final class GearPanel {
         return label(menu.level(track) == GearTuning.MAX ? "max" : menu.canUpgrade(track) ? "upgrade" : "missing");
     }
 
+    static Component modeName(GearMenu menu) {
+        return label(menu.level(GearTuning.CONTROL) < DrillMode.PLANE.level ? "drill_locked" : "drill_" + menu.mode().id);
+    }
+
+    void drill(GearMenu menu, boolean hovered) {
+        int edge = menu.level(GearTuning.CONTROL) < DrillMode.PLANE.level ? FRAME : color(GearTuning.CONTROL);
+        rect(0, 0, 107, 18, edge);
+        rect(1, 1, 105, 16, hovered ? FRAME : INK);
+        var name = modeName(menu).getString();
+        print(name, (107 - font.width(name)) / 2, 5, WHITE);
+    }
+
     void button(GearMenu menu, GearTuning track, boolean hovered) {
         boolean enabled = menu.canUpgrade(track);
         int edge = enabled ? color(track) : FRAME;
@@ -121,7 +133,8 @@ final class GearPanel {
                 print(label("done").getString(), 18, y + 44, accent);
             }
         }
-        right(sum + " / 10", 254, 11, WHITE);
+        if (!menu.drill()) right(sum + " / 10", 254, 11, WHITE);
+        if (detail == null && menu.drill()) detail = label("drill_hint");
         if (detail == null) detail = label(sum == 10 ? "finished" : menu.creative() ? "creative" : "help");
         print(font.plainSubstrByWidth(detail.getString(), WIDTH - 22), 11, 199, MUTED);
     }

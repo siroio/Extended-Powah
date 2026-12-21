@@ -15,9 +15,10 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 final class GearMenu extends AbstractContainerMenu {
+    static final int CHANGE_MODE = 10;
     private final Player owner;
     private final ItemStack held;
-    private final SimpleContainerData data = new SimpleContainerData(7);
+    private final SimpleContainerData data = new SimpleContainerData(8);
     final Technology.Spec spec;
 
     static MutableComponent label(String key, Object... args) {
@@ -64,6 +65,8 @@ final class GearMenu extends AbstractContainerMenu {
     int level(GearTuning track) { return data.get(track.ordinal()); }
     int capacitors(GearTuning track) { return data.get(2 + track.ordinal()); }
     int stock(GearTuning track) { return data.get(4 + track.ordinal()); }
+    boolean drill() { return spec.family().equals("resonance_drill"); }
+    DrillMode mode() { return DrillMode.MODES.get(Math.clamp(data.get(7), 0, DrillMode.MODES.size()-1)); }
     boolean creative() { return data.get(6) != 0; }
 
     boolean canUpgrade(GearTuning track) {
@@ -100,6 +103,7 @@ final class GearMenu extends AbstractContainerMenu {
             data.set(4 + i, count(MachineEntity.item(track.material)));
         }
         data.set(6, owner.getAbilities().instabuild ? 1 : 0);
+        if (drill()) data.set(7, DrillMode.selected(held).ordinal());
     }
 
     @Override
@@ -110,9 +114,16 @@ final class GearMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        if (!(player instanceof ServerPlayer) || !stillValid(player) || id < 0 || id >= GearTuning.TRACKS.size() * GearTuning.MAX)
-            return false;
+        if (!(player instanceof ServerPlayer) || !stillValid(player) || id < 0 || id > CHANGE_MODE) return false;
         refresh();
+        if (id == CHANGE_MODE) {
+            if (!drill() || level(GearTuning.CONTROL) < DrillMode.PLANE.level) return false;
+            var next = mode().next(level(GearTuning.CONTROL));
+            held.set(GearTuning.drillMode.get(), next.ordinal());
+            owner.getInventory().setChanged();
+            broadcastChanges();
+            return true;
+        }
         var track = GearTuning.TRACKS.get(id / GearTuning.MAX);
         int current = level(track);
         if (id != track.button(current) || !canUpgrade(track)) return false;

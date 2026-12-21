@@ -1,4 +1,9 @@
 {
+  "tuning.extendedpowah.drill_locked": "Control Lv.2",
+  "tuning.extendedpowah.drill_single": "Single block",
+  "tuning.extendedpowah.drill_plane": "Plane  3 × 3",
+  "tuning.extendedpowah.drill_vein": "Ore vein",
+  "tuning.extendedpowah.drill_hint": "C2 plane / C4 vein / Shift for single",
   "message.extendedpowah.cosmic_arrival": "Strata drills yield 16× here. Return with the anchor or /quantumreturn.",
   "dimension.extendedpowah.artificial_universe": "Artificial Universe",
   "biome.extendedpowah.artificial_universe": "Luminous Archipelago",

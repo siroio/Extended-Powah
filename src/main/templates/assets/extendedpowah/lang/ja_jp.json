@@ -1,4 +1,9 @@
 {
+  "tuning.extendedpowah.drill_locked": "制御 Lv.2 で解放",
+  "tuning.extendedpowah.drill_single": "採掘　単体",
+  "tuning.extendedpowah.drill_plane": "採掘　3 × 3",
+  "tuning.extendedpowah.drill_vein": "採掘　鉱脈",
+  "tuning.extendedpowah.drill_hint": "制御2で面、4で鉱脈。Shift中は単体採掘",
   "message.extendedpowah.cosmic_arrival": "人工宇宙に到着。地層掘削量は16倍です。帰還はアンカーか /quantumreturn で。",
   "dimension.extendedpowah.artificial_universe": "人工宇宙",
   "biome.extendedpowah.artificial_universe": "光柱の群島",

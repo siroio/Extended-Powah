@@ -56,6 +56,7 @@ final class TuningChecks {
                 && next.getDestroySpeed(Blocks.COBWEB.defaultBlockState()) == 10
                 && next.isCorrectToolForDrops(Blocks.OBSIDIAN.defaultBlockState()) && next.getHoverName().getString().equals("Rig"),
                 "Tier replacement preserves both levels and recalculates mining speed");
+        verifyDrill(helper, player, spec, drill, menu);
         player.setItemInHand(InteractionHand.MAIN_HAND, drill.copy());
         helper.assertTrue(!menu.stillValid(player) && !menu.clickMenuButton(player, 6), "Swapping in a copy invalidates the session");
         for (var gear : Technology.ALL) {
@@ -87,5 +88,56 @@ final class TuningChecks {
         FieldGear.update(player, 10);
         helper.assertTrue(player.getAttributeValue(Attributes.MAX_HEALTH) == base, "Accessory control ends when removed");
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+    }
+
+    private static void verifyDrill(GameTestHelper helper, ServerPlayer player, Technology.Spec spec, ItemStack drill, GearMenu menu) {
+        var level = helper.getLevel();
+        var home = player.position();
+        float pitch = player.getXRot(), yaw = player.getYRot();
+        var pos = new net.minecraft.core.BlockPos(26, 130, 26);
+        var stone = Blocks.STONE.defaultBlockState();
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++)
+            level.setBlock(pos.offset(x, 0, z), stone, 2);
+        level.setBlock(pos.north(), Blocks.BEDROCK.defaultBlockState(), 2);
+        level.setBlock(pos.west(), Blocks.CHEST.defaultBlockState(), 2);
+        player.setPos(pos.getCenter().add(0, 1, 0));
+        player.setXRot(90);
+        player.setYRot(0);
+        player.setShiftKeyDown(false);
+        CONTROL.install(drill, spec, 2);
+        helper.assertTrue(menu.clickMenuButton(player, GearMenu.CHANGE_MODE) && menu.mode() == DrillMode.PLANE,
+                "Control 2 unlocks face mining");
+        helper.assertTrue(player.mayInteract(level, pos.east()) && level.isLoaded(pos.east()), "Drill testing needs accessible terrain");
+        var hit = player.pick(player.blockInteractionRange(), 1, false);
+        helper.assertTrue(hit instanceof net.minecraft.world.phys.BlockHitResult target && target.getBlockPos().equals(pos),
+                "The drill must target the top face " + hit.getLocation() + " vs " + pos);
+        helper.assertTrue(player.gameMode.destroyBlock(pos) && level.getBlockState(pos).isAir(), "Survival mining accepts the central block");
+        DrillMode.finish(player);
+        helper.assertTrue(level.getBlockState(pos.east()).isAir() && level.getBlockState(pos.south().east()).isAir()
+                && level.getBlockState(pos.north()).is(Blocks.BEDROCK) && level.getBlockState(pos.west()).is(Blocks.CHEST),
+                "Horizontal cut " + level.getBlockState(pos.east()) + level.getBlockState(pos.south().east())
+                        + level.getBlockState(pos.north()) + level.getBlockState(pos.west()));
+        helper.assertTrue(menu.clickMenuButton(player, GearMenu.CHANGE_MODE) && menu.mode() == DrillMode.SINGLE,
+                "Vein mode stays locked until control 4");
+        CONTROL.install(drill, spec, 4);
+        helper.assertTrue(menu.clickMenuButton(player, GearMenu.CHANGE_MODE) && menu.clickMenuButton(player, GearMenu.CHANGE_MODE)
+                && menu.mode() == DrillMode.VEIN, "Control 4 unlocks ore veins");
+        var higher = Factory.upgrade(drill, new ItemStack(MachineEntity.item("extendedpowah:resonance_drill_basic")));
+        helper.assertTrue(DrillMode.selected(higher) == DrillMode.VEIN, "The cutting mode survives a tier upgrade");
+        for (int i = 0; i < 4; i++) level.setBlock(pos.east(i), Blocks.DIAMOND_ORE.defaultBlockState(), 2);
+        level.setBlock(pos.east(4), Blocks.IRON_ORE.defaultBlockState(), 2);
+        player.setShiftKeyDown(true);
+        player.gameMode.destroyBlock(pos);
+        DrillMode.finish(player);
+        helper.assertTrue(level.getBlockState(pos.east()).is(Blocks.DIAMOND_ORE), "Sneaking suppresses extra mining");
+        player.setShiftKeyDown(false);
+        level.setBlock(pos, Blocks.DIAMOND_ORE.defaultBlockState(), 2);
+        player.gameMode.destroyBlock(pos);
+        DrillMode.finish(player);
+        helper.assertTrue(level.getBlockState(pos.east(3)).isAir() && level.getBlockState(pos.east(4)).is(Blocks.IRON_ORE),
+                "Vein mining only follows connected ore of the same kind");
+        player.setPos(home);
+        player.setXRot(pitch);
+        player.setYRot(yaw);
     }
 }

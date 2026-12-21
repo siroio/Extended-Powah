@@ -38,6 +38,8 @@ final class FieldGear {
         if (source.has(DataComponents.CUSTOM_NAME)) result.set(DataComponents.CUSTOM_NAME, source.get(DataComponents.CUSTOM_NAME));
         if (source.has(DataComponents.ENCHANTMENTS)) result.set(DataComponents.ENCHANTMENTS, source.get(DataComponents.ENCHANTMENTS));
         var spec = ExtendedPowah.spec(result.getItem());
+        if (spec.family().equals("resonance_drill") && source.has(GearTuning.drillMode.get()))
+            result.set(GearTuning.drillMode.get(), DrillMode.selected(source).ordinal());
         for (var track : GearTuning.TRACKS) {
             int level = track.level(source);
             if (level > 0) track.install(result, spec, level);
@@ -95,6 +97,7 @@ final class FieldGear {
     }
 
     static void tick(PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player) DrillMode.finish(player);
         if (event.getEntity() instanceof ServerPlayer player && player.tickCount % 5 == 0)
             update(player, player.tickCount);
     }

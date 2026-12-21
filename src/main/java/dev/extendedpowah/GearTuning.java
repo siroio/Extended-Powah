@@ -30,6 +30,7 @@ enum GearTuning {
     final String id;
     final String material;
     private Supplier<DataComponentType<Integer>> component;
+    static Supplier<DataComponentType<Integer>> drillMode;
 
     GearTuning(String id, String material) {
         this.id = id;
@@ -41,6 +42,8 @@ enum GearTuning {
         for (var track : TRACKS)
             track.component = types.register("gear_" + track.id, () -> DataComponentType.<Integer>builder()
                     .persistent(Codec.intRange(0, MAX)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+        drillMode = types.register("drill_mode", () -> DataComponentType.<Integer>builder()
+                .persistent(Codec.intRange(0, DrillMode.MODES.size() - 1)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
         types.register(bus);
     }
 

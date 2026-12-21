@@ -17,6 +17,17 @@ final class GearScreen extends AbstractContainerScreen<GearMenu> {
     @Override
     protected void init() {
         super.init();
+        if (menu.drill()) {
+            addRenderableWidget(new Button(leftPos + 151, topPos + 5, 107, 18, GearPanel.modeName(menu),
+                    button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, GearMenu.CHANGE_MODE), name -> name.get()) {
+                @Override
+                protected void renderWidget(GuiGraphics graphics, int x, int y, float partial) {
+                    active = menu.level(GearTuning.CONTROL) >= DrillMode.PLANE.level;
+                    setMessage(GearPanel.modeName(menu));
+                    panel(graphics, getX(), getY()).drill(menu, isHoveredOrFocused());
+                }
+            });
+        }
         for (var track : GearTuning.TRACKS) {
             addRenderableWidget(new Button(leftPos + GearPanel.BUTTON_X, topPos + GearPanel.row(track) + 37,
                     GearPanel.BUTTON_WIDTH, GearPanel.BUTTON_HEIGHT, GearPanel.action(menu, track),

@@ -38,6 +38,16 @@ final class GearItems {
             props.component(DataComponents.TOOL, drill((float) spec.rating())).attributes(FieldGear.attributes(spec));
             return new Item(props) {
                 @Override
+                public boolean mineBlock(net.minecraft.world.item.ItemStack stack, net.minecraft.world.level.Level level,
+                                         net.minecraft.world.level.block.state.BlockState state, net.minecraft.core.BlockPos pos,
+                                         net.minecraft.world.entity.LivingEntity owner) {
+                    boolean mined = super.mineBlock(stack, level, state, pos, owner);
+                    if (mined && owner instanceof net.minecraft.server.level.ServerPlayer player)
+                        DrillMode.queue(stack, state, pos, player);
+                    return mined;
+                }
+
+                @Override
                 public boolean canPerformAction(ItemInstance stack, ItemAbility ability) {
                     return ability == ItemAbilities.SHEARS_DIG || ability == ItemAbilities.SHEARS_HARVEST || super.canPerformAction(stack, ability);
                 }
