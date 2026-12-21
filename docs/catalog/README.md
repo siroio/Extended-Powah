@@ -1,4 +1,4 @@
-# Extended Powah! 0.21.0 アイテム図鑑
+# Extended Powah! 0.21.1 アイテム図鑑
 
 [双極縮退炉の配置図と点火表](crafting/degeneracy.png) ・ [建設から最初の発電まで](../degeneracy.md)
 

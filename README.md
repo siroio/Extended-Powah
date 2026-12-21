@@ -1,5 +1,7 @@
 # Extended Powah!
 
+**0.21.1** で、水流や溶岩流に触れたケーブルが壊れる不具合を修正しました。[全6系統の配管](#6系統の配管)の全10段階に適用されます。設置済みの配管もそのまま使えます。[水流と溶岩流に接した配線の実機画像](docs/cable-flow.png)
+
 **0.21.0** で[真空ゆらぎ抽出機と量子鉱石増幅機](docs/extraction.md)を追加しました。初期は毎回10億個をランダムに抽出し、鉱石1個から100万個へ増幅します。どちらも10段階強化でき、人工宇宙では出力がさらに16倍です。[強化表](docs/catalog/crafting/extraction.png) ・ [全抽出候補](docs/catalog/crafting/extraction-pool.png) ・ [鉱石の変換表](docs/catalog/crafting/amplification.png) ・ [MekanismとAE2へのFE配線](#外部modとのfe配線)
 
 **0.20.0** で[時空制御盤と人工宇宙](docs/spacetime.md)を追加しました。双極縮退炉など5施設の出力を集め、カシミール極板、人工恒星核、宇宙アンカーを作ります。人工宇宙では地層掘削量が16倍になります。[建設図](docs/catalog/crafting/spacetime.png) ・ [資源庫の搬出画面](docs/catalog/crafting/vault-ledger.png) ・ [共振ドリルの採掘モード](docs/catalog/crafting/drill-mode.png)
@@ -629,7 +631,7 @@ IntelliJ IDEA でこのフォルダーを開き、Gradle プロジェクトと�
 
 [共有実行構成](.run) から対象版の `build`、`runClient`、`runGameTestServer` を実行できます。開発用の依存ファイルは Gradle が取得します。`runClient` の既定は JEI、MezzConfig、LambDynamicLights 付きです。追加分を外すには `-Pextras=false` を指定します。
 
-配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.21.0.html` に出力できます。815枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
+配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.21.1.html` に出力できます。815枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
 
 `modsZip` は `build/` に手元の導入用ZIPを作ります。標準は必須MOD入りです。`-Pintegrations=true` でPatchouliを追加し、`-Pviewer=jei`（標準）、`rei`、`emi`（1.21.1のみ）、`none` を選択できます。アドオン単体は `build` で作成できます。
 
