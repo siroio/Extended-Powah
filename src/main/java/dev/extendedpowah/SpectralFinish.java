@@ -21,6 +21,11 @@ final class SpectralFinish {
             case 3 -> 0x4221b8;
             case 4 -> 0xc73510;
             case 5 -> 0x940959;
+            case 6 -> 0x005a76;
+            case 7 -> 0x2416a0;
+            case 8 -> 0x9e1030;
+            case 9 -> 0x60238a;
+            case 10 -> 0xc47516;
             default -> throw new IllegalArgumentException("tier " + tier);
         };
         item = texture.startsWith("item/");
@@ -77,6 +82,11 @@ final class SpectralFinish {
                 yield Math.max(band(phase), 0.50 * band(phase - 0.22));
             }
             case 4 -> band(1.38 * Math.sqrt(x * x + y * y) - time);
+            case 6 -> band(1.7 * y + 0.35 * Math.sin(6 * x) - time);
+            case 7 -> Math.max(band(x + time), band(y - time) * 0.7);
+            case 8 -> band(1.9 * (Math.abs(x) + Math.abs(y)) - time);
+            case 9 -> band(2.45 * (x * x - y * y) + time);
+            case 10 -> Math.max(band(x + y - time), band(x - y + time));
             default -> band(1.70 * Math.sqrt(x * x + y * y) + 0.28 * (x - y) + time);
         };
     }

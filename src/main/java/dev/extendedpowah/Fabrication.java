@@ -9,7 +9,7 @@ import java.util.Map;
 import static java.math.BigInteger.*;
 
 final class Fabrication {
-    static final int MAX_TUNING = 13;
+    static final int MAX_TUNING = 18;
     record Part(String item, BigInteger amount) {}
     interface Source {
         long extract(String item, long requested);
@@ -18,10 +18,10 @@ final class Fabrication {
     private final Technology.Spec spec;
     private final List<Part> parts;
     private final Map<String, BigInteger> stock = new HashMap<>();
-    private final int duration;
+    private final long duration;
     private final BigInteger total;
     private BigInteger missing;
-    private int work;
+    private long work;
 
     Fabrication(Technology.Spec spec) {
         if (!spec.manufactured()) throw new IllegalArgumentException(spec.id());
@@ -39,14 +39,14 @@ final class Fabrication {
         parts = List.copyOf(bill);
         total = parts.stream().map(Part::amount).reduce(ZERO, BigInteger::add);
         missing = total;
-        duration = 1200 << (3 * (spec.tier() - 1));
+        duration = 1200L << (3 * (spec.tier() - 1));
     }
 
     Technology.Spec spec() { return spec; }
     List<Part> parts() { return parts; }
-    int minimumCoil() { return spec.tier() - 1; }
+    int minimumCoil() { return spec.minimumCoil(); }
     boolean ready() { return work == duration; }
-    int work() { return work; }
+    long work() { return work; }
     BigInteger missing() { return missing; }
     BigInteger stored(String item) { return stock.getOrDefault(item, ZERO); }
     boolean withdraw(Source source) {
@@ -66,16 +66,16 @@ final class Fabrication {
         return new Flux(TEN.pow(18 + 3 * level), TEN.pow(14 + 3 * level));
     }
 
-    static int speed(int coil, int tuning) {
-        return 1 << (2 * coil + tuning);
+    static long speed(int coil, int tuning) {
+        return 1L << (2 * coil + tuning);
     }
 
-    int ticksLeft(int coil, int tuning) {
+    long ticksLeft(int coil, int tuning) {
         return Math.ceilDiv(duration - work, speed(coil, tuning));
     }
 
     int percent() {
-        return total.subtract(missing).multiply(valueOf(50)).divide(total).intValue() + work * 50 / duration;
+        return total.subtract(missing).multiply(valueOf(50)).divide(total).intValue() + (int) (work * 50 / duration);
     }
 
     BigInteger accept(String item, BigInteger offered) {

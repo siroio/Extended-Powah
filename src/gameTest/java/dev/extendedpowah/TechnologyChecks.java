@@ -129,7 +129,7 @@ final class TechnologyChecks {
         var registry = BuiltInRegistries.ITEM;
         var expected = registry.stream().filter(item -> ExtendedPowah.ID.equals(registry.getKey(item).getNamespace())).toList();
         var visible = tab.getDisplayItems().stream().map(ItemStack::getItem).toList();
-        helper.assertTrue(visible.size() == 259 && visible.size() == expected.size() && visible.containsAll(expected),
+        helper.assertTrue(visible.size() == 424 && visible.size() == expected.size() && visible.containsAll(expected),
                 "Each registered item must be available once without operator permissions");
         var searchable = tab.getSearchTabDisplayItems().stream().map(ItemStack::getItem).toList();
         helper.assertTrue(searchable.containsAll(expected), "All Extended Powah items must be searchable");
@@ -345,8 +345,9 @@ final class TechnologyChecks {
 
     private static void verifyPlasma(GameTestHelper helper, ServerLevel level, BlockPos thermalPos) {
         var plasmaGenerator = place(level, thermalPos, "thermo_generator_graviton");
-        int[] exponents = {6, 12, 24, 40, 64};
-        int[] temperatures = {1000000, 10000000, 100000000, 1000000000, 2000000000};
+        int[] exponents = {6, 12, 24, 40, 64, 90, 120, 156, 196, 256};
+        int[] temperatures = {1000000, 10000000, 100000000, 1000000000, 2000000000,
+                2020000000, 2040000000, 2060000000, 2080000000, 2100000000};
         for (int i = 0; i < Technology.STAGES.size(); i++) {
             var source = "plasma_source_" + Technology.STAGES.get(i).id();
             place(level, thermalPos.below(), source);
@@ -368,15 +369,15 @@ final class TechnologyChecks {
         level.setBlockAndUpdate(thermalPos.below(), Blocks.AIR.defaultBlockState());
         Generator.produce(level, plasmaGenerator);
         level.setBlockAndUpdate(thermalPos.west(), Blocks.AIR.defaultBlockState());
-        helper.assertTrue(plasmaGenerator.grid.stored().energy().equals(BigInteger.TEN.pow(332)), "Plasma overclock or shutdown");
+        helper.assertTrue(plasmaGenerator.grid.stored().energy().equals(BigInteger.TEN.pow(524)), "Plasma overclock or shutdown");
     }
 
     private static void verifyCoolants(GameTestHelper helper, ServerLevel level, BlockPos pos,
                                        net.minecraft.server.level.ServerPlayer player) {
         var thermo = place(level, pos, "thermo_generator_graviton");
-        int[] temperatures = {-200, -240, -260, -270, -273};
-        int[] outputs = {118, 124, 136, 152, 176};
-        for (int i = 0; i < 5; i++) {
+        int[] temperatures = {-200, -240, -260, -270, -273, -273, -273, -273, -273, -273};
+        int[] outputs = {118, 124, 136, 152, 176, 202, 232, 268, 308, 368};
+        for (int i = 0; i < 10; i++) {
             var coolant = QuantumCoolant.ALL.get(i);
             var fluid = coolant.source.get();
             helper.assertTrue(fluid.getBucket() == coolant.bucket.get(), "Bucket missing " + coolant.id);
@@ -420,12 +421,12 @@ final class TechnologyChecks {
         helper.assertTrue(pump.getBlockState().getValue(BlockStateProperties.WEST), "Missing coolant pipe arm");
         level.setBlockAndUpdate(pos.east().above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
         PipeNetwork.pump(level, pump);
-        helper.assertTrue(thermo.tank.ticks() == 19 && restored.tank.amount() == 999 && restored.tank.tier() == 5,
+        helper.assertTrue(thermo.tank.ticks() == 19 && restored.tank.amount() == 999 && restored.tank.tier() == 10,
                 "Pipe duplicated a partly consumed dose or lost coolant");
         level.setBlockAndUpdate(pos.west(), Blocks.WATER.defaultBlockState());
         for (int tick = 0; tick < 20; tick++) Generator.produce(level, thermo);
         helper.assertTrue(thermo.tank.ticks() == 0 && thermo.grid.stored().energy().equals(
-                BigInteger.TEN.pow(176).multiply(BigInteger.valueOf(20)).add(BigInteger.TEN.pow(112))), "Water fallback failed");
+                BigInteger.TEN.pow(368).multiply(BigInteger.valueOf(20)).add(BigInteger.TEN.pow(112))), "Water fallback failed");
         level.setBlockAndUpdate(pos.west(), Blocks.AIR.defaultBlockState());
         var target = pos.east(5);
         var nitro = (BlockItem) MachineEntity.item("powah:thermo_generator_nitro");

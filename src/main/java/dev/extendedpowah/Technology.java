@@ -16,10 +16,11 @@ import java.util.stream.Stream;
 import static java.math.BigInteger.TEN;
 
 final class Technology {
+    static final int GRAVITON = 5;
     enum Medium { POWER, QUARKS, ITEM, FLUID }
-    record Stage(String id, String color, String finish, String material, int exponent, int power, int thermalExponent, int powahCoolant) {
+    record Stage(String id, String color, String finish, String material, int exponent, int power, int thermalExponent, int powahCoolant, String seed) {
         BigInteger limit(BigInteger amount) {
-            return this == STAGES.getLast() ? amount : amount.min(TEN.pow(power + 12));
+            return power >= STAGES.get(GRAVITON - 1).power() ? amount : amount.min(TEN.pow(power + 12));
         }
         BigInteger rate() { return TEN.pow(power); }
     }
@@ -34,7 +35,8 @@ final class Technology {
     private static final List<BigInteger> THERMAL_FACTORS = STAGES.stream().map(s -> TEN.pow(s.thermalExponent())).toList();
     static final List<Spec> ALL = CATALOG.families().stream().flatMap(Technology::variants).toList();
     static final List<Spec> ASSEMBLY = ALL.stream()
-            .filter(spec -> spec.workshop() == null && spec.line().crafting() == null).toList();
+            .filter(spec -> spec.workshop() == null && spec.line().crafting() == null)
+            .sorted(java.util.Comparator.comparing(spec -> spec.tier() > GRAVITON)).toList();
     private static final Map<String, Spec> BY_ID = ALL.stream().collect(Collectors.toUnmodifiableMap(Spec::id, Function.identity()));
     private static final Map<String, Spec> BY_INPUT = assemblyInputs();
 
@@ -49,7 +51,7 @@ final class Technology {
     }
 
     private static Stream<Spec> variants(Family family) {
-        var stages = IntStream.rangeClosed(family.bulkFluid() ? STAGES.size() : 1, STAGES.size())
+        var stages = (family.bulkFluid() ? IntStream.of(GRAVITON) : IntStream.rangeClosed(1, STAGES.size()))
                 .mapToObj(tier -> new Spec(family, tier));
         if (!family.kind().equals("factory")) return stages;
         return Stream.concat(CATALOG.workshop().stream().map(rank -> new Spec(family, 0, rank)), stages);
@@ -65,7 +67,7 @@ final class Technology {
 
     static BigInteger thermalFactor(int tier) { return THERMAL_FACTORS.get(tier - 1); }
     static int fluidBatch(int tier) {
-        return tier == STAGES.size() ? Integer.MAX_VALUE : 1000 << (4 * (tier - 1));
+        return tier >= GRAVITON ? Integer.MAX_VALUE : 1000 << (4 * (tier - 1));
     }
     static Spec byId(String id) { return BY_ID.get(id); }
     static Spec upgrade(String input) { return BY_INPUT.get(input); }
@@ -92,12 +94,13 @@ final class Technology {
             if (line.crafting() != null) return line.crafting().item();
             if (line.bulkFluid()) return "extendedpowah:fluid_pipe_graviton";
             return switch (family()) {
-                case "crystal" -> stage().material();
+                case "crystal" -> stage().seed() == null ? stage().material() : stage().seed();
                 case "plasma_source" -> "extendedpowah:crystal_block_" + stage().id();
                 case "capacitor", "coolant_bucket" -> "extendedpowah:crystal_" + stage().id();
                 default -> "extendedpowah:capacitor_" + stage().id();
             };
         }
+        int minimumCoil() { return manufactured() || tier > GRAVITON ? tier - 1 : 0; }
         int catalystCount() {
             if (workshop != null) return 2;
             if (line.crafting() != null) return line.crafting().count();
@@ -126,7 +129,7 @@ final class Technology {
             };
         }
         int batch(Medium medium) {
-            if (tier == STAGES.size()) return Integer.MAX_VALUE;
+            if (tier >= GRAVITON) return Integer.MAX_VALUE;
             return switch (medium) {
                 case ITEM -> 16 << (3 * (tier - 1));
                 case FLUID -> fluidBatch(tier);

@@ -23,7 +23,7 @@ class MachineBlock extends Block implements EntityBlock {
     }
 
     MachineBlock(Properties properties, Technology.Spec spec) {
-        super(properties.strength(6, 1200).requiresCorrectToolForDrops().lightLevel(state -> spec == null ? 7 : 5 + 2 * spec.tier()));
+        super(properties.strength(6, 1200).requiresCorrectToolForDrops().lightLevel(state -> spec == null ? 7 : Math.min(15, 5 + 2 * spec.tier())));
         this.spec = spec;
     }
 

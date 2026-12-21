@@ -89,7 +89,8 @@ final class Accelerator {
     }
 
     static boolean trapAntiprotons(ServerLevel level, MachineEntity machine) {
-        if (machine.spec() == null || !machine.spec().id().equals("particle_accelerator_graviton")
+        if (machine.spec() == null || !machine.spec().family().equals("particle_accelerator")
+                || machine.spec().tier() < Technology.GRAVITON
                 || inspect(level, machine.getBlockPos(), true).missing() != 0
                 || !machine.grid.spend(Flux.POLARIZATION)) return false;
         collision(level, machine);

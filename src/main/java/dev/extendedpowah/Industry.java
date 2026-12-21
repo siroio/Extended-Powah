@@ -21,8 +21,8 @@ final class Industry {
     static final List<Recipe> RECIPES = List.copyOf(DATA.recipes());
     private static final Map<String, Map<String, Recipe>> BY_MACHINE = RECIPES.stream().collect(
             Collectors.groupingBy(Recipe::machine, Collectors.toUnmodifiableMap(Recipe::input, Function.identity())));
-    private static final long[] CAPACITY = {1_000_000L, 1_000_000_000L, 1_000_000_000_000L,
-            1_000_000_000_000_000L, 1_000_000_000_000_000_000L};
+    private static final List<BigInteger> CAPACITY = java.util.stream.IntStream.range(0, Technology.STAGES.size())
+            .mapToObj(index -> BigInteger.TEN.pow(6 + index * 3)).toList();
 
     private static Catalog load() {
         try (var reader = new InputStreamReader(Industry.class.getResourceAsStream("/extendedpowah-industry.json"),
@@ -36,7 +36,11 @@ final class Industry {
     static boolean isProduct(String id) { return PRODUCTS.stream().anyMatch(p -> p.id().equals(id)); }
     static Recipe recipe(String machine, String item) { return BY_MACHINE.get(machine).get(item); }
     static long limit(Technology.Spec spec) {
-        return spec.workshop() == null ? CAPACITY[spec.tier() - 1] : spec.workshop().limit();
+        return capacity(spec).min(BigInteger.valueOf(Long.MAX_VALUE)).longValueExact();
+    }
+
+    static BigInteger capacity(Technology.Spec spec) {
+        return spec.workshop() == null ? CAPACITY.get(spec.tier() - 1) : BigInteger.valueOf(spec.workshop().limit());
     }
 
     static BigInteger fee(String machine) {

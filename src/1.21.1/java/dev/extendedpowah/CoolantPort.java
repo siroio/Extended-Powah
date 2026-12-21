@@ -28,7 +28,7 @@ final class CoolantPort implements IFluidHandler {
     public boolean isFluidValid(int tank, FluidStack stack) {
         int tier = QuantumCoolant.tier(stack.getFluid());
         return tank == 0 && stack.getComponentsPatch().isEmpty() && tier != 0
-                && (machine.station() != Beamline.Station.CRYOSTAT || tier == 5);
+                && (machine.station() != Beamline.Station.CRYOSTAT || tier >= Technology.GRAVITON);
     }
 
     @Override

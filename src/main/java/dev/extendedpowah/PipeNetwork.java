@@ -31,7 +31,7 @@ final class PipeNetwork {
         var best = new HashMap<BlockPos, Integer>();
         var exits = new LinkedHashMap<BlockPos, Port>();
         queue.add(origin);
-        best.put(origin, external && rank(level.getBlockState(origin), medium) > 0 ? rank(level.getBlockState(origin), medium) : 5);
+        best.put(origin, external && rank(level.getBlockState(origin), medium) > 0 ? rank(level.getBlockState(origin), medium) : Technology.STAGES.size());
         boolean automatic = medium == Medium.FLUID && level.getBlockEntity(origin) instanceof MachineEntity device
                 && FluidMachine.isGenerator(device);
         while (!queue.isEmpty()) {

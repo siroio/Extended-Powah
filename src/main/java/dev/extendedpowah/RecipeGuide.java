@@ -50,7 +50,7 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
         return new RecipeGuide("assembly/" + path,
                 List.of(stack(input, spec.inputCount()), stack(spec.catalyst(), spec.catalystCount())),
                 List.of(icon()), Assembly.product(spec), price(spec.cost()), job == null ? List.of() : job.parts(),
-                job == null ? 0 : job.minimumCoil(), PhaseControl.program(spec, MachineEntity::hasItem).size());
+                spec.minimumCoil(), PhaseControl.program(spec, MachineEntity::hasItem).size());
     }
 
     private static RecipeGuide collision(String input, String output, Flux cost) {
@@ -184,6 +184,8 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
             captions.add(new Label(4, 59, Component.translatable("guide.extendedpowah.bill", exponent(), coil)));
             if (layers > 0) captions.add(new Label(4, 70, Component.translatable("guide.extendedpowah.layers", layers)));
         }
+        if (parts.isEmpty() && coil > 0 && !id.equals("assembly/vacuum_resonator"))
+            captions.add(new Label(4, 40, ConsoleMenu.label("coil", coil)));
         return captions;
     }
 }

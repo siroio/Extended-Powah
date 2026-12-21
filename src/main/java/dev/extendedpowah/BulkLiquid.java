@@ -45,7 +45,7 @@ record BulkLiquid(Kind kind, long amount) {
     }
 
     long offer(int tier) {
-        return tier == Technology.STAGES.size() ? amount : Math.min(amount, Technology.fluidBatch(tier));
+        return tier >= Technology.GRAVITON ? amount : Math.min(amount, Technology.fluidBatch(tier));
     }
 
     int offeredInt() { return (int) Math.min(amount, Integer.MAX_VALUE); }

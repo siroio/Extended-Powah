@@ -51,7 +51,7 @@ final class PhaseControl {
             items.add(available.test("mekanism:alloy_atomic") ? "mekanism:alloy_atomic" : "ae2:engineering_processor");
             items.add("extendedpowah:photonic_wafer");
         }
-        if (tier == 5) {
+        if (tier >= Technology.GRAVITON) {
             items.add("extendedpowah:superconductor");
             items.add("extendedpowah:copper_foil");
         }

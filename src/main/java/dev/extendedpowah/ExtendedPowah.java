@@ -151,7 +151,7 @@ public final class ExtendedPowah {
             if (spec != null && spec.kind().equals("portable"))
                 event.getToolTip().add(Component.translatable("message.extendedpowah.charge", PowerGrid.compact(Battery.read(event.getItemStack()))));
             if (spec != null && spec.kind().equals("pipe")) {
-                String key = spec.tier() == 5 ? "unlimited" : "transfer";
+                String key = spec.tier() >= Technology.GRAVITON ? "unlimited" : "transfer";
                 var limits = new java.util.ArrayList<String>();
                 for (var medium : Technology.Medium.values()) if (spec.carries(medium)) {
                     limits.add(switch (medium) {

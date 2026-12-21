@@ -23,7 +23,7 @@ public record SpectralSprite(Identifier source, Identifier sprite, int tier) imp
     private static final MapCodec<SpectralSprite> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Identifier.CODEC.fieldOf("source").forGetter(SpectralSprite::source),
             Identifier.CODEC.fieldOf("sprite").forGetter(SpectralSprite::sprite),
-            Codec.intRange(1, 5).fieldOf("tier").forGetter(SpectralSprite::tier)
+            Codec.intRange(1, Technology.STAGES.size()).fieldOf("tier").forGetter(SpectralSprite::tier)
     ).apply(instance, SpectralSprite::new));
 
     @SubscribeEvent

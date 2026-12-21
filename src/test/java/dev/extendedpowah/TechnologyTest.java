@@ -22,9 +22,28 @@ class TechnologyTest {
             assertNotEquals("extendedpowah:" + key, spec.catalyst());
             assertTrue(spec.count() > 0);
         }
-        assertEquals(166, seen.size());
-        assertEquals(203, Technology.ALL.size());
-        assertEquals(5, Technology.STAGES.size());
+        assertEquals(331, seen.size());
+        assertEquals(368, Technology.ALL.size());
+        assertEquals(10, Technology.STAGES.size());
+    }
+
+    @Test
+    void eachStageAfterGravitonRequiresAProductOfTheParticleLineAndRetainsFullBandwidth() {
+        var cores = java.util.List.of("photonic_lattice", "chiral_substrate", "dirac_core", "neutron_lamella", "pulsar_core");
+        var transfer = TEN.pow(640);
+        for (int tier = 5; tier <= 10; tier++) {
+            var stage = Technology.STAGES.get(tier - 1);
+            if (tier > 5) {
+                var crystal = Technology.byId("crystal_" + stage.id());
+                assertEquals("extendedpowah:" + cores.get(tier - 6), crystal.catalyst());
+                assertEquals(1, crystal.catalystCount());
+                assertTrue(stage.power() > Technology.STAGES.get(tier - 2).power());
+                assertTrue(stage.exponent() > Technology.STAGES.get(tier - 2).exponent());
+            }
+            assertEquals(transfer, stage.limit(transfer));
+            var pipe = Technology.byId("universal_pipe_" + stage.id());
+            for (var medium : Technology.Medium.values()) assertEquals(Integer.MAX_VALUE, pipe.batch(medium));
+        }
     }
 
     @Test
@@ -36,8 +55,8 @@ class TechnologyTest {
             assertEquals(3, spec.catalystCount());
             assertEquals(Flux.EMPTY, spec.cost());
         }
-        assertNull(Technology.upgrade("extendedpowah:coolant_bucket_graviton"));
-        assertNull(Technology.upgrade("extendedpowah:plasma_source_graviton"));
+        assertNull(Technology.upgrade("extendedpowah:coolant_bucket_planck"));
+        assertNull(Technology.upgrade("extendedpowah:plasma_source_planck"));
         assertEquals("coolant_bucket_photon", Technology.upgrade("minecraft:water_bucket").id());
     }
 
@@ -66,7 +85,7 @@ class TechnologyTest {
     }
 
     @Test
-    void upgradingOneWaterBucketThroughAllFiveCoolantsUsesFourMatchingCrystalsPerStep() {
+    void upgradingOneWaterBucketThroughAllTenCoolantsUsesFourMatchingCrystalsPerStep() {
         String input = "minecraft:water_bucket";
         for (var stage : Technology.STAGES) {
             var recipe = Technology.upgrade(input);

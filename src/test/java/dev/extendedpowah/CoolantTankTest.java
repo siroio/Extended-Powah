@@ -39,7 +39,7 @@ class CoolantTankTest {
     @Test
     void missingOrInvalidSavedFieldsDoNotCreateCoolant() {
         assertEquals(CoolantTank.EMPTY, CoolantTank.restore(0, 0));
-        assertEquals(CoolantTank.EMPTY, CoolantTank.restore(6, 20000));
+        assertEquals(CoolantTank.EMPTY, CoolantTank.restore(11, 20000));
         assertEquals(CoolantTank.EMPTY, CoolantTank.restore(1, -1));
         assertEquals(CoolantTank.EMPTY, CoolantTank.restore(5, Long.MAX_VALUE));
         var tank = CoolantTank.EMPTY.fill(5, 4000).advance();

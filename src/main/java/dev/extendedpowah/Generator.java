@@ -80,7 +80,7 @@ final class Generator {
 
     private static int reactor(ServerLevel level, GridMachine machine) {
         if (machine.fuel <= 0) return 0;
-        int tier = 5;
+        int tier = Technology.STAGES.size();
         for (var side : Direction.Plane.HORIZONTAL) {
             var target = machine.getBlockPos().relative(side);
             if (!level.isLoaded(target)) return 0;

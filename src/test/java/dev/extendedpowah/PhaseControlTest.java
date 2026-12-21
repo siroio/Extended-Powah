@@ -13,11 +13,11 @@ class PhaseControlTest {
         var codes = new HashSet<String>();
         for (var spec : Technology.ASSEMBLY) {
             var program = PhaseControl.program(spec, id -> false);
-            int rows = spec.manufactured() ? Math.max(0, spec.tier() * 2 - 5) : 0;
+            int rows = spec.manufactured() ? Math.clamp(spec.tier() * 2 - 5, 0, 5) : 0;
             assertEquals(rows, program.size(), spec.id());
             if (!program.isEmpty()) assertTrue(codes.add(program.getFirst().target().toString()), spec.id());
         }
-        assertEquals(64, codes.size());
+        assertEquals(169, codes.size());
     }
 
     @Test

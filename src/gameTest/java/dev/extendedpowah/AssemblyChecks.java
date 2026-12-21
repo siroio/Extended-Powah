@@ -162,6 +162,7 @@ final class AssemblyChecks {
         coils(level, pos, "magnetic_coil_graviton");
         verifyAutomatic(helper, machine, barrel);
         ResonanceChecks.verify(helper, machine, player);
+        coils(level, pos, "magnetic_coil_planck");
         return machine;
     }
 

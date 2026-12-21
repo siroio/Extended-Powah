@@ -185,7 +185,7 @@ def generateTechnology = tasks.register('generateTechnology') {
                     }
                     ja[key + '.hint'] += "  ×10^${stage.thermalExponent}  /  1,000 mB  /  Powah! ${stage.powahCoolant} °C"
                     en[key + '.hint'] += "  ×10^${stage.thermalExponent}  /  1,000 mB  /  Powah! ${stage.powahCoolant} °C"
-                    write("$assets/dynamiclights/item/$id", [match:[items:"extendedpowah:$id"], luminance:11+index])
+                    write("$assets/dynamiclights/item/$id", [match:[items:"extendedpowah:$id"], luminance:Math.min(15, 11+index)])
                 }
                 if (family.id == 'plasma_source') {
                     files['data/powah/data_maps/block/heat_source'].values["extendedpowah:$id".toString()] = [temperature:stage.powahHeat]

@@ -89,7 +89,7 @@ class PowahModelsTest {
     }
 
     @Test
-    void everyPowahFamilyAndConduitUsesInstalledPowahResourcesAtAllFiveStages() throws IOException {
+    void everyPowahFamilyAndConduitUsesInstalledPowahResourcesAtAllTenStages() throws IOException {
         int count = 0;
         for (var spec : Technology.ALL) {
             if (spec.kind().equals("bucket") || spec.kind().equals("factory")) continue;
@@ -109,7 +109,7 @@ class PowahModelsTest {
             }
             count++;
         }
-        assertEquals(123, count);
+        assertEquals(243, count);
     }
 
     @Test

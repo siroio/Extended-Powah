@@ -37,13 +37,13 @@ final class QuantumCoolant {
         id = "coolant_" + spec.stage().id();
         type = TYPES.register(id, () -> new FluidType(FluidType.Properties.create()
                 .descriptionId("fluid.extendedpowah." + id).canConvertToSource(false)
-                .lightLevel(10 + spec.tier()).temperature(273 + spec.stage().powahCoolant())
+                .lightLevel(Math.min(15, 10 + spec.tier())).temperature(273 + spec.stage().powahCoolant())
                 .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
                 .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
         source = FLUIDS.register(id, () -> new BaseFlowingFluid.Source(properties()));
         flowing = FLUIDS.register("flowing_" + id, () -> new BaseFlowingFluid.Flowing(properties()));
         block = blocks.registerBlock(id, p -> new LiquidBlock(source.get(), CoolantPort.liquid(p).replaceable()
-                .noLootTable().liquid().strength(100).pushReaction(PushReaction.DESTROY).lightLevel(s -> 10 + spec.tier())));
+                .noLootTable().liquid().strength(100).pushReaction(PushReaction.DESTROY).lightLevel(s -> Math.min(15, 10 + spec.tier()))));
         bucket = items.registerItem(spec.id(), p -> new BucketItem(source.get(), p.stacksTo(1).craftRemainder(Items.BUCKET)));
     }
 

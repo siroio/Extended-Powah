@@ -31,7 +31,7 @@ class IndustryTest {
     @Test
     void allIndustrialMaterialsCanBeMadeBeforeAnyBulkJobWithOrWithoutMekanism() {
         var lines = Technology.ALL.stream().filter(s -> s.kind().equals("factory")).toList();
-        assertEquals(60, lines.size());
+        assertEquals(85, lines.size());
         assertEquals(6, Industry.PRODUCTS.size());
         for (var spec : lines) {
             assertEquals(spec.tier() > 1, spec.manufactured());
@@ -66,10 +66,10 @@ class IndustryTest {
         assertEquals(3, Industry.batches(spec, valueOf(12000), 2, 64, 64));
         assertEquals(31, Industry.batches(spec, energy, 2, 100, 63));
         assertEquals(Long.MAX_VALUE / 64, Industry.batches(spec, energy, 64, Long.MAX_VALUE, Long.MAX_VALUE));
-        long expected = 1_000_000;
+        var expected = TEN.pow(6);
         for (var stage : Technology.STAGES) {
-            assertEquals(expected, Industry.limit(Technology.byId("impact_crusher_" + stage.id())));
-            if (stage != Technology.STAGES.getLast()) expected *= 1000;
+            assertEquals(expected.min(valueOf(Long.MAX_VALUE)).longValueExact(), Industry.limit(Technology.byId("impact_crusher_" + stage.id())));
+            expected = expected.multiply(valueOf(1000));
         }
     }
 }

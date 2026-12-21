@@ -24,7 +24,7 @@ class SpectralFinishTest {
             assertTrue(cycle.size() >= 4, "tier " + tier);
             colors.add(finish.shade(0xff00a4bd, 0.5, 0.5, 0.5));
         }
-        assertEquals(5, colors.size());
+        assertEquals(10, colors.size());
     }
 
     @Test

@@ -70,7 +70,7 @@ final class MachineControls {
                 return;
             }
             boolean coolant = line.station == Beamline.Station.CRYOSTAT && (item.is(net.minecraft.world.item.Items.BUCKET)
-                    || item.is(QuantumCoolant.ALL.getLast().bucket.get()));
+                    || QuantumCoolant.ALL.stream().skip(Technology.GRAVITON - 1).anyMatch(c -> item.is(c.bucket.get())));
             if (!item.isEmpty() && !coolant) return;
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
@@ -151,7 +151,7 @@ final class MachineControls {
     private static boolean press(ServerLevel level, MachineEntity machine, ServerPlayer player, ItemStack item) {
         if (item.is(MachineEntity.item("extendedpowah:crystal_block_graviton"))) {
             if (!Accelerator.trapAntiprotons(level, machine)) {
-                if (machine.spec() == null || machine.spec().tier() != 5)
+                if (machine.spec() == null || machine.spec().tier() < Technology.GRAVITON)
                     player.sendSystemMessage(label("collider_tier"));
                 else {
                     Accelerator.report(level, machine.getBlockPos(), player, true);

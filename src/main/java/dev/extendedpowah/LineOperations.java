@@ -86,7 +86,7 @@ final class LineOperations {
                 continue;
             var batch = new ItemBatch(input);
             if (!batch.take(recipe.inputs)) continue;
-            if (recipe == Process.RECOVER && (device.tank.tier() != 5 || device.tank.amount() < Beamline.COOLANT))
+            if (recipe == Process.RECOVER && (device.tank.tier() < Technology.GRAVITON || device.tank.amount() < Beamline.COOLANT))
                 return new Result("coolant", null, recipe, null);
             var plan = Stellar.from(recipe);
             if (plan != null) {
@@ -111,7 +111,7 @@ final class LineOperations {
                 if (y == 0) continue;
                 var target = center.above(y);
                 var spec = ExtendedPowah.spec(level.getBlockState(target).getBlock());
-                if (spec == null || !spec.id().equals("magnetic_coil_graviton")) return target;
+                if (spec == null || !spec.family().equals("magnetic_coil") || spec.tier() < Technology.GRAVITON) return target;
             }
         }
         return null;

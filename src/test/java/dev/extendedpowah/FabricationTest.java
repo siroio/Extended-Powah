@@ -26,11 +26,11 @@ class FabricationTest {
             assertEquals(TEN.pow(10 + spec.tier() * 2).multiply(valueOf(32)), job.missing());
             assertEquals(spec.tier() - 1, job.minimumCoil());
             assertEquals(1200 << (spec.tier() - 1), job.ticksLeft(job.minimumCoil(), 0));
-            assertEquals(1, job.ticksLeft(5, Fabrication.MAX_TUNING));
+            assertEquals(1, job.ticksLeft(spec.tier(), Fabrication.MAX_TUNING));
             if (spec.tier() == 1) profiles.add(job.parts().toString());
             count++;
         }
-        assertEquals(101, count);
+        assertEquals(206, count);
         assertEquals(16, profiles.size());
     }
 

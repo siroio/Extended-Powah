@@ -23,7 +23,7 @@ final class Resonator {
     }
 
     static boolean supports(Technology.Spec spec) {
-        return spec != null && spec.tier() == 5 && switch (spec.kind()) {
+        return spec != null && spec.tier() >= Technology.GRAVITON && switch (spec.kind()) {
             case "generator", "collector", "factory" -> true;
             default -> spec.family().equals("ender_gate");
         };
@@ -61,7 +61,7 @@ final class Resonator {
                             ItemStack antiproton, ItemStack positron) {
         if (!antiproton.is(ANTIPROTON.get()) || player == null && !positron.is(POSITRON.get())) return false;
         var center = matrix.getBlockPos();
-        if (grade < 5 || matrix.crafter.tuning < Fabrication.MAX_TUNING) {
+        if (grade < 5 || matrix.crafter.tuning < 13) {
             if (player != null) player.sendSystemMessage(Component.translatable("message.extendedpowah.resonance_frame"));
             return false;
         }
@@ -69,7 +69,8 @@ final class Resonator {
         for (var side : List.of(Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST)) {
             var pos = center.relative(side, 4);
             if (!level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof MachineEntity cell)
-                    || cell.spec() == null || !cell.spec().id().equals("energy_cell_graviton")) {
+                    || cell.spec() == null || !cell.spec().family().equals("energy_cell")
+                    || cell.spec().tier() < Technology.GRAVITON) {
                 if (player != null) player.sendSystemMessage(Component.translatable("message.extendedpowah.resonance_cell",
                         pos.getX(), pos.getY(), pos.getZ()));
                 return false;

@@ -32,8 +32,8 @@ final class GuideChecks {
                 "Each assembly path, process, collision and orb recipe needs its own page");
         helper.assertTrue(pages.stream().allMatch(page -> !page.output().isEmpty() && !page.machines().isEmpty()
                 && page.slots().stream().noneMatch(slot -> slot.stack().isEmpty())), "Missing guide ingredient");
-        helper.assertTrue(pages.stream().filter(page -> page.parts().size() == 6).count() == 101, "Missing bulk quantities");
-        helper.assertTrue(pages.stream().filter(page -> page.layers() > 0).count() == 65, "Missing phase requirement");
+        helper.assertTrue(pages.stream().filter(page -> page.parts().size() == 6).count() == 206, "Missing bulk quantities");
+        helper.assertTrue(pages.stream().filter(page -> page.layers() > 0).count() == 170, "Missing phase requirement");
         var resonance = pages.stream().filter(page -> page.id().equals("assembly/vacuum_resonator")).findFirst().orElseThrow();
         helper.assertTrue(resonance.inputs().size() == 2 && resonance.layers() == 5 && resonance.coil() == 5
                 && resonance.slots().stream().anyMatch(slot -> slot.role() == RecipeGuide.Role.MACHINE

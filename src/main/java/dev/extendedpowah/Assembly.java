@@ -178,6 +178,10 @@ final class Assembly {
             if (!automatic) AssemblyDisplay.settings(player, machine.crafter, grade);
             return "ingredients";
         }
+        if (spec.tier() > Technology.GRAVITON && grade < spec.minimumCoil()) {
+            if (!automatic) player.sendSystemMessage(Component.translatable("message.extendedpowah.coil", spec.minimumCoil(), grade));
+            return "frame";
+        }
         if (!ConsoleInventory.unpacked(input)) {
             if (!automatic) player.sendSystemMessage(Component.translatable("console.extendedpowah.unpack"));
             return "unpack";
