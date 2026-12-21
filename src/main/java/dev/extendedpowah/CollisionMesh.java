@@ -71,6 +71,52 @@ final class CollisionMesh {
         mesh.flash(0, 1.12, 0, 0.43, 0.43, WHITE, pulse);
     }
 
+    static void beamline(double time, int span, int west, int top, int east,
+                         double cameraX, double cameraY, double cameraZ, Vertex out) {
+        if (time < 0 || time >= 16) return;
+        var mesh = new CollisionMesh(out, 30, false, cameraX, cameraY + focus(false), cameraZ);
+        double envelope = min(1, min(time + 0.1, (16 - time) / 4));
+        mesh.arm(time, span, -west, 0, 0x44eaff, envelope);
+        mesh.arm(time, span, 0, top, 0xbfa6ff, envelope);
+        mesh.arm(time, span, east, 0, 0xffb46c, envelope);
+        double peak = exp(-abs(time - 10) * 1.2) * envelope;
+        mesh.flash(0, 0, span, 0.95, 0.74, ICE, peak);
+        mesh.flash(0, 0, span, 0.86, 0.08, WHITE, peak);
+    }
+
+    private void arm(double time, int span, int x, int y, int color, double envelope) {
+        double reach = abs(x) + y;
+        double total = span + 2 * reach;
+        var course = new Point[]{new Point(0, 0, 0), new Point(x, y, 0), new Point(x, y, span), new Point(0, 0, span)};
+        double offset = 0;
+        for (int i = 0; i < 3; i++) {
+            var a = course[i];
+            var b = course[i + 1];
+            double length = i == 1 ? span : reach;
+            stroke(a, b, 0.22, color, 0.16 * envelope, 0.16 * envelope);
+            stroke(a, b, 0.042, color, 0.64 * envelope, 0.64 * envelope);
+            stroke(a, b, 0.011, WHITE, 0.94 * envelope, 0.94 * envelope);
+            double front = total * time / 10 - offset;
+            double tail = max(0, front - total * 0.18);
+            if (front > 0 && tail < length) {
+                var tip = between(a, b, min(1, front / length));
+                var start = between(a, b, tail / length);
+                stroke(start, tip, 0.32, color, 0, 0.78 * envelope);
+                stroke(start, tip, 0.095, WHITE, 0, envelope);
+                if (front <= length) flash(tip.x, tip.y, tip.z, 0.34, 0.34, WHITE, envelope);
+            }
+            offset += length;
+            if (i != 2) {
+                double pulse = exp(-abs(time - offset * 10 / total) * 1.8);
+                flash(b.x, b.y, b.z, 0.64, 0.56, color, envelope * (0.15 + 0.85 * pulse));
+            }
+        }
+    }
+
+    private static Point between(Point a, Point b, double t) {
+        return new Point(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.z + (b.z - a.z) * t);
+    }
+
     static double phase(double tick) {
         double t = tick / QuantumShow.IMPACT;
         return TAU * (t + 3 * t * t);
