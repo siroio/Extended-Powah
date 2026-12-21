@@ -27,6 +27,7 @@ final class TransportChecks {
         for (var pos : BlockPos.betweenClosed(origin.offset(-1, -1, -1), origin.offset(6, 5, 10)))
             if (!level.getBlockState(pos).isAir()) level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
 
+        PipezChecks.verify(helper);
         storageBus(helper, origin.above(4));
         var vault = place(level, origin.east(2), "resource_vault");
         String id = "minecraft:raw_iron";
@@ -92,6 +93,15 @@ final class TransportChecks {
         helper.runAfterDelay(24, () -> helper.assertTrue(sink.grid.stored().energy().signum() > 0
                 && sink.grid.stored().energy().compareTo(valueOf(2048)) <= 0
                 && cell.grid.stored().particles().equals(valueOf(60)), "A Powah Nitro cable supplies an Extended Powah cable"));
+    }
+
+    static void connected(GameTestHelper helper, BlockPos pos, Direction side) {
+        var level = helper.getLevel();
+        var state = level.getBlockState(pos);
+        var pipe = (ConduitBlock) state.getBlock();
+        var connected = pipe.connectedState(state, level, pos);
+        helper.assertTrue(connected.getValue(net.minecraft.world.level.block.PipeBlock.PROPERTY_BY_DIRECTION.get(side)),
+                pipe + " must show a connection to " + level.getBlockState(pos.relative(side)));
     }
 
     private static void storageBus(GameTestHelper helper, BlockPos port) {

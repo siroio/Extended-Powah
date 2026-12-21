@@ -2,6 +2,8 @@ package dev.extendedpowah;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -19,8 +21,15 @@ import java.util.function.UnaryOperator;
 import static dev.extendedpowah.Technology.Medium.*;
 
 final class ConduitBlock extends NeighborMachine {
+    private static final TagKey<Block> ITEM_PIPES = connections("item");
+    private static final TagKey<Block> FLUID_PIPES = connections("fluid");
+    private static final TagKey<Block> POWER_CABLES = connections("power");
     private static final Direction[] SIDES = Direction.values();
     private static final VoxelShape[] SHAPES = shapes();
+
+    private static TagKey<Block> connections(String medium) {
+        return TagKey.create(Registries.BLOCK, ModIds.key("connects/" + medium));
+    }
 
     ConduitBlock(Properties properties, Technology.Spec spec) {
         super(properties.forceSolidOn(), spec);
@@ -60,7 +69,13 @@ final class ConduitBlock extends NeighborMachine {
         }
         if (other.isAir()) return false;
         if (spec.carries(POWER) && other.is(owmii.powah.block.Blcks.ENERGIZING_ORB.get())) return true;
-        return hasPort(level, pos, side.getOpposite(), spec);
+        var face = side.getOpposite();
+        if (hasPort(level, pos, face, spec)) return true;
+        var connected = PipeBlock.PROPERTY_BY_DIRECTION.get(face);
+        if (other.hasProperty(connected) && !other.getValue(connected)) return false;
+        return spec.carries(ITEM) && other.is(ITEM_PIPES)
+                || spec.carries(FLUID) && other.is(FLUID_PIPES)
+                || spec.carries(POWER) && other.is(POWER_CABLES);
     }
 
     private static VoxelShape[] shapes() {

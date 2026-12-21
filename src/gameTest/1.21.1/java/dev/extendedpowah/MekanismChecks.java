@@ -40,6 +40,8 @@ final class MekanismChecks {
                     "Mekanism transporter must transfer iron once through the item pipe");
             helper.assertTrue(output.stock().amount() == 4000 && tank.stock().amount() == 0,
                     "Mekanism mechanical pipe must transfer water once through the fluid pipe");
+            TransportChecks.connected(helper, origin.east(2), Direction.WEST);
+            TransportChecks.connected(helper, fluid.east(2), Direction.WEST);
         });
     }
 
