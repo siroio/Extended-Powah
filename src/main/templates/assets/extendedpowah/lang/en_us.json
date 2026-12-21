@@ -1,4 +1,9 @@
 {
+  "guide.extendedpowah.extract": "Random draw, up to 16 types",
+  "guide.extendedpowah.amplify": "Refine one ore",
+  "guide.extendedpowah.powder": "Prefer dust, one ore",
+  "guide.extendedpowah.vacuum_yield": "10^%s to 10^36 per type",
+  "guide.extendedpowah.vacuum_bonus": "Artificial universe ×16",
   "harvest.extendedpowah.sample": "Unsupported sample. Extractor priority requires operating Lv.5.",
   "harvest.extendedpowah.mode": "Mode",
   "harvest.extendedpowah.clear": "Unlock",

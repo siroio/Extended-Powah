@@ -1,4 +1,9 @@
 {
+  "guide.extendedpowah.extract": "ランダム抽出  最大16種",
+  "guide.extendedpowah.amplify": "通常精製  鉱石1個を消費",
+  "guide.extendedpowah.powder": "粉末優先  鉱石1個を消費",
+  "guide.extendedpowah.vacuum_yield": "各 10^%s ～ 10^36 個",
+  "guide.extendedpowah.vacuum_bonus": "人工宇宙でさらに16倍",
   "harvest.extendedpowah.sample": "この見本は設定できません。抽出機の優先指定は稼働Lv.5からです。",
   "harvest.extendedpowah.mode": "切替",
   "harvest.extendedpowah.clear": "指定解除",

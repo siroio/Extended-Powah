@@ -17,6 +17,10 @@ final class GuideChecks {
         for (var mod : java.util.List.of("architectury", "geckolib", "curios"))
             helper.assertTrue(net.neoforged.fml.ModList.get().isLoaded(mod), "Required mod missing " + mod);
         var pages = RecipeGuide.all();
+        helper.assertTrue(pages.stream().filter(page -> page.id().startsWith("extract/")).count() == Extraction.POOL.size()
+                && pages.stream().filter(page -> page.id().startsWith("amplify/")).count() == Extraction.ROUTES.size()
+                && pages.stream().filter(page -> page.id().startsWith("powder/")).count() == 10,
+                "Raw materials, refined products and dust routes are separately searchable");
         var split = pages.stream().filter(page -> page.id().equals("beamline/separate")).findFirst().orElseThrow();
         helper.assertTrue(split.slots().stream().filter(slot -> slot.role() == RecipeGuide.Role.OUTPUT).count() == 3,
                 "The viewer must expose both bunches and the spent cartridge");

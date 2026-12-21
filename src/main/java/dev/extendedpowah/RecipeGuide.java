@@ -59,8 +59,22 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
                 price(cost), List.of(), 0, 0);
     }
 
+    private static RecipeGuide amplify(Extraction.Route route, boolean powder) {
+        var id = (powder ? "powder/" : "amplify/") + route.input().replace(':', '/');
+        return new RecipeGuide(id, List.of(stack(route.input(), 1)), List.of(stack("extendedpowah:ore_amplifier", 1)),
+                stack(route.mineral().product(powder), 1), "Lv.0  " + price(Extraction.power(0)), List.of(), 0, 0);
+    }
+
     static List<RecipeGuide> all() {
         var pages = new ArrayList<RecipeGuide>();
+        for (var sample : Extraction.POOL)
+            pages.add(new RecipeGuide("extract/" + sample.item().replace(':', '/'), List.of(),
+                    List.of(stack("extendedpowah:vacuum_extractor", 1)), stack(sample.item(), 1),
+                    "Lv." + sample.min() + "  " + price(Extraction.power(sample.min())), List.of(), 0, 0));
+        for (var route : Extraction.ROUTES) {
+            pages.add(amplify(route, false));
+            if (route.mineral().dust() != null) pages.add(amplify(route, true));
+        }
         for (var id : Strata.SAMPLES)
             pages.add(new RecipeGuide("strata/" + id.replace(':', '/'), List.of(),
                     List.of(stack("extendedpowah:strata_drill", 1)), stack(id, 1),
@@ -122,6 +136,10 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
         return id.startsWith("beamline/") ? Beamline.Process.valueOf(id.substring(9).toUpperCase(java.util.Locale.ROOT)) : null;
     }
 
+    private boolean harvest() {
+        return id.startsWith("extract/") || id.startsWith("amplify/") || id.startsWith("powder/");
+    }
+
     List<Slot> slots() {
         var slots = new ArrayList<Slot>();
         for (int i = 0; i < inputs.size(); i++)
@@ -135,6 +153,8 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
                 slots.add(new Slot(81, 4, Role.MACHINE, List.of(stack("extendedpowah:beam_receiver", 1))));
         }
         slots.add(new Slot(143, 4, Role.OUTPUT, List.of(output)));
+        if (harvest())
+            slots.add(new Slot(62, 4, Role.MACHINE, List.of(stack("extendedpowah:resource_vault", 1))));
         if (id.startsWith("strata/")) {
             slots.add(new Slot(4, 4, Role.MACHINE, List.of(output)));
             slots.add(new Slot(23, 4, Role.MACHINE, List.of(stack("extendedpowah:quark_core", 1))));
@@ -173,6 +193,14 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
                     fields.append(channel.symbol).append(" ").append(program.required(channel)).append("  ");
                 captions.add(new Label(4, 56 + row * 12, Component.literal(fields.toString())));
             }
+        }
+        if (harvest()) {
+            String mode = id.substring(0, id.indexOf('/'));
+            var initial = Extraction.RANKS.getFirst();
+            captions.add(new Label(4, 40, Component.translatable("guide.extendedpowah." + mode)));
+            captions.add(new Label(4, 52, Component.translatable("guide.extendedpowah.vacuum_yield",
+                    mode.equals("extract") ? initial.roll() : initial.factor())));
+            captions.add(new Label(4, 64, Component.translatable("guide.extendedpowah.vacuum_bonus")));
         }
         if (id.startsWith("strata/")) {
             captions.add(new Label(4, 42, Component.translatable("guide.extendedpowah.drill")));

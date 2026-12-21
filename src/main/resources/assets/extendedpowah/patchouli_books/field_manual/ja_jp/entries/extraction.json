@@ -1,0 +1,30 @@
+{
+  "name": "真空からの資材調達",
+  "icon": "extendedpowah:vacuum_extractor",
+  "category": "extendedpowah:engineering",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:vacuum_extractor",
+      "title": "最初の抽出",
+      "text": "抽出機と増幅機の間に量子資源庫を置き、両機にFEとQを供給。素手で開いて1回運転、またはレッドストーンで連続運転。初期は毎回10億個。抽選は候補が一巡するまで重複しません。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:ore_amplifier",
+      "title": "鉱石の増幅",
+      "text": "資源庫の鉱石を1個消費し、100万～10^36個に増幅。鉱石を手に右クリックすると入力を固定。鉄・銅・金は粉末優先に切替可能。全量が入るまで素材も電力も消費しません。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "強化と優先指定",
+      "text": "手持ちの上位結晶1個と資源庫の指定素材で強化。最初は光子結晶と鉄の原石10億個です。±で稼働レベルを調整。Lv.2で系統切替、Lv.5で見本を手に右クリックすると優先枠を確保します。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "人工宇宙で量産",
+      "text": "Lv.10で最大16種を同時抽出。人工宇宙では消費量はそのまま、両機とも出力16倍。資源庫で搬出対象を選び、通電で倉庫に移せます。"
+    }
+  ]
+}

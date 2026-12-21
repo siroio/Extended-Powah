@@ -1,0 +1,30 @@
+{
+  "name": "Vacuum supply",
+  "icon": "extendedpowah:vacuum_extractor",
+  "category": "extendedpowah:engineering",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:vacuum_extractor",
+      "title": "First draw",
+      "text": "Place a vault between the extractor and amplifier. Feed both FE and Q. Open with an empty hand. Run once or power with redstone. Each Lv.0 draw gives a billion items. Each pool cycles without repeats."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:ore_amplifier",
+      "title": "Amplification",
+      "text": "One real ore gives 10^6 to 10^36 products. Use an ore on the machine to lock it. Dust mode affects iron, copper and gold. A full vault stops the transaction."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Upgrades",
+      "text": "Each upgrade costs a tier crystal from your inventory and bulk stock from the vault. Start with a Photon Crystal and a billion raw iron. Adjust demand with + and -. Lv.2 selects a band. At Lv.5, use a sample to reserve one lane."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Beyond gravity",
+      "text": "At Lv.10 the extractor draws up to 16 different materials per run. In the artificial universe both machines deliver 16 times more at the same cost. Transfer your stock via the vault."
+    }
+  ]
+}
