@@ -27,12 +27,23 @@ final class FrontierRig {
     }
 
     static Check inspect(Level level, BlockPos center, Frontier line) {
+        return scan(level, center, line, false);
+    }
+
+    static boolean showHull(Level level, BlockPos center, Frontier line, boolean confirmed) {
+        return scan(level, center, line, confirmed).error() == null;
+    }
+
+    private static Check scan(Level level, BlockPos center, Frontier line, boolean allowUnloaded) {
         var banks = new ArrayList<MachineEntity>(4);
         var pos = new BlockPos.MutableBlockPos();
         for (var part : line.frame.parts()) {
             var point = part.point();
             pos.set(center.getX() + point.x(), center.getY() + point.y(), center.getZ() + point.z());
-            if (!level.isLoaded(pos)) return new Check("unloaded", pos.immutable(), List.of());
+            if (!level.isLoaded(pos)) {
+                if (allowUnloaded) continue;
+                return new Check("unloaded", pos.immutable(), List.of());
+            }
             var state = level.getBlockState(pos);
             boolean ok = switch (part.kind()) {
                 case IRON -> state.is(Blocks.IRON_BLOCK);

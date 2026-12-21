@@ -53,6 +53,7 @@ final class FrontierChecks {
                     case LAMP -> level.setBlock(pos, Blocks.REDSTONE_LAMP.defaultBlockState(), 2);
                 }
             }
+            helper.assertTrue(FrontierRig.showHull(level, center, line, false), "Complete facility has a casing " + line);
             boolean boosted = line.tier >= 8;
             if (boosted) place(level, center.above(), "coherence_array");
             for (var run : line.runs) {
@@ -68,6 +69,8 @@ final class FrontierChecks {
                         "Silence must not consume inputs for " + recipe);
                 tune(level, center, INPUTS[route++]);
                 level.setBlock(sample, Blocks.AIR.defaultBlockState(), 2);
+                helper.assertTrue(!FrontierRig.showHull(level, center, line, true),
+                        "A missing loaded rail hides even a previously completed facility " + line);
                 var broken = LineOperations.run(level, machine, true);
                 helper.assertTrue(sample.equals(broken.fault()) && broken.status().equals("iron"),
                         "A single missing rail needs an exact diagnostic for " + recipe + " " + broken);
