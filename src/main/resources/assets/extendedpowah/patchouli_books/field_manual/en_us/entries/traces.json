@@ -1,0 +1,45 @@
+{
+  "name": "Traces and Upgrades",
+  "icon": "extendedpowah:particle_recombiner",
+  "category": "extendedpowah:engineering",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:particle_recombiner",
+      "title": "Recombination",
+      "text": "Step 3 of each T6–T10 line yields one trace with 16 products. Leave room for both. Craft the recombiner in an orb. Press Start without power from redstone, or supply signal 12–15 to repeat. Multiple matches pause the machine."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lock a recipe",
+      "text": "Signals 1–11 lock one recipe and repeat it while supplies last. Other materials can stay in the input slots.$(br2)Try signal 1 with one Sideband Photon and 8 Photon Capsules to get 4 Photonic Lattices and 2 Phonon Crystals. The recipe viewer lists each FE and Q cost."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Recovery 1–3",
+      "text": "1 Sideband Photon$(br)4 lattices and 2 phonon crystals$(br2)2 Drift Electron Bunch$(br)2 of each spectrum$(br2)3 Secondary Muon$(br)2 of each winding"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Recovery 4–5",
+      "text": "4 Relic Vacuum Bubble$(br)2 neutron lamellae and 2 quark plasma$(br2)5 Metric Fluctuation$(br)2 vacuum resonators$(br2)Place a Vacuum Cavity above the recombiner to double the yield from routes 1–5."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Upgrades 6–8",
+      "text": "6 Photomultiplier$(br)4× on the south side of the receiver. Leave the upper arm clear.$(br2)7 Spin Aligner$(br)2× above a laminator.$(br2)8 Neutron Reflector$(br)2× above one isotope column, compressor or stellar forge."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Upgrades 9–10",
+      "text": "9 Vacuum Cavity$(br)2× single-trace recovery above a recombiner. Upgrade yields stay fixed.$(br2)10 Pair Trap$(br)8× bunches or phonon crystals above a pair separator or cryostat. Only one cartridge returns."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:coherence_array",
+      "title": "Upgrade 11",
+      "text": "Combine all five traces and a Planck Crystal in the recombiner. Place the array above a T6–T10 controller for double the main output of steps 1–3. Traces and Universe Seeds stay at one."
+    }
+  ]
+}

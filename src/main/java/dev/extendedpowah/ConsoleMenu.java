@@ -24,7 +24,7 @@ final class ConsoleMenu extends AbstractContainerMenu {
             "tower", "ingredients", "coolant", "electron", "positron", "power", "full", "ready", "success",
             "warehouse", "sample", "reagents", "pending", "buffered", "fuel", "field_isotope", "field_neutron",
             "field_plasma", "field_pulsar", "baseline", "awaiting", "winding_fuel", "iron", "coil", "cell", "lamp",
-            "detuned", "bank", "locked");
+            "detuned", "bank", "locked", "ambiguous");
     final Layout layout;
     final int playerStart;
     final SimpleContainerData readings = new SimpleContainerData(18);
@@ -114,6 +114,13 @@ final class ConsoleMenu extends AbstractContainerMenu {
         int id = readings.get(4);
         if (readings.get(7) > 0 && (id == 0 || id == RESULTS.indexOf("job")))
             return label("working", readings.get(7) - 1, amount(8));
+        if (layout == Layout.LINE && readings.get(15) > 0) {
+            int signal = readings.get(15) - 1;
+            var selected = LineOperations.selectedRoute(signal);
+            var header = selected == null ? label("recombine_auto", signal)
+                    : label("recombine", signal, ItemBatch.stack(selected.outputs.getFirst()).getHoverName());
+            return id <= 0 ? header : header.copy().append("\n").append(LineOperations.message(RESULTS.get(id)));
+        }
         if (layout == Layout.ARRAY && (id == 0 || readings.get(11) != 2)) {
             int mode = readings.get(17);
             var head = mode == 0 ? label("measure", readings.get(15), readings.get(16))
@@ -146,6 +153,11 @@ final class ConsoleMenu extends AbstractContainerMenu {
         readings.set(5, level.hasNeighborSignal(center) ? 1 : 0);
         readings.set(10, machine.inventory.destination(level) != machine.inventory.auxiliary
                 || machine.inventory.feed(level) != machine.inventory.input ? 1 : 0);
+        if (machine.station() == Beamline.Station.RECOMBINER) {
+            int signal = level.getBestNeighborSignal(center);
+            if (readings.get(15) != signal + 1) readings.set(4, 0);
+            readings.set(15, signal + 1);
+        }
         if (layout == Layout.ARRAY) {
             var line = Frontier.of(machine.station());
             var dial = FrontierRig.dial(level, center);

@@ -166,6 +166,9 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
             var target = facility.run(recipe).target();
             captions.add(new Label(4, 58, Component.translatable("guide.extendedpowah.readout", target.a(), target.b())));
             if (!parts.isEmpty()) captions.add(new Label(4, 70, Component.translatable("guide.extendedpowah.shipment", exponent())));
+        } else if (recipe != null && recipe.station == Beamline.Station.RECOMBINER) {
+            captions.add(new Label(4, 59, Component.translatable("guide.extendedpowah.route", LineUpgrade.ROUTES.indexOf(recipe) + 1)));
+            captions.add(new Label(4, 70, Component.translatable("guide.extendedpowah." + id.substring(9))));
         } else if (recipe != null && !parts.isEmpty()) {
             captions.add(new Label(4, 58, Component.translatable("guide.extendedpowah." + id.substring(9))));
             captions.add(new Label(4, 70, Component.translatable("guide.extendedpowah.stellar_bill")));
