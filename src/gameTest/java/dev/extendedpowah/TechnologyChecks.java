@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import owmii.powah.api.PowahAPI;
 
 import java.math.BigInteger;
@@ -49,6 +51,7 @@ final class TechnologyChecks {
             player.getInventory().clearContent();
             var input = new ItemStack(MachineEntity.item(spec.input()), spec.inputCount());
             var catalyst = new ItemStack(MachineEntity.item(spec.catalyst()), spec.catalystCount());
+            if (spec.gear()) input.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Orbit"));
             boolean preserveBattery = spec.family().equals("battery") && spec.tier() > 1;
             if (preserveBattery) input.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
                     Battery.write(input, Flux.HIGGS.energy()));
@@ -71,10 +74,17 @@ final class TechnologyChecks {
                         && !catalyst.isEmpty() && barrel.getItem(2).getCount() == 16, "Unsynchronized input " + spec.id());
                 north.setItem(0, setting);
             }
-            Assembly.operate(level, machine, player);
+            if (spec.gear()) {
+                var hit = new BlockHitResult(pos.getCenter(), Direction.UP, pos, false);
+                var click = new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, pos, hit);
+                MachineControls.use(click);
+                helper.assertTrue(click.isCanceled(), "Assembly must handle equipment interaction " + spec.id());
+            } else Assembly.operate(level, machine, player);
             if (spec.manufactured()) AssemblyChecks.finish(helper, machine, player);
             var output = MachineEntity.item("extendedpowah:" + spec.id());
             helper.assertTrue(player.getInventory().countItem(output) == spec.count(), "Wrong output " + spec.id());
+            if (spec.gear()) helper.assertTrue(player.getMainHandItem().getHoverName().getString().equals("Orbit"),
+                    "Gear must retain its name " + spec.id());
             if (preserveBattery) helper.assertTrue(Battery.read(player.getMainHandItem()).equals(Flux.HIGGS.energy()),
                     "Upgrading a battery lost its charge");
             helper.assertTrue(machine.grid.stored().equals(Flux.EMPTY) && input.isEmpty() && catalyst.isEmpty(), "Wrong cost " + spec.id());
@@ -130,7 +140,7 @@ final class TechnologyChecks {
         var registry = BuiltInRegistries.ITEM;
         var expected = registry.stream().filter(item -> ExtendedPowah.ID.equals(registry.getKey(item).getNamespace())).toList();
         var visible = tab.getDisplayItems().stream().map(ItemStack::getItem).toList();
-        helper.assertTrue(visible.size() == 457 && visible.size() == expected.size() && visible.containsAll(expected),
+        helper.assertTrue(visible.size() == 567 && visible.size() == expected.size() && visible.containsAll(expected),
                 "Each registered item must be available once without operator permissions");
         var searchable = tab.getSearchTabDisplayItems().stream().map(ItemStack::getItem).toList();
         helper.assertTrue(searchable.containsAll(expected), "All Extended Powah items must be searchable");

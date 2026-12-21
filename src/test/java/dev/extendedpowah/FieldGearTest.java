@@ -1,0 +1,32 @@
+package dev.extendedpowah;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class FieldGearTest {
+    @Test
+    void elevenEquipmentLinesReachPlanckWithoutChangingExistingPhaseCodes() {
+        var gear = Technology.ASSEMBLY.stream().filter(spec -> spec.kind().equals("gear")).toList();
+        assertEquals(110, gear.size());
+        assertEquals(gear, Technology.ASSEMBLY.subList(331, Technology.ASSEMBLY.size()));
+        var traces = List.of("sideband_photon", "drift_electron", "secondary_muon", "relic_bubble", "metric_fluctuation");
+        for (var family : List.of("resonance_drill", "phase_blade", "frame_projector", "flux_probe",
+                "gravity_ring", "reach_bracelet", "vitality_necklace", "field_helmet", "field_chestplate",
+                "field_leggings", "field_boots")) {
+            for (int tier = 1; tier <= 10; tier++) {
+                var stage = Technology.STAGES.get(tier - 1);
+                var spec = Technology.byId(family + "_" + stage.id());
+                assertEquals("gear", spec.kind());
+                assertSame(spec, Technology.upgrade(spec.input()));
+                assertEquals("extendedpowah:" + (tier <= 5 ? "capacitor_" + stage.id() : traces.get(tier - 6)), spec.catalyst());
+                assertEquals(tier <= 5 ? 0 : tier - 1, spec.minimumCoil());
+                assertEquals(1, spec.count());
+                assertFalse(spec.manufactured());
+                assertTrue(spec.cost().particles().signum() > 0);
+            }
+        }
+    }
+}

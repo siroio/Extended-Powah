@@ -25,18 +25,20 @@ final class Technology {
         BigInteger rate() { return TEN.pow(power); }
     }
     record CraftingMaterial(String item, int count) {}
-    record Family(String id, String start, String kind, CraftingMaterial crafting, List<String> materials, String component) {
+    record Family(String id, String start, String kind, CraftingMaterial crafting, List<String> materials, String component, List<Integer> ratings) {
         boolean bulkFluid() { return kind.equals("bulk_fluid"); }
     }
     record Workshop(String id, String capacitor, long limit) {}
     private record Catalog(List<Stage> stages, List<Family> families, List<Workshop> workshop) {}
+    private static final List<String> TRACES = List.of("sideband_photon", "drift_electron", "secondary_muon",
+            "relic_bubble", "metric_fluctuation");
     private static final Catalog CATALOG = load();
     static final List<Stage> STAGES = List.copyOf(CATALOG.stages());
     private static final List<BigInteger> THERMAL_FACTORS = STAGES.stream().map(s -> TEN.pow(s.thermalExponent())).toList();
     static final List<Spec> ALL = CATALOG.families().stream().flatMap(Technology::variants).toList();
     static final List<Spec> ASSEMBLY = ALL.stream()
             .filter(spec -> spec.workshop() == null && spec.line().crafting() == null)
-            .sorted(java.util.Comparator.comparing(spec -> spec.tier() > GRAVITON)).toList();
+            .sorted(java.util.Comparator.comparingInt(spec -> spec.gear() ? 2 : spec.tier() > GRAVITON ? 1 : 0)).toList();
     private static final Map<String, Spec> BY_ID = ALL.stream().collect(Collectors.toUnmodifiableMap(Spec::id, Function.identity()));
     private static final Map<String, Spec> BY_INPUT = assemblyInputs();
 
@@ -74,6 +76,8 @@ final class Technology {
 
     record Spec(Family line, int tier, Workshop workshop) {
         Spec(Family line, int tier) { this(line, tier, null); }
+        int rating() { return line.ratings().get(tier - 1); }
+        boolean gear() { return kind().equals("gear"); }
         boolean manufactured() { return line.materials() != null && (!kind().equals("factory") || tier > 1); }
         String family() { return line.id(); }
         String kind() { return line.kind(); }
@@ -93,6 +97,7 @@ final class Technology {
             if (workshop != null) return workshop.capacitor();
             if (line.crafting() != null) return line.crafting().item();
             if (line.bulkFluid()) return "extendedpowah:fluid_pipe_graviton";
+            if (gear() && tier > GRAVITON) return "extendedpowah:" + TRACES.get(tier - GRAVITON - 1);
             return switch (family()) {
                 case "crystal" -> stage().seed() == null ? stage().material() : stage().seed();
                 case "plasma_source" -> "extendedpowah:crystal_block_" + stage().id();

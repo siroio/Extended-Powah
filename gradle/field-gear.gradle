@@ -1,0 +1,301 @@
+import groovy.json.JsonOutput
+import java.awt.image.BufferedImage
+import javax.imageio.ImageIO
+
+ext.generateGear = { catalog, File root, write, String mc ->
+    def icons = [
+        resonance_drill: [
+            '__________####',
+            '_________#hlls#',
+            '_______##s#wmdm#',
+            '______#sm#+wlls#',
+            '_____#hls+#mms#',
+            '____#s#+ws#+##',
+            '____#mh#mls#d#',
+            '____##sllh#dm#',
+            '___#lh##s#_#d#',
+            '___#ss+##___#',
+            '__#hsd#',
+            '__#sls#',
+            '_#mmd#',
+            '_#sl#',
+            '#md#',
+            '##'
+        ],
+        phase_blade: [
+            '______________##',
+            '_____________#w#',
+            '____________#w+#',
+            '___________#w+l#',
+            '__________#w+l#',
+            '_________#w+l#',
+            '________#w+l#',
+            '___##__#w+l#',
+            '___#ls#w+l#',
+            '____#lwwm#',
+            '____#m+sh##',
+            '___#sd##lll#',
+            '__#lm#__###',
+            '_#sd#',
+            '#ls#',
+            '_##'
+        ],
+        frame_projector: [
+            '______+ww+',
+            '____++____++',
+            '___w+______+w',
+            '___l__+ww+__l',
+            '___l__+__+__l',
+            '___+w_+ww+_w+',
+            '_##__++__++__##',
+            '#sh#__+ww+__#hs#',
+            '#ms+#__ll__#+sm#',
+            '_#dw+######+wd#',
+            '__#shsw++wshs#',
+            '___##mllllm##',
+            '_____#hddh#',
+            '_____#smsm#',
+            '_____#llll#',
+            '______####'
+        ],
+        flux_probe: [
+            '______####',
+            '____##hwwh##',
+            '___#shl++lhs#',
+            '__#sh+d##d+hs#',
+            '__#ml#_ll_#lm#',
+            '__#m+#_w+_#+m#',
+            '__#ml#____#lm#',
+            '___#ml+ww+lm#',
+            '____#dsllsd#',
+            '_____#hmmh#',
+            '_____#s++s#',
+            '_____#hhms#',
+            '_____#mdms#',
+            '_____#mlls#',
+            '_____#mdds#',
+            '______####'
+        ],
+        gravity_ring: [
+            '______####',
+            '_____#swwh#',
+            '____#sw++wh#',
+            '___#hs+ww+s##',
+            '__#hlsm++mslh#',
+            '_#hsmmshhsmlsm#',
+            '_#lms######mml#',
+            '_#lm#______#ml#',
+            '_#sm#______#ms#',
+            '_#msm#____#msm#',
+            '__#lsm####sml#',
+            '__#mllhsshlld#',
+            '___#dmllllmd#',
+            '____##mssm##',
+            '______####'
+        ],
+        reach_bracelet: [
+            '_____#######',
+            '___##hhshhhs#',
+            '__#swllmml+wh#',
+            '_#hlmm####shls#',
+            '_#ss##____#mhl#',
+            '_#ml#______#sh#',
+            '_#lh#______#dl#',
+            '_#swl#____#mlm#',
+            '_#m+ws####shls#',
+            '_#dmlhshhshmlm#',
+            '__#mmmlwwlmmd#',
+            '__#slds++sdls#',
+            '___#hlswwslm#',
+            '____#msllsd#',
+            '_____######'
+        ],
+        vitality_necklace: [
+            '_##__________##',
+            '#hs#________#sh#',
+            '#lm#________#ml#',
+            '_#ms#______#sm#',
+            '_#hl#______#lh#',
+            '__#ms#____#sm#',
+            '__#hl#____#lh#',
+            '___#ms####sm#',
+            '____#hwllwh#',
+            '____#mlwwlm#',
+            '____#s+ww+s#',
+            '____#ml++lm#',
+            '_____#s++s#',
+            '______#ll#',
+            '______#ss#',
+            '_______##'
+        ],
+        field_helmet: [
+            '_____######',
+            '___##hhsshh##',
+            '__#hllhsshllh#',
+            '_#hlsmmssmmslh#',
+            '_#hsmmhwwhmmsh#',
+            '_#smhsssssshms#',
+            '#ld##########dl#',
+            '#ls+w++++++w+sl#',
+            '#mlsl++++++lslm#',
+            '#sm#ddmssmdd#ms#',
+            '#lm#ms#ll#sm#ml#',
+            '_#sl#d#ss#d#ls#',
+            '_#sm#l#mm#l#ms#',
+            '__##_#slls#_##',
+            '______####'
+        ],
+        field_chestplate: [
+            '__####____####',
+            '_#hlhs#__#shlh#',
+            '#hllms####smllh#',
+            '#ssmhshmmhshmss#',
+            '#llmdmhwwhmdmll#',
+            '#ss#sdw++wds#ss#',
+            '_##_#slwwls#_##',
+            '___#hlsllslh#',
+            '___#msmssmsm#',
+            '___#lsm##msl#',
+            '___#slshhsls#',
+            '___#mmhllhmm#',
+            '___#slmssmls#',
+            '___#mslwwlsm#',
+            '____########'
+        ],
+        field_leggings: [
+            '__############',
+            '_#hlsmmwwmmslh#',
+            '_#smshs++shsms#',
+            '_#llmhhsshhmll#',
+            '_#smmms##smmms#',
+            '_#shllm##mllhs#',
+            '_#hlsms##smslh#',
+            '_#mmdm#__#mdmm#',
+            '_#slhs#__#shls#',
+            '_#mllm#__#mllm#',
+            '_#shsm#__#mshs#',
+            '_#mdlm#__#mldm#',
+            '_#ssmm#__#mmss#',
+            '_#lwls#__#slwl#',
+            '__####____####'
+        ],
+        field_boots: [
+            '_',
+            '__####____####',
+            '_#hllh#__#hllh#',
+            '_#ssss#__#ssss#',
+            '_#lmms#__#smml#',
+            '_#smhl#__#lhms#',
+            '_#shlm#__#mlhs#',
+            '_#mhls#__#slhm#',
+            '_#slhm#__#mhls#',
+            '_#mmls#__#slmm#',
+            '_#shss#__#sshs#',
+            '#hl+wm#__#mw+lh#',
+            '#ssllm#__#mllss#',
+            '#msssd#__#dsssm#',
+            '#lllls#__#sllll#',
+            '_#####____#####'
+        ]
+    ]
+    def assets = 'assets/extendedpowah'
+    def save = { String path, BufferedImage image ->
+        def file = new File(root, "$assets/textures/${path}.png")
+        file.parentFile.mkdirs()
+        ImageIO.write(image, 'png', file)
+        file
+    }
+    [ring:'gravity_ring', bracelet:'reach_bracelet', necklace:'vitality_necklace',
+     head_armor:'field_helmet', chest_armor:'field_chestplate', leg_armor:'field_leggings',
+     foot_armor:'field_boots', swords:'phase_blade', pickaxes:'resonance_drill'].each { tag, family ->
+        def namespace = tag in ['ring','bracelet','necklace'] ? 'curios' : 'minecraft'
+        write("data/$namespace/tags/item/$tag", [replace:false, values:catalog.stages.collect { "extendedpowah:${family}_${it.id}" }])
+    }
+    catalog.stages.each { stage ->
+        int tint = Integer.parseInt(stage.color, 16)
+        def shade = { int rgb, int target, int percent ->
+            int result = -16777216
+            for (int shift : [0,8,16]) {
+                int base = (rgb >> shift) & 255
+                int end = (target >> shift) & 255
+                result |= (base + ((end - base) * percent).intdiv(100)) << shift
+            }
+            result
+        }
+        def paint = ['#':0x101422, d:0x1f273c, m:0x344158, s:0x657995, h:0xb9cde0, w:0xf8ffff,
+                     l:tint, '+':shade(tint,0xffffff,48)]
+        def palette = paint.collectEntries { key, value ->
+            [(key):shade(value, tint, key in ['s','h','m'] ? 15 : 0)]
+        }
+        icons.each { family, rows ->
+            String id = family + '_' + stage.id
+            def icon = new BufferedImage(16, 256, BufferedImage.TYPE_INT_ARGB)
+            rows.eachWithIndex { row, y ->
+                for (int x = 0; x < row.size(); x++) {
+                    def key = row[x]
+                    if (key == '_') continue
+                    int base = palette[key]
+                    for (int f = 0; f < 16; f++) {
+                        int wave = (x + y - f + 16) % 16
+                        int color = base
+                        if (key == 'l' || key == '+') color = shade(base, 0xffffff, [75,45,20,8][Math.min(3,wave)])
+                        if (key == 'h' && wave == 0) color = palette.w
+                        icon.setRGB(x, f * 16 + y, color)
+                    }
+                }
+            }
+            def png = save("item/$id", icon)
+            new File(png.path + '.mcmeta').setText(JsonOutput.toJson([animation:[frametime:2]]), 'UTF-8')
+            def parent = family in ['phase_blade','resonance_drill'] ? 'handheld' : 'generated'
+            write("$assets/models/item/$id", [parent:"minecraft:item/$parent",textures:[layer0:"extendedpowah:item/$id"]])
+        }
+        def name = 'field_' + stage.id
+        def skin = { boolean inner ->
+            def image = new BufferedImage(64, 32, BufferedImage.TYPE_INT_ARGB)
+            def panel = { int ox, int oy, rows ->
+                rows.eachWithIndex { row, y ->
+                    for (int x = 0; x < row.size(); x++) {
+                        if (row[x] != '_') image.setRGB(ox + x, oy + y, palette[row[x]])
+                    }
+                }
+            }
+            def caps = { int x, int width, int depth, int y ->
+                panel(x, y, Collections.nCopies(depth, 's' + 'm' * (width-2) + 's' + 'd' * width))
+            }
+            if (!inner) {
+                caps(8,8,8,0)
+                panel(8,0,['msllllsm','smsmmshs','smhssmhs','smhmmshs','smhmmshs','smhssmhs','smsmmshs','msllllsm'])
+                panel(8,8,['sllhhlls','hsmssmsh','d######d','+ww++ww+','dl++++ld','m#dssd#m','slmllmls','dsdssdsd'])
+                panel(24,8,['sshmmhss','lshmmhsl','mssllssm','lmshhsml','mdsllsdm','ddmddmdd','mmlsslmm','ddmddmdd'])
+                [0,16].each { x -> panel(x,8,['smhllhms','msmssmsm','dshmmhsd','llmllmll','mdshhsdm','msmllmsm','slmddmls','dsmssmsd']) }
+                caps(20,8,4,16)
+                panel(20,20,['smdssdms','lsmhhmsl','hhlwwlhh','shw++whs','mslwwlsm','dmsllsmd','mlmssmlm','shmddmhs','msllllsm','dshsshsd','smhllhms','ddmssmdd'])
+                panel(32,20,['smhllhms','lsmssmsl','hmhllhmh','smh++hms','lmhllhml','dshmmhsd','mshllhsm','dsmllmsd','sdhmmhds','mshllhsm','dmshhsmd','smdssdms'])
+                [16,28].each { x -> panel(x,20,['smms','lhhl','mssm','dssd','mllm','ssss','dssd','mllm','ssss','dssd','mssm','dddd']) }
+                caps(44,4,4,16)
+                [40,44,48,52].each { x -> panel(x,20,['hssh','llll','smmh','lhhl','mssm','dddd','msms','shhs','mllm','shhs','dssd','____']) }
+                panel(40,22,['hssh','mllm','hssh'])
+                panel(44,21,['l++l','slls','dssd'])
+                panel(8,16,['llll','dddd','mssm','dddd'])
+                [0,4,8,12].each { x -> panel(x,26,['slls','shhs','mslm','slls','hhhh','dddd']) }
+                panel(4,28,['shhs','l++l','sshh','dddd'])
+            } else {
+                caps(4,4,4,16)
+                panel(16,29,['m' * 24,'s' * 24,'d' * 24])
+                panel(20,29,['smhllhms','dml++lmd','smhllhms'])
+                [0,4,8,12].each { x -> panel(x,20,['mssm','smms','slls','hssh','mlls','slls','hssh','mssm','dddd','slls','hssh','dddd']) }
+                panel(4,20,['hssh','shhm','sllm','msmd','hssl','sl+h','mshs','dsmd','dssd','mslm','hssh','dddd'])
+            }
+            image
+        }
+        if (mc == '1.21.1') {
+            save("models/armor/${name}_layer_1", skin(false))
+            save("models/armor/${name}_layer_2", skin(true))
+        } else {
+            save("entity/equipment/humanoid/$name", skin(false))
+            save("entity/equipment/humanoid_leggings/$name", skin(true))
+            def layer = [[texture:"extendedpowah:$name"]]
+            write("$assets/equipment/$name", [layers:[humanoid:layer,humanoid_leggings:layer]])
+        }
+    }
+}

@@ -7,6 +7,7 @@ apply from: 'gradle/powah-models.gradle'
 apply from: 'gradle/coolants.gradle'
 apply from: 'gradle/factory-models.gradle'
 apply from: 'gradle/beamline-models.gradle'
+apply from: 'gradle/field-gear.gradle'
 def generateTechnology = tasks.register('generateTechnology') {
     def catalog = file('src/main/resources/extendedpowah-progression.json')
     def atlas = file('src/main/tech-glyphs.json')
@@ -17,6 +18,7 @@ def generateTechnology = tasks.register('generateTechnology') {
     inputs.files(catalog, atlas, industrial, file('gradle/coolants.gradle'), file('gradle/powah-models.gradle'))
     inputs.file file('gradle/factory-models.gradle')
     inputs.file file('gradle/beamline-models.gradle')
+    inputs.file file('gradle/field-gear.gradle')
     inputs.dir templates
     inputs.property 'minecraft', mc
     outputs.dir output
@@ -103,7 +105,7 @@ def generateTechnology = tasks.register('generateTechnology') {
             unlock(id, 'has_bucket', family.start)
         }
         def register = { String id, String family, int tier, String color, String kind, boolean needsDiamond = true ->
-            boolean block = !(kind in ['item', 'portable', 'bucket'])
+            boolean block = !(kind in ['item', 'portable', 'bucket', 'gear'])
             def path = (block ? 'block/' : 'item/') + id
             if (glyphs.containsKey(family)) {
                 render(path, family, tier, color)
@@ -127,6 +129,7 @@ def generateTechnology = tasks.register('generateTechnology') {
         }
         register('assembly_matrix', 'assembly_matrix', 5, '48ffce', 'assembly')
         beamlineModels(register, write)
+        generateGear(catalogData, root, write, mc)
         catalogData.families.each { family ->
             if (family.kind == 'bulk_fluid') {
                 register(family.id, family.id, 5, family.color, family.kind, family.crafting == null)
@@ -174,6 +177,14 @@ def generateTechnology = tasks.register('generateTechnology') {
                 ja[key + '.hint'] = family.hint
                 en[key] = stage.en + ' ' + family.en
                 en[key + '.hint'] = family.enHint
+                if (family.kind == 'gear') {
+                    ja[key + '.hint'] = String.format(Locale.ROOT, family.hint, family.ratings[index])
+                    en[key + '.hint'] = String.format(Locale.ROOT, family.enHint, family.ratings[index])
+                    if (family.id.startsWith('field_')) {
+                        ja[key + '.hint'] += '。全4部位が重力子以上で飛行可能'
+                        en[key + '.hint'] += ' Fly with all four pieces at Graviton or above.'
+                    }
+                }
                 if (family.kind == 'bucket') {
                     generateCoolant(root, write, stage, id)
                     def fluid = "coolant_${stage.id}"

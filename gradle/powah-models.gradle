@@ -147,7 +147,7 @@ ext.generatePowahModels = { catalog, File root, write, String mc ->
         }
         catalog.families.each { line ->
             String family = line.id
-            if (line.kind in ['bucket','bulk_fluid','factory'] || family in ['magnetic_coil','photon_collector','particle_accelerator']) return
+            if (line.kind in ['bucket','bulk_fluid','factory','gear'] || family in ['magnetic_coil','photon_collector','particle_accelerator']) return
             String id = "${family}_${stage.id}"
             if (line.kind in ['item','portable'] || family == 'ender_gate') {
                 String material = family == 'crystal' ? crystal : finish

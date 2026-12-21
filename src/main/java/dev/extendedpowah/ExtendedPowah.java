@@ -80,6 +80,7 @@ public final class ExtendedPowah {
 
     public ExtendedPowah(IEventBus bus) {
         QuantumCoolant.register(bus, BLOCKS, ITEMS);
+        GearItems.register(bus);
         ITEMS.registerItem("quantum_key", QuantumKey::new);
         for (var product : Industry.PRODUCTS) ITEMS.registerSimpleItem(product.id());
         ITEMS.registerSimpleBlockItem(PRISM);
@@ -101,6 +102,7 @@ public final class ExtendedPowah {
             if (spec.kind().equals("bucket")) continue;
             switch (spec.kind()) {
                 case "item" -> ITEMS.registerSimpleItem(spec.id());
+                case "gear" -> ITEMS.registerItem(spec.id(), props -> GearItems.create(spec, props));
                 case "portable" -> ITEMS.registerItem(spec.id(), props -> new Item(props.stacksTo(1)));
                 case "solid" -> ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(spec.id(),
                         props -> {
@@ -130,6 +132,7 @@ public final class ExtendedPowah {
         bus.addListener(Transfer::register);
         NeoForge.EVENT_BUS.addListener(QuantumTravel::registerCommands);
         NeoForge.EVENT_BUS.addListener(PhotonPulse::playerTick);
+        NeoForge.EVENT_BUS.addListener(FieldGear::tick);
         NeoForge.EVENT_BUS.addListener(ExtendedPowah::itemHint);
     }
 

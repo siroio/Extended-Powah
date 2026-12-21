@@ -543,6 +543,116 @@
       "color": "56ffd3",
       "hint": "水か溶岩を一種類ずつ貯蔵。重力子配管で全量受信",
       "enHint": "Stores water or lava, one at a time. Receives the entire balance through graviton pipes."
+    },
+    {
+      "id": "resonance_drill",
+      "ja": "共振ドリル",
+      "en": "Resonance Drill",
+      "kind": "gear",
+      "ratings": [12, 18, 27, 40, 60, 90, 135, 202, 303, 455],
+      "start": "minecraft:diamond_pickaxe",
+      "hint": "ツルハシ・斧・シャベルを兼用。採掘速度 %s",
+      "enHint": "Pickaxe, axe and shovel. Mining speed %s"
+    },
+    {
+      "id": "phase_blade",
+      "ja": "位相ブレード",
+      "en": "Phase Blade",
+      "kind": "gear",
+      "ratings": [9, 13, 19, 28, 42, 63, 94, 141, 211, 316],
+      "start": "minecraft:diamond_sword",
+      "hint": "近接攻撃力 +%s。到達距離も段階ごとに延長",
+      "enHint": "+%s melee attack damage. Reach increases with tier."
+    },
+    {
+      "id": "frame_projector",
+      "ja": "骨格施工器",
+      "en": "Frame Projector",
+      "kind": "gear",
+      "ratings": [2, 4, 8, 16, 32, 64, 96, 128, 192, 256],
+      "start": "minecraft:scaffolding",
+      "hint": "巨大施設の制御器を右クリック。所持する鉄ブロックを最大%s個設置。Shiftで検査",
+      "enHint": "Use on a T6–T10 controller to place up to %s iron blocks from inventory. Sneak to inspect."
+    },
+    {
+      "id": "flux_probe",
+      "ja": "量子診断器",
+      "en": "Flux Probe",
+      "kind": "gear",
+      "ratings": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "start": "minecraft:spyglass",
+      "hint": "機械を右クリックして残高を確認。Shift＋右クリックで周囲±%sブロックを集計",
+      "enHint": "Use on a machine for its balance. Sneak-use to survey loaded machines within ±%s blocks."
+    },
+    {
+      "id": "gravity_ring",
+      "ja": "重力制御リング",
+      "en": "Gravity Ring",
+      "kind": "gear",
+      "ratings": [3, 5, 7, 9, 11, 13, 15, 17, 19, 21],
+      "start": "minecraft:ender_pearl",
+      "hint": "Curios 指輪。半径%sブロックの拾えるアイテムを回収。Shiftで一時停止",
+      "enHint": "Curios ring. Collect available drops within %s blocks. Sneak to pause."
+    },
+    {
+      "id": "reach_bracelet",
+      "ja": "空間拡張ブレスレット",
+      "en": "Reach Bracelet",
+      "kind": "gear",
+      "ratings": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "start": "minecraft:iron_ingot",
+      "hint": "Curios 腕輪。ブロック操作距離 +%s",
+      "enHint": "Curios bracelet. +%s block reach."
+    },
+    {
+      "id": "vitality_necklace",
+      "ja": "生体再生ネックレス",
+      "en": "Vitality Necklace",
+      "kind": "gear",
+      "ratings": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "start": "minecraft:golden_apple",
+      "hint": "Curios 首飾り。2秒ごとに体力を%s回復",
+      "enHint": "Curios necklace. Restores %s health every 2 seconds."
+    },
+    {
+      "id": "field_helmet",
+      "ja": "場制御ヘルメット",
+      "en": "Field Helmet",
+      "kind": "gear",
+      "ratings": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "start": "minecraft:diamond_helmet",
+      "hint": "水中採掘を補助。酸素ボーナス +%s",
+      "enHint": "Faster underwater mining. +%s oxygen bonus."
+    },
+    {
+      "id": "field_chestplate",
+      "ja": "場制御チェストプレート",
+      "en": "Field Chestplate",
+      "kind": "gear",
+      "ratings": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "start": "minecraft:diamond_chestplate",
+      "hint": "最大体力 +%s",
+      "enHint": "+%s maximum health."
+    },
+    {
+      "id": "field_leggings",
+      "ja": "場制御レギンス",
+      "en": "Field Leggings",
+      "kind": "gear",
+      "ratings": [4, 8, 12, 16, 20, 24, 28, 32, 36, 40],
+      "start": "minecraft:diamond_leggings",
+      "hint": "移動速度 +%s%%",
+      "enHint": "+%s%% movement speed."
+    },
+    {
+      "id": "field_boots",
+      "ja": "場制御ブーツ",
+      "en": "Field Boots",
+      "kind": "gear",
+      "ratings": [4, 8, 12, 16, 20, 24, 28, 32, 36, 40],
+      "start": "minecraft:diamond_boots",
+      "hint": "安全な落下距離 +%sブロック",
+      "enHint": "+%s blocks of safe falling distance."
     }
   ]
 }

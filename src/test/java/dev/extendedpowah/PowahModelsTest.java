@@ -54,7 +54,7 @@ class PowahModelsTest {
     @Test
     void theStageChangesTheSurfaceWithoutAddingMeterGeometry() throws IOException {
         for (var spec : Technology.ALL) {
-            if (spec.line().bulkFluid() || Set.of("item", "portable", "bucket", "factory").contains(spec.kind())) continue;
+            if (spec.gear() || spec.line().bulkFluid() || Set.of("item", "portable", "bucket", "factory").contains(spec.kind())) continue;
             if (Set.of("photon_collector", "particle_accelerator", "magnetic_coil", "plasma_source").contains(spec.family())) continue;
             var json = read("extendedpowah/models/block/" + spec.id()).getAsJsonObject();
             if (spec.kind().equals("pipe") || spec.family().equals("reactor")) {
@@ -92,7 +92,7 @@ class PowahModelsTest {
     void everyPowahFamilyAndConduitUsesInstalledPowahResourcesAtAllTenStages() throws IOException {
         int count = 0;
         for (var spec : Technology.ALL) {
-            if (spec.kind().equals("bucket") || spec.kind().equals("factory")) continue;
+            if (spec.gear() || spec.kind().equals("bucket") || spec.kind().equals("factory")) continue;
             if (Set.of("photon_collector", "particle_accelerator", "magnetic_coil").contains(spec.family())) continue;
             String type = spec.kind().equals("portable") || spec.kind().equals("item") ? "item" : "block";
             String path = "extendedpowah/models/" + type + "/" + spec.id();
