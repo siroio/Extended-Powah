@@ -50,7 +50,7 @@ final class ConduitBlock extends NeighborMachine {
             if (machine.spec != null && machine.spec.line().bulkFluid()) return spec.carries(FLUID);
             if (machine instanceof LineBlock line && (line.station == Beamline.Station.VAULT
                     || line.station == Beamline.Station.FIELD_CELL || line.station == Beamline.Station.PEDESTAL))
-                return spec.carries(ITEM) && line.station == Beamline.Station.PEDESTAL;
+                return spec.carries(ITEM) && line.station != Beamline.Station.FIELD_CELL;
             if (spec.carries(POWER)) return true;
             if (spec.carries(ITEM) && hasPort(level, pos, side.getOpposite(), spec)) return true;
             if (spec.carries(FLUID) && (machine.spec != null && machine.spec.family().equals("thermo_generator")

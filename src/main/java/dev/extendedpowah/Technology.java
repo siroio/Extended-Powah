@@ -142,13 +142,15 @@ final class Technology {
                 default -> false;
             };
         }
-        int batch(Medium medium) {
-            if (tier >= GRAVITON) return Integer.MAX_VALUE;
-            return switch (medium) {
-                case ITEM -> 16 << (3 * (tier - 1));
-                case FLUID -> fluidBatch(tier);
-                default -> powerBatch(tier);
-            };
-        }
+        int batch(Medium medium) { return Technology.batch(medium, tier); }
+    }
+
+    static int batch(Medium medium, int tier) {
+        if (tier >= GRAVITON) return Integer.MAX_VALUE;
+        return switch (medium) {
+            case ITEM -> 16 << (3 * (tier - 1));
+            case FLUID -> fluidBatch(tier);
+            default -> powerBatch(tier);
+        };
     }
 }

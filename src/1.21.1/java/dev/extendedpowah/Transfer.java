@@ -23,13 +23,19 @@ final class Transfer implements IEnergyStorage {
 
     static void register(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ExtendedPowah.MACHINE.get(),
-                (entity, side) -> entity.inventory == null ? null
-                        : new net.neoforged.neoforge.items.wrapper.SidedInvWrapper(
-                                entity.inventory, side == null ? net.minecraft.core.Direction.UP : side));
+                (entity, side) -> {
+                    if (entity.vault != null) return new VaultPort(entity);
+                    if (entity.isPipe() && entity.spec().carries(Technology.Medium.ITEM))
+                        return new ItemConduitPort(entity, side);
+                    return entity.inventory == null ? null : new net.neoforged.neoforge.items.wrapper.SidedInvWrapper(
+                            entity.inventory, side == null ? net.minecraft.core.Direction.UP : side);
+                });
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ExtendedPowah.MACHINE.get(),
                 (entity, side) -> {
                     if (entity.station() == Beamline.Station.CRYOSTAT) return new CoolantPort(entity);
                     if (entity.spec() == null) return null;
+                    if (entity.isPipe() && entity.spec().carries(Technology.Medium.FLUID))
+                        return new FluidConduitPort(entity, side);
                     if (entity.spec().line().bulkFluid()) return new BulkPort(entity);
                     return entity.spec().family().equals("thermo_generator") ? new CoolantPort(entity) : null;
                 });

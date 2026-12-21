@@ -78,6 +78,10 @@ final class ResourceVault implements MaterialStorage {
 
     BigInteger count(String id) { return stock.count(id); }
 
+    BigInteger adjustInTransaction(String id, BigInteger delta) {
+        return delta.signum() < 0 ? stock.extract(id, delta.negate(), false) : stock.insert(id, delta, false);
+    }
+
     BigInteger store(String id, BigInteger count, boolean simulate) {
         var added = stock.insert(id, count, simulate);
         if (!simulate && added.signum() > 0) device.setChanged();

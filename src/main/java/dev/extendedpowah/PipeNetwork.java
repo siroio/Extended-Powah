@@ -33,8 +33,8 @@ final class PipeNetwork {
         return routes(level, origin, medium, external ? Access.PUMP : Access.INTERNAL);
     }
 
-    static List<Port> powerPorts(ServerLevel level, BlockPos cable, boolean extracting) {
-        return routes(level, cable, Medium.POWER, extracting ? Access.EXTRACT : Access.INSERT);
+    static List<Port> endpoints(ServerLevel level, BlockPos cable, Medium medium, boolean extracting) {
+        return routes(level, cable, medium, extracting ? Access.EXTRACT : Access.INSERT);
     }
 
     private record Exit(BlockPos pos, Direction face) {}
@@ -72,7 +72,7 @@ final class PipeNetwork {
                     if (state.getBlock() instanceof MachineBlock block && block.spec != null && block.spec.kind().equals("pipe")) continue;
                     if (!external && (!(level.getBlockEntity(next) instanceof MachineEntity target) || !target.accepts(level, medium))) continue;
                     var face = side.getOpposite();
-                    var key = new Exit(next, external && medium == Medium.POWER ? face : null);
+                    var key = new Exit(next, mode == Access.EXTRACT || mode == Access.INSERT ? face : null);
                     var old = exits.get(key);
                     if (old == null || old.tier() < tier) exits.put(key, new Port(next, face, tier));
                 }
@@ -136,7 +136,7 @@ final class PipeNetwork {
     }
 
     private static void exportPower(ServerLevel level, GridMachine source, BigInteger reserve) {
-        for (var to : powerPorts(level, source.getBlockPos(), false)) {
+        for (var to : endpoints(level, source.getBlockPos(), Medium.POWER, false)) {
             if (level.getBlockEntity(to.pos()) instanceof GridMachine) continue;
             var available = source.grid.stored().energy().subtract(reserve);
             if (available.signum() <= 0) break;
@@ -151,12 +151,12 @@ final class PipeNetwork {
         if (!level.hasNeighborSignal(origin)) return;
         for (var medium : List.of(Medium.POWER, Medium.ITEM, Medium.FLUID)) {
             if (!source.spec().carries(medium)) continue;
-            var outputs = medium == Medium.POWER ? powerPorts(level, origin, false) : routes(level, origin, medium, true);
+            var outputs = medium == Medium.POWER ? endpoints(level, origin, medium, false) : routes(level, origin, medium, true);
             for (var dir : SIDES) {
                 var pos = origin.relative(dir);
                 if (!level.isLoaded(pos) || level.getBlockState(pos).isAir()) continue;
                 if (level.getBlockEntity(pos) instanceof MachineEntity adjacent) {
-                    if (medium == Medium.ITEM && adjacent.inventory == null || medium == Medium.POWER
+                    if (medium == Medium.ITEM && adjacent.inventory == null && adjacent.vault == null || medium == Medium.POWER
                             || FluidMachine.isGenerator(adjacent)) continue;
                     if (FluidMachine.isTank(adjacent)) {
                         var destinations = outputs.stream().filter(to -> to.pos().distManhattan(origin) != 1).toList();
@@ -171,7 +171,7 @@ final class PipeNetwork {
                     if (to.pos().equals(pos)) continue;
                     if (to.pos().distManhattan(origin) == 1
                             && (medium != Medium.POWER || !(level.getBlockEntity(to.pos()) instanceof GridMachine))) continue;
-                    int limit = Math.min(remaining, new Technology.Spec(source.spec().line(), to.tier()).batch(medium));
+                    int limit = Math.min(remaining, Technology.batch(medium, to.tier()));
                     remaining -= Transfer.move(level, from, to, medium, limit);
                     if (remaining <= 0) break;
                 }

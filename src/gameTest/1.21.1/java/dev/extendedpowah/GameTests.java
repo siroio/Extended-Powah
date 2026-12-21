@@ -25,6 +25,7 @@ public final class GameTests {
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void quantumVacuum(GameTestHelper helper) {
         QuantumChecks.verify(helper);
+        MekanismChecks.verify(helper);
     }
 
     static void tickFluid(GameTestHelper helper, net.minecraft.core.BlockPos pos) {

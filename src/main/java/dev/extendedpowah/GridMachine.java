@@ -79,6 +79,12 @@ abstract class GridMachine extends BlockEntity {
         else liquid = next;
     }
 
+    @Override
+    public void setRemoved() {
+        if (getBlockState().getBlock() instanceof ConduitBlock) StorageLink.invalidate();
+        super.setRemoved();
+    }
+
     boolean isPipe() { return spec() != null && spec().kind().equals("pipe"); }
 
     boolean hasPowerPort() {

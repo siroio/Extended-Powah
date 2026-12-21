@@ -24,7 +24,7 @@ record PowerLink(Level world, BlockPos cable, Direction side) {
             int limit = Math.min(request, Technology.powerBatch(tier));
             int remaining = limit;
             var usedPositions = new java.util.HashSet<BlockPos>();
-            for (var port : PipeNetwork.powerPorts(level, cable, extracting)) {
+            for (var port : PipeNetwork.endpoints(level, cable, POWER, extracting)) {
                 if (port.pos().equals(caller) || usedPositions.contains(port.pos())) continue;
                 if (level.getBlockEntity(port.pos()) instanceof GridMachine machine) {
                     if (extracting ? !machine.emitting() : !machine.accepts(level, POWER)) continue;

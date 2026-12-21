@@ -48,6 +48,7 @@ final class QuantumChecks {
         HarvestChecks.verify(helper);
         EnergyChecks.verify(helper);
         FlowChecks.verify(helper);
+        TransportChecks.verify(helper);
         var ore = BlockPos.betweenClosedStream(-16, 20, -16, 15, 96, 15)
                 .anyMatch(pos -> level.getBlockState(pos).is(ExtendedPowah.QUANTUM_ORE.get()));
         helper.assertTrue(ore, "No mineable ore close to the landing");

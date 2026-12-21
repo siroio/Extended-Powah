@@ -6,6 +6,8 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil;
@@ -27,13 +29,19 @@ final class Transfer extends SnapshotJournal<BigInteger> implements EnergyHandle
 
     static void register(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Item.BLOCK, ExtendedPowah.MACHINE.get(),
-                (entity, side) -> entity.inventory == null ? null
-                        : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(
-                                entity.inventory, side == null ? net.minecraft.core.Direction.UP : side));
+                (entity, side) -> {
+                    if (entity.vault != null) return new VaultPort(entity);
+                    if (entity.isPipe() && entity.spec().carries(Technology.Medium.ITEM))
+                        return new ResourceConduitPort<>(entity, side, Technology.Medium.ITEM, Capabilities.Item.BLOCK, ItemResource.EMPTY);
+                    return entity.inventory == null ? null : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(
+                            entity.inventory, side == null ? net.minecraft.core.Direction.UP : side);
+                });
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, ExtendedPowah.MACHINE.get(),
                 (entity, side) -> {
                     if (entity.station() == Beamline.Station.CRYOSTAT) return new CoolantPort(entity);
                     if (entity.spec() == null) return null;
+                    if (entity.isPipe() && entity.spec().carries(Technology.Medium.FLUID))
+                        return new ResourceConduitPort<>(entity, side, Technology.Medium.FLUID, Capabilities.Fluid.BLOCK, FluidResource.EMPTY);
                     if (entity.spec().line().bulkFluid()) return new BulkPort(entity);
                     return entity.spec().family().equals("thermo_generator") ? new CoolantPort(entity) : null;
                 });
