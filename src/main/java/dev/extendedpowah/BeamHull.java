@@ -25,8 +25,20 @@ final class BeamHull {
     final Frontier facility;
     final Chamber chamber;
     final boolean preview;
+    final int reactorLight;
+
+    BeamHull(int grade, boolean distant) {
+        facility = null;
+        chamber = null;
+        preview = false;
+        span = 0;
+        s = 1;
+        reactorLight = Integer.parseInt(Technology.STAGES.get(grade - 1).color(), 16);
+        new InstrumentShell(mesh, distant, reactorLight).compression();
+    }
 
     BeamHull(Chamber chamber, boolean distant) {
+        reactorLight = 0;
         this.chamber = chamber;
         facility = null;
         preview = false;
@@ -40,6 +52,7 @@ final class BeamHull {
     }
 
     BeamHull(Frontier line, boolean guide, boolean distant) {
+        reactorLight = 0;
         facility = line;
         chamber = null;
         preview = guide;
@@ -81,6 +94,7 @@ final class BeamHull {
         facility = null;
         preview = false;
         chamber = null;
+        reactorLight = 0;
         this.span = span;
         s = min(2.7, min(span / 7.5, min(up, min(west, east)) / 3.8));
         int bays = 2 * max(1, min(4, (int) round(span / (11 * s))));

@@ -32,6 +32,7 @@ public final class QuantumVisuals {
     private static final Map<BlockPos, Playback> machines = new LinkedHashMap<>();
     private static final Map<BlockPos, Beam> beams = new LinkedHashMap<>();
     private record Beam(long started) {}
+    private static final Map<Integer, BeamHull> reactors = new java.util.HashMap<>();
     private static final Map<Chamber, BeamHull> chambers = new java.util.EnumMap<>(Chamber.class);
     private static final Map<Chamber, BeamHull> distantChambers = new java.util.EnumMap<>(Chamber.class);
     private static final Map<Frontier, BeamHull> distant = new java.util.EnumMap<>(Frontier.class);
@@ -40,6 +41,7 @@ public final class QuantumVisuals {
     private static final class Mount {
         long checked = Long.MIN_VALUE;
         boolean valid;
+        int grade;
         Dimensions size;
         BeamHull hull;
 
@@ -86,7 +88,9 @@ public final class QuantumVisuals {
             CollisionMesh.Vertex draw = (x, y, z, color, alpha) ->
                     buffer.addVertex(pose, (float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F)
                             .setColor(color | ((int) (255 * alpha) << 24));
-            if (hull != null && hull.chamber != null)
+            if (hull != null && hull.reactorLight != 0)
+                CollisionMesh.compression(time, clock, hull.reactorLight, xCamera, yCamera, zCamera, draw);
+            else if (hull != null && hull.chamber != null)
                 CollisionMesh.chamber(time, clock, hull.chamber, xCamera, yCamera, zCamera, draw);
             else if (hull != null && hull.facility != null)
                 CollisionMesh.experiment(time, clock, hull.facility, xCamera, yCamera, zCamera, draw);
@@ -107,6 +111,7 @@ public final class QuantumVisuals {
         var block = new AABB(machine.getBlockPos());
         var facility = Frontier.of(machine.station());
         if (facility != null) return block.inflate(facility.x + 5, facility.y + 5, facility.z + 5);
+        if (machine.station() == Beamline.Station.PULSAR) return block.inflate(26, 17, 15);
         var chamber = Chamber.of(machine.station());
         if (chamber != null) return block.inflate(chamber.radius + 2);
         if (machine.station() == Beamline.Station.PEDESTAL) return block.inflate(2.5);
@@ -120,6 +125,23 @@ public final class QuantumVisuals {
 
     static Frame frame(MachineEntity machine, float partial, Vec3 camera) {
         var station = machine.station();
+        if (station == Beamline.Station.PULSAR) {
+            if (world == null || world != machine.getLevel()) return null;
+            var pos = machine.getBlockPos();
+            var mount = mounts.computeIfAbsent(machine, key -> new Mount());
+            if (world.getGameTime() >= mount.checked + 20) {
+                mount.checked = world.getGameTime();
+                mount.grade = CompressionRig.inspect(world, pos, Technology.GRAVITON + 1).grade();
+            }
+            if (mount.grade == 0) return null;
+            var eye = camera.subtract(Vec3.atCenterOf(pos));
+            boolean far = eye.lengthSqr() > 80*80;
+            var hull = reactors.computeIfAbsent(far ? -mount.grade : mount.grade, k -> new BeamHull(Math.abs(k), k < 0));
+            var beam = beams.get(pos);
+            float age = beam == null ? far ? -1 : Degeneracy.PERIOD : world.getGameTime() - beam.started + partial;
+            return new Frame(BeamHull.STAGE, age, false, eye.x, eye.y, eye.z, null, hull,
+                    world.getGameTime() % 100 + partial);
+        }
         var chamber = Chamber.of(station);
         if (chamber != null) {
             if (world == null || world != machine.getLevel()) return null;
@@ -265,7 +287,11 @@ public final class QuantumVisuals {
             var station = target.station();
             var line = Frontier.of(station);
             var chamber = Chamber.of(station);
-            if (line != null && mount.valid) {
+            if (station == Beamline.Station.PULSAR && mount.grade > 0) {
+                best = project(best, camera, view, projection, zeroToOne,
+                        origin.add(0,CollisionMesh.CONVERGENCE,0), 8.1, FieldOptics.envelope(t, Degeneracy.PERIOD),
+                        t*.15, .77, .36);
+            } else if (line != null && mount.valid) {
                 double size = switch (line) {
                     case HALOSCOPE -> 19;
                     case TPC -> 34;

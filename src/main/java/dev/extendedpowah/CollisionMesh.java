@@ -233,6 +233,52 @@ final class CollisionMesh {
         }
     }
 
+    static final double CONVERGENCE = 2.65;
+
+    static void compression(double age, double clock, int tint, double x, double y, double z, Vertex out) {
+        if (age < 0) return;
+        var mesh = new CollisionMesh(out, 30, false, x, y + focus(false) - CONVERGENCE, z);
+        double drive = FieldOptics.envelope(age, Degeneracy.PERIOD);
+        double collapse = min(1, drive*1.18);
+        double spin = TAU * FieldOptics.turns(clock, 100, age, Degeneracy.PERIOD);
+        double gap = 5.4 * (1 - collapse);
+        double hot = exp(-abs(age-34)*.2);
+        double phase = min(1,age/34);
+        double radius = 1.91 - 1.42*collapse;
+        for (int sign : SIGNS) {
+            int color = sign < 0 ? ICE : tint;
+            var core = new Point(sign*gap, CONVERGENCE, 0);
+            mesh.flash(core.x,core.y,0,radius*1.17,radius*1.17,color,.53+.36*drive);
+            mesh.flash(core.x,core.y,0,radius*.4,radius*.4,WHITE,.78);
+            for (int band = 0; band < 4; band++) {
+                double base = band*TAU/4 + sign*spin;
+                var last = core;
+                int steps = drive > 0 ? 22 : 12;
+                for (int i = 1; i <= steps; i++) {
+                    double t = (double)i/steps;
+                    double a = base + sign*t*5.8;
+                    double r = radius*(.12+1.24*t);
+                    var next = new Point(core.x + sign*r*t*1.27,
+                            CONVERGENCE + r*cos(a) - t*t*.75, r*sin(a));
+                    mesh.stroke(last,next,.13 + .11*drive,color,.82*(1-t),.77*(1-t));
+                    last = next;
+                }
+                if (drive > 0) {
+                    var mouth = new Point(sign*10, 4.2*cos(base), 4.2*sin(base));
+                    mesh.flow(mouth,core,phase,.09,color,drive*.81);
+                }
+            }
+            if (hot > .025) {
+                double extent = 2+11*hot;
+                var focus = new Point(0, CONVERGENCE, 0);
+                var end = new Point(sign*.91, CONVERGENCE + sign*extent, sign*extent*.19);
+                mesh.stroke(focus,end,1.1*hot,tint,hot*.8,0);
+                mesh.stroke(focus,end,.24*hot,WHITE,hot,0);
+            }
+        }
+        mesh.caustic(new Point(0,CONVERGENCE,0), 5.3, tint, hot);
+    }
+
     static void chamber(double age, double clock, Chamber tower, double x, double y, double z, Vertex out) {
         if (age < 0) return;
         double center = tower.focus();

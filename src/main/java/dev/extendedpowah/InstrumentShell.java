@@ -441,6 +441,59 @@ final class InstrumentShell {
         }
     }
 
+    void compression() {
+        for (int side : SIDES) {
+            V out = X.scaled(side);
+            V inward = X.scaled(-side);
+            V bank = out.scaled(24);
+            V core = out.scaled(Degeneracy.SENSOR_X);
+            V seat = out.scaled(12);
+            var port = core.along(Y, Degeneracy.SENSOR_Y);
+            spar(core, port, 1.18, 1.32, ALLOY);
+            magnet(port.along(Y,-.73), Y, 1.42, .58);
+            magnet(bank.along(inward,1.4), X, 2.5, 1.3);
+            nozzle(bank.along(inward,2), inward, 3.9, 4.1);
+            magnet(core, X, 4.7, 1.63);
+            magnet(seat, X, 11.86, 2.2);
+            magnet(seat.along(inward,2.25), X, 8.62, .81);
+            revolve(seat.along(out, 3.9), inward, 7.4, 9, distant ? 12 : 24, .93,
+                    new Section(0,.56,0), new Section(.12,.84,RIM), new Section(.22,.95,CHANNEL),
+                    new Section(.3,1,COPPER), new Section(.38,.94,CARBON), new Section(.42,.91,light),
+                    new Section(.69,.82,ALLOY), new Section(.8,.71,CHANNEL), new Section(.87,.73,TILE),
+                    new Section(.98,.65,RIM), new Section(1,.49,light), new Section(.3,.27,CARBON));
+            for (int i = 0; i < 8; i++) {
+                double angle = i * TAU / 8;
+                V normal = Y.scaled(cos(angle)).along(Z,sin(angle));
+                V pad = seat.along(normal,11.86);
+                V foot = core.along(normal,3.55);
+                V tip = out.scaled(5.35).along(normal,5.05);
+                vane(foot, pad, normal, 2.16);
+                vane(pad,tip,normal,1.6);
+                spar(pad.along(normal,.48),tip.along(normal,.64),.21,.21,light);
+                if (!distant) {
+                    V tangential = X.cross(normal);
+                    for (int hand : SIDES) {
+                        V rim = pad.along(tangential,hand*.84);
+                        spar(rim.along(inward,1.7),rim.along(out,1.7),.55,1.27,COPPER);
+                    }
+                }
+                if ((i & 1) == 0) {
+                    spar(bank.along(normal,1.46),foot,.66,.81,CHANNEL);
+                    spar(bank.along(normal,1.75),foot.along(normal,.33),.12,.12,light);
+                }
+            }
+            V skid = Z.scaled(3.8*side).along(Y,-6.9);
+            spar(skid.along(X,-14),skid.along(X,14),1.28,1.22,CHANNEL);
+            spar(skid.along(X,-12).along(Y,.64),skid.along(X,12).along(Y,.64),.27,.12,light);
+            for (int hand : SIDES) {
+                V brace = skid.along(X, hand*9.3);
+                vane(brace, Z.scaled(side*1.17).along(Y,-1),Y,1.4);
+            }
+        }
+        magnet(Y.scaled(-1.17), Y, 2.56,.86);
+        nozzle(Y.scaled(-4.8),Y,3.2,3.2);
+    }
+
     void opticalBench(int span, int top, double scale) {
         V center = new V(0, top*.29, span*.5);
         for (int sign : SIDES) {
