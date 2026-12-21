@@ -166,7 +166,7 @@ final class LineOperations {
         return result;
     }
 
-    private static BlockPos towerFault(ServerLevel level, BlockPos pos, int radius, int mask) {
+    static BlockPos towerFault(net.minecraft.world.level.Level level, BlockPos pos, int radius, int mask) {
         int bit = 1;
         for (int x : List.of(-radius, radius)) for (int z : List.of(-radius, radius)) {
             var center = pos.offset(x, 0, z);
@@ -177,6 +177,7 @@ final class LineOperations {
             for (int y = -radius / 2; y <= radius / 2; y++) {
                 if (y == 0) continue;
                 var target = center.above(y);
+                if (!level.isLoaded(target)) return target;
                 var spec = ExtendedPowah.spec(level.getBlockState(target).getBlock());
                 if (spec == null || !spec.family().equals("magnetic_coil") || spec.tier() < Technology.GRAVITON) return target;
             }
@@ -270,7 +271,14 @@ final class LineOperations {
         if (sample != device.inventory.auxiliary || !sample.isEmpty() || device.synthesis.pending()) {
             var warehouse = MaterialStorage.adjacent(level, device.getBlockPos());
             var template = sample.getItem(0);
-            return new Result(device.synthesis.run(device, input, template, warehouse, execute));
+            boolean starting = !device.synthesis.pending();
+            String status = device.synthesis.run(device, input, template, warehouse, execute);
+            if (execute && starting && (status.equals("success") || status.equals("pending"))
+                    && level.getGameTime() >= device.nextLineFlash) {
+                device.nextLineFlash = level.getGameTime() + Chamber.PERIOD;
+                device.signal(level, QuantumShow.CONDENSE);
+            }
+            return new Result(status);
         }
         return generate(level, device, input, execute, false);
     }
