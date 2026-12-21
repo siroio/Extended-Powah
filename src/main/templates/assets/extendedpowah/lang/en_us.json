@@ -28,6 +28,8 @@
   "item.extendedpowah.quark_plasma": "Quark Plasma",
   "item.extendedpowah.quark_plasma.hint": "Compress with both eastern towers powered. Forge with a neutron layer.",
   "block.extendedpowah.pulsar_core": "Pulsar Core",
+  "block.extendedpowah.phase_pedestal": "Phase Projector",
+  "block.extendedpowah.phase_pedestal.hint": "Place two blocks from the center in each cardinal direction. Use a stack to project, empty hand to configure, sneak empty-handed to retrieve.",
   "block.extendedpowah.pulsar_core.hint": "Feed left and right layers below for 10^128 FE and 10^124 Q. As a drill base unlock 10^28 items per batch.",
   "guide.extendedpowah.drill": "Select sample, attach vault",
   "guide.extendedpowah.drill_lot": "Quark base yields 10^12",

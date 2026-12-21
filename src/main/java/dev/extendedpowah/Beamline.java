@@ -16,7 +16,8 @@ final class Beamline {
         SEPARATOR("pair_separator"), SPLITTER("beam_splitter"), RECEIVER("beam_receiver"),
         CRYOSTAT("cryostat"), LAMINATOR("quantum_laminator"), CORE("dirac_core"),
         VAULT("resource_vault"), DRILL("strata_drill"), COLUMN("isotope_column"),
-        COMPRESSOR("neutron_compressor"), FORGE("stellar_forge"), PULSAR("pulsar_core");
+        COMPRESSOR("neutron_compressor"), FORGE("stellar_forge"), PULSAR("pulsar_core"),
+        PEDESTAL("phase_pedestal");
 
         final String id;
 

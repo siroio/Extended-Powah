@@ -28,6 +28,8 @@
   "item.extendedpowah.quark_plasma": "クォークプラズマ",
   "item.extendedpowah.quark_plasma.hint": "東側の磁場柱2基に通電して圧縮。中性子縮退層と組み合わせて恒星鍛造へ。",
   "block.extendedpowah.pulsar_core": "パルサーコア",
+  "block.extendedpowah.phase_pedestal": "位相投射台",
+  "block.extendedpowah.phase_pedestal.hint": "中心から東西南北に2ブロック。素材を右クリックで投射、空手で設定、Shift＋空手で回収。",
   "block.extendedpowah.pulsar_core.hint": "下の樽に左右の層を各1個入れると10^128 FEと10^124 Qを生成。掘削機の台座にすると1回10^28個を採取。",
   "guide.extendedpowah.drill": "見本で選択、資源庫へ",
   "guide.extendedpowah.drill_lot": "凝縮核で1回10^12個",

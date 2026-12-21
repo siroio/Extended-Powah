@@ -26,7 +26,7 @@ final class LineBlock extends MachineBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (type != ExtendedPowah.MACHINE.get() || !(level instanceof ServerLevel server)
-                || station == Beamline.Station.RECEIVER) return null;
+                || station == Beamline.Station.RECEIVER || station == Beamline.Station.PEDESTAL) return null;
         return (world, pos, block, entity) -> {
             var machine = (MachineEntity) entity;
             if ((station == Beamline.Station.CORE || station == Beamline.Station.PULSAR) && machine.emitting())

@@ -281,6 +281,18 @@
       "ae2:singularity"
     ]
   },
+  "phase_pedestal": {
+    "energy": 48000000,
+    "count": 4,
+    "ingredients": [
+      "extendedpowah:quantum_alloy",
+      "extendedpowah:photon_capsule",
+      "minecraft:copper_ingot",
+      "minecraft:amethyst_shard",
+      "minecraft:smooth_stone",
+      "powah:crystal_nitro"
+    ]
+  },
   "assembly_matrix": {
     "energy": 1600000000,
     "count": 1,
