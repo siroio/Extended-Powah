@@ -120,7 +120,7 @@ ext.beamlineModels = { register, write ->
     }
     box('case',.5,13,.5,15.5,16,15.5)
     box('light',4,15,4,12,16.15,12)
-    box('steel',6,2,6,10,13,10)
+    box('steel',6.2,2,6.2,9.8,13,9.8)
     for (i in 0..3) {
         def r = 2 + i
         box(i%2 ? 'copper':'gold',8-r,3+i*2.5,8-r,8+r,4+i*2.5,8+r,i%2?'y':null)
@@ -172,7 +172,7 @@ ext.beamlineModels = { register, write ->
     for (x in [0,12]) {
         box('steel',x,3,1,x+4,15,15)
         box('case',x-.08,5,2,x+4.08,13,14)
-        box('violet',x+.65,6,1,x+3.35,12,2)
+        box('violet',x+.65,6,.81,x+3.35,12,2)
         box('gold',x-.14,7,3,x+4.14,9,13)
     }
     box('case',4,12,3,12,16,13)
