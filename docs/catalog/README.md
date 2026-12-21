@@ -1,10 +1,10 @@
-# Extended Powah! 0.12.0 アイテム図鑑
+# Extended Powah! 0.13.0 アイテム図鑑
 
 [四方向の位相同期](crafting/phase.png) ・ [手引きの作り方](crafting/field-manual.png) ・ [計算例と自動化](../../README.md#四方向の位相同期)
 
-タキオン以上で実物納入が必要な64配合は、支払い前に四方向の信号を合わせます。炉に更新元を使うと、設定品、現在の値、目標が表示されます。
+タキオン以上で実物納入が必要な169配合は、支払い前に四方向の信号を合わせます。炉に更新元を使うと、設定品、現在の値、目標が表示されます。
 
-クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全258種を検索できます。英語表示は「Ext. Powah!」です。 [「ウェハー」で検索](creative-search.png)すると、光子ウェハーとレーザー加工機5段階が並びます。
+クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全424種を検索できます。英語表示は「Ext. Powah!」です。 [初期5段階での「ウェハー」の検索例](creative-search.png)では、光子ウェハーとレーザー加工機5段階が並びます。
 
 [工業素材6種のアニメーション](materials.gif) では、183〜188の16×16ドット絵を8倍で見比べられます。
 
@@ -12,13 +12,59 @@
 
 [上位機器の設置例](../equipment.png) では Powah! の機器モデル、接続方向に伸びる配管、各段階の発光部を確認できます。
 
-[全258種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
+[全424種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
 
 [手持ちの2×2配置](crafting/fluids.png) ・ [組立炉の制御ブロック](recipes/assembly_matrix.png) ・ [組立炉の層別配置図](crafting/assembly.png) ・ [加工機60台の作り方](#加工機のクラフト)
 
 [無限生成と貯蔵](#無限生成と貯蔵) ・ [冷却液の性能表](coolant.png) ・ [冷却液の色見本](../coolants.png) ・ [プラズマ熱源の性能表](heat.png) ・ [熱源の設置例](../heat-sources.png) ・ [エンダーセルとエンダーゲートの一覧](ender.png) ・ [組立炉の建て方](../../README.md#量子組立炉) ・ [アイコンの原寸画像](items) ・ [レシピと採掘の画像](recipes)
 
 鉄インゴット3個でバケツを作ったら、[無限水生成機](recipes/infinite_water_generator.png)と[無限溶岩生成機](recipes/infinite_lava_generator.png)を手持ちの2×2欄で作れます。
+
+## 位相投射台と上位5段階
+
+[259 位相投射台の外観](items/phase_pedestal.png) ・ [4基分のレシピ](recipes/phase_pedestal.png) ・ [投射中の様子](crafting/projectors.png) ・ [機械の操作画面](crafting/console.png) ・ [各台の設定画面](crafting/settings.png)
+
+装置と同じ高さで北・東・南・西の各2ブロック先に投射台を置きます。量子組立炉では北に更新元、東に副材料を置き、中央の先頭枠は空けます。量子積層炉のディラックコア製造では、左右の層、光子格子、真空共振器を1点ずつ4基に分けて置けます。素材の出し入れと位相の設定は各台で行います。
+
+![前段階の結晶に加える触媒と、実物納入が必要な機器の条件](crafting/upper-tiers.png)
+
+表の番号から材料と製品の画像を開けます。T6以降は結晶を含む全配合で、前段階以上のコイル8本が必要です。[段階ごとの性能と納入量](../../README.md#上位機械の実物搬入)
+
+| 機種 | T6 アクシオン | T7 ニュートラリーノ | T8 グラビティーノ | T9 インフラトン | T10 プランク |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 結晶 | [260](recipes/crystal_axion.png) | [293](recipes/crystal_neutralino.png) | [326](recipes/crystal_gravitino.png) | [359](recipes/crystal_inflaton.png) | [392](recipes/crystal_planck.png) |
+| キャパシタ | [261](recipes/capacitor_axion.png) | [294](recipes/capacitor_neutralino.png) | [327](recipes/capacitor_gravitino.png) | [360](recipes/capacitor_inflaton.png) | [393](recipes/capacitor_planck.png) |
+| 結晶ブロック | [262](recipes/crystal_block_axion.png) | [295](recipes/crystal_block_neutralino.png) | [328](recipes/crystal_block_gravitino.png) | [361](recipes/crystal_block_inflaton.png) | [394](recipes/crystal_block_planck.png) |
+| ソーラーパネル | [263](recipes/solar_panel_axion.png) | [296](recipes/solar_panel_neutralino.png) | [329](recipes/solar_panel_gravitino.png) | [362](recipes/solar_panel_inflaton.png) | [395](recipes/solar_panel_planck.png) |
+| ファーネター | [264](recipes/furnator_axion.png) | [297](recipes/furnator_neutralino.png) | [330](recipes/furnator_gravitino.png) | [363](recipes/furnator_inflaton.png) | [396](recipes/furnator_planck.png) |
+| マグマター | [265](recipes/magmator_axion.png) | [298](recipes/magmator_neutralino.png) | [331](recipes/magmator_gravitino.png) | [364](recipes/magmator_inflaton.png) | [397](recipes/magmator_planck.png) |
+| 熱発電機 | [266](recipes/thermo_generator_axion.png) | [299](recipes/thermo_generator_neutralino.png) | [332](recipes/thermo_generator_gravitino.png) | [365](recipes/thermo_generator_inflaton.png) | [398](recipes/thermo_generator_planck.png) |
+| リアクター | [267](recipes/reactor_axion.png) | [300](recipes/reactor_neutralino.png) | [333](recipes/reactor_gravitino.png) | [366](recipes/reactor_inflaton.png) | [399](recipes/reactor_planck.png) |
+| エネルギーセル | [268](recipes/energy_cell_axion.png) | [301](recipes/energy_cell_neutralino.png) | [334](recipes/energy_cell_gravitino.png) | [367](recipes/energy_cell_inflaton.png) | [400](recipes/energy_cell_planck.png) |
+| エンダーセル | [269](recipes/ender_cell_axion.png) | [302](recipes/ender_cell_neutralino.png) | [335](recipes/ender_cell_gravitino.png) | [368](recipes/ender_cell_inflaton.png) | [401](recipes/ender_cell_planck.png) |
+| エンダーゲート | [270](recipes/ender_gate_axion.png) | [303](recipes/ender_gate_neutralino.png) | [336](recipes/ender_gate_gravitino.png) | [369](recipes/ender_gate_inflaton.png) | [402](recipes/ender_gate_planck.png) |
+| プレイヤートランスミッター | [271](recipes/player_transmitter_axion.png) | [304](recipes/player_transmitter_neutralino.png) | [337](recipes/player_transmitter_gravitino.png) | [370](recipes/player_transmitter_inflaton.png) | [403](recipes/player_transmitter_planck.png) |
+| バッテリー | [272](recipes/battery_axion.png) | [305](recipes/battery_neutralino.png) | [338](recipes/battery_gravitino.png) | [371](recipes/battery_inflaton.png) | [404](recipes/battery_planck.png) |
+| エネルギーホッパー | [273](recipes/energy_hopper_axion.png) | [306](recipes/energy_hopper_neutralino.png) | [339](recipes/energy_hopper_gravitino.png) | [372](recipes/energy_hopper_inflaton.png) | [405](recipes/energy_hopper_planck.png) |
+| エネルギーディスチャージャー | [274](recipes/energy_discharger_axion.png) | [307](recipes/energy_discharger_neutralino.png) | [340](recipes/energy_discharger_gravitino.png) | [373](recipes/energy_discharger_inflaton.png) | [406](recipes/energy_discharger_planck.png) |
+| エナジャイジングロッド | [275](recipes/energizing_rod_axion.png) | [308](recipes/energizing_rod_neutralino.png) | [341](recipes/energizing_rod_gravitino.png) | [374](recipes/energizing_rod_inflaton.png) | [407](recipes/energizing_rod_planck.png) |
+| エナジャイジングオーブ | [276](recipes/energizing_orb_axion.png) | [309](recipes/energizing_orb_neutralino.png) | [342](recipes/energizing_orb_gravitino.png) | [375](recipes/energizing_orb_inflaton.png) | [408](recipes/energizing_orb_planck.png) |
+| 光子集光器 | [277](recipes/photon_collector_axion.png) | [310](recipes/photon_collector_neutralino.png) | [343](recipes/photon_collector_gravitino.png) | [376](recipes/photon_collector_inflaton.png) | [409](recipes/photon_collector_planck.png) |
+| 粒子加速器 | [278](recipes/particle_accelerator_axion.png) | [311](recipes/particle_accelerator_neutralino.png) | [344](recipes/particle_accelerator_gravitino.png) | [377](recipes/particle_accelerator_inflaton.png) | [410](recipes/particle_accelerator_planck.png) |
+| 超伝導コイル | [279](recipes/magnetic_coil_axion.png) | [312](recipes/magnetic_coil_neutralino.png) | [345](recipes/magnetic_coil_gravitino.png) | [378](recipes/magnetic_coil_inflaton.png) | [411](recipes/magnetic_coil_planck.png) |
+| エネルギーケーブル | [280](recipes/energy_cable_axion.png) | [313](recipes/energy_cable_neutralino.png) | [346](recipes/energy_cable_gravitino.png) | [379](recipes/energy_cable_inflaton.png) | [412](recipes/energy_cable_planck.png) |
+| クォーク管 | [281](recipes/quark_pipe_axion.png) | [314](recipes/quark_pipe_neutralino.png) | [347](recipes/quark_pipe_gravitino.png) | [380](recipes/quark_pipe_inflaton.png) | [413](recipes/quark_pipe_planck.png) |
+| 量子複合管 | [282](recipes/phase_pipe_axion.png) | [315](recipes/phase_pipe_neutralino.png) | [348](recipes/phase_pipe_gravitino.png) | [381](recipes/phase_pipe_inflaton.png) | [414](recipes/phase_pipe_planck.png) |
+| アイテム管 | [283](recipes/item_pipe_axion.png) | [316](recipes/item_pipe_neutralino.png) | [349](recipes/item_pipe_gravitino.png) | [382](recipes/item_pipe_inflaton.png) | [415](recipes/item_pipe_planck.png) |
+| 流体管 | [284](recipes/fluid_pipe_axion.png) | [317](recipes/fluid_pipe_neutralino.png) | [350](recipes/fluid_pipe_gravitino.png) | [383](recipes/fluid_pipe_inflaton.png) | [416](recipes/fluid_pipe_planck.png) |
+| 万能管 | [285](recipes/universal_pipe_axion.png) | [318](recipes/universal_pipe_neutralino.png) | [351](recipes/universal_pipe_gravitino.png) | [384](recipes/universal_pipe_inflaton.png) | [417](recipes/universal_pipe_planck.png) |
+| プラズマ熱源 | [286](recipes/plasma_source_axion.png) | [319](recipes/plasma_source_neutralino.png) | [352](recipes/plasma_source_gravitino.png) | [385](recipes/plasma_source_inflaton.png) | [418](recipes/plasma_source_planck.png) |
+| 超流動冷却液バケツ | [287](recipes/coolant_bucket_axion.png) | [320](recipes/coolant_bucket_neutralino.png) | [353](recipes/coolant_bucket_gravitino.png) | [386](recipes/coolant_bucket_inflaton.png) | [419](recipes/coolant_bucket_planck.png) |
+| 電気精錬炉 | [288](recipes/electric_smelter_axion.png) | [321](recipes/electric_smelter_neutralino.png) | [354](recipes/electric_smelter_gravitino.png) | [387](recipes/electric_smelter_inflaton.png) | [420](recipes/electric_smelter_planck.png) |
+| 衝撃粉砕機 | [289](recipes/impact_crusher_axion.png) | [322](recipes/impact_crusher_neutralino.png) | [355](recipes/impact_crusher_gravitino.png) | [388](recipes/impact_crusher_inflaton.png) | [421](recipes/impact_crusher_planck.png) |
+| 精密圧延機 | [290](recipes/rolling_mill_axion.png) | [323](recipes/rolling_mill_neutralino.png) | [356](recipes/rolling_mill_gravitino.png) | [389](recipes/rolling_mill_inflaton.png) | [422](recipes/rolling_mill_planck.png) |
+| 遠心分離機 | [291](recipes/centrifuge_axion.png) | [324](recipes/centrifuge_neutralino.png) | [357](recipes/centrifuge_gravitino.png) | [390](recipes/centrifuge_inflaton.png) | [423](recipes/centrifuge_planck.png) |
+| レーザー加工機 | [292](recipes/laser_etcher_axion.png) | [325](recipes/laser_etcher_neutralino.png) | [358](recipes/laser_etcher_gravitino.png) | [391](recipes/laser_etcher_inflaton.png) | [424](recipes/laser_etcher_planck.png) |
 
 ## 地層掘削と恒星鍛造
 
@@ -101,11 +147,11 @@
 
 ## 上位機器と配管
 
-前段階のアイテムを主手に持ち、副材料を副手に持って、完成した量子組立炉の中央を右クリックします。上位機器用のキャパシタは、同じ段階の結晶から作れます。表の番号は一覧画像の番号と対応しています。
+量子組立炉の投入欄に更新元、副材料の順で入れて起動します。両手に材料を持って直接組み立てることもできます。キャパシタの副材料は同じ段階の結晶です。下の表はT1～T5、[上位5段階](#位相投射台と上位5段階)はT6～T10です。
 
-[実物搬入の101レシピ](index.html#bulk) ・ [炉の強化と組立時間を計算](index.html#matrix) ・ [工業ライン](#工業ライン)
+[実物搬入の206レシピ](index.html#bulk) ・ [炉の強化と組立時間を計算](index.html#matrix) ・ [工業ライン](#工業ライン)
 
-上位機器と量子流体タンクの製造には、画像下段の6種類を全量搬入します。真下の樽へ入れるか、MEインターフェースまたは公開QIOダッシュボードを炉の側面に置いてレッドストーン信号を送ります。炉内での補充はありません。完成品は上の樽、または主手を空にして右クリックで回収します。
+実物搬入の配合では、画像下段の6種類をすべて消費します。投入枠から追加するか、量子資源庫、物質バス、稼働中のMEインターフェース、1.21.1の公開QIOダッシュボードを炉の側面に置いて通電します。完成品は右の製品枠から回収します。
 
 | 段階 | 光子 | グルーオン | タキオン | ヒッグス | 重力子 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -113,7 +159,7 @@
 | コイル8本の最低段階 | T0 通常 | T1 光子 | T2 グルーオン | T3 タキオン | T4 ヒッグス |
 | 納入後の組立時間 | 1分 | 2分 | 4分 | 8分 | 16分 |
 
-コイル8本の最低段階が上がるごとに速度が4倍になります。炉本体は量子合金で強化すると毎回2倍、最大13回です。結晶、キャパシタ、結晶ブロック、コイル、配管、熱源、冷却液、光子型の工業機械5台は起動材料だけで即時加工できます。
+コイル8本の最低段階が上がるごとに速度が4倍になります。炉本体は量子合金で強化すると毎回2倍、最大18回です。結晶、キャパシタ、結晶ブロック、コイル、配管、熱源、冷却液、光子型の工業機械5台は起動材料だけで即時加工できます。
 
 ![上位素材・発電・蓄電・無線・電池](index-2.png)
 
@@ -184,19 +230,21 @@
 
 [T1 光子](crafting/factory-1.png) ・ [T2 グルーオン](crafting/factory-2.png) ・ [T3 タキオン](crafting/factory-3.png) ・ [T4 ヒッグス](crafting/factory-4.png) ・ [T5 重力子](crafting/factory-5.png)
 
-[光子・結晶](recipes/crystal_photon.png)を使って[光子・キャパシタ](recipes/capacitor_photon.png)を作ります。両手に図の材料を持ち、完成した[量子組立炉](crafting/assembly.png)の中央を右クリックします。T2以降は各行の下段にある6種類の現物も搬入します。
+[T6 アクシオン](crafting/factory-6.png) ・ [T7 ニュートラリーノ](crafting/factory-7.png) ・ [T8 グラビティーノ](crafting/factory-8.png) ・ [T9 インフラトン](crafting/factory-9.png) ・ [T10 プランク](crafting/factory-10.png)
+
+[光子・結晶](recipes/crystal_photon.png)を使って[光子・キャパシタ](recipes/capacitor_photon.png)を作ります。図の材料を[量子組立炉](crafting/assembly.png)の本体・触媒の枠に入れて起動します。T2以降は各行の下段にある6種類の現物も搬入します。
 
 ![光子の加工機5台で使う主手と副手の材料、完成品と用途](crafting/factory-1.png)
 
 ## 工業ライン
 
-[同じ光子段階で5機種を比較](factories.png) ・ [設置した状態](factory-floor.png) ・ [上下の樽を使った稼働中の様子](factory-running.png)
+[同じ光子段階で5機種を比較](factories.png) ・ [設置した状態](factory-floor.png) ・ [専用の投入枠と製品枠](crafting/console.png)
 
 機械の正面は設置した人を向きます。精錬炉は炉口、粉砕機は上下の歯、圧延機はローラーと銅箔、遠心分離機は試料管、レーザー加工機は照射ヘッドが目印です。
 
 ![工業設備と中間素材](index-5.png)
 
-加工機は下の樽に原料、上の樽に完成品を入れます。倉庫内加工は下の樽の先頭枠に見本を置き、側面にMEインターフェースまたは公開QIOダッシュボードを1台設置して信号を送ります。QIOとMek印の加工レシピ4件は1.21.1版で使用できます。
+加工機の左の枠に原料を入れ、右から製品を取り出します。倉庫内加工は先頭の投入枠に見本を置き、側面に量子資源庫・物質バス・MEインターフェース・公開QIOダッシュボードのいずれかを接続して通電します。QIOとMek印の加工レシピ4件は1.21.1版で使用できます。
 
 | 52件の加工レシピ | 光子 | グルーオン | タキオン | ヒッグス | 重力子 |
 | --- | --- | --- | --- | --- | --- |
