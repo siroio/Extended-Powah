@@ -8,10 +8,10 @@ import java.util.List;
 
 final class BeamOptics {
     private static final List<Direction> ARMS = List.of(Direction.WEST, Direction.UP, Direction.EAST);
-    static final int MAX_SPAN = 48;
-    static final int MAX_OFFSET = 24;
+    static final int MAX_SPAN = 128;
+    static final int MAX_OFFSET = 64;
 
-    record Arm(int reach, int phase) {}
+    record Arm(int reach, int phase, int lens) {}
     record Layout(int span, Arm west, Arm up, Arm east) {
         Beamline.Process product() { return Beamline.tune(west.phase, up.phase, east.phase); }
     }
@@ -34,7 +34,7 @@ final class BeamOptics {
             var near = origin.relative(axis, reach);
             if (reach < 2 || reach > MAX_OFFSET || !level.getBlockState(near).is(ExtendedPowah.PRISM.get()))
                 return new Scan(near, "prism");
-            int lens = 0;
+            int lens = 0, lensOffset = 0;
             int length = 1;
             for (; length <= MAX_SPAN; length++) {
                 var pos = near.south(length);
@@ -45,6 +45,7 @@ final class BeamOptics {
                 var spec = ExtendedPowah.spec(state.getBlock());
                 if (lens != 0 || spec == null || !spec.family().equals("crystal_block")) return new Scan(pos, "obstruction");
                 lens = spec.tier();
+                lensOffset = length;
             }
             var far = near.south(length);
             if (length < 8 || length > MAX_SPAN || (span != 0 && length != span)) return new Scan(far, "span");
@@ -57,7 +58,7 @@ final class BeamOptics {
                 if (!level.isEmptyBlock(pos)) return new Scan(pos, "obstruction");
             }
             arms[i] = new Arm(reach, Beamline.phase(span, reach, lens, level.hasNeighborSignal(near),
-                    level.hasNeighborSignal(far)));
+                    level.hasNeighborSignal(far)), lensOffset);
         }
         var target = origin.south(span);
         if (!level.isLoaded(target)) return new Scan(target, "unloaded");

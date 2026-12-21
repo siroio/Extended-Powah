@@ -79,6 +79,29 @@ final class CollisionMesh {
         mesh.arm(time, span, -west, 0, 0x44eaff, envelope);
         mesh.arm(time, span, 0, top, 0xbfa6ff, envelope);
         mesh.arm(time, span, east, 0, 0xffb46c, envelope);
+        if (span >= 32 && min(top, min(west, east)) >= 12) {
+            double y = top * .29, z = span * .5;
+            double scale = min(2.7, min(span / 7.5, min(top, min(west, east)) / 3.8));
+            double radius = scale * 2.18;
+            double limit = min(span * .255, scale * 8);
+            for (int side : new int[]{-1,1}) {
+                double start = side < 0 ? 0 : span;
+                var a = new Point(0,y,start);
+                var b = new Point(0,y,z);
+                mesh.stroke(a,b,1.42,ICE,.34*envelope,.56*envelope);
+                mesh.stroke(a,b,.28,WHITE,.9*envelope,.85*envelope);
+                double position = start + (z-start)*min(time/8,1);
+                mesh.flash(0,y,position,2.6,2.6,ICE,envelope);
+                for (int i=0;i<10;i++) {
+                    double angle = PI*.2*i+time*PI/6*side;
+                    double x = cos(angle)*radius, h = y+sin(angle)*radius;
+                    var from = new Point(x,h,z+side*.55*scale);
+                    var to = new Point(x,h,z+side*.41*limit);
+                    mesh.stroke(from,to,.64,ICE,.82*envelope,.42*envelope);
+                    mesh.stroke(from,to,.14,WHITE,envelope,.91*envelope);
+                }
+            }
+        }
         double peak = exp(-abs(time - 10) * 1.2) * envelope;
         mesh.flash(0, 0, span, 0.95, 0.74, ICE, peak);
         mesh.flash(0, 0, span, 0.86, 0.08, WHITE, peak);
@@ -86,6 +109,7 @@ final class CollisionMesh {
 
     private void arm(double time, int span, int x, int y, int color, double envelope) {
         double reach = abs(x) + y;
+        double scale = min(3.6, 1 + max(0, reach - 12) * .2);
         double total = span + 2 * reach;
         var course = new Point[]{new Point(0, 0, 0), new Point(x, y, 0), new Point(x, y, span), new Point(0, 0, span)};
         double offset = 0;
@@ -93,22 +117,22 @@ final class CollisionMesh {
             var a = course[i];
             var b = course[i + 1];
             double length = i == 1 ? span : reach;
-            stroke(a, b, 0.22, color, 0.16 * envelope, 0.16 * envelope);
-            stroke(a, b, 0.042, color, 0.64 * envelope, 0.64 * envelope);
-            stroke(a, b, 0.011, WHITE, 0.94 * envelope, 0.94 * envelope);
+            stroke(a, b, 0.38 * scale, color, 0.26 * envelope, 0.26 * envelope);
+            stroke(a, b, 0.042 * scale, color, 0.64 * envelope, 0.64 * envelope);
+            stroke(a, b, 0.011 * scale, WHITE, 0.94 * envelope, 0.94 * envelope);
             double front = total * time / 10 - offset;
             double tail = max(0, front - total * 0.18);
             if (front > 0 && tail < length) {
                 var tip = between(a, b, min(1, front / length));
                 var start = between(a, b, tail / length);
-                stroke(start, tip, 0.32, color, 0, 0.78 * envelope);
-                stroke(start, tip, 0.095, WHITE, 0, envelope);
-                if (front <= length) flash(tip.x, tip.y, tip.z, 0.34, 0.34, WHITE, envelope);
+                stroke(start, tip, 0.32 * scale, color, 0, 0.78 * envelope);
+                stroke(start, tip, 0.095 * scale, WHITE, 0, envelope);
+                if (front <= length) flash(tip.x, tip.y, tip.z, 0.34 * scale, 0.34 * scale, WHITE, envelope);
             }
             offset += length;
             if (i != 2) {
                 double pulse = exp(-abs(time - offset * 10 / total) * 1.8);
-                flash(b.x, b.y, b.z, 0.64, 0.56, color, envelope * (0.15 + 0.85 * pulse));
+                flash(b.x, b.y, b.z, 0.64 * scale, 0.56 * scale, color, envelope * (0.15 + 0.85 * pulse));
             }
         }
     }
