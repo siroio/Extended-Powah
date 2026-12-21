@@ -23,14 +23,30 @@ final class BeamHull {
     }
 
     final Frontier facility;
+    final Chamber chamber;
     final boolean preview;
 
+    BeamHull(Chamber chamber, boolean distant) {
+        this.chamber = chamber;
+        facility = null;
+        preview = false;
+        span = 0;
+        s = 1;
+        new InstrumentShell(mesh, distant, chamber.tint).tower(chamber.radius, chamber.radius == 2);
+    }
+
     BeamHull(Frontier line, boolean guide) {
+        this(line, guide, false);
+    }
+
+    BeamHull(Frontier line, boolean guide, boolean distant) {
         facility = line;
+        chamber = null;
         preview = guide;
         span = 0;
         s = 1;
-        int tint = Integer.parseInt(Technology.STAGES.get(line.tier - 1).color(), 16);
+        int tint = line.light;
+        var skin = new InstrumentShell(mesh, distant, tint);
         for (var rail : line.frame.rails()) {
             var a = new P(rail.a().x(), rail.a().y(), rail.a().z());
             var b = new P(rail.b().x(), rail.b().y(), rail.b().z());
@@ -38,27 +54,9 @@ final class BeamHull {
                 bar(a, b, .14, .14, CYAN);
                 continue;
             }
-            var axis = b.sub(a).unit();
-            var side = abs(axis.z) > .9 ? new P(1, 0, 0) : new P(0, 0, 1);
-            var normal = axis.cross(side);
-            bar(a, b, 1.64, 1.64, CARBON);
-            int count = (int) ceil(b.sub(a).length() / 12);
-            double pitch = b.sub(a).length() / count;
-            for (int sign : new int[]{-1, 1}) {
-                var edge = side.scale(sign * .96);
-                bar(a.add(edge), b.add(edge), .42, 1.91, ALLOY);
-                var track = normal.scale(sign * .86);
-                bar(a.add(track), b.add(track), 1.16, .12, NAVY);
-                bar(a.add(track), b.add(track), .27, .16, tint);
-            }
-            for (int j = 0; j <= count; j++) {
-                var p = a.add(axis.scale(j * pitch));
-                bar(p.sub(axis.scale(.84)), p.add(axis.scale(.84)), 2.65, 2.65, NAVY);
-                bar(p.sub(axis.scale(.48)), p.add(axis.scale(.48)), 2.79, 2.79, ALLOY);
-                bar(p.sub(axis.scale(.14)), p.add(axis.scale(.14)), 2.84, 2.84, j % 4 == 0 ? AMBER : tint);
-            }
+            skin.rail(rail);
         }
-        if (!guide) instrument(line, tint);
+        if (!guide) skin.detector(line);
         for (var part : line.frame.parts()) {
             if (part.kind() == Megastructure.Kind.IRON) continue;
             var pos = part.point();
@@ -79,99 +77,10 @@ final class BeamHull {
         }
     }
 
-    private void instrument(Frontier line, int tint) {
-        for (int sign : new int[]{-1, 1}) {
-            for (int z : new int[]{-1, 1}) {
-                var tip = new P(7 * sign, 8, 7 * z);
-                var far = new P(line.x * sign, 0, line.z * z);
-                bar(far, tip, 1.35, 2.4, NAVY);
-                bar(far.add(new P(0, 1.3, 0)), tip.add(new P(0, 1.3, 0)), .45, .6, tint);
-                bar(tip, new P(7 * sign, -6, 7 * z), 2.5, 2.5, EDGE);
-                bar(new P(7 * sign, 6, 7 * z), new P(7 * sign, 11, 7 * z), 3.8, 3.8, CARBON);
-                bar(new P(7 * sign, 7, 7 * z), new P(7 * sign, 9, 7 * z), 4, 4, tint);
-                var corner = new P(sign * line.x, line.y, z * line.z);
-                var end = corner.add(new P(-sign * 17, 0, 0));
-                var foot = corner.add(new P(0, -14, 0));
-                bar(foot, end, 1.65, 2.4, ALLOY);
-                bar(foot, corner.add(new P(0, 0, -z * 17)), 1.65, 2.4, ALLOY);
-            }
-        }
-        switch (line) {
-            case HALOSCOPE -> {
-                for (int z : new int[]{-13, 13}) {
-                    bar(new P(-80,-4,z), new P(80,-4,z), 12, 4, NAVY);
-                    for (int x = -80; x <= 80; x += 8) {
-                        bar(new P(x,-5,z), new P(x,5,z), 14, 3.5, ALLOY);
-                        bar(new P(x,4,z), new P(x,6,z), 15, 4, CARBON);
-                        bar(new P(x,5,z), new P(x,6.3,z), 9, 2, tint);
-                    }
-                }
-            }
-            case TPC -> {
-                for (int h : new int[]{-31, 31}) for (int n = -3; n <= 3; n++) {
-                    for (int i = -3; i <= 3; i++) {
-                        if (abs(n) < 2 && abs(i) < 2) continue;
-                        var seat = new P(n * 16, h, i * 16);
-                        bar(seat, seat.add(new P(0, 2, 0)), 11, 11, NAVY);
-                        bar(seat.add(new P(0,2,0)), seat.add(new P(0,2.6,0)), 9, 9, ALLOY);
-                        bar(seat.add(new P(0,2.6,0)), seat.add(new P(0,3,0)), 5, 5, tint);
-                    }
-                }
-            }
-            case COLLIDER -> {
-                for (int n = 0; n < 48; n++) {
-                    double a = TAU * n / 48;
-                    double b = TAU * (n + 1) / 48;
-                    var first = new P(72 * sin(a), 57 * cos(a), 0);
-                    var last = new P(72 * sin(b), 57 * cos(b), 0);
-                    for (int side : new int[]{-1,1}) {
-                        var offset = new P(0, 0, side * 5);
-                        bar(first.add(offset), last.add(offset), 4, 6, n % 3 == 0 ? COPPER : ALLOY);
-                        bar(new P(5*side, first.y, first.x), new P(5*side, last.y, last.x), 5, 6, n % 3 == 0 ? ALLOY : NAVY);
-                    }
-                    if (n % 3 == 0) {
-                        bar(first.sub(new P(0,0,12)), first.add(new P(0,0,12)), 2.2, 2.2, tint);
-                        bar(new P(-12,first.y,first.x), new P(12,first.y,first.x), 2.2, 2.2, tint);
-                    }
-                }
-            }
-            case INFLATOR -> {
-                for (int i = 1; i <= 4; i++) {
-                    for (int x : new int[]{-20,20}) for (int z : new int[]{-20,20}) {
-                        for (int side : new int[]{-1,1}) {
-                            var start = new P(i*x, i*12*side, i*z);
-                            var end = new P((i-1)*x, (i-1)*12*side, (i-1)*z);
-                            bar(start, end, 2.6, 2.6, ALLOY);
-                            bar(start, start.add(end.sub(start).scale(.35)), 5.6, 5.6, NAVY);
-                            bar(start, start.add(end.sub(start).scale(.06)), 6, 6, tint);
-                        }
-                    }
-                }
-            }
-            case OBSERVATORY -> {
-                for (int sign : new int[]{-1,1}) {
-                    for (int x : new int[]{-48,48}) for (int z : new int[]{-48,48}) {
-                        var first = new P(x, sign * 80, z);
-                        bar(first, new P(0, sign * 48, 0), 2.3, 2.3, ALLOY);
-                        for (int i = -3; i <= 3; i++) {
-                            var detector = first.add(new P(i * 5, sign * (i * i * .68 - 7), 0));
-                            bar(detector.sub(new P(0,0,15)),detector.add(new P(0,0,15)), 4.6, 2, CARBON);
-                            bar(detector.sub(new P(0,0,13)),detector.add(new P(0,0,13)), 3.8, 2.3, i == 0 ? tint : CERAMIC);
-                        }
-                        bar(first, new P(x, sign * 40, z), 4, 4, NAVY);
-                    }
-                    for (int i = 0; i < 6; i++) {
-                        var unit = new P(0, sign * (48 + 3*i), 0);
-                        bar(unit,unit.add(new P(0,sign*1.6,0)),14-i,14-i, i % 2 == 0 ? tint : NAVY);
-                    }
-                }
-            }
-        }
-    }
-
     BeamHull(int span, int west, int up, int east, int westLens, int upLens, int eastLens) {
         facility = null;
         preview = false;
+        chamber = null;
         this.span = span;
         s = min(2.7, min(span / 7.5, min(up, min(west, east)) / 3.8));
         int bays = 2 * max(1, min(4, (int) round(span / (11 * s))));
@@ -189,7 +98,10 @@ final class BeamHull {
         channel(-west, 0, westLens, bays, CYAN);
         channel(0, up, upLens, bays, 0xc1acff);
         channel(east, 0, eastLens, bays, AMBER);
-        if (span >= 32 && min(up, min(west, east)) >= 12) reference(up);
+        if (span >= 32 && min(up, min(west, east)) >= 12) {
+            reference(up);
+            new InstrumentShell(mesh, false, CYAN).opticalBench(span, up, s);
+        }
     }
 
     private void reference(int up) {

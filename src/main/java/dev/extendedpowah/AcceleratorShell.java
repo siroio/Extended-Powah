@@ -35,6 +35,7 @@ final class AcceleratorShell {
         ring(-height);
         if (radius == 3) {
             assembly();
+            new InstrumentShell(geometry, false, LIGHT).matrix();
             return;
         }
         for (int i = 0; i < 8; i++) {
@@ -45,6 +46,7 @@ final class AcceleratorShell {
             if (i % 2 == 0) arm(angle, radius == 10 ? 0 : 10, distance);
         }
         if (radius == 10) chamber();
+        new InstrumentShell(geometry, true, LIGHT).accelerator(radius, height, scale);
     }
 
     List<Vertex> vertices() {

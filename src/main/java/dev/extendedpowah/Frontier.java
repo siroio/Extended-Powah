@@ -35,6 +35,7 @@ enum Frontier {
 
     final Station station;
     final int tier;
+    final int light;
     final int x, y, z;
     final List<Run> runs;
     final Megastructure frame;
@@ -42,6 +43,7 @@ enum Frontier {
     Frontier(Station station, int tier, int x, int y, int z, Run... runs) {
         this.station = station;
         this.tier = tier;
+        light = Integer.parseInt(Technology.STAGES.get(tier - 1).color(), 16);
         this.x = x;
         this.y = y;
         this.z = z;
