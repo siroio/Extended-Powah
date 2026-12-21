@@ -95,6 +95,8 @@ class FrontierTest {
             assertFalse(preview.vertices().isEmpty());
             assertTrue(complete.vertices().size() > preview.vertices().size());
             assertTrue(complete.vertices().size() < 150000);
+            assertTrue(complete.vertices().stream().anyMatch(v -> Math.abs(v.x()) < 10 && v.y() > 5
+                    && v.y() < 12 && Math.abs(v.z()) < 10), "Missing central instrument for " + line.name());
             for (int time : List.of(0, 12, 28, 36, 53, 71)) {
                 int[] points = {0};
                 CollisionMesh.experiment(time, line, 0, 102, 0, (x,y,z,color,alpha) -> {
