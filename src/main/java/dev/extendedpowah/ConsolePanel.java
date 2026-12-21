@@ -67,6 +67,8 @@ final class ConsolePanel {
         rect(4, 4, 2, 15, CYAN);
         rect(4, 4, 6, 2, CYAN);
         for (int i = 0; i < 3; i++) rect(233 + 3 * i, 8, 2, 8, i == 2 ? CYAN : STEEL);
+        var burn = menu.burn();
+        if (burn != null) title = label("compression_title", burn.tier);
         print(font.plainSubstrByWidth(title.getString(), 180), 13, 8, WHITE);
         String signal = menu.readings.get(5) == 1 ? "RS  ON" : "RS  OFF";
         if (!pedestal) print(signal, 192, 8, menu.readings.get(5) == 1 ? GOLD : MUTED);
@@ -100,6 +102,14 @@ final class ConsolePanel {
             int tint = i >= menu.playerStart ? STEEL : i < layout.inputs ? 0xff388a89
                     : i < layout.inputs + layout.auxiliary ? 0xffa97b51 : 0xff5f678e;
             slot(slot.x, slot.y, tint);
+        }
+        if (burn != null) {
+            center(label("compression_cost"), 203, 42, MUTED);
+            print("FE 1E" + burn.ignitionFE, 179, 53, CYAN);
+            print("Q  1E" + burn.ignitionQ, 179, 63, GOLD);
+            center(label("compression_yield"), 203, 76, MUTED);
+            print("FE 1E" + burn.outputFE, 179, 87, CYAN);
+            print("Q  1E" + burn.outputQ, 179, 97, GOLD);
         }
         if (menu.readings.get(7) > 0) {
             rect(83, 106, 82, 2, STEEL);

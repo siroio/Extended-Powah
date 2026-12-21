@@ -24,7 +24,8 @@ final class ConsoleMenu extends AbstractContainerMenu {
             "tower", "ingredients", "coolant", "electron", "positron", "power", "full", "ready", "success",
             "warehouse", "sample", "reagents", "pending", "buffered", "fuel", "field_isotope", "field_neutron",
             "field_plasma", "field_pulsar", "baseline", "awaiting", "winding_fuel", "iron", "coil", "cell", "lamp",
-            "detuned", "bank", "locked", "ambiguous");
+            "detuned", "bank", "locked", "ambiguous", "compression_core", "compression_sensor",
+            "compression_cell", "compression_coil", "compression_mixed", "compression_phase", "compression_fuel", "compression_bank");
     final Layout layout;
     final int playerStart;
     final SimpleContainerData readings = new SimpleContainerData(18);
@@ -110,10 +111,20 @@ final class ConsoleMenu extends AbstractContainerMenu {
         return exponent < 4 ? number : number.charAt(0) + "." + number.substring(1) + "E" + exponent;
     }
 
+    Degeneracy burn() {
+        int mode = readings.get(17);
+        return layout == Layout.PULSAR && mode > 0 ? Degeneracy.values()[mode - 1] : null;
+    }
+
     Component message() {
         int id = readings.get(4);
         if (readings.get(7) > 0 && (id == 0 || id == RESULTS.indexOf("job")))
             return label("working", readings.get(7) - 1, amount(8));
+        var burn = burn();
+        if (burn != null && (id == 0 || readings.get(11) != 2)) {
+            var header = label("compression_dial", readings.get(15), burn.west, readings.get(16), burn.east);
+            return header.copy().append("\n").append(id == 0 ? label("compression_help") : LineOperations.message(RESULTS.get(id)));
+        }
         if (layout == Layout.LINE && readings.get(15) > 0) {
             int signal = readings.get(15) - 1;
             var selected = LineOperations.selectedRoute(signal);
@@ -128,7 +139,7 @@ final class ConsoleMenu extends AbstractContainerMenu {
                     ItemBatch.stack(Beamline.Process.values()[mode - 1].outputs.getFirst()).getHoverName());
             return id <= 0 ? head : head.copy().append("\n").append(LineOperations.message(RESULTS.get(id)));
         }
-        if ((layout == Layout.SOURCE || layout == Layout.ARRAY) && id > 0 && readings.get(11) != 0) {
+        if ((layout == Layout.SOURCE || layout == Layout.ARRAY || layout == Layout.PULSAR) && id > 0 && readings.get(11) != 0) {
             var prefix = readings.get(11) == 1 ? LineOperations.message("phase", readings.get(12), readings.get(13), readings.get(14))
                     : label("offset", readings.get(12), readings.get(13), readings.get(14)).copy();
             return prefix.append("\n").append(LineOperations.message(RESULTS.get(id)));
@@ -157,6 +168,16 @@ final class ConsoleMenu extends AbstractContainerMenu {
             int signal = level.getBestNeighborSignal(center);
             if (readings.get(15) != signal + 1) readings.set(4, 0);
             readings.set(15, signal + 1);
+        }
+        if (layout == Layout.PULSAR) {
+            var modes = CompressionRig.modes(PhaseStation.ingredients(level, machine));
+            int selection = modes.size() == 1 ? modes.getFirst().ordinal() + 1 : 0;
+            if (selection != readings.get(17) && readings.get(4) != RESULTS.indexOf("success")) readings.set(4, 0);
+            readings.set(17, selection);
+            if (selection > 0) {
+                readings.set(15, CompressionRig.signal(level, center, -1));
+                readings.set(16, CompressionRig.signal(level, center, 1));
+            }
         }
         if (layout == Layout.ARRAY) {
             var line = Frontier.of(machine.station());
@@ -213,7 +234,7 @@ final class ConsoleMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int button) {
-        if ((button != 0 && (button != 1 || layout != Layout.SOURCE && layout != Layout.ARRAY)) || !canStart() || machine == null || !stillValid(player)) return false;
+        if ((button != 0 && (button != 1 || layout != Layout.SOURCE && layout != Layout.ARRAY && layout != Layout.PULSAR)) || !canStart() || machine == null || !stillValid(player)) return false;
         var level = (ServerLevel) machine.getLevel();
         if (layout == Layout.MATRIX) {
             clearMessage = level.getGameTime() + 80;
