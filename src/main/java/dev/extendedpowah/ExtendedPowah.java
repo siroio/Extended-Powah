@@ -6,7 +6,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -30,6 +32,9 @@ public final class ExtendedPowah {
 
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
+    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ID);
+    static final Supplier<MenuType<ConsoleMenu>> CONSOLE = MENUS.register("console",
+            () -> IMenuTypeExtension.create(ConsoleMenu::new));
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, ID);
     private static final DeferredRegister<RecipeSerializer<?>> RECIPES = DeferredRegister.create(Registries.RECIPE_SERIALIZER, ID);
@@ -107,6 +112,7 @@ public final class ExtendedPowah {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         TABS.register(bus);
+        MENUS.register(bus);
         MACHINES.register(bus);
         RECIPES.register("factory_upgrade", () -> FactoryUpgrade.SERIALIZER);
         RECIPES.register(bus);

@@ -1,0 +1,120 @@
+package dev.extendedpowah;
+
+import net.minecraft.client.gui.Font;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
+
+import static dev.extendedpowah.ConsoleInventory.Layout;
+import static dev.extendedpowah.ConsoleMenu.label;
+
+final class ConsolePanel {
+    static final int WIDTH = 248;
+    static final int HEIGHT = 228;
+    private static final int DARK = 0xff08101b;
+    private static final int DECK = 0xff132330;
+    private static final int STEEL = 0xff31485c;
+    private static final int WHITE = 0xffeaf6ff;
+    private static final int CYAN = 0xff68f6e1;
+    private static final int GOLD = 0xffffbf74;
+    private static final int MUTED = 0xff9fb8cb;
+
+    interface Fill { void draw(int left, int top, int right, int bottom, int color); }
+    interface Text { void draw(FormattedCharSequence text, int x, int y, int color); }
+
+    private final Font font;
+    private final Fill fill;
+    private final Text text;
+
+    ConsolePanel(Font font, Fill fill, Text text) {
+        this.font = font;
+        this.fill = fill;
+        this.text = text;
+    }
+
+    private void rect(int x, int y, int width, int height, int color) {
+        fill.draw(x, y, x + width, y + height, color);
+    }
+
+    private void print(String value, int x, int y, int color) {
+        text.draw(Component.literal(value).getVisualOrderText(), x, y, color);
+    }
+
+    private void center(Component value, int x, int y, int color) {
+        text.draw(value.getVisualOrderText(), x - font.width(value) / 2, y, color);
+    }
+
+    void button(Component value, boolean hovered) {
+        rect(0, 0, 80, 20, hovered ? WHITE : CYAN);
+        rect(1, 1, 78, 18, hovered ? 0xff337074 : 0xff164149);
+        rect(3, 4, 2, 12, CYAN);
+        rect(75, 4, 2, 12, CYAN);
+        center(value, 40, 6, WHITE);
+    }
+
+    private void slot(int x, int y, int tint) {
+        rect(x - 1, y - 1, 18, 18, tint);
+        rect(x, y, 16, 16, DARK);
+        rect(x, y + 1, 16, 15, 0xff1a2b3b);
+    }
+
+    void draw(ConsoleMenu menu, Component title) {
+        var layout = menu.layout;
+        boolean pedestal = layout == Layout.PEDESTAL;
+        rect(2, 3, WIDTH, HEIGHT, 0x77000000);
+        rect(0, 0, WIDTH, HEIGHT, STEEL);
+        rect(1, 1, WIDTH - 2, HEIGHT - 2, DARK);
+        rect(3, 3, WIDTH - 6, 17, DECK);
+        rect(4, 4, 2, 15, CYAN);
+        rect(4, 4, 6, 2, CYAN);
+        for (int i = 0; i < 3; i++) rect(233 + 3 * i, 8, 2, 8, i == 2 ? CYAN : STEEL);
+        print(font.plainSubstrByWidth(title.getString(), 180), 13, 8, WHITE);
+        String signal = menu.readings.get(5) == 1 ? "RS  ON" : "RS  OFF";
+        if (!pedestal) print(signal, 197, 8, menu.readings.get(5) == 1 ? GOLD : MUTED);
+        if (pedestal) center(label("dial"), 124, 26, CYAN);
+        else {
+            print("FE", 15, 26, CYAN);
+            print(menu.amount(0), 32, 26, WHITE);
+            print("Q", 143, 26, GOLD);
+            print(menu.amount(2), 155, 26, WHITE);
+        }
+        rect(6, 38, 236, 72, DECK);
+        if (pedestal) {
+            center(label("material"), 40, 46, CYAN);
+            center(label("settings"), 162, 46, GOLD);
+            for (int i = 0; i < 5; i++) center(Component.literal("0" + (i + 1)), 112 + 25 * i, 86, MUTED);
+            rect(79, 48, 1, 52, STEEL);
+        } else {
+            center(label(layout == Layout.MATRIX ? "base" : "input"), 43, 41, CYAN);
+            if (layout.auxiliary > 0) center(label(layout == Layout.CORE ? "sample" : "output"), 205, 41, GOLD);
+            if (menu.linked()) {
+                for (int i = 0; i < 4; i++) center(label("side" + i), 94 + 20 * i, 41,
+                        (menu.readings.get(6) & 1 << i) == 0 ? MUTED : CYAN);
+            } else {
+                rect(86, 67, 76, 1, STEEL);
+                for (int i = 0; i < 5; i++) rect(157 + i, 63 + i, 1, 9 - 2 * i, CYAN);
+                if (!menu.canStart()) center(label("auto"), 124, 78, CYAN);
+            }
+        }
+        for (int i = 0; i < menu.slots.size(); i++) {
+            var slot = menu.slots.get(i);
+            int tint = i >= menu.playerStart ? STEEL : i < layout.inputs ? 0xff388a89
+                    : i < layout.inputs + layout.auxiliary ? 0xffa97b51 : 0xff5f678e;
+            slot(slot.x, slot.y, tint);
+        }
+        if (menu.readings.get(7) > 0) {
+            rect(83, 106, 82, 2, STEEL);
+            rect(83, 106, (menu.readings.get(7) - 1) * 82 / 100, 2, CYAN);
+        }
+        var lines = font.split(menu.message(), 230);
+        int status = menu.readings.get(4);
+        for (int i = 0; i < Math.min(2, lines.size()); i++)
+            text.draw(lines.get(i), 9, (lines.size() > 1 ? 114 : 119) + i * 10, status == 0 ? MUTED : WHITE);
+        rect(7, 137, WIDTH - 14, 1, STEEL);
+        for (int x : new int[]{20, 226}) {
+            rect(x, 145, 1, 72, STEEL);
+            for (int y = 145; y < 218; y += 9) rect(x - 2, y, 5, 1, y == 145 || y == 217 ? CYAN : STEEL);
+        }
+        rect(4, HEIGHT - 6, 10, 2, STEEL);
+        rect(WIDTH - 14, HEIGHT - 6, 10, 2, STEEL);
+    }
+}

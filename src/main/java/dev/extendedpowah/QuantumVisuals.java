@@ -95,6 +95,7 @@ public final class QuantumVisuals {
     static AABB bounds(MachineEntity machine) {
         int stage = machine.casingStage;
         var block = new AABB(machine.getBlockPos());
+        if (machine.station() == Beamline.Station.PEDESTAL) return block.inflate(2.5);
         if (machine.station() == Beamline.Station.SPLITTER)
             return block.inflate(BeamOptics.MAX_OFFSET + 6, BeamOptics.MAX_OFFSET + 6, 6)
                     .expandTowards(0, 0, BeamOptics.MAX_SPAN);

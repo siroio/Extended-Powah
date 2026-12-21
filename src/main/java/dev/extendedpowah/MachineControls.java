@@ -14,10 +14,41 @@ import static dev.extendedpowah.ExtendedPowah.*;
 import static dev.extendedpowah.PowerGrid.compact;
 
 final class MachineControls {
+    private static void offer(MachineEntity machine, ServerPlayer player, ItemStack stack) {
+        var inventory = machine.inventory;
+        if (stack.isEmpty()) {
+            player.getInventory().placeItemBackInInventory(inventory.removeItem(0, 99));
+            return;
+        }
+        var current = inventory.getItem(0);
+        if (!inventory.canPlaceItem(0, stack) || !current.isEmpty() && !ItemStack.isSameItemSameComponents(current, stack)) {
+            ConsoleMenu.open(machine, player);
+            return;
+        }
+        int moved = Math.min(stack.getCount(), stack.getMaxStackSize() - current.getCount());
+        if (moved <= 0) return;
+        inventory.setItem(0, stack.copyWithCount(current.getCount() + moved));
+        stack.shrink(moved);
+    }
+
     static void use(PlayerInteractEvent.RightClickBlock event) {
         var level = event.getLevel();
         if (!(level.getBlockState(event.getPos()).getBlock() instanceof MachineBlock block)) return;
         var item = event.getItemStack();
+        if (event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND
+                && level.getBlockEntity(event.getPos()) instanceof MachineEntity target && target.inventory != null) {
+            boolean shift = event.getEntity().isShiftKeyDown();
+            boolean pedestal = target.station() == Beamline.Station.PEDESTAL;
+            if (item.isEmpty() && !shift || pedestal && (item.isEmpty() || !shift)) {
+                event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.SUCCESS);
+                if (level instanceof ServerLevel && event.getEntity() instanceof ServerPlayer player && !player.isSpectator()) {
+                    if (pedestal && (shift || !item.isEmpty())) offer(target, player, item);
+                    else ConsoleMenu.open(target, player);
+                }
+                return;
+            }
+        }
         if (block instanceof LineBlock line) {
             if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
             boolean vault = line.station == Beamline.Station.VAULT;

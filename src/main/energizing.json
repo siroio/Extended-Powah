@@ -217,7 +217,7 @@
     "ingredients": [
       "extendedpowah:quantum_alloy",
       "extendedpowah:photon_capsule",
-      "minecraft:barrel",
+      "ae2:interface",
       "ae2:engineering_processor",
       "ae2:logic_processor",
       "minecraft:obsidian"

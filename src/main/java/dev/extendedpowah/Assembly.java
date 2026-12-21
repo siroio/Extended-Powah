@@ -84,36 +84,43 @@ final class Assembly {
         poll(level, machine, false);
     }
 
-    static void poll(ServerLevel level, MachineEntity machine, boolean pulse) {
+    static String poll(ServerLevel level, MachineEntity machine, boolean pulse) {
         var center = machine.getBlockPos();
         var job = machine.crafter.job;
-        if (job != null && !job.ready()) return;
+        if (job != null && !job.ready()) {
+            if (!pulse) return "job";
+            if (grade(level, center) < job.minimumCoil()) return "frame";
+            if (!PhaseStation.locked(level, center, job.spec(), null)) return "phase";
+            if (job.missing().signum() > 0 && AssemblyFeed.withdraw(level, center, job)) machine.setChanged();
+            return "job";
+        }
         boolean automatic = pulse || level.hasNeighborSignal(center);
-        if (job == null && !automatic) return;
+        if (job == null && !automatic) return "ingredients";
         var destination = machine.inventory.destination(level);
         if (!automatic && destination == machine.inventory.auxiliary
-                && machine.inventory.feed(level) != machine.inventory.input) return;
+                && machine.inventory.feed(level) != machine.inventory.input) return "ingredients";
         int slot = freeSlot(destination);
-        if (slot < 0) return;
+        if (slot < 0) return "full";
         if (job != null) {
             destination.setItem(slot, machine.crafter.collect());
             destination.setChanged();
             machine.setChanged();
-            if (pulse || !automatic || freeSlot(destination) < 0) return;
+            if (pulse || !automatic || freeSlot(destination) < 0) return "success";
         }
         var source = PhaseStation.ingredients(level, machine);
-        if (source.getItem(0).isEmpty()) return;
+        if (source.getItem(0).isEmpty()) return "ingredients";
         int grade = grade(level, center);
-        if (grade < 0) return;
+        if (grade < 0) return "frame";
         if (source.getItem(0).is(ExtendedPowah.ANTIPROTON.get())) {
-            if (!Resonator.assemble(level, machine, grade, null, source.getItem(0).copy(), source.getItem(1).copy())) return;
+            if (!Resonator.assemble(level, machine, grade, null, source.getItem(0).copy(), source.getItem(1).copy())) return "resonance";
             source.removeItem(0, 1);
             source.removeItem(1, 1);
             source.setChanged();
             destination.setItem(freeSlot(destination), ExtendedPowah.RESONATOR.toStack());
             destination.setChanged();
+            return "success";
         } else {
-            craft(level, machine, null, grade, source.getItem(0), source.getItem(1), source, destination);
+            return craft(level, machine, null, grade, source.getItem(0), source.getItem(1), source, destination);
         }
     }
 
@@ -163,21 +170,21 @@ final class Assembly {
         balance(machine, player);
     }
 
-    private static void craft(ServerLevel level, MachineEntity machine, ServerPlayer player, int grade,
+    private static String craft(ServerLevel level, MachineEntity machine, ServerPlayer player, int grade,
                               ItemStack input, ItemStack catalyst, Container source, Container destination) {
         boolean automatic = player == null;
         var spec = Technology.upgrade(BuiltInRegistries.ITEM.getKey(input.getItem()).toString());
         if (spec == null) {
             if (!automatic) AssemblyDisplay.settings(player, machine.crafter, grade);
-            return;
+            return "ingredients";
         }
         if (!ConsoleInventory.unpacked(input)) {
             if (!automatic) player.sendSystemMessage(Component.translatable("console.extendedpowah.unpack"));
-            return;
+            return "unpack";
         }
         if (!PhaseStation.locked(level, machine.getBlockPos(), spec, player)) {
             if (!automatic) player.sendSystemMessage(Component.translatable("message.extendedpowah.phase_wait"));
-            return;
+            return "phase";
         }
         var reagent = MachineEntity.item(spec.catalyst());
         var job = spec.manufactured() ? new Fabrication(spec) : null;
@@ -189,13 +196,14 @@ final class Assembly {
                 MachineControls.cost(player, spec.cost());
                 if (job != null) AssemblyDisplay.preview(player, job, grade, machine.crafter.tuning);
             }
-            return;
+            return job != null && grade < job.minimumCoil() ? "frame"
+                    : !machine.grid.stored().covers(spec.cost()) ? "power" : "formula";
         }
         if (ExtendedPowah.spec(input.getItem()) == null && MachineEntity.charged(input)) {
             if (!automatic) player.sendSystemMessage(Component.translatable("message.extendedpowah.drain"));
-            return;
+            return "drain";
         }
-        if (!machine.grid.spend(spec.cost())) return;
+        if (!machine.grid.spend(spec.cost())) return "power";
         if (job != null) {
             machine.crafter.start(job, input);
             AssemblyFeed.deliver(source, job, automatic ? 2 : 0);
@@ -219,6 +227,7 @@ final class Assembly {
         }
         machine.setChanged();
         machine.signal(level, job == null ? QuantumShow.CONDENSE : QuantumShow.HARVEST);
+        return job == null ? "success" : "job";
     }
 
     static void balance(MachineEntity machine, ServerPlayer player) {

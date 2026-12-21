@@ -26,7 +26,10 @@ final class AssemblyFeed {
     }
 
     static boolean network(ServerLevel level, BlockPos pos, Fabrication job) {
-        if (!level.hasNeighborSignal(pos)) return false;
+        return level.hasNeighborSignal(pos) && withdraw(level, pos, job);
+    }
+
+    static boolean withdraw(ServerLevel level, BlockPos pos, Fabrication job) {
         boolean changed = false;
         for (var side : Direction.Plane.HORIZONTAL) {
             if (job.missing().signum() == 0) break;

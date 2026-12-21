@@ -19,6 +19,11 @@ final class LineBlock extends MachineBlock {
 
     @Override
     protected boolean triggerEvent(BlockState state, Level level, net.minecraft.core.BlockPos pos, int id, int data) {
+        if (id == PROJECTION && station == Beamline.Station.PEDESTAL && data >= 0 && data < 4) {
+            if (level.isClientSide() && level.getBlockEntity(pos) instanceof MachineEntity target)
+                target.inventory.project(PhaseStation.SIDES.get(data).getOpposite(), level.getGameTime());
+            return true;
+        }
         if (id != BEAM || station != Beamline.Station.SPLITTER) return super.triggerEvent(state, level, pos, id, data);
         if (level.isClientSide()) QuantumVisuals.illuminate(level, pos);
         return true;

@@ -54,6 +54,17 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
 
     @Override
     public void render(MachineEntity machine, float partial, PoseStack poses, MultiBufferSource buffers, int light, int overlay) {
+        var projection = ProjectionFrame.of(machine, partial);
+        if (projection != null) {
+            poses.pushPose();
+            projection.position(poses);
+            Minecraft.getInstance().getItemRenderer().renderStatic(projection.item(),
+                    net.minecraft.world.item.ItemDisplayContext.FIXED, 0xf000f0, overlay, poses,
+                    buffers, machine.getLevel(), (int) machine.getBlockPos().asLong());
+            poses.popPose();
+            projection.glow(poses.last(), buffers.getBuffer(PLASMA));
+            return;
+        }
         var part = PowahParts.select(machine);
         if (part != null) {
             poses.pushPose();

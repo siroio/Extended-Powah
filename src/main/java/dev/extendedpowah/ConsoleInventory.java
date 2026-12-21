@@ -51,6 +51,10 @@ final class ConsoleInventory extends SimpleContainer implements WorldlyContainer
     final Container auxiliary;
     private final GridMachine owner;
     private final int[] ports;
+    ItemStack image = ItemStack.EMPTY;
+    private ItemStack previous = ItemStack.EMPTY;
+    Direction travel;
+    long started;
 
     static ConsoleInventory create(GridMachine owner) {
         var layout = Layout.of(owner);
@@ -120,7 +124,16 @@ final class ConsoleInventory extends SimpleContainer implements WorldlyContainer
 
     ItemContainerContents snapshot() { return ItemContainerContents.fromItems(getItems()); }
 
-    void restore(ItemContainerContents stored) { stored.copyInto(getItems()); }
+    void restore(ItemContainerContents stored) {
+        if (layout == Layout.PEDESTAL && !getItem(0).isEmpty()) previous = getItem(0).copy();
+        stored.copyInto(getItems());
+    }
+
+    void project(Direction direction, long time) {
+        image = getItem(0).isEmpty() ? previous : getItem(0).copy();
+        travel = direction;
+        started = time;
+    }
 
     private final class Range implements Container {
         private final int offset;

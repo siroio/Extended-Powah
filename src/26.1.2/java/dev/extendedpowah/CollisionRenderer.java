@@ -44,9 +44,11 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
             RenderSetup.builder(PIPELINE).createRenderSetup());
 
     private final PowahParts parts;
+    private final net.minecraft.client.renderer.item.ItemModelResolver resolver;
 
     private CollisionRenderer(BlockEntityRendererProvider.Context context) {
         parts = new PowahParts(context);
+        resolver = context.itemModelResolver();
     }
 
     @SubscribeEvent
@@ -78,6 +80,8 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
         QuantumVisuals.Frame frame;
         float partial;
         PowahParts.Part part;
+        ProjectionFrame projection;
+        net.minecraft.client.renderer.item.ItemStackRenderState item;
     }
 
     @Override
@@ -89,6 +93,13 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
     public void extractRenderState(MachineEntity machine, State state, float partial, Vec3 camera,
                                    ModelFeatureRenderer.CrumblingOverlay overlay) {
         BlockEntityRenderer.super.extractRenderState(machine, state, partial, camera, overlay);
+        state.projection = ProjectionFrame.of(machine, partial);
+        if (state.projection != null) {
+            state.item = new net.minecraft.client.renderer.item.ItemStackRenderState();
+            resolver.updateForTopItem(state.item, state.projection.item(), net.minecraft.world.item.ItemDisplayContext.FIXED,
+                    machine.getLevel(), null, (int) machine.getBlockPos().asLong());
+            return;
+        }
         state.part = PowahParts.select(machine);
         state.frame = QuantumVisuals.frame(machine, partial, camera);
         state.partial = partial;
@@ -96,6 +107,14 @@ public final class CollisionRenderer implements BlockEntityRenderer<MachineEntit
 
     @Override
     public void submit(State state, PoseStack poses, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (state.projection != null) {
+            poses.pushPose();
+            state.projection.position(poses);
+            state.item.submit(poses, collector, 0xf000f0, OverlayTexture.NO_OVERLAY, 0);
+            poses.popPose();
+            collector.order(1).submitCustomGeometry(poses, PLASMA, state.projection::glow);
+            return;
+        }
         if (state.part != null) {
             poses.pushPose();
             var model = parts.position(state.part, poses);
