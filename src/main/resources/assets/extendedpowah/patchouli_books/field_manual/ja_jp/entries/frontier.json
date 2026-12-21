@@ -1,0 +1,84 @@
+{
+  "name": "重力子以降の巨大施設",
+  "icon": "extendedpowah:planck_observatory",
+  "category": "extendedpowah:engineering",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "建設と検査",
+      "text": "オーブで各制御器を作る。量子転移鍵を持つと未完成の骨格が見える。水色の線に沿って鉄ブロックを並べ、外側の8頂点に前段以上の超伝導コイル、四隅の中段に同条件のエネルギーセルを置く。$(br2)空手で画面を開き「構造検査」で相対座標を確認。全体を読み込んでおく。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "信号で工程を選ぶ",
+      "text": "制御器と同じ高さで北・東・南・西の4ブロック先にランプを置く。各入力強度0～15をN,E,S,Wとして計算。書見台やコンパレーターで値を変える。$(br2)画面の実測値で工程を選び、起動か本体への通電で実行。四隅のセルと中央に表示額ずつ、合計5倍のFEとQを用意する。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "段階を進める",
+      "text": "第3工程と宇宙の種子には側面の量子資源庫・物質バス・ME・公開QIOから実物4種を納める。途中で工程を変えると停止。$(br2)第3工程で16個できる素材を1個、前段階の結晶と量子組立炉に入れる。残りは後段で使う。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:axion_haloscope",
+      "title": "T6  アクシオン",
+      "text": "161×33×49$(br)鉄ブロック ×2648$(br)長い二重導波管の位相差を合わせる$(br2)(N−S, E−W) mod 16"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "測定値と製品",
+      "text": "(5, 3)$(br)軸性光子束 ×6$(br2)(8, 7)$(br)再生光エコー ×4$(br2)(15, 5)$(br)アクシオン凝縮体 ×16"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:neutralino_chamber",
+      "title": "T7  ニュートラリーノ",
+      "text": "129×65×129$(br)鉄ブロック ×4566$(br)二層の電離信号から共通の雑音を引く$(br2)N+E−S−W, N+W−S−E"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "測定値と製品",
+      "text": "(6, 0)$(br)原子核反跳記録 ×3$(br2)(-2, -14)$(br)背景事象記録 ×2$(br2)(9, 17)$(br)ニュートラリーノ残存核 ×16"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:gravitino_collider",
+      "title": "T8  グラビティーノ",
+      "text": "145×129×145$(br)鉄ブロック ×4870$(br)直交する二つの入射面でビームを交差させる$(br2)N×S−E×W, N+S−E−W"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "測定値と製品",
+      "text": "(66, 8)$(br)スレプトン束 ×4$(br2)(-115, -13)$(br)反スレプトン束 ×4$(br2)(2, 1)$(br)グラビティーノ崩壊残渣 ×16"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:inflaton_chamber",
+      "title": "T9  インフラトン",
+      "text": "161×97×161$(br)鉄ブロック ×5306$(br)内側の場を外殻へ段階的に増幅する$(br2)N+2E+4S+8W, N+E+S+W"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "測定値と製品",
+      "text": "(32, 15)$(br)偽真空気泡 ×3$(br2)(127, 22)$(br)膨張真空ドメイン ×2$(br2)(64, 27)$(br)インフラトン凍結モード ×16"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:planck_observatory",
+      "title": "T10  プランク",
+      "text": "193×161×193$(br)鉄ブロック ×8304$(br)合流する四本の基線の位相と強度を調整する$(br2)(N×E+S×W) mod 17, N²+E²+S²+W²"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "測定値と製品",
+      "text": "(13, 175)$(br)プランク時間標準器 ×2$(br2)(0, 289)$(br)プランク長基準器 ×2$(br2)(4, 428)$(br)量子時空計量 ×16$(br2)(1, 564)$(br)宇宙の種子 ×1"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:universe_seed",
+      "title": "宇宙の始まり",
+      "text": "天文台に各施設の第3工程の製品8個ずつとプランク結晶を入れ、実物15×10^34個を納入。$(br2)種子を設置して通電すると、毎tick残量が10^1000 FE、10^996 Qまで回復。重力子以上の量子複合管で送れる。"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "extendedpowah:frontier/vacuum_resonator",
+  "display": {
+    "icon": {
+      "id": "extendedpowah:dirac_core"
+    },
+    "title": {
+      "translate": "advancement.extendedpowah.dirac_core"
+    },
+    "description": {
+      "translate": "advancement.extendedpowah.dirac_core.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "collect": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "extendedpowah:dirac_core"
+          }
+        ]
+      }
+    }
+  }
+}

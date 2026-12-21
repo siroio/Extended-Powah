@@ -1,0 +1,30 @@
+{
+  "parent": "extendedpowah:frontier/inflaton_mode",
+  "display": {
+    "icon": {
+      "id": "extendedpowah:planck_metric"
+    },
+    "title": {
+      "translate": "advancement.extendedpowah.planck_metric"
+    },
+    "description": {
+      "translate": "advancement.extendedpowah.planck_metric.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "collect": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "extendedpowah:planck_metric"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "extendedpowah:frontier/crystal_planck",
+  "display": {
+    "icon": {
+      "id": "extendedpowah:universe_seed"
+    },
+    "title": {
+      "translate": "advancement.extendedpowah.universe_seed"
+    },
+    "description": {
+      "translate": "advancement.extendedpowah.universe_seed.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "collect": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "extendedpowah:universe_seed"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "extendedpowah:frontier/dirac_core",
+  "display": {
+    "icon": {
+      "id": "extendedpowah:axion_condensate"
+    },
+    "title": {
+      "translate": "advancement.extendedpowah.axion_condensate"
+    },
+    "description": {
+      "translate": "advancement.extendedpowah.axion_condensate.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "collect": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "extendedpowah:axion_condensate"
+          }
+        ]
+      }
+    }
+  }
+}

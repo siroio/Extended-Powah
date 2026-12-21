@@ -1,0 +1,30 @@
+{
+  "parent": "extendedpowah:frontier/assembly_matrix",
+  "display": {
+    "icon": {
+      "id": "extendedpowah:crystal_graviton"
+    },
+    "title": {
+      "translate": "advancement.extendedpowah.crystal_graviton"
+    },
+    "description": {
+      "translate": "advancement.extendedpowah.crystal_graviton.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "collect": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "extendedpowah:crystal_graviton"
+          }
+        ]
+      }
+    }
+  }
+}

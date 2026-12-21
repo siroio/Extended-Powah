@@ -1,0 +1,30 @@
+{
+  "parent": "extendedpowah:frontier/neutralino_relic",
+  "display": {
+    "icon": {
+      "id": "extendedpowah:gravitino_residue"
+    },
+    "title": {
+      "translate": "advancement.extendedpowah.gravitino_residue"
+    },
+    "description": {
+      "translate": "advancement.extendedpowah.gravitino_residue.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "collect": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "extendedpowah:gravitino_residue"
+          }
+        ]
+      }
+    }
+  }
+}

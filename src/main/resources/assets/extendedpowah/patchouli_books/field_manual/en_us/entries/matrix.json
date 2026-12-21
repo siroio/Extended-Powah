@@ -21,7 +21,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "extendedpowah:crystal_planck",
-      "text": "From T6, use eight coils of at least the preceding tier. Upgrade crystals with a photonic lattice, chiral substrate, Dirac core, neutron lamella and pulsar core in order. Tuning reaches level 18."
+      "text": "From T6, use eight coils of at least the preceding tier. Use the third product from each giant facility to upgrade the preceding crystal. See Facilities beyond Graviton. Tuning reaches level 18."
     }
   ]
 }

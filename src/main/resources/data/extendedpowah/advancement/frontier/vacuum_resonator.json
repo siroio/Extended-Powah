@@ -1,0 +1,30 @@
+{
+  "parent": "extendedpowah:frontier/crystal_graviton",
+  "display": {
+    "icon": {
+      "id": "extendedpowah:vacuum_resonator"
+    },
+    "title": {
+      "translate": "advancement.extendedpowah.vacuum_resonator"
+    },
+    "description": {
+      "translate": "advancement.extendedpowah.vacuum_resonator.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "collect": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "extendedpowah:vacuum_resonator"
+          }
+        ]
+      }
+    }
+  }
+}

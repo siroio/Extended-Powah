@@ -1,0 +1,84 @@
+{
+  "name": "Facilities beyond Graviton",
+  "icon": "extendedpowah:planck_observatory",
+  "category": "extendedpowah:engineering",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Construction",
+      "text": "Build the controller in an Orb. Hold a Quantum Key to project its iron rails. Place 8 coils at the outer corners and 4 energy cells halfway up those posts. Use the preceding tier or better. Inspect shows offsets. Keep the entire structure loaded."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Select a process",
+      "text": "Place redstone lamps four blocks north, east, south and west at controller height. Tune each signal (0–15) with comparators. Match the reading pair. Start manually or power the controller. Supply the listed FE and Q to EACH cell and the controller."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Advance a tier",
+      "text": "For the third run and Universe Seed, supply four bulk inputs via a side vault, matter bus, ME or public QIO. A partial shipment locks the recipe. Take one of the 16 products and the previous crystal to the Assembly Matrix. Keep the rest."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:axion_haloscope",
+      "title": "T6  Axion",
+      "text": "161×33×49$(br)Iron blocks ×2648$(br)Match the phases of two waveguides$(br2)(N−S, E−W) mod 16"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Readings and results",
+      "text": "(5, 3)$(br)Axial Photon Bunch ×6$(br2)(8, 7)$(br)Regenerated Photon Echo ×4$(br2)(15, 5)$(br)Axion Condensate ×16"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:neutralino_chamber",
+      "title": "T7  Neutralino",
+      "text": "129×65×129$(br)Iron blocks ×4566$(br)Subtract common noise from the two drift planes$(br2)N+E−S−W, N+W−S−E"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Readings and results",
+      "text": "(6, 0)$(br)Nuclear Recoil Track ×3$(br2)(-2, -14)$(br)Background Veto Trace ×2$(br2)(9, 17)$(br)Neutralino Relic ×16"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:gravitino_collider",
+      "title": "T8  Gravitino",
+      "text": "145×129×145$(br)Iron blocks ×4870$(br)Intersect the beams on perpendicular planes$(br2)N×S−E×W, N+S−E−W"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Readings and results",
+      "text": "(66, 8)$(br)Slepton Bunch ×4$(br2)(-115, -13)$(br)Antislepton Bunch ×4$(br2)(2, 1)$(br)Gravitino Residue ×16"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:inflaton_chamber",
+      "title": "T9  Inflaton",
+      "text": "161×97×161$(br)Iron blocks ×5306$(br)Amplify the inner field across the outer shells$(br2)N+2E+4S+8W, N+E+S+W"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Readings and results",
+      "text": "(32, 15)$(br)False Vacuum Bubble ×3$(br2)(127, 22)$(br)Inflated Domain ×2$(br2)(64, 27)$(br)Frozen Inflaton Mode ×16"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:planck_observatory",
+      "title": "T10  Planck",
+      "text": "193×161×193$(br)Iron blocks ×8304$(br)Match phase and intensity across four baselines$(br2)(N×E+S×W) mod 17, N²+E²+S²+W²"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Readings and results",
+      "text": "(13, 175)$(br)Planck Clock ×2$(br2)(0, 289)$(br)Planck Ruler ×2$(br2)(4, 428)$(br)Quantum Spacetime Metric ×16$(br2)(1, 564)$(br)Universe Seed ×1"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:universe_seed",
+      "title": "Cosmogenesis",
+      "text": "Use 8 of each tier product and a Planck Crystal at the observatory. Deliver 15 × 10^34 units. Place the seed and power it to refill up to 10^1000 FE and 10^996 Q per tick. Use Graviton or better phase pipes."
+    }
+  ]
+}

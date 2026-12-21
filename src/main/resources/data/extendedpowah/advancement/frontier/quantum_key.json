@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "extendedpowah:quantum_key"
+    },
+    "title": {
+      "translate": "advancement.extendedpowah.quantum_key"
+    },
+    "description": {
+      "translate": "advancement.extendedpowah.quantum_key.desc"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/obsidian.png",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "collect": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "extendedpowah:quantum_key"
+          }
+        ]
+      }
+    }
+  }
+}

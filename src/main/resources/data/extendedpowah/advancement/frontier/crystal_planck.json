@@ -1,0 +1,30 @@
+{
+  "parent": "extendedpowah:frontier/planck_metric",
+  "display": {
+    "icon": {
+      "id": "extendedpowah:crystal_planck"
+    },
+    "title": {
+      "translate": "advancement.extendedpowah.crystal_planck"
+    },
+    "description": {
+      "translate": "advancement.extendedpowah.crystal_planck.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "collect": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "extendedpowah:crystal_planck"
+          }
+        ]
+      }
+    }
+  }
+}

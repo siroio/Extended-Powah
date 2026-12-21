@@ -1,0 +1,30 @@
+{
+  "parent": "extendedpowah:frontier/pulsar_core",
+  "display": {
+    "icon": {
+      "id": "extendedpowah:inflaton_mode"
+    },
+    "title": {
+      "translate": "advancement.extendedpowah.inflaton_mode"
+    },
+    "description": {
+      "translate": "advancement.extendedpowah.inflaton_mode.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "collect": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "extendedpowah:inflaton_mode"
+          }
+        ]
+      }
+    }
+  }
+}

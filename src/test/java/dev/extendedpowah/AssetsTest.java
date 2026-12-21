@@ -189,4 +189,35 @@ class AssetsTest {
             assertTrue(ja.has(name + ".hint"), name);
         }
     }
+
+    @Test
+    void milestonesLeadFromTheQuantumKeyToTheUniverseSeed() throws IOException {
+        String previous = null;
+        for (String id : List.of("quantum_key",
+                "assembly_matrix",
+                "crystal_graviton",
+                "vacuum_resonator",
+                "dirac_core",
+                "axion_condensate",
+                "neutralino_relic",
+                "gravitino_residue",
+                "pulsar_core",
+                "inflaton_mode",
+                "planck_metric",
+                "crystal_planck",
+                "universe_seed")) {
+            try (var in = getClass().getResourceAsStream("/data/extendedpowah/advancement/frontier/" + id + ".json")) {
+                assertNotNull(in, id);
+                var node = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+                if (previous == null) assertFalse(node.has("parent"));
+                else assertEquals("extendedpowah:frontier/" + previous, node.get("parent").getAsString());
+                assertEquals("extendedpowah:" + id, node.getAsJsonObject("criteria").getAsJsonObject("collect")
+                        .getAsJsonObject("conditions").getAsJsonArray("items").get(0).getAsJsonObject().get("items").getAsString());
+                for (var lang : List.of("lang/en_us", "lang/ja_jp"))
+                    for (var label : List.of("title", "description"))
+                        assertTrue(json(lang).has(node.getAsJsonObject("display").getAsJsonObject(label).get("translate").getAsString()));
+            }
+            previous = id;
+        }
+    }
 }
