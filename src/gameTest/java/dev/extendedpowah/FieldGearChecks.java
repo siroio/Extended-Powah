@@ -126,6 +126,22 @@ final class FieldGearChecks {
         helper.assertTrue(player.getHealth() == 13 && drop.isRemoved() && !delayed.isRemoved(),
                 "Planck recovery and pickup delay");
         helper.assertTrue(player.getAttributeValue(NeoForgeMod.CREATIVE_FLIGHT) == 0, "Weakest suit piece limits flight");
+        var reserved = new ItemEntity(level, 5, 194, 0, new ItemStack(Items.DIAMOND));
+        reserved.setTarget(new java.util.UUID(1, 1));
+        level.addFreshEntity(reserved);
+        var batch = new java.util.ArrayList<ItemEntity>();
+        for (int i = 0; i < 40; i++) {
+            var extra = new ItemEntity(level, 7, 194, 0, new ItemStack(Items.EMERALD));
+            level.addFreshEntity(extra);
+            batch.add(extra);
+        }
+        FieldGear.update(player, 45);
+        helper.assertTrue(batch.stream().filter(ItemEntity::isRemoved).count() == 32 && !reserved.isRemoved(),
+                "One magnet pass picks up at most 32 eligible drops and honors ownership");
+        FieldGear.update(player, 50);
+        helper.assertTrue(batch.stream().allMatch(ItemEntity::isRemoved) && !reserved.isRemoved() && !delayed.isRemoved(),
+                "The next pass picks up the remainder without taking reserved drops");
+        reserved.discard();
         delayed.discard();
         for (var slot : new String[]{"ring", "bracelet", "necklace"}) curios.setEquippedCurio(slot, 0, ItemStack.EMPTY);
         FieldGear.update(player, 80);

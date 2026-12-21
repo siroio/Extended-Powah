@@ -3,6 +3,7 @@ package dev.extendedpowah;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -11,13 +12,19 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.level.entity.EntityTypeTest;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 
+import java.util.ArrayList;
+
 import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.*;
 
 final class FieldGear {
+    private static final int PICKUP_LIMIT = 32;
+    private static final EntityTypeTest<Entity, ItemEntity> DROPS = EntityTypeTest.forClass(ItemEntity.class);
+
     static EquipmentSlot slot(String family) {
         return switch (family) {
             case "field_helmet" -> EquipmentSlot.HEAD;
@@ -126,12 +133,11 @@ final class FieldGear {
     }
 
     private static void collect(ServerPlayer player, double radius) {
-        int budget = 32;
-        for (var drop : player.level().getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(radius),
+        var nearby = new ArrayList<ItemEntity>(PICKUP_LIMIT);
+        player.level().getEntities(DROPS, player.getBoundingBox().inflate(radius),
                 item -> item.isAlive() && !item.hasPickUpDelay() && item.distanceToSqr(player) <= radius * radius
-                        && (item.getTarget() == null || item.getTarget().equals(player.getUUID())))) {
-            drop.playerTouch(player);
-            if (--budget == 0) break;
-        }
+                        && (item.getTarget() == null || item.getTarget().equals(player.getUUID())),
+                nearby, PICKUP_LIMIT);
+        for (var drop : nearby) drop.playerTouch(player);
     }
 }
