@@ -1,4 +1,4 @@
-# Extended Powah! 0.19.0 アイテム図鑑
+# Extended Powah! 0.20.0 アイテム図鑑
 
 [双極縮退炉の配置図と点火表](crafting/degeneracy.png) ・ [建設から最初の発電まで](../degeneracy.md)
 
@@ -6,7 +6,7 @@
 
 タキオン以上で実物納入が必要な169配合は、支払い前に四方向の信号を合わせます。炉に更新元を使うと、設定品、現在の値、目標が表示されます。
 
-クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全644種を検索できます。英語表示は「Ext. Powah!」です。 [初期5段階での「ウェハー」の検索例](creative-search.png)では、光子ウェハーとレーザー加工機5段階が並びます。
+クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全651種を検索できます。英語表示は「Ext. Powah!」です。 [初期5段階での「ウェハー」の検索例](creative-search.png)では、光子ウェハーとレーザー加工機5段階が並びます。
 
 [工業素材6種のアニメーション](materials.gif) では、183〜188の16×16ドット絵を8倍で見比べられます。
 
@@ -14,13 +14,31 @@
 
 [上位機器の設置例](../equipment.png) では Powah! の機器モデル、接続方向に伸びる配管、各段階の発光部を確認できます。
 
-[全644種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
+[全651種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
 
 [手持ちの2×2配置](crafting/fluids.png) ・ [組立炉の制御ブロック](recipes/assembly_matrix.png) ・ [組立炉の層別配置図](crafting/assembly.png) ・ [加工機85台の作り方](#加工機のクラフト)
 
 [無限生成と貯蔵](#無限生成と貯蔵) ・ [冷却液の性能表](coolant.png) ・ [冷却液の色見本](../coolants.png) ・ [プラズマ熱源の性能表](heat.png) ・ [熱源の設置例](../heat-sources.png) ・ [エンダーセルとエンダーゲートの一覧](ender.png) ・ [組立炉の建て方](../../README.md#量子組立炉) ・ [アイコンの原寸画像](items) ・ [レシピと採掘の画像](recipes)
 
 鉄インゴット3個でバケツを作ったら、[無限水生成機](recipes/infinite_water_generator.png)と[無限溶岩生成機](recipes/infinite_lava_generator.png)を手持ちの2×2欄で作れます。
+
+## 時空制御盤と人工宇宙
+
+[建設と運転の手順](../spacetime.md) ・ [部品配置と配線](crafting/spacetime.png) ・ [制御盤の画面](crafting/field-console.png) ・ [稼働中の投影](crafting/spacetime-running.png) ・ [収束時の屈折](crafting/spacetime-ignition.png)
+
+| 番号 | アイテム | レシピ | 完成数 |
+| --- | --- | --- | --- |
+| 645 | [場エネルギー導管](items/field_conduit.png) | [作業台（3×3）](recipes/field_conduit.png) | 32 |
+| 646 | [場蓄積セル](items/field_cell.png) | [作業台（3×3）](recipes/field_cell.png) | 1 |
+| 647 | [位相検出器](items/field_probe.png) | [作業台（3×3）](recipes/field_probe.png) | 2 |
+| 648 | [時空制御盤](items/spacetime_controller.png) | [作業台（3×3）](recipes/spacetime_controller.png) | 1 |
+| 649 | [カシミール極板](items/casimir_plate.png) | [時空制御盤　工程 01](recipes/casimir_plate.png) | 4 |
+| 650 | [人工恒星核](items/stellar_nucleus.png) | [時空制御盤　工程 02](recipes/stellar_nucleus.png) | 1 |
+| 651 | [宇宙アンカー](items/cosmic_anchor.png) | [時空制御盤　工程 03](recipes/cosmic_anchor.png) | 1 |
+
+制御盤で極板4枚を作ると、真下のセルにも負エネルギーが4単位入ります。恒星核へ1枚と1単位、宇宙アンカーへ残り3枚と3単位を回します。
+
+[量子資源庫の搬出指定](crafting/vault-ledger.png) ・ [共振ドリルの面採掘と鉱脈採掘](crafting/drill-mode.png)
 
 ## 現場装備と飛行
 
