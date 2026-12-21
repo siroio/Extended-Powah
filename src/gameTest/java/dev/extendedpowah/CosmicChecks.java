@@ -14,6 +14,7 @@ final class CosmicChecks {
     static void verify(GameTestHelper helper) {
         var level = helper.getLevel();
         var center = new BlockPos(0, 230, 0);
+        for (int y = 1; y < 32; y++) level.setBlock(center.above(y), Blocks.AIR.defaultBlockState(), 2);
         for (var part : CosmicProgram.ALL)
             for (int x : CosmicProgram.SIDES) for (int z : CosmicProgram.SIDES)
                 level.setBlock(center.offset(x * part.radius, part.radius / 2, z * part.radius), Blocks.AIR.defaultBlockState(), 2);
@@ -51,6 +52,13 @@ final class CosmicChecks {
             output.clearContent();
             for (int i = 0; i < recipe.inputs.size(); i++) input.setItem(i, ItemBatch.stack(recipe.inputs.get(i)));
             int before = bank.stored(FieldBank.Channel.DEGENERACY);
+            if (recipe == CosmicProgram.CASIMIR) {
+                bank.receive(NEGATIVE, FieldBank.CELL_LIMIT - 3);
+                helper.assertTrue(LineOperations.run(level, device, true).status().equals("negative_full")
+                        && bank.stored(FieldBank.Channel.DEGENERACY) == before && !input.isEmpty(),
+                        "Extraction needs room for all four negative units");
+                bank.debit(NEGATIVE, bank.stored(NEGATIVE));
+            }
             for (int side : CosmicProgram.SIDES) {
                 var probe = CosmicRig.probe(center, side);
                 level.setBlock(probe.north(2), Blocks.STONE.defaultBlockState(), 2);
@@ -69,7 +77,17 @@ final class CosmicChecks {
             helper.assertTrue(result.status().equals("power"), "A valid rig still needs FE and Q " + recipe + " " + result
                     + " west " + CosmicRig.actual(level, center, -1) + "/" + recipe.target(bank,-1)
                     + " east " + CosmicRig.actual(level, center, 1) + "/" + recipe.target(bank,1));
-            device.grid.credit(recipe.cost);
+            if (recipe == CosmicProgram.COSMOS) {
+                var seed = (MachineEntity) level.getBlockEntity(center.above(32));
+                for (int y = 1; y < 32; y++)
+                    level.setBlock(center.above(y), ExtendedPowah.PIPE.get().defaultBlockState(), 2);
+                LineOperations.run(level, seed, true);
+                PipeNetwork.push(level, seed);
+                PipeNetwork.push(level, seed);
+                helper.assertTrue(device.grid.stored().equals(recipe.cost)
+                        && seed.grid.stored().equals(Beamline.flux(1000).minus(recipe.cost)),
+                        "The seed supplies exactly one operation and retains its unused FE and quarks");
+            } else device.grid.credit(recipe.cost);
             for (int i = 0; i < output.getContainerSize(); i++) output.setItem(i, new ItemStack(Items.STONE, 64));
             helper.assertTrue(LineOperations.run(level, device, true).status().equals("full") && bank.stored(FieldBank.Channel.DEGENERACY) == before
                     && device.grid.stored().equals(recipe.cost) && !input.isEmpty(), "Output blockage is atomic across all resources");

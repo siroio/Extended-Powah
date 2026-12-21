@@ -93,6 +93,11 @@ abstract class GridMachine extends BlockEntity {
 
     boolean accepts(ServerLevel level, Technology.Medium medium) {
         if (vault != null || station() == Beamline.Station.FIELD_CELL || station() == Beamline.Station.PEDESTAL) return false;
+        if (program != null) return switch (medium) {
+            case POWER -> grid.stored().energy().compareTo(program.cost.energy()) < 0;
+            case QUARKS -> grid.stored().particles().compareTo(program.cost.particles()) < 0;
+            default -> false;
+        };
         if (block().isPress() || station() != null) return !emitting();
         if (block() == ExtendedPowah.MATRIX.get()) return true;
         if (spec() == null) return false;
