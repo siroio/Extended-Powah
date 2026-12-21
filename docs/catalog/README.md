@@ -1,10 +1,10 @@
-# Extended Powah! 0.11.0 アイテム図鑑
+# Extended Powah! 0.12.0 アイテム図鑑
 
 [四方向の位相同期](crafting/phase.png) ・ [手引きの作り方](crafting/field-manual.png) ・ [計算例と自動化](../../README.md#四方向の位相同期)
 
 タキオン以上で実物納入が必要な64配合は、支払い前に四方向の信号を合わせます。炉に更新元を使うと、設定品、現在の値、目標が表示されます。
 
-クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全244種を検索できます。英語表示は「Ext. Powah!」です。 [「ウェハー」で検索](creative-search.png)すると、光子ウェハーとレーザー加工機5段階が並びます。
+クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全258種を検索できます。英語表示は「Ext. Powah!」です。 [「ウェハー」で検索](creative-search.png)すると、光子ウェハーとレーザー加工機5段階が並びます。
 
 [工業素材6種のアニメーション](materials.gif) では、183〜188の16×16ドット絵を8倍で見比べられます。
 
@@ -12,13 +12,34 @@
 
 [上位機器の設置例](../equipment.png) では Powah! の機器モデル、接続方向に伸びる配管、各段階の発光部を確認できます。
 
-[全244種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
+[全258種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
 
 [手持ちの2×2配置](crafting/fluids.png) ・ [組立炉の制御ブロック](recipes/assembly_matrix.png) ・ [組立炉の層別配置図](crafting/assembly.png) ・ [加工機60台の作り方](#加工機のクラフト)
 
 [無限生成と貯蔵](#無限生成と貯蔵) ・ [冷却液の性能表](coolant.png) ・ [冷却液の色見本](../coolants.png) ・ [プラズマ熱源の性能表](heat.png) ・ [熱源の設置例](../heat-sources.png) ・ [エンダーセルとエンダーゲートの一覧](ender.png) ・ [組立炉の建て方](../../README.md#量子組立炉) ・ [アイコンの原寸画像](items) ・ [レシピと採掘の画像](recipes)
 
 鉄インゴット3個でバケツを作ったら、[無限水生成機](recipes/infinite_water_generator.png)と[無限溶岩生成機](recipes/infinite_lava_generator.png)を手持ちの2×2欄で作れます。
+
+## 地層掘削と恒星鍛造
+
+[掘削機と資源庫の接続図](crafting/strata.png) ・ [長基線干渉計の全景](../beamline.png) ・ [4工程の磁場設定と必要量](crafting/stellar.png) ・ [運転手順](../../README.md#地層掘削と恒星鍛造)
+
+| 番号 | アイテム | 製造設備 | 材料と消費量 |
+| ---: | --- | --- | --- |
+| 245 | [量子地層掘削機](items/strata_drill.png) | Energizing Orb | [240,000,000 FE](recipes/strata_drill.png) |
+| 246 | [量子資源庫](items/resource_vault.png) | Energizing Orb | [160,000,000 FE](recipes/resource_vault.png) |
+| 247 | [物質バス](items/matter_bus.png) | Energizing Orb | [40,000,000 FE](recipes/matter_bus.png) |
+| 248 | [フレーバー検出器](items/flavor_detector.png) | Energizing Orb | [2,000,000,000 FE](recipes/flavor_detector.png) |
+| 249 | [同位体分離塔](items/isotope_column.png) | Energizing Orb | [2,000,000,000 FE](recipes/isotope_column.png) |
+| 250 | [中性子圧縮機](items/neutron_compressor.png) | Energizing Orb | [2,000,000,000 FE](recipes/neutron_compressor.png) |
+| 251 | [恒星鍛造炉](items/stellar_forge.png) | Energizing Orb | [2,000,000,000 FE](recipes/stellar_forge.png) |
+| 252 | [電子ニュートリノスペクトル](items/electron_spectrum.png) | 長基線干渉計 ＋ フレーバー検出器 | [両端で各 10^99 FE ＋ 10^95 Q](recipes/electron_spectrum.png) |
+| 253 | [ミューニュートリノスペクトル](items/muon_spectrum.png) | 長基線干渉計 ＋ フレーバー検出器 | [両端で各 10^99 FE ＋ 10^95 Q](recipes/muon_spectrum.png) |
+| 254 | [タウニュートリノスペクトル](items/tau_spectrum.png) | 長基線干渉計 ＋ フレーバー検出器 | [両端で各 10^99 FE ＋ 10^95 Q](recipes/tau_spectrum.png) |
+| 255 | [鉄56試料](items/iron_isotope.png) | 同位体分離塔 | [10^100 FE ＋ 10^96 Q](recipes/iron_isotope.png) |
+| 256 | [中性子縮退層](items/neutron_lamella.png) | 中性子圧縮機 | [2 ×（10^100 FE ＋ 10^96 Q）](recipes/neutron_lamella.png) |
+| 257 | [クォークプラズマ](items/quark_plasma.png) | 中性子圧縮機 | [2 ×（10^100 FE ＋ 10^96 Q）](recipes/quark_plasma.png) |
+| 258 | [パルサーコア](items/pulsar_core.png) | 恒星鍛造炉 | [10^101 FE ＋ 10^97 Q](recipes/pulsar_core.png) |
 
 ## 三光路干渉計とディラックコア
 
