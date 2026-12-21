@@ -1,4 +1,4 @@
-# Extended Powah! 0.20.0 アイテム図鑑
+# Extended Powah! 0.21.0 アイテム図鑑
 
 [双極縮退炉の配置図と点火表](crafting/degeneracy.png) ・ [建設から最初の発電まで](../degeneracy.md)
 
@@ -6,7 +6,7 @@
 
 タキオン以上で実物納入が必要な169配合は、支払い前に四方向の信号を合わせます。炉に更新元を使うと、設定品、現在の値、目標が表示されます。
 
-クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全651種を検索できます。英語表示は「Ext. Powah!」です。 [初期5段階での「ウェハー」の検索例](creative-search.png)では、光子ウェハーとレーザー加工機5段階が並びます。
+クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全653種を検索できます。英語表示は「Ext. Powah!」です。 [初期5段階での「ウェハー」の検索例](creative-search.png)では、光子ウェハーとレーザー加工機5段階が並びます。
 
 [工業素材6種のアニメーション](materials.gif) では、183〜188の16×16ドット絵を8倍で見比べられます。
 
@@ -14,13 +14,22 @@
 
 [上位機器の設置例](../equipment.png) では Powah! の機器モデル、接続方向に伸びる配管、各段階の発光部を確認できます。
 
-[全651種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
+[全653種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
 
 [手持ちの2×2配置](crafting/fluids.png) ・ [組立炉の制御ブロック](recipes/assembly_matrix.png) ・ [組立炉の層別配置図](crafting/assembly.png) ・ [加工機85台の作り方](#加工機のクラフト)
 
 [無限生成と貯蔵](#無限生成と貯蔵) ・ [冷却液の性能表](coolant.png) ・ [冷却液の色見本](../coolants.png) ・ [プラズマ熱源の性能表](heat.png) ・ [熱源の設置例](../heat-sources.png) ・ [エンダーセルとエンダーゲートの一覧](ender.png) ・ [組立炉の建て方](../../README.md#量子組立炉) ・ [アイコンの原寸画像](items) ・ [レシピと採掘の画像](recipes)
 
 鉄インゴット3個でバケツを作ったら、[無限水生成機](recipes/infinite_water_generator.png)と[無限溶岩生成機](recipes/infinite_lava_generator.png)を手持ちの2×2欄で作れます。
+
+## 真空からの資材調達
+
+[導入と運転の手順](../extraction.md) ・ [配置](crafting/harvest-pair.png) ・ [10段階の強化](crafting/extraction.png) ・ [抽出画面](crafting/extractor.png) ・ [増幅画面](crafting/ore-amplifier.png) ・ [抽出候補](crafting/extraction-pool.png) ・ [鉱石変換表](crafting/amplification.png)
+
+| 番号 | アイテム | レシピ | 完成数 |
+| --- | --- | --- | --- |
+| 652 | [真空ゆらぎ抽出機](items/vacuum_extractor.png) | [作業台（3×3）](recipes/vacuum_extractor.png) | 1 |
+| 653 | [量子鉱石増幅機](items/ore_amplifier.png) | [作業台（3×3）](recipes/ore_amplifier.png) | 1 |
 
 ## 時空制御盤と人工宇宙
 
