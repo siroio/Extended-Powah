@@ -15,6 +15,7 @@ enum CosmicProgram {
             new Part("cosmic_anchor"), new Part("stellar_nucleus"), new Part("casimir_plate", 3),
             new Part("inflaton_mode", 8), new Part("planck_metric", 8), new Part("crystal_planck"));
 
+    static final int[] SIDES = {-1, 1};
     static final List<CosmicProgram> ALL = List.of(values());
     final int radius;
     final Flux cost;

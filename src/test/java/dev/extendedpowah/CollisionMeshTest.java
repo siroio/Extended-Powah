@@ -6,6 +6,18 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CollisionMeshTest {
     @Test
+    void rotatingSpacetimeProjectionStaysFiniteAtAllThreeScales() {
+        for (var program : CosmicProgram.ALL) for (int step = 0; step < 240; step += 3) {
+            int[] count = {0};
+            CollisionMesh.spacetime(step%60, step, program, 0, 1, 0, (x,y,z,color,alpha) -> {
+                assertTrue(Double.isFinite(x+y+z) && alpha >= 0 && alpha <= 1);
+                count[0]++;
+            });
+            assertTrue(count[0] > 200 && count[0] < 2500);
+        }
+    }
+
+    @Test
     void allThreeLightPathsFollowThePrismsAndMeetAtTheReceiver() {
         var axes = new boolean[4];
         for (int tick = 0; tick < 16; tick++) {

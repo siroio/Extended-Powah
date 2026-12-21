@@ -8,7 +8,6 @@ import static dev.extendedpowah.Beamline.Station;
 import static dev.extendedpowah.LineOperations.Result;
 
 final class CosmicRig {
-    static final int[] SIDES = {-1, 1};
 
     static MachineEntity cell(Level level, BlockPos center) {
         var pos = center.below();
@@ -20,7 +19,7 @@ final class CosmicRig {
 
     static int feedback(Level level, BlockPos pos) {
         int value = 0;
-        for (int side : SIDES) {
+        for (int side : CosmicProgram.SIDES) {
             var center = probe(pos, -side);
             if (!level.isLoaded(center) || !(level.getBlockEntity(center) instanceof MachineEntity device)
                     || device.program == null) continue;
@@ -37,7 +36,7 @@ final class CosmicRig {
         int bits = cell == null ? 0 : device.program.target(cell.fields, -1) * 16 + device.program.target(cell.fields, 1);
         if (bits == device.sensorBits) return;
         device.sensorBits = bits;
-        for (int side : SIDES) {
+        for (int side : CosmicProgram.SIDES) {
             var pos = probe(center, side);
             if (level.isLoaded(pos) && level.getBlockState(pos).is(ExtendedPowah.FIELD_PROBE.get()))
                 level.updateNeighbourForOutputSignal(pos, ExtendedPowah.FIELD_PROBE.get());
@@ -49,7 +48,7 @@ final class CosmicRig {
     }
 
     static Result frame(Level level, BlockPos center, CosmicProgram program) {
-        for (int side : SIDES) {
+        for (int side : CosmicProgram.SIDES) {
             var pos = probe(center, side);
             if (!level.isLoaded(pos)) return new Result("unloaded", pos, null, null);
             if (!level.getBlockState(pos).is(ExtendedPowah.FIELD_PROBE.get()))
@@ -62,7 +61,7 @@ final class CosmicRig {
                 case STAR -> LineUpgrade.REFLECTOR;
                 case COSMOS -> LineUpgrade.ARRAY;
             };
-            for (int x : SIDES) for (int z : SIDES) {
+            for (int x : CosmicProgram.SIDES) for (int z : CosmicProgram.SIDES) {
                 var pos = center.offset(x * radius, radius / 2, z * radius);
                 if (!level.isLoaded(pos)) return new Result("unloaded", pos, null, null);
                 if (!level.getBlockState(pos).is(ExtendedPowah.UPGRADES.get(component).get()))
@@ -90,7 +89,7 @@ final class CosmicRig {
         if (fault != null) return fault;
         if (!program.supplied(bank)) return new Result("need_fields");
         if (!program.hasRoom(bank)) return new Result("negative_full");
-        for (int side : SIDES) {
+        for (int side : CosmicProgram.SIDES) {
             if (actual(level, center, side) != program.target(bank, side)) return new Result("feedback");
         }
         var input = new ItemBatch(PhaseStation.ingredients(level, device));

@@ -111,7 +111,7 @@ final class ConsoleMenu extends AbstractContainerMenu {
         readings.set(17, machine.program.ordinal());
         for (var channel : FieldBank.CHANNELS)
             readings.set(18 + channel.ordinal(), cell == null ? 0 : cell.fields.stored(channel));
-        for (int side : CosmicRig.SIDES) {
+        for (int side : CosmicProgram.SIDES) {
             readings.set(side < 0 ? 15 : 16, CosmicRig.actual(level, center, side));
             readings.set(side < 0 ? 24 : 25, cell == null ? 0 : machine.program.target(cell.fields, side));
         }

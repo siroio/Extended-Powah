@@ -235,6 +235,47 @@ final class CollisionMesh {
 
     static final double CONVERGENCE = 2.65;
 
+    static void spacetime(double age, double clock, CosmicProgram program, double x, double y, double z, Vertex out) {
+        if (age < 0) return;
+        double r = program.radius;
+        double h = r * .34 + 2;
+        double pulse = FieldOptics.envelope(age, 32);
+        double spin = TAU * clock / 240;
+        double a = cos(3*spin), b = sin(3*spin), c = cos(2*spin), d = sin(2*spin);
+        double size = (1.35+r*.092) * (1-.62*pulse);
+        int tint = program == CosmicProgram.STAR ? 0xffaa58 : program == CosmicProgram.COSMOS ? 0xae9dff : ICE;
+        var mesh = new CollisionMesh(out, 30, false, x, y + focus(false) - h, z);
+        var corners = new Point[16];
+        for (int i = 0; i < 16; i++) {
+            double u = (i&1)*2-1, v = (i&2)-1, w = (i&4)/2-1, t = (i&8)/4-1;
+            double scale = 3.1*size / (3.1 - u*b - t*a);
+            double xx = (u*a-t*b)*scale;
+            double yy = (v*c-w*d)*scale;
+            double zz = (v*d+w*c)*scale;
+            corners[i] = new Point(xx*c-zz*d, h+yy, zz*c+xx*d);
+            mesh.flash(corners[i].x, corners[i].y, corners[i].z, size*.13, size*.13, WHITE, .86);
+            for (int bit = 1; bit < 16; bit *= 2) if ((i & bit) != 0) {
+                var from = corners[i^bit];
+                mesh.stroke(from, corners[i], .15*size, tint, .14, .14);
+                mesh.stroke(from, corners[i], .026*size, bit == 8 ? WHITE : ICE, .87, .87);
+            }
+        }
+        var focus = new Point(0, h, 0);
+        for (int sx : SIGNS) for (int sz : SIGNS) {
+            var terminal = new Point(sx*(r*.76-1), r*.64+1, sz*(r*.76-1));
+            mesh.stroke(terminal,focus,.014*r,ICE,.35,.02);
+            if (pulse > .001) mesh.flow(terminal, focus, min(1, age/17), .025*r, tint, pulse);
+        }
+        double flare = (1.6+.11*r)*(.5+2*pulse);
+        mesh.flash(0,h,0,flare*2,flare,tint,.42+.44*pulse);
+        mesh.flash(0,h,0,flare*.3,flare*.3,WHITE,.96);
+        if (program == CosmicProgram.COSMOS) {
+            var seed = new Point(0,32,0);
+            mesh.stroke(focus,seed,.7,WHITE,.63,.23);
+            if (pulse > 0) mesh.flow(focus,seed,Math.clamp((age-14)/16,0,1),1.4,tint,pulse);
+        }
+    }
+
     static void compression(double age, double clock, int tint, double x, double y, double z, Vertex out) {
         if (age < 0) return;
         var mesh = new CollisionMesh(out, 30, false, x, y + focus(false) - CONVERGENCE, z);

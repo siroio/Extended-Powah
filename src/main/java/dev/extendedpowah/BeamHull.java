@@ -26,6 +26,57 @@ final class BeamHull {
     final Chamber chamber;
     final boolean preview;
     final int reactorLight;
+    final CosmicProgram program;
+
+    BeamHull(CosmicProgram program, boolean distant) {
+        facility = null;
+        chamber = null;
+        preview = false;
+        reactorLight = 0;
+        span = 0;
+        s = 1;
+        this.program = program;
+        for (int x : CosmicProgram.SIDES) for (int z : CosmicProgram.SIDES) {
+            var start = new P(x * .8, 1.4, z * .8);
+            var tangent = new P(x, 0, -z).unit();
+            for (var layer : CosmicProgram.ALL) {
+                double r = layer.radius;
+                var end = new P(x*r, r/2, z*r);
+                var delta = end.sub(start);
+                int length = (int) r / 4 + 2;
+                double width = .72 + r/55;
+                var track = tangent.scale(.84*width);
+                var lift = new P(0, .64*width, 0);
+                bar(start, end, width*1.55, width*1.35, CARBON);
+                for (int side : CosmicProgram.SIDES) {
+                    var offset = track.scale(side);
+                    bar(start.add(offset), end.add(offset), .38*width, .87*width, ALLOY);
+                    bar(start.add(offset).add(lift), end.add(offset).add(lift), .14*width, .13*width, CYAN);
+                }
+                if (!distant) for (int i=0; i<length; i++) {
+                    var a = start.add(delta.scale((i+.05)/length));
+                    var b = start.add(delta.scale((i+.76)/length));
+                    bar(a.add(lift), b.add(lift), width*1.32, width*.4, i%3 == 0 ? EDGE : NAVY);
+                    bar(a.sub(track), a.add(track), width*.4, width*1.9, i%4 == 0 ? COPPER : ALLOY);
+                    for (int side : CosmicProgram.SIDES) {
+                        var strut = track.scale(side * 1.33);
+                        bar(a.add(strut).sub(lift), b.add(strut).add(lift), .19*width, .22*width, CERAMIC);
+                    }
+                }
+                var top = end.add(new P(0, width*2.8, 0));
+                bar(end.sub(lift.scale(3)), top, width*2.6, width*2.35, NAVY);
+                bar(end, top, width*2.82, width*2.58, ALLOY);
+                bar(top, top.add(lift.scale(.5)), width*2.92, width*2.72, AMBER);
+                if (layer == program) {
+                    var tip = new P(x*(r*.76), r*.64+1, z*(r*.76));
+                    bar(top, tip, width*1.54, width*1.45, CERAMIC);
+                    bar(tip, tip.add(new P(-x,0,-z)), width*1.46, width*1.36, CYAN);
+                    break;
+                }
+                start = end;
+            }
+        }
+    }
 
     BeamHull(int grade, boolean distant) {
         facility = null;
@@ -33,11 +84,13 @@ final class BeamHull {
         preview = false;
         span = 0;
         s = 1;
+        program = null;
         reactorLight = Integer.parseInt(Technology.STAGES.get(grade - 1).color(), 16);
         new InstrumentShell(mesh, distant, reactorLight).compression();
     }
 
     BeamHull(Chamber chamber, boolean distant) {
+        program = null;
         reactorLight = 0;
         this.chamber = chamber;
         facility = null;
@@ -52,6 +105,7 @@ final class BeamHull {
     }
 
     BeamHull(Frontier line, boolean guide, boolean distant) {
+        program = null;
         reactorLight = 0;
         facility = line;
         chamber = null;
@@ -94,6 +148,7 @@ final class BeamHull {
         facility = null;
         preview = false;
         chamber = null;
+        program = null;
         reactorLight = 0;
         this.span = span;
         s = min(2.7, min(span / 7.5, min(up, min(west, east)) / 3.8));

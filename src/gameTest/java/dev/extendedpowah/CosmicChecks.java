@@ -15,7 +15,7 @@ final class CosmicChecks {
         var level = helper.getLevel();
         var center = new BlockPos(0, 230, 0);
         for (var part : CosmicProgram.ALL)
-            for (int x : CosmicRig.SIDES) for (int z : CosmicRig.SIDES)
+            for (int x : CosmicProgram.SIDES) for (int z : CosmicProgram.SIDES)
                 level.setBlock(center.offset(x * part.radius, part.radius / 2, z * part.radius), Blocks.AIR.defaultBlockState(), 2);
         for (var pos : java.util.List.of(center, center.below(), center.above(32)))
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
@@ -29,7 +29,7 @@ final class CosmicChecks {
         var cell = place(level, center.below(), "field_cell");
         var bank = cell.fields;
         for (var channel : FieldBank.CHANNELS) if (channel != NEGATIVE) bank.receive(channel, 24);
-        for (int x : CosmicRig.SIDES) place(level, center.offset(4 * x, 0, 0), "field_probe");
+        for (int x : CosmicProgram.SIDES) place(level, center.offset(4 * x, 0, 0), "field_probe");
         for (var recipe : CosmicProgram.ALL) {
             if (recipe != CosmicProgram.CASIMIR) helper.assertTrue(menu.clickMenuButton(player, 2), "Select next program");
             helper.assertTrue(device.program == recipe && LineOperations.run(level, device, false).fault() != null,
@@ -40,7 +40,7 @@ final class CosmicChecks {
                 case COSMOS -> "coherence_array";
             };
             int radius = recipe.radius;
-            for (int x : CosmicRig.SIDES) for (int z : CosmicRig.SIDES)
+            for (int x : CosmicProgram.SIDES) for (int z : CosmicProgram.SIDES)
                 place(level, center.offset(x * radius, radius / 2, z * radius), part);
             if (recipe == CosmicProgram.COSMOS) {
                 helper.assertTrue(LineOperations.run(level, device, false).status().equals("need_seed"), "The seed must be present");
@@ -51,14 +51,14 @@ final class CosmicChecks {
             output.clearContent();
             for (int i = 0; i < recipe.inputs.size(); i++) input.setItem(i, ItemBatch.stack(recipe.inputs.get(i)));
             int before = bank.stored(FieldBank.Channel.DEGENERACY);
-            for (int side : CosmicRig.SIDES) {
+            for (int side : CosmicProgram.SIDES) {
                 var probe = CosmicRig.probe(center, side);
                 level.setBlock(probe.north(2), Blocks.STONE.defaultBlockState(), 2);
                 level.setBlock(probe.north(2).above(), Blocks.REDSTONE_WIRE.defaultBlockState(), 2);
             }
             helper.assertTrue(LineOperations.run(level, device, true).status().equals("feedback") && !input.isEmpty(),
                     "Mismatched signals do not consume ingredients");
-            for (int side : CosmicRig.SIDES) {
+            for (int side : CosmicProgram.SIDES) {
                 var probe = CosmicRig.probe(center, side);
                 int value = CosmicRig.feedback(level, probe);
                 helper.assertTrue(value > 0 && value <= 15, "Probes emit comparator-safe signals");

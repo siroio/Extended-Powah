@@ -32,6 +32,7 @@ public final class QuantumVisuals {
     private static final Map<BlockPos, Playback> machines = new LinkedHashMap<>();
     private static final Map<BlockPos, Beam> beams = new LinkedHashMap<>();
     private record Beam(long started) {}
+    private static final Map<Integer, BeamHull> cosmos = new java.util.HashMap<>();
     private static final Map<Integer, BeamHull> reactors = new java.util.HashMap<>();
     private static final Map<Chamber, BeamHull> chambers = new java.util.EnumMap<>(Chamber.class);
     private static final Map<Chamber, BeamHull> distantChambers = new java.util.EnumMap<>(Chamber.class);
@@ -88,7 +89,9 @@ public final class QuantumVisuals {
             CollisionMesh.Vertex draw = (x, y, z, color, alpha) ->
                     buffer.addVertex(pose, (float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F)
                             .setColor(color | ((int) (255 * alpha) << 24));
-            if (hull != null && hull.reactorLight != 0)
+            if (hull != null && hull.program != null)
+                CollisionMesh.spacetime(time, clock, hull.program, xCamera, yCamera, zCamera, draw);
+            else if (hull != null && hull.reactorLight != 0)
                 CollisionMesh.compression(time, clock, hull.reactorLight, xCamera, yCamera, zCamera, draw);
             else if (hull != null && hull.chamber != null)
                 CollisionMesh.chamber(time, clock, hull.chamber, xCamera, yCamera, zCamera, draw);
@@ -111,6 +114,7 @@ public final class QuantumVisuals {
         var block = new AABB(machine.getBlockPos());
         var facility = Frontier.of(machine.station());
         if (facility != null) return block.inflate(facility.x + 5, facility.y + 5, facility.z + 5);
+        if (machine.station() == Beamline.Station.CONTROL) return block.inflate(69, 44, 69);
         if (machine.station() == Beamline.Station.PULSAR) return block.inflate(26, 17, 15);
         var chamber = Chamber.of(machine.station());
         if (chamber != null) return block.inflate(chamber.radius + 2);
@@ -125,6 +129,28 @@ public final class QuantumVisuals {
 
     static Frame frame(MachineEntity machine, float partial, Vec3 camera) {
         var station = machine.station();
+        if (station == Beamline.Station.CONTROL) {
+            if (world == null || world != machine.getLevel()) return null;
+            var pos = machine.getBlockPos();
+            var mount = mounts.computeIfAbsent(machine, key -> new Mount());
+            if (world.getGameTime() >= mount.checked + 20) {
+                mount.checked = world.getGameTime();
+                mount.grade = 0;
+                if (CosmicRig.cell(world, pos) != null) for (var program : CosmicProgram.ALL) {
+                    if (CosmicRig.frame(world, pos, program) != null) break;
+                    mount.grade++;
+                }
+            }
+            if (mount.grade == 0) return null;
+            var eye = camera.subtract(Vec3.atCenterOf(pos));
+            boolean far = eye.lengthSqr() > 96*96;
+            var hull = cosmos.computeIfAbsent(far ? -mount.grade : mount.grade,
+                    k -> new BeamHull(CosmicProgram.ALL.get(Math.abs(k)-1), k < 0));
+            var beam = beams.get(pos);
+            float age = beam == null ? far ? -1 : 32 : world.getGameTime() - beam.started + partial;
+            return new Frame(BeamHull.STAGE, age, false, eye.x, eye.y, eye.z, null, hull,
+                    world.getGameTime() % 240 + partial);
+        }
         if (station == Beamline.Station.PULSAR) {
             if (world == null || world != machine.getLevel()) return null;
             var pos = machine.getBlockPos();
@@ -230,9 +256,9 @@ public final class QuantumVisuals {
             machines.clear();
             beams.clear();
             mounts.clear();
-            boolean returning = world != null && world.dimension().equals(QuantumKey.DESTINATION);
+            boolean returning = world != null && QuantumTravel.remote(world);
             world = level;
-            arrival = level != null && (returning || level.dimension().equals(QuantumKey.DESTINATION))
+            arrival = level != null && (returning || QuantumTravel.remote(level))
                     ? new Playback(TRANSIT, null, false) : null;
         }
         var player = mc.player;
@@ -287,7 +313,11 @@ public final class QuantumVisuals {
             var station = target.station();
             var line = Frontier.of(station);
             var chamber = Chamber.of(station);
-            if (station == Beamline.Station.PULSAR && mount.grade > 0) {
+            if (station == Beamline.Station.CONTROL && mount.grade > 0) {
+                double r = CosmicProgram.ALL.get(mount.grade - 1).radius;
+                best = project(best, camera, view, projection, zeroToOne,
+                        origin.add(0, r*.34+2, 0), 4 + .31*r, FieldOptics.envelope(t,32), t*.12, .78, .52);
+            } else if (station == Beamline.Station.PULSAR && mount.grade > 0) {
                 best = project(best, camera, view, projection, zeroToOne,
                         origin.add(0,CollisionMesh.CONVERGENCE,0), 8.1, FieldOptics.envelope(t, Degeneracy.PERIOD),
                         t*.15, .77, .36);
