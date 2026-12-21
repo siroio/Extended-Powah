@@ -8,7 +8,17 @@
       "type": "patchouli:spotlight",
       "item": "extendedpowah:resonance_drill_starter",
       "title": "Start at a workbench",
-      "text": "Put an iron pickaxe between two tiny basic capacitors. Add iron ingots in the corners, redstone above and a dielectric casing below. Replace the center with your gear and use the next capacitors to reach Nitro. Mining obsidian requires Niotic or higher."
+      "text": "Put an iron pickaxe between two tiny basic capacitors. Add iron ingots in the corners, redstone above and a dielectric casing below. Replace the center with your gear and use the next capacitors to reach Nitro. Even Starter drills mine obsidian."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Equipment tuning",
+      "text": "Hold any field item in your main hand. Sneak and use it in the air. Output boosts its main stat. Control adds a second effect. Each track has five levels. A drill gains mining speed and block reach. Upgrades carry over to the next gear tier."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Tuning parts",
+      "text": "Each step takes one capacitor. Use Basic, Niotic, Photon, Graviton and Planck in order.$(br2)Also bring 4, 8, 16, 32 or 64 redstone dust for Output or copper ingots for Control. Hover over a part to see how many you have and need."
     },
     {
       "type": "patchouli:spotlight",
@@ -20,7 +30,7 @@
       "type": "patchouli:spotlight",
       "item": "extendedpowah:phase_blade_gluon",
       "title": "Dig and fight",
-      "text": "Start with a diamond pickaxe for a Resonance Drill. Mine, dig and fell trees at Netherite harvest level. A diamond sword becomes a Phase Blade. Each tier increases attack damage, speed and melee reach."
+      "text": "All drills mine every block at rated speed. Unbreakable blocks, claims and special loot conditions still apply. A diamond sword becomes a Phase Blade. Each tier increases attack damage, speed and melee reach."
     },
     {
       "type": "patchouli:spotlight",
