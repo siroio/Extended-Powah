@@ -26,6 +26,10 @@ final class Transfer extends SnapshotJournal<BigInteger> implements EnergyHandle
     }
 
     static void register(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ExtendedPowah.MACHINE.get(),
+                (entity, side) -> entity.inventory == null ? null
+                        : new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(
+                                entity.inventory, side == null ? net.minecraft.core.Direction.UP : side));
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, ExtendedPowah.MACHINE.get(),
                 (entity, side) -> {
                     if (entity.station() == Beamline.Station.CRYOSTAT) return new CoolantPort(entity);
@@ -35,6 +39,7 @@ final class Transfer extends SnapshotJournal<BigInteger> implements EnergyHandle
                 });
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ExtendedPowah.MACHINE.get(),
                 (entity, side) -> entity.block().isCollector() || entity.isPipe()
+                        || entity.station() == Beamline.Station.PEDESTAL
                         || entity.spec() != null && entity.spec().line().bulkFluid() ? null : new Transfer(entity, null));
         for (var spec : Technology.ALL) if (spec.kind().equals("portable"))
             event.registerItem(Capabilities.Energy.ITEM, (stack, context) -> new Transfer(null, context),

@@ -1,21 +1,21 @@
 package dev.extendedpowah;
 
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.Container;
 
 import java.util.List;
 
-final class BarrelBatch {
-    private final BarrelBlockEntity barrel;
+final class ItemBatch {
+    private final Container container;
     private final ItemStack[] changes;
 
-    BarrelBatch(BarrelBlockEntity barrel) {
-        this.barrel = barrel;
-        changes = new ItemStack[barrel.getContainerSize()];
+    ItemBatch(Container container) {
+        this.container = container;
+        changes = new ItemStack[container.getContainerSize()];
     }
 
     private ItemStack at(int slot) {
-        return changes[slot] == null ? barrel.getItem(slot) : changes[slot];
+        return changes[slot] == null ? container.getItem(slot) : changes[slot];
     }
 
     static ItemStack stack(Beamline.Part part) {
@@ -61,7 +61,7 @@ final class BarrelBatch {
 
     void commit() {
         for (int i = 0; i < changes.length; i++)
-            if (changes[i] != null) barrel.setItem(i, changes[i]);
-        barrel.setChanged();
+            if (changes[i] != null) container.setItem(i, changes[i]);
+        container.setChanged();
     }
 }

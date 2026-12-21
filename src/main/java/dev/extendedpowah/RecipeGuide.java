@@ -67,15 +67,15 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
                     price(Strata.QUARK.fee(id)), List.of(), 0, 0));
         for (var recipe : Beamline.Process.values()) {
             var plan = Stellar.from(recipe);
-            var product = BarrelBatch.stack(recipe.outputs.getFirst());
+            var product = ItemBatch.stack(recipe.outputs.getFirst());
             var station = stack("extendedpowah:" + recipe.station.id, 1);
             var id = "beamline/" + recipe.name().toLowerCase(java.util.Locale.ROOT);
-            pages.add(new RecipeGuide(id, recipe.inputs.stream().map(BarrelBatch::stack).toList(),
+            pages.add(new RecipeGuide(id, recipe.inputs.stream().map(ItemBatch::stack).toList(),
                     List.of(station), product, price(recipe.cost), plan == null ? List.of() : plan.parts, 0, 0));
         }
         for (var id : Beamline.materials()) {
             pages.add(new RecipeGuide("synthesis/" + id.replace(':', '/'),
-                    MatterSynthesis.REAGENTS.stream().map(BarrelBatch::stack).toList(),
+                    MatterSynthesis.REAGENTS.stream().map(ItemBatch::stack).toList(),
                     List.of(stack("extendedpowah:dirac_core", 1)), stack(id, 1),
                     price(Beamline.SYNTHESIS), List.of(), 0, 0));
         }
@@ -126,7 +126,7 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
         slots.add(new Slot(recipe == null ? 82 : 62, 4, Role.MACHINE, machines));
         if (recipe != null) {
             for (int i = 1; i < recipe.outputs.size(); i++)
-                slots.add(new Slot(143 - 19 * i, 4, Role.OUTPUT, List.of(BarrelBatch.stack(recipe.outputs.get(i)))));
+                slots.add(new Slot(143 - 19 * i, 4, Role.OUTPUT, List.of(ItemBatch.stack(recipe.outputs.get(i)))));
             if (recipe.station == Beamline.Station.SPLITTER)
                 slots.add(new Slot(81, 4, Role.MACHINE, List.of(stack("extendedpowah:beam_receiver", 1))));
         }

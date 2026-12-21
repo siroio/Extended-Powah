@@ -4,12 +4,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.Container;
 
 import java.math.BigInteger;
 
 final class AssemblyFeed {
-    static boolean barrel(BarrelBlockEntity source, Fabrication job, int firstSlot) {
+    static boolean deliver(Container source, Fabrication job, int firstSlot) {
         if (source == null) return false;
         boolean changed = false;
         for (int slot = firstSlot; slot < source.getContainerSize(); slot++) {

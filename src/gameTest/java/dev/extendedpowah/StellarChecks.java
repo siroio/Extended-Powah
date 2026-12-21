@@ -83,8 +83,8 @@ final class StellarChecks {
             place(level, pillar.below(), "magnetic_coil_graviton");
         }
         for (var processor : java.util.List.of("ae2:engineering_processor", "ae2:logic_processor")) {
-            feed.setItem(0, BarrelBatch.stack(new Part("photonic_lattice")));
-            feed.setItem(1, BarrelBatch.stack(new Part("phonon_crystal")));
+            feed.setItem(0, ItemBatch.stack(new Part("photonic_lattice")));
+            feed.setItem(1, ItemBatch.stack(new Part("phonon_crystal")));
             sample.setItem(0, MachineEntity.item(processor).getDefaultInstance());
             core.grid.credit(SYNTHESIS);
             var result = LineOperations.run(level, core, true);
@@ -99,7 +99,7 @@ final class StellarChecks {
             machine.grid.credit(recipe.cost);
             for (var part : recipe.inputs) {
                 var stock = intermediate.get(part.id());
-                input.setItem(recipe.inputs.indexOf(part), stock == null ? BarrelBatch.stack(part) : stock.split(1));
+                input.setItem(recipe.inputs.indexOf(part), stock == null ? ItemBatch.stack(part) : stock.split(1));
             }
             frame(level, pos, plan, plan.mask ^ 1);
             for (var part : plan.parts) if (!part.item().startsWith("ae2:"))
@@ -128,15 +128,15 @@ final class StellarChecks {
                     "Pay once and consume the small batch");
             var product = recipe.outputs.getFirst();
             var result = output.removeItem(0, 64);
-            helper.assertTrue(result.is(BarrelBatch.stack(product).getItem()) && result.getCount() == product.count(),
+            helper.assertTrue(result.is(ItemBatch.stack(product).getItem()) && result.getCount() == product.count(),
                     "Missing stellar product " + product.id());
             intermediate.put(product.id(), result);
         }
         helper.assertTrue(intermediate.get("iron_isotope").isEmpty() && intermediate.get("neutron_lamella").isEmpty()
                 && intermediate.get("quark_plasma").isEmpty(), "Both branches feed a single forge");
         core = place(level, pos, "pulsar_core");
-        input.setItem(0, BarrelBatch.stack(new Part("left_winding")));
-        input.setItem(1, BarrelBatch.stack(new Part("right_winding")));
+        input.setItem(0, ItemBatch.stack(new Part("left_winding")));
+        input.setItem(1, ItemBatch.stack(new Part("right_winding")));
         LineOperations.run(level, core, true);
         helper.assertTrue(core.grid.stored().equals(Beamline.flux(128)) && input.isEmpty(), "Pulsar ignition");
     }

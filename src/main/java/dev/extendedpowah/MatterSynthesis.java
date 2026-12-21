@@ -3,7 +3,7 @@ package dev.extendedpowah;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.Container;
 
 import java.math.BigInteger;
 import java.util.List;
@@ -31,14 +31,14 @@ final class MatterSynthesis {
         remaining = materials().contains(material) ? MachineEntity.amount(tag, "lotRemaining").min(LOT) : BigInteger.ZERO;
     }
 
-    String run(GridMachine core, BarrelBlockEntity input, ItemStack sample, MaterialStorage storage, boolean execute) {
+    String run(GridMachine core, Container input, ItemStack sample, MaterialStorage storage, boolean execute) {
         if (storage == null) return "warehouse";
         if (!pending()) {
             if (sample.isEmpty() || !sample.getComponentsPatch().isEmpty()) return "sample";
             var id = BuiltInRegistries.ITEM.getKey(sample.getItem()).toString();
             if (!materials().contains(id)) return "sample";
             if (input == null) return "input";
-            var batch = new BarrelBatch(input);
+            var batch = new ItemBatch(input);
             if (!batch.take(REAGENTS)) return "reagents";
             if (!core.grid.stored().covers(SYNTHESIS)) return "power";
             if (storage.insert(sample.copyWithCount(1), Long.MAX_VALUE, true) <= 0) return "full";

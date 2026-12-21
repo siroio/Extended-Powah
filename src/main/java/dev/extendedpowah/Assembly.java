@@ -6,7 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.Container;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,15 +51,9 @@ final class Assembly {
         return grade;
     }
 
-    private static BarrelBlockEntity barrel(ServerLevel level, BlockPos pos) {
-        return level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel ? barrel : null;
-    }
-
-    private static int freeSlot(BarrelBlockEntity barrel) {
-        if (barrel != null) {
-            for (int slot = 0; slot < barrel.getContainerSize(); slot++)
-                if (barrel.getItem(slot).isEmpty()) return slot;
-        }
+    private static int freeSlot(Container output) {
+        for (int slot = 0; slot < output.getContainerSize(); slot++)
+            if (output.getItem(slot).isEmpty()) return slot;
         return -1;
     }
 
@@ -74,7 +68,7 @@ final class Assembly {
         int grade = grade(level, center);
         if (grade < job.minimumCoil() || !PhaseStation.locked(level, center, job.spec(), null)) return;
         if (job.missing().signum() != 0) {
-            boolean changed = AssemblyFeed.barrel(barrel(level, center.below()), job, 0);
+            boolean changed = AssemblyFeed.deliver(machine.inventory.feed(level), job, 0);
             changed |= AssemblyFeed.network(level, center, job);
             if (changed) machine.setChanged();
         }
@@ -87,31 +81,39 @@ final class Assembly {
     }
 
     static void poll(ServerLevel level, MachineEntity machine) {
+        poll(level, machine, false);
+    }
+
+    static void poll(ServerLevel level, MachineEntity machine, boolean pulse) {
         var center = machine.getBlockPos();
         var job = machine.crafter.job;
         if (job != null && !job.ready()) return;
-        boolean automatic = level.hasNeighborSignal(center);
+        boolean automatic = pulse || level.hasNeighborSignal(center);
         if (job == null && !automatic) return;
-        var destination = barrel(level, center.above());
+        var destination = machine.inventory.destination(level);
+        if (!automatic && destination == machine.inventory.auxiliary
+                && machine.inventory.feed(level) != machine.inventory.input) return;
         int slot = freeSlot(destination);
         if (slot < 0) return;
         if (job != null) {
             destination.setItem(slot, machine.crafter.collect());
             destination.setChanged();
             machine.setChanged();
-            if (!automatic || freeSlot(destination) < 0) return;
+            if (pulse || !automatic || freeSlot(destination) < 0) return;
         }
-        var source = barrel(level, center.below());
-        if (source == null || source.getItem(0).isEmpty()) return;
+        var source = PhaseStation.ingredients(level, machine);
+        if (source.getItem(0).isEmpty()) return;
         int grade = grade(level, center);
         if (grade < 0) return;
         if (source.getItem(0).is(ExtendedPowah.ANTIPROTON.get())) {
-            if (!Resonator.assemble(level, machine, grade, null, source.getItem(0), source.getItem(1))) return;
+            if (!Resonator.assemble(level, machine, grade, null, source.getItem(0).copy(), source.getItem(1).copy())) return;
+            source.removeItem(0, 1);
+            source.removeItem(1, 1);
             source.setChanged();
             destination.setItem(freeSlot(destination), ExtendedPowah.RESONATOR.toStack());
             destination.setChanged();
         } else {
-            craft(level, machine, null, grade, source.getItem(0), source.getItem(1), source);
+            craft(level, machine, null, grade, source.getItem(0), source.getItem(1), source, destination);
         }
     }
 
@@ -156,20 +158,23 @@ final class Assembly {
             if (Resonator.assemble(level, machine, grade, player, input, player.getOffhandItem()))
                 player.getInventory().placeItemBackInInventory(ExtendedPowah.RESONATOR.toStack());
         } else {
-            craft(level, machine, player, grade, input, player.getOffhandItem(), barrel(level, center.below()));
+            craft(level, machine, player, grade, input, player.getOffhandItem(), machine.inventory.feed(level), null);
         }
         balance(machine, player);
     }
 
     private static void craft(ServerLevel level, MachineEntity machine, ServerPlayer player, int grade,
-                              ItemStack input, ItemStack catalyst, BarrelBlockEntity source) {
+                              ItemStack input, ItemStack catalyst, Container source, Container destination) {
         boolean automatic = player == null;
         var spec = Technology.upgrade(BuiltInRegistries.ITEM.getKey(input.getItem()).toString());
         if (spec == null) {
             if (!automatic) AssemblyDisplay.settings(player, machine.crafter, grade);
             return;
         }
-        if (automatic && !spec.manufactured()) return;
+        if (!ConsoleInventory.unpacked(input)) {
+            if (!automatic) player.sendSystemMessage(Component.translatable("console.extendedpowah.unpack"));
+            return;
+        }
         if (!PhaseStation.locked(level, machine.getBlockPos(), spec, player)) {
             if (!automatic) player.sendSystemMessage(Component.translatable("message.extendedpowah.phase_wait"));
             return;
@@ -193,16 +198,20 @@ final class Assembly {
         if (!machine.grid.spend(spec.cost())) return;
         if (job != null) {
             machine.crafter.start(job, input);
-            AssemblyFeed.barrel(source, job, automatic ? 2 : 0);
+            AssemblyFeed.deliver(source, job, automatic ? 2 : 0);
         }
+        var result = job == null ? product(spec) : ItemStack.EMPTY;
+        if (job == null && spec.kind().equals("factory") && ExtendedPowah.spec(input.getItem()) != null)
+            Factory.upgrade(input, result);
         if (automatic) {
             source.removeItem(0, spec.inputCount());
             source.removeItem(1, spec.catalystCount());
             source.setChanged();
+            if (job == null) {
+                destination.setItem(freeSlot(destination), result);
+                destination.setChanged();
+            }
         } else {
-            var result = job == null ? product(spec) : ItemStack.EMPTY;
-            if (job == null && spec.kind().equals("factory") && ExtendedPowah.spec(input.getItem()) != null)
-                Factory.upgrade(input, result);
             input.consume(spec.inputCount(), player);
             catalyst.consume(spec.catalystCount(), player);
             if (job == null) player.getInventory().placeItemBackInInventory(result);

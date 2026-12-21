@@ -1,6 +1,7 @@
 package dev.extendedpowah;
 
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.core.BlockPos;
@@ -89,12 +90,14 @@ final class MachineEntity extends GridMachine {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.store("grid", CompoundTag.CODEC, contents());
+        if (inventory != null && !inventory.isEmpty()) output.store("slots", ItemContainerContents.CODEC, inventory.snapshot());
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         input.read("grid", CompoundTag.CODEC).ifPresent(this::restore);
+        if (inventory != null) inventory.restore(input.read("slots", ItemContainerContents.CODEC).orElse(ItemContainerContents.EMPTY));
     }
 
     @Override
@@ -102,6 +105,7 @@ final class MachineEntity extends GridMachine {
         super.applyImplicitComponents(components);
         var data = components.get(DataComponents.CUSTOM_DATA);
         if (data != null) restore(data.copyTag());
+        if (inventory != null) inventory.restore(components.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
     }
 
     void restore(CompoundTag data) {

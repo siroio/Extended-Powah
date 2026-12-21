@@ -9,7 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.Container;
 
 import static java.math.BigInteger.valueOf;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
@@ -70,8 +70,7 @@ final class Factory {
     private void runBatch(ServerLevel level, GridMachine machine) {
         var pos = machine.getBlockPos();
         if (remaining == 0 && machine.grid.stored().energy().compareTo(Industry.fee(machine.spec().family())) < 0) return;
-        var source = level.getBlockEntity(pos.below()) instanceof BarrelBlockEntity barrel ? barrel : null;
-        if (source == null && remaining == 0) return;
+        var source = machine.inventory.feed(level);
         boolean remote = level.hasNeighborSignal(pos);
         MaterialStorage storage = null;
         if (remote) {
@@ -79,9 +78,7 @@ final class Factory {
                 storage = MaterialStorage.at(level, pos.relative(side), side.getOpposite());
                 if (storage != null) break;
             }
-        } else if (level.getBlockEntity(pos.above()) instanceof BarrelBlockEntity output) {
-            storage = new Barrels(source, output);
-        }
+        } else storage = new LocalStorage(source, machine.inventory.destination(level));
         if (storage == null) return;
         if (remaining > 0) {
             flush(machine, storage);
@@ -134,7 +131,7 @@ final class Factory {
         machine.setChanged();
     }
 
-    private record Barrels(BarrelBlockEntity input, BarrelBlockEntity output) implements MaterialStorage {
+    private record LocalStorage(Container input, Container output) implements MaterialStorage {
         public long extract(ItemStack item, long count, boolean simulate) {
             long taken = 0;
             for (int slot = 0; slot < input.getContainerSize() && taken < count; slot++) {

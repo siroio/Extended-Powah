@@ -6,6 +6,7 @@ import mekanism.api.inventory.qio.IQIOFrequency;
 import mekanism.api.security.IBlockSecurityUtils;
 import mekanism.api.security.SecurityMode;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.core.BlockPos;
@@ -102,12 +103,21 @@ final class MachineEntity extends GridMachine {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("grid", contents());
+        if (inventory != null && !inventory.isEmpty()) {
+            var ops = registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+            tag.put("slots", ItemContainerContents.CODEC.encodeStart(ops, inventory.snapshot()).getOrThrow());
+        }
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         restore(tag.getCompound("grid"));
+        if (inventory != null) {
+            var ops = registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+            inventory.restore(tag.contains("slots")
+                    ? ItemContainerContents.CODEC.parse(ops, tag.get("slots")).getOrThrow() : ItemContainerContents.EMPTY);
+        }
     }
 
     @Override
@@ -115,6 +125,7 @@ final class MachineEntity extends GridMachine {
         super.applyImplicitComponents(components);
         var data = components.get(DataComponents.CUSTOM_DATA);
         if (data != null) restore(data.copyTag());
+        if (inventory != null) inventory.restore(components.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
     }
 
     void restore(CompoundTag data) {

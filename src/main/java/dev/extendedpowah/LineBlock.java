@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 final class LineBlock extends MachineBlock {
     static final int BEAM = 12;
+    static final int PROJECTION = 13;
     final Beamline.Station station;
 
     LineBlock(Properties properties, Beamline.Station station) {

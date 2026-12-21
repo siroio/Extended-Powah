@@ -118,7 +118,8 @@ final class PipeNetwork {
                 var pos = origin.relative(dir);
                 if (!level.isLoaded(pos) || level.getBlockState(pos).isAir()) continue;
                 if (level.getBlockEntity(pos) instanceof MachineEntity adjacent) {
-                    if (medium != Medium.FLUID || FluidMachine.isGenerator(adjacent)) continue;
+                    if (medium == Medium.ITEM && adjacent.inventory == null || medium == Medium.POWER
+                            || FluidMachine.isGenerator(adjacent)) continue;
                     if (FluidMachine.isTank(adjacent)) {
                         var destinations = outputs.stream().filter(to -> to.pos().distManhattan(origin) != 1).toList();
                         FluidMachine.distribute(level, adjacent, destinations);

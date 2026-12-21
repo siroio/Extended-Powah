@@ -1,0 +1,72 @@
+package dev.extendedpowah;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+import static dev.extendedpowah.TechnologyChecks.place;
+
+final class ConsoleChecks {
+    static void verify(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var center = helper.absolutePos(new BlockPos(2, 201, 2));
+        var machine = place(level, center, "quantum_laminator");
+        for (int x : new int[]{-2, 2}) for (int z : new int[]{-2, 2}) for (int y = -1; y <= 1; y++)
+            place(level, center.offset(x, y, z), y == 0 ? "higgs_core" : "magnetic_coil_graviton");
+        var recipe = Beamline.Process.CORE;
+        var stands = new MachineEntity[4];
+        for (int i = 0; i < 4; i++) {
+            var stand = place(level, center.relative(PhaseStation.SIDES.get(i), 2), "phase_pedestal");
+            stands[i] = stand;
+            stand.inventory.setItem(0, ItemBatch.stack(recipe.inputs.get(i)));
+            stand.inventory.auxiliary.setItem(4, new ItemStack(Items.AMETHYST_SHARD, 13));
+            helper.assertTrue(stand.inventory.getSlotsForFace(Direction.UP).length == 1
+                    && !stand.inventory.canTakeItemThroughFace(0, stand.inventory.getItem(0), Direction.DOWN),
+                    "Automation cannot extract a projected ingredient or access the phase settings");
+        }
+        machine.grid.credit(recipe.cost);
+        var output = machine.inventory.auxiliary;
+        for (int i = 0; i < output.getContainerSize(); i++) output.setItem(i, new ItemStack(Items.STONE, 64));
+        helper.assertTrue(LineOperations.run(level, machine, true).status().equals("full")
+                && machine.grid.stored().equals(recipe.cost), "Full output must not spend energy");
+        output.clearContent();
+        helper.assertTrue(LineOperations.run(level, machine, false).status().equals("ready")
+                && output.isEmpty(), "Preview cannot commit a batch");
+        helper.assertTrue(LineOperations.run(level, machine, true).status().equals("success")
+                && machine.grid.stored().equals(Flux.EMPTY) && output.getItem(0).is(MachineEntity.item("extendedpowah:dirac_core")),
+                "Four separate projections must make one Dirac core without external containers");
+        for (var stand : stands)
+            helper.assertTrue(stand.inventory.input.isEmpty() && stand.inventory.auxiliary.getItem(4).getCount() == 13,
+                    "Assembly must consume the projected stack and keep all phase settings");
+        var named = new ItemStack(Items.DIAMOND, 17);
+        named.set(DataComponents.CUSTOM_NAME, Component.literal("test"));
+        machine.inventory.setItem(2, named);
+        var state = machine.getBlockState();
+        var saved = machine.saveWithFullMetadata(level.registryAccess());
+        var reloaded = (MachineEntity) BlockEntity.loadStatic(center, state, saved, level.registryAccess());
+        var drop = Block.getDrops(state, level, center, machine).getFirst();
+        var placed = new MachineEntity(center, state);
+        placed.applyComponentsFromItemStack(drop);
+        for (var target : new MachineEntity[]{reloaded, placed}) {
+            helper.assertTrue(ItemStack.matches(target.inventory.getItem(2), named)
+                    && ItemStack.matches(target.inventory.auxiliary.getItem(0), output.getItem(0))
+                    && !target.inventory.canPlaceItem(0, drop), "World saves and drops preserve components without nesting");
+        }
+        var factory = place(level, center.above(5), "impact_crusher_photon");
+        factory.inventory.input.setItem(0, new ItemStack(Items.RAW_IRON));
+        factory.grid.credit(Flux.HIGGS);
+        factory.factory.tick(level, factory);
+        helper.assertTrue(factory.inventory.input.isEmpty() && !factory.inventory.auxiliary.isEmpty(),
+                "A local factory processes ore without a separate container");
+        var core = place(level, center.above(8), "dirac_core");
+        helper.assertTrue(core.emitting(), "The core starts in generator mode");
+        core.inventory.auxiliary.setItem(0, new ItemStack(Items.IRON_INGOT));
+        helper.assertTrue(!core.emitting(), "Inserting a dedicated sample switches to synthesis");
+    }
+}

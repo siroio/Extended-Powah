@@ -115,7 +115,7 @@ def generateTechnology = tasks.register('generateTechnology') {
             if (block) {
                 def drop = [type:'minecraft:item', name:"extendedpowah:$id"]
                 if (!(kind in ['solid', 'pipe'])) {
-                    drop.functions = [[function:'minecraft:copy_components', source:'block_entity', include:['minecraft:custom_data']]]
+                    drop.functions = [[function:'minecraft:copy_components', source:'block_entity', include:['minecraft:custom_data','minecraft:container']]]
                 }
                 write("data/extendedpowah/loot_table/blocks/$id", [type:'minecraft:block', pools:[[rolls:1,
                     entries:[drop], conditions:[[condition:'minecraft:survives_explosion']]]]])

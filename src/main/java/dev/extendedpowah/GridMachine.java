@@ -21,6 +21,7 @@ abstract class GridMachine extends BlockEntity {
     PowerGrid grid = new PowerGrid();
     final AssemblyCrafter crafter;
     final Factory factory;
+    final ConsoleInventory inventory;
     final MatterSynthesis synthesis;
     final ResourceVault vault;
     final Stellar.Delivery delivery;
@@ -51,6 +52,7 @@ abstract class GridMachine extends BlockEntity {
         super(ExtendedPowah.MACHINE.get(), pos, state);
         crafter = state.is(ExtendedPowah.MATRIX.get()) ? new AssemblyCrafter() : null;
         factory = spec() != null && spec().kind().equals("factory") ? new Factory() : null;
+        inventory = ConsoleInventory.create(this);
         synthesis = station() == Beamline.Station.CORE ? new MatterSynthesis() : null;
         vault = station() == Beamline.Station.VAULT ? new ResourceVault(this) : null;
         delivery = station() == Beamline.Station.COLUMN || station() == Beamline.Station.COMPRESSOR
@@ -76,7 +78,8 @@ abstract class GridMachine extends BlockEntity {
 
     boolean emitting() {
         if (station() == Beamline.Station.PULSAR) return true;
-        if (synthesis != null) return level != null && !level.getBlockState(worldPosition.above()).is(net.minecraft.world.level.block.Blocks.BARREL);
+        if (synthesis != null) return level != null && !synthesis.pending() && inventory.auxiliary.isEmpty()
+                && !level.getBlockState(worldPosition.above()).is(net.minecraft.world.level.block.Blocks.BARREL);
         if (spec() != null && (spec().kind().equals("generator") || spec().family().equals("ender_gate")
                 || spec().family().equals("energy_discharger"))) return true;
         return (block().isPress() || spec() != null && spec().kind().equals("storage"))
@@ -84,7 +87,7 @@ abstract class GridMachine extends BlockEntity {
     }
 
     boolean accepts(ServerLevel level, Technology.Medium medium) {
-        if (vault != null) return false;
+        if (vault != null || station() == Beamline.Station.PEDESTAL) return false;
         if (block().isPress() || station() != null) return !emitting();
         if (block() == ExtendedPowah.MATRIX.get()) return true;
         if (spec() == null) return false;
@@ -234,5 +237,24 @@ abstract class GridMachine extends BlockEntity {
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         components.set(DataComponents.CUSTOM_DATA, CustomData.of(contents()));
+        if (inventory != null && !inventory.isEmpty()) components.set(DataComponents.CONTAINER, inventory.snapshot());
+    }
+
+    @Override
+    public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return station() == Beamline.Station.PEDESTAL
+                ? net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this) : null;
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        var tag = new CompoundTag();
+        if (station() == Beamline.Station.PEDESTAL) {
+            var image = net.minecraft.world.item.component.ItemContainerContents.fromItems(
+                    java.util.List.of(inventory.getItem(0)));
+            var ops = registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+            tag.put("slots", net.minecraft.world.item.component.ItemContainerContents.CODEC.encodeStart(ops, image).getOrThrow());
+        }
+        return tag;
     }
 }

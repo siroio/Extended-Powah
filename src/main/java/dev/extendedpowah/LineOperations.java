@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.Container;
 
 import java.util.List;
 
@@ -25,7 +25,7 @@ final class LineOperations {
         var path = result.path;
         if (path != null) player.sendSystemMessage(message("phase", path.west().phase(), path.up().phase(), path.east().phase()));
         if (result.process != null)
-            player.sendSystemMessage(message("product", BarrelBatch.stack(result.process.outputs.getFirst()).getHoverName()));
+            player.sendSystemMessage(message("product", ItemBatch.stack(result.process.outputs.getFirst()).getHoverName()));
         var detail = message(result.status);
         if (result.fault != null) detail.append("  " + result.fault.toShortString());
         player.sendSystemMessage(detail);
@@ -67,12 +67,11 @@ final class LineOperations {
             var fault = towerFault(level, pos, 2, -1);
             if (fault != null) return new Result("tower", fault, null, null);
         }
-        var input = barrel(level, pos.below());
-        var output = barrel(level, pos.above());
+        if (station == Station.PEDESTAL) return new Result("passive");
+        var input = PhaseStation.ingredients(level, device);
+        var output = device.inventory.destination(level);
         if (station == Station.CORE) return core(level, device, input, output, execute);
         if (station == Station.PULSAR) return generate(level, device, input, execute, true);
-        if (input == null) return new Result("input", pos.below(), null, null);
-        if (output == null) return new Result("output", pos.above(), null, null);
         var choices = switch (station) {
             case SEPARATOR -> List.of(Process.SEPARATE);
             case CRYOSTAT -> List.of(Process.RECOVER);
@@ -85,7 +84,7 @@ final class LineOperations {
         for (var recipe : choices) {
             if (device.delivery != null && device.delivery.plan() != null && device.delivery.plan().recipe != recipe)
                 continue;
-            var batch = new BarrelBatch(input);
+            var batch = new ItemBatch(input);
             if (!batch.take(recipe.inputs)) continue;
             if (recipe == Process.RECOVER && (device.tank.tier() != 5 || device.tank.amount() < Beamline.COOLANT))
                 return new Result("coolant", null, recipe, null);
@@ -118,10 +117,6 @@ final class LineOperations {
         return null;
     }
 
-    private static BarrelBlockEntity barrel(ServerLevel level, BlockPos pos) {
-        return level.isLoaded(pos) && level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel ? barrel : null;
-    }
-
     private static Result interfere(ServerLevel level, MachineEntity source, boolean execute) {
         var pos = source.getBlockPos();
         var scan = BeamOptics.trace(level, pos);
@@ -138,26 +133,24 @@ final class LineOperations {
         }
         var end = pos.south(path.span());
         if (!(level.getBlockEntity(end) instanceof MachineEntity receiver)) return new Result("receiver", end, recipe, path);
-        var a = barrel(level, pos.below());
-        var b = barrel(level, end.below());
-        var output = barrel(level, end.south());
-        if (a == null || b == null) return new Result("input", a == null ? pos.below() : end.below(), recipe, path);
-        if (output == null) return new Result("output", end.south(), recipe, path);
-        var electrons = new BarrelBatch(a);
-        var positrons = new BarrelBatch(b);
+        var a = source.inventory.feed(level);
+        var b = receiver.inventory.feed(level);
+        var output = receiver.inventory.destination(level);
+        var electrons = new ItemBatch(a);
+        var positrons = new ItemBatch(b);
         if (!electrons.take(recipe.inputs.getFirst())) return new Result("electron", pos.below(), recipe, path);
         if (!positrons.take(recipe.inputs.getLast())) return new Result("positron", end.below(), recipe, path);
         return finish(level, source, receiver, recipe, output, path, List.of(electrons, positrons), execute);
     }
 
     private static Result finish(ServerLevel level, MachineEntity source, MachineEntity receiver, Process recipe,
-                                 BarrelBlockEntity output, BeamOptics.Layout path, List<BarrelBatch> inputs, boolean execute) {
+                                 Container output, BeamOptics.Layout path, List<ItemBatch> inputs, boolean execute) {
         if (!source.grid.stored().covers(recipe.cost))
             return new Result("power", source.getBlockPos(), recipe, path);
         if (receiver != null && !receiver.grid.stored().covers(recipe.cost))
             return new Result("power", receiver.getBlockPos(), recipe, path);
-        var products = new BarrelBatch(output);
-        if (!products.give(recipe.outputs)) return new Result("full", output.getBlockPos(), recipe, path);
+        var products = new ItemBatch(output);
+        if (!products.give(recipe.outputs)) return new Result("full", (receiver == null ? source : receiver).getBlockPos(), recipe, path);
         if (source.delivery != null && !source.delivery.complete()) {
             var plan = Stellar.from(recipe);
             var storage = MaterialStorage.adjacent(level, source.getBlockPos());
@@ -178,7 +171,7 @@ final class LineOperations {
             receiver.setChanged();
         }
         if (recipe == Process.RECOVER) source.tank = source.tank.drain(Beamline.COOLANT);
-        inputs.forEach(BarrelBatch::commit);
+        inputs.forEach(ItemBatch::commit);
         products.commit();
         if (source.delivery != null) source.delivery.clear();
         source.setChanged();
@@ -195,21 +188,20 @@ final class LineOperations {
         return new Result("success", null, recipe, path);
     }
 
-    private static Result core(ServerLevel level, MachineEntity device, BarrelBlockEntity input,
-                               BarrelBlockEntity sample, boolean execute) {
-        if (sample != null || device.synthesis.pending()) {
+    private static Result core(ServerLevel level, MachineEntity device, Container input,
+                               Container sample, boolean execute) {
+        if (sample != device.inventory.auxiliary || !sample.isEmpty() || device.synthesis.pending()) {
             var warehouse = MaterialStorage.adjacent(level, device.getBlockPos());
-            var template = sample == null ? net.minecraft.world.item.ItemStack.EMPTY : sample.getItem(0);
+            var template = sample.getItem(0);
             return new Result(device.synthesis.run(device, input, template, warehouse, execute));
         }
         return generate(level, device, input, execute, false);
     }
 
-    private static Result generate(ServerLevel level, MachineEntity device, BarrelBlockEntity input,
+    private static Result generate(ServerLevel level, MachineEntity device, Container input,
                                    boolean execute, boolean pulsar) {
         if (!device.grid.stored().equals(Flux.EMPTY)) return new Result("buffered");
-        if (input == null) return new Result("input");
-        var fuel = new BarrelBatch(input);
+        var fuel = new ItemBatch(input);
         if (pulsar) {
             if (!fuel.take(List.of(new Beamline.Part("left_winding"), new Beamline.Part("right_winding"))))
                 return new Result("winding_fuel");
