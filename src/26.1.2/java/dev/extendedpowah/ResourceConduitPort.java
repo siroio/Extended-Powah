@@ -3,6 +3,7 @@ package dev.extendedpowah;
 import net.minecraft.core.Direction;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.resource.Resource;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
@@ -43,14 +44,16 @@ final class ResourceConduitPort<T extends Resource> implements ResourceHandler<T
 
     @Override
     public int insert(int index, T resource, int amount, TransactionContext tx) {
-        if (amount <= 0 || resource.isEmpty()) return 0;
+        TransferPreconditions.checkNonEmptyNonNegative(resource, amount);
+        if (amount == 0) return 0;
         return link.at(index, INSERT, 0, (target, slot, limit) ->
                 target.insert(slot, resource, Math.min(amount, limit), tx));
     }
 
     @Override
     public int extract(int index, T resource, int amount, TransactionContext tx) {
-        if (amount <= 0 || resource.isEmpty()) return 0;
+        TransferPreconditions.checkNonEmptyNonNegative(resource, amount);
+        if (amount == 0) return 0;
         return link.at(index, EXTRACT, 0, (target, slot, limit) ->
                 target.extract(slot, resource, Math.min(amount, limit), tx));
     }

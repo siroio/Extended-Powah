@@ -18,6 +18,12 @@ final class TransportProbe {
                 ItemResource.of(stack), stack.getCount(), extract, simulate);
     }
 
+    static java.util.function.IntSupplier cachedDrain(ServerLevel level, BlockPos pos) {
+        var handler = level.getCapability(Capabilities.Fluid.BLOCK, pos, Direction.WEST);
+        var resource = handler.getResource(0);
+        return () -> move(handler, resource, 50, true, false);
+    }
+
     static int fluid(ServerLevel level, BlockPos pos, Fluid fluid, int amount, boolean extract, boolean simulate) {
         return move(level.getCapability(Capabilities.Fluid.BLOCK, pos, Direction.WEST),
                 FluidResource.of(fluid), amount, extract, simulate);

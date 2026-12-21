@@ -1,6 +1,7 @@
 package dev.extendedpowah;
 
 import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
@@ -16,7 +17,12 @@ final class VaultPort implements ResourceHandler<ItemResource> {
     VaultPort(MachineEntity machine) { this.machine = machine; }
 
     @Override public int size() { return 2; }
-    @Override public long getCapacityAsLong(int index, ItemResource resource) { return Long.MAX_VALUE; }
+
+    @Override
+    public long getCapacityAsLong(int index, ItemResource resource) {
+        if (machine.isRemoved() || index < 0 || index >= size()) return 0;
+        return resource.isEmpty() || isValid(index, resource) ? Long.MAX_VALUE : 0;
+    }
 
     @Override
     public long getAmountAsLong(int index) {
@@ -31,18 +37,20 @@ final class VaultPort implements ResourceHandler<ItemResource> {
 
     @Override
     public boolean isValid(int index, ItemResource resource) {
-        return index == 0 && !resource.isEmpty() && BulkStock.ALLOWED.contains(ResourceVault.key(resource.toStack()));
+        return !machine.isRemoved() && (index == 0 || index == 1) && !resource.isEmpty() && BulkStock.ALLOWED.contains(ResourceVault.key(resource.toStack()));
     }
 
     @Override
     public int insert(int index, ItemResource resource, int amount, TransactionContext tx) {
-        if (machine.isRemoved() || amount <= 0 || !isValid(index, resource)) return 0;
+        TransferPreconditions.checkNonEmptyNonNegative(resource, amount);
+        if (index != 0 || amount == 0 || !isValid(index, resource)) return 0;
         return entries.computeIfAbsent(ResourceVault.key(resource.toStack()), Entry::new).change(amount, false, tx);
     }
 
     @Override
     public int extract(int index, ItemResource resource, int amount, TransactionContext tx) {
-        if (index != 1 || amount <= 0 || resource.isEmpty() || !resource.equals(getResource(index))) return 0;
+        TransferPreconditions.checkNonEmptyNonNegative(resource, amount);
+        if (index != 1 || amount == 0 || !resource.equals(getResource(index))) return 0;
         return entries.computeIfAbsent(machine.sample, Entry::new).change(amount, true, tx);
     }
 

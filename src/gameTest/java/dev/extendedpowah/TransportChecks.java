@@ -29,6 +29,7 @@ final class TransportChecks {
 
         PipezChecks.verify(helper);
         storageBus(helper, origin.above(4));
+        externalStorage(helper, origin.above(4).south(6));
         var vault = place(level, origin.east(2), "resource_vault");
         String id = "minecraft:raw_iron";
         var iron = new ItemStack(Items.RAW_IRON, 64);
@@ -72,6 +73,17 @@ final class TransportChecks {
                 && fluid(level, pipe, Fluids.WATER, 450, true, false) == 450 && tank.stock().amount() == 550,
                 "Partial drains roll back during preview and commit exactly once");
 
+        var cached = TransportProbe.cachedDrain(level, tank.getBlockPos());
+        level.setBlockAndUpdate(tank.getBlockPos(), Blocks.AIR.defaultBlockState());
+        helper.assertTrue(cached.getAsInt() == 0, "A detached tank cannot supply fluid to a cached pipe");
+        var thermo = origin.south(4).east(5);
+        place(level, thermo, "thermo_generator_photon");
+        helper.assertTrue(fluid(level, thermo, QuantumCoolant.fluid(1), 500, false, false) == 500,
+                "A third-party fluid pipe can supply coolant");
+        var coolant = TransportProbe.cachedDrain(level, thermo);
+        level.setBlockAndUpdate(thermo, Blocks.AIR.defaultBlockState());
+        helper.assertTrue(coolant.getAsInt() == 0, "A detached generator cannot supply coolant to a cached pipe");
+
         var factory = origin.south(6);
         var target = place(level, factory.east(2), "electric_smelter_photon");
         place(level, factory, "universal_pipe_graviton");
@@ -95,6 +107,25 @@ final class TransportChecks {
                 && cell.grid.stored().particles().equals(valueOf(60)), "A Powah Nitro cable supplies an Extended Powah cable"));
     }
 
+    private static void externalStorage(GameTestHelper helper, BlockPos pipe) {
+        var level = helper.getLevel();
+        var iron = new ItemStack(Items.RAW_IRON, 13);
+        level.setBlockAndUpdate(pipe.west(), Blocks.CHEST.defaultBlockState());
+        var caller = (net.minecraft.world.Container) level.getBlockEntity(pipe.west());
+        place(level, pipe, "item_pipe_graviton");
+        helper.assertTrue(items(level, pipe, iron, false, false) == 0 && caller.isEmpty(),
+                "A pipe never puts an item back into the sending block");
+        level.setBlockAndUpdate(pipe.east(), Blocks.CHEST.defaultBlockState());
+        var chest = (net.minecraft.world.Container) level.getBlockEntity(pipe.east());
+        helper.assertTrue(items(level, pipe, iron, false, false) == 13 && caller.isEmpty()
+                && items(level, pipe, iron, true, false) == 0 && chest.getItem(0).getCount() == 13,
+                "An unpowered end can supply a chest without exposing its contents for extraction");
+        level.setBlockAndUpdate(pipe.below(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        helper.assertTrue(items(level, pipe, iron, false, false) == 0 && items(level, pipe, iron, true, false) == 13
+                && chest.isEmpty() && caller.isEmpty(), "A powered end can pull from the chest without returning the items");
+        level.setBlockAndUpdate(pipe.below(), Blocks.AIR.defaultBlockState());
+    }
+
     static void connected(GameTestHelper helper, BlockPos pos, Direction side) {
         var level = helper.getLevel();
         var state = level.getBlockState(pos);
@@ -107,7 +138,8 @@ final class TransportChecks {
     private static void storageBus(GameTestHelper helper, BlockPos port) {
         var level = helper.getLevel();
         place(level, port, "universal_pipe_graviton");
-        var stock = place(level, port.east(), "resource_vault");
+        place(level, port.east(), "item_pipe_graviton");
+        var stock = place(level, port.east(2), "resource_vault");
         var tank = place(level, port.south(), "quantum_fluid_tank");
         var cell = place(level, port.north(), "energy_cell_graviton");
         var items = ForgeExternalStorageStrategy.createItem(level, port, Direction.WEST).createWrapper(true, () -> {});
@@ -126,7 +158,11 @@ final class TransportChecks {
         helper.assertTrue(items.extract(iron, 10, MODULATE, action) == 10 && fluids.extract(water, 300, MODULATE, action) == 300
                 && stock.vault.count(id).equals(valueOf(19)) && tank.stock().amount() == 430
                 && cell.grid.stored().energy().equals(valueOf(800)), "AE2 extraction keeps all three resources separate");
+        stock.sample = "";
+        helper.assertTrue(items.extract(iron, 1, MODULATE, action) == 0, "Clearing the selection disables AE2 extraction");
+        stock.sample = id;
         level.setBlockAndUpdate(port.east(), Blocks.AIR.defaultBlockState());
-        helper.assertTrue(items.extract(iron, 10, MODULATE, action) == 0, "Cached AE2 adapters must stop when the vault is removed");
+        helper.assertTrue(items.extract(iron, 10, MODULATE, action) == 0 && stock.vault.count(id).equals(valueOf(19)),
+                "Cached AE2 adapters must stop immediately when an intermediate pipe is removed");
     }
 }

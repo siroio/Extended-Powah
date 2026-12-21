@@ -5,17 +5,18 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 record BulkPort(MachineEntity machine) implements IFluidHandler {
     @Override public int getTanks() { return 1; }
-    @Override public int getTankCapacity(int tank) { return Integer.MAX_VALUE; }
+    @Override public int getTankCapacity(int tank) { return machine.isRemoved() ? 0 : Integer.MAX_VALUE; }
 
     @Override
     public FluidStack getFluidInTank(int tank) {
+        if (machine.isRemoved() || tank != 0) return FluidStack.EMPTY;
         var stock = machine.stock();
         return stock.amount() == 0 ? FluidStack.EMPTY : new FluidStack(FluidMachine.fluid(stock.kind()), stock.offeredInt());
     }
 
     @Override
     public boolean isFluidValid(int tank, FluidStack stack) {
-        return tank == 0 && stack.getComponentsPatch().isEmpty()
+        return !machine.isRemoved() && tank == 0 && stack.getComponentsPatch().isEmpty()
                 && FluidMachine.kind(stack.getFluid()) != BulkLiquid.Kind.NONE;
     }
 
@@ -40,6 +41,7 @@ record BulkPort(MachineEntity machine) implements IFluidHandler {
 
     @Override
     public FluidStack drain(int limit, FluidAction action) {
+        if (machine.isRemoved()) return FluidStack.EMPTY;
         var stock = machine.stock();
         int taken = Math.min(limit, stock.offeredInt());
         if (taken <= 0) return FluidStack.EMPTY;

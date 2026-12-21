@@ -81,7 +81,7 @@ abstract class GridMachine extends BlockEntity {
 
     @Override
     public void setRemoved() {
-        if (getBlockState().getBlock() instanceof ConduitBlock) StorageLink.invalidate();
+        if (getLevel() instanceof ServerLevel && getBlockState().getBlock() instanceof ConduitBlock) StorageLink.invalidate();
         super.setRemoved();
     }
 

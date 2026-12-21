@@ -23,6 +23,11 @@ final class TransportProbe {
         return 0;
     }
 
+    static java.util.function.IntSupplier cachedDrain(ServerLevel level, BlockPos pos) {
+        var handler = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, Direction.WEST);
+        return () -> handler.drain(50, FluidAction.EXECUTE).getAmount();
+    }
+
     static int fluid(ServerLevel level, BlockPos pos, Fluid fluid, int amount, boolean extract, boolean simulate) {
         var handler = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, Direction.WEST);
         if (handler == null) return 0;

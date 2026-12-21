@@ -16,10 +16,11 @@ final class CoolantPort implements IFluidHandler {
     }
 
     @Override public int getTanks() { return 1; }
-    @Override public int getTankCapacity(int tank) { return CoolantTank.CAPACITY; }
+    @Override public int getTankCapacity(int tank) { return machine.isRemoved() ? 0 : CoolantTank.CAPACITY; }
 
     @Override
     public FluidStack getFluidInTank(int tank) {
+        if (machine.isRemoved() || tank != 0) return FluidStack.EMPTY;
         var stored = machine.tank;
         return stored.amount() == 0 ? FluidStack.EMPTY : new FluidStack(QuantumCoolant.fluid(stored.tier()), stored.amount());
     }
@@ -27,7 +28,7 @@ final class CoolantPort implements IFluidHandler {
     @Override
     public boolean isFluidValid(int tank, FluidStack stack) {
         int tier = QuantumCoolant.tier(stack.getFluid());
-        return tank == 0 && stack.getComponentsPatch().isEmpty() && tier != 0
+        return !machine.isRemoved() && tank == 0 && stack.getComponentsPatch().isEmpty() && tier != 0
                 && (machine.station() != Beamline.Station.CRYOSTAT || tier >= Technology.GRAVITON);
     }
 
@@ -45,6 +46,7 @@ final class CoolantPort implements IFluidHandler {
 
     @Override
     public FluidStack drain(int amount, FluidAction action) {
+        if (machine.isRemoved()) return FluidStack.EMPTY;
         var tank = machine.tank;
         int taken = change(tank.drain(amount), action);
         return taken == 0 ? FluidStack.EMPTY : new FluidStack(QuantumCoolant.fluid(tank.tier()), taken);
