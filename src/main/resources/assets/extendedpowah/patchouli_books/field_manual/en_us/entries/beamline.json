@@ -25,7 +25,7 @@
       "type": "patchouli:spotlight",
       "item": "extendedpowah:beam_prism",
       "title": "3  Phase shifts",
-      "text": "Phase equals the span plus twice the arm reach, crystal tier (1–5) and redstone shifts, modulo 12. Span is 8–48. Reach is 2–24 per arm. Power the near prism for +4 or the far prism for +8."
+      "text": "Phase equals the span plus twice the arm reach, crystal tier (1–5) and redstone shifts, modulo 12. Span is 8–128. Reach is 2–64 per arm. Power the near prism for +4 or the far prism for +8."
     },
     {
       "type": "patchouli:text",
@@ -58,7 +58,7 @@
     {
       "type": "patchouli:text",
       "title": "Matter synthesis",
-      "text": "Place a sample in the first slot of a barrel above. Connect an active ME Interface or public QIO Dashboard to a side. Feed a lattice and phonon crystal below.$(br2)Pay 10^92 FE and 10^88 Q for 10^20 items. A paid batch keeps its original material until delivered."
+      "text": "Place a sample in the first slot of a barrel above. Connect a vault, ME or public QIO (1.21.1) on a side. Feed a lattice and phonon crystal below.$(br2)Pay 10^92 FE and 10^88 Q for 10^20 items. A paid batch keeps its original material until delivered."
     },
     {
       "type": "patchouli:text",

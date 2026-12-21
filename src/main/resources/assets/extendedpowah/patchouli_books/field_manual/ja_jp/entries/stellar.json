@@ -1,0 +1,60 @@
+{
+  "name": "地層掘削からパルサーへ",
+  "icon": "extendedpowah:pulsar_core",
+  "category": "extendedpowah:engineering",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:strata_drill",
+      "title": "最初の1兆個",
+      "text": "掘削機の真下にクォーク凝縮核を置き、側面に量子資源庫をつなぐ。採取する資源を手に持って右クリック。電力とクォークを入れ、素手でShift＋右クリックで1回、通電で連続運転。地形を壊さない。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "掘削の台座",
+      "text": "台座ごとの産出量と基本FE$(br)凝縮核　10^12個 / 10^20$(br)タキオン　10^16個 / 10^32$(br)ヒッグス　10^20個 / 10^56$(br)パルサー　10^28個 / 10^104$(br2)QはFEの1万分の1。量子合金・凝縮核・タキオン粒子・ヒッグス場コアの費用は順に10^2・10^4・10^8・10^20倍。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:resource_vault",
+      "title": "資源庫と物質バス",
+      "text": "側面から物質バスを通すと組立炉やディラックコアと共有できる。1系統128本まで。素手で在庫確認、見本で選択。Shiftで預け、Shift＋素手で取り出す。通電すると選択品を側面のMEや公開QIOへ送る。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:flavor_detector",
+      "title": "三つの観測",
+      "text": "分岐器から南68、各腕24、結晶は各ヒッグス。分岐器の北隣に検出器を置く。西・上・東が0/0/0で電子、0/4/8でミュー、0/8/4でタウ。各回両端に10^99 FEと10^95 Q。分岐器への信号は南から入れる。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:isotope_column",
+      "title": "同位体分離",
+      "text": "下の樽に電子スペクトル、上の樽に鉄56試料2個が出る。側面の倉庫から鉄8垓、クォーツ4垓、精密銅箔2垓。四隅の柱はX・Z各±3。本体と同じ高さのヒッグス場コアは無信号。上下に重力子コイル各1基。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:neutron_compressor",
+      "title": "反対の磁場",
+      "text": "柱はX・Z各±5、上下各2段。鉄56試料を1個ずつ投入。西のコア2基だけ通電しミューの測定結果で縮退層を圧縮。東の2基だけ通電しタウの測定結果でクォークプラズマを生成。倉庫から各9垓個。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "圧縮用の原料",
+      "text": "西側の工程には黒曜石6垓、超伝導材2垓、AE2工学プロセッサ1垓。$(br2)東側の工程には金インゴット6垓、光子ウェハー2垓、AE2論理プロセッサ1垓。$(br2)プロセッサの見本を上の樽に入れ、ディラックコアで各1垓個合成して資源庫へ。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:stellar_forge",
+      "title": "恒星鍛造",
+      "text": "柱はX・Z各±7、上下各3段。北西と南東だけ通電。縮退層・プラズマ・ディラックコアを各1個、レッドストーン64垓、ガラス16垓、ダイヤ4垓。倉庫からの納入数は保存される。全量揃うと10^101 FEと10^97 Qを使う。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:pulsar_core",
+      "title": "パルサーの起動",
+      "text": "下の樽に左巻き層と右巻き層を各1個。1回で10^128 FEと10^124 Qを生成。両方の残高が空になるまで次の組を使わない。掘削機の台座にもなる。"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "From ore to pulsars",
+  "icon": "extendedpowah:pulsar_core",
+  "category": "extendedpowah:engineering",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:strata_drill",
+      "title": "The first trillion",
+      "text": "Mount the drill on a Quark Core. Attach a vault to a side. Use a sample to select a resource. Supply FE and quarks. Sneak and use empty-handed for one cycle or power to repeat. The terrain stays intact."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bases and costs",
+      "text": "Items per cycle and base FE$(br)Quark 10^12 / 10^20$(br)Tachyon 10^16 / 10^32$(br)Higgs 10^20 / 10^56$(br)Pulsar 10^28 / 10^104$(br2)Q costs FE / 10000. For quantum alloy, quark cores, tachyon particles and Higgs cores multiply both by 10^2, 10^4, 10^8 and 10^20 respectively."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:resource_vault",
+      "title": "Vault and bus",
+      "text": "Connect a side to a machine with up to 128 buses. Inspect empty-handed. Use a sample to select. Sneak to deposit or sneak empty-handed to retrieve. Power to export to ME or public QIO (1.21.1)."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:flavor_detector",
+      "title": "Three measurements",
+      "text": "Use a span of 68, reach 24 and Higgs crystals. Detector directly north, control signal south. West, up, east at 0/0/0, 0/4/8 or 0/8/4 measure electron, muon or tau spectra. Pay 10^99 FE and 10^95 Q at each end."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:isotope_column",
+      "title": "Isotope separation",
+      "text": "Supply an electron spectrum below. Collect two iron-56 samples above. Pull 8, 4 and 2 lots of iron, quartz and copper foil. Pillars at ±3 on both axes. Unpowered Higgs core at machine height, Graviton coil above and below."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:neutron_compressor",
+      "title": "Reverse the field",
+      "text": "Pillars at ±5, two coils up and down. Use one iron-56 sample per run. Power west cores with a muon spectrum for a neutron layer. Switch to east cores and a tau spectrum for plasma. Each run takes nine lots."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Compression stock",
+      "text": "West requires 6 lots of obsidian, 2 of superconductor and 1 of engineering processors.$(br2)East requires 6 gold, 2 photonic wafer and 1 logic processor lot.$(br2)One lot is 10^20 items. Synthesize the processors using a Dirac core and vault."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:stellar_forge",
+      "title": "Stellar forging",
+      "text": "At ±7 stack three coils above and below. Power northwest and southeast. Feed both products and a Dirac core. Deliver 64 redstone, 16 glass and 4 diamond lots. Progress persists. Pay 10^101 FE and 10^97 Q on completion."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:pulsar_core",
+      "title": "Pulsar ignition",
+      "text": "Feed one left and one right layer below. Generate 10^128 FE and 10^124 quarks. Both balances must empty before another ignition. Also works as the final drill base."
+    }
+  ]
+}
