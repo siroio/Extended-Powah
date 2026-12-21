@@ -1,10 +1,10 @@
-# Extended Powah! 0.10.0 アイテム図鑑
+# Extended Powah! 0.11.0 アイテム図鑑
 
 [四方向の位相同期](crafting/phase.png) ・ [手引きの作り方](crafting/field-manual.png) ・ [計算例と自動化](../../README.md#四方向の位相同期)
 
 タキオン以上で実物納入が必要な64配合は、支払い前に四方向の信号を合わせます。炉に更新元を使うと、設定品、現在の値、目標が表示されます。
 
-クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全226種を検索できます。英語表示は「Ext. Powah!」です。 [「ウェハー」で検索](creative-search.png)すると、光子ウェハーとレーザー加工機5段階が並びます。
+クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全244種を検索できます。英語表示は「Ext. Powah!」です。 [「ウェハー」で検索](creative-search.png)すると、光子ウェハーとレーザー加工機5段階が並びます。
 
 [工業素材6種のアニメーション](materials.gif) では、183〜188の16×16ドット絵を8倍で見比べられます。
 
@@ -12,13 +12,40 @@
 
 [上位機器の設置例](../equipment.png) では Powah! の機器モデル、接続方向に伸びる配管、各段階の発光部を確認できます。
 
-[全226種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
+[全244種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
 
 [手持ちの2×2配置](crafting/fluids.png) ・ [組立炉の制御ブロック](recipes/assembly_matrix.png) ・ [組立炉の層別配置図](crafting/assembly.png) ・ [加工機60台の作り方](#加工機のクラフト)
 
 [無限生成と貯蔵](#無限生成と貯蔵) ・ [冷却液の性能表](coolant.png) ・ [冷却液の色見本](../coolants.png) ・ [プラズマ熱源の性能表](heat.png) ・ [熱源の設置例](../heat-sources.png) ・ [エンダーセルとエンダーゲートの一覧](ender.png) ・ [組立炉の建て方](../../README.md#量子組立炉) ・ [アイコンの原寸画像](items) ・ [レシピと採掘の画像](recipes)
 
 鉄インゴット3個でバケツを作ったら、[無限水生成機](recipes/infinite_water_generator.png)と[無限溶岩生成機](recipes/infinite_lava_generator.png)を手持ちの2×2欄で作れます。
+
+## 三光路干渉計とディラックコア
+
+[運転中の設備](../beamline.png) ・ [平面図と信号の設定](crafting/beamline.png) ・ [柱の建て方と合成素材16種](crafting/synthesis.png) ・ [ラインの組み方](../../README.md#三光路干渉計とディラックコア)
+
+| 番号 | アイテム | 製造設備 | 材料と消費量 |
+| ---: | --- | --- | --- |
+| 227 | [粒子対分離器](items/pair_separator.png) | Energizing Orb | [2,000,000,000 FE](recipes/pair_separator.png) |
+| 228 | [三光路分岐器](items/beam_splitter.png) | Energizing Orb | [2,000,000,000 FE](recipes/beam_splitter.png) |
+| 229 | [偏向プリズム](items/beam_prism.png) | Energizing Orb | [2,000,000,000 FE](recipes/beam_prism.png) |
+| 230 | [干渉受信器](items/beam_receiver.png) | Energizing Orb | [2,000,000,000 FE](recipes/beam_receiver.png) |
+| 231 | [冷媒再生器](items/cryostat.png) | Energizing Orb | [2,000,000,000 FE](recipes/cryostat.png) |
+| 232 | [量子積層炉](items/quantum_laminator.png) | Energizing Orb | [2,000,000,000 FE](recipes/quantum_laminator.png) |
+| 233 | [冷却カートリッジ](items/cold_cartridge.png) | Energizing Orb | [2,000,000,000 FE](recipes/cold_cartridge.png) |
+| 234 | [電子束](items/electron_bunch.png) | 粒子対分離器 | [10^76 FE ＋ 10^72 Q](recipes/electron_bunch.png) |
+| 235 | [陽電子束](items/positron_bunch.png) | 粒子対分離器 | [10^76 FE ＋ 10^72 Q](recipes/positron_bunch.png) |
+| 236 | [熱飽和カートリッジ](items/hot_cartridge.png) | 粒子対分離器 | [10^76 FE ＋ 10^72 Q](recipes/hot_cartridge.png) |
+| 237 | [光子格子](items/photonic_lattice.png) | 三光路分岐器 ＋ 干渉受信器 | [両端で各 10^75 FE ＋ 10^71 Q](recipes/photonic_lattice.png) |
+| 238 | [ミューオン触媒](items/muon_catalyst.png) | 三光路分岐器 ＋ 干渉受信器 | [両端で各 10^76 FE ＋ 10^72 Q](recipes/muon_catalyst.png) |
+| 239 | [タウ粒子凝縮体](items/tau_condensate.png) | 三光路分岐器 ＋ 干渉受信器 | [両端で各 10^77 FE ＋ 10^73 Q](recipes/tau_condensate.png) |
+| 240 | [フォノン結晶](items/phonon_crystal.png) | 冷媒再生器 | [10^74 FE ＋ 10^70 Q](recipes/phonon_crystal.png) |
+| 241 | [キラル基板](items/chiral_substrate.png) | 量子積層炉 | [10^78 FE ＋ 10^74 Q](recipes/chiral_substrate.png) |
+| 242 | [左巻き層](items/left_winding.png) | 量子積層炉 | [10^80 FE ＋ 10^76 Q](recipes/left_winding.png) |
+| 243 | [右巻き層](items/right_winding.png) | 量子積層炉 | [10^80 FE ＋ 10^76 Q](recipes/right_winding.png) |
+| 244 | [ディラックコア](items/dirac_core.png) | 量子積層炉 | [10^84 FE ＋ 10^80 Q](recipes/dirac_core.png) |
+
+234～236は同じ分離工程から一緒に出ます。冷却カートリッジは初回にオーブで作り、2回目からは[フォノン結晶と一緒に再生](recipes/phonon_crystal.png)できます。
 
 ## 真空共振器の製造
 
