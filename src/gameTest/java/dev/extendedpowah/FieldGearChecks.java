@@ -52,16 +52,30 @@ final class FieldGearChecks {
             var result = GameTests.assemble(helper, match.value(), grid);
             helper.assertTrue(result.is(MachineEntity.item("extendedpowah:" + spec.id()))
                     && result.getHoverName().getString().equals("Arc"), "Workbench " + spec.id());
-            if (spec.family().equals("resonance_drill")) {
-                helper.assertTrue(result.isCorrectToolForDrops(Blocks.OBSIDIAN.defaultBlockState())
-                        == (spec.workshopIndex() >= 4), "Harvest level " + spec.id());
-            }
             count++;
         }
         helper.assertTrue(count == 77, "All workshop gear");
     }
 
+    private static void universalDrills(GameTestHelper helper) {
+        int drills = 0;
+        for (var spec : Technology.ALL) {
+            if (!spec.family().equals("resonance_drill")) continue;
+            var drill = gear(spec.id());
+            for (var block : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
+                var state = block.defaultBlockState();
+                if (!drill.isCorrectToolForDrops(state) || drill.getDestroySpeed(state) != spec.rating())
+                    helper.assertTrue(false, spec.id() + " cannot mine " + block);
+            }
+            helper.assertTrue(drill.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.SHEARS_DIG),
+                    "Shear harvest for " + spec.id());
+            drills++;
+        }
+        helper.assertTrue(drills == 17, "All workshop and assembly drills support every registered block");
+    }
+
     static void verify(GameTestHelper helper) {
+        universalDrills(helper);
         workbench(helper);
         var player = GameTests.player(helper);
         var level = helper.getLevel();

@@ -4,7 +4,11 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.ItemAbility;
+import net.neoforged.neoforge.registries.holdersets.AnyHolderSet;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
@@ -15,6 +19,7 @@ import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import java.util.Optional;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -58,15 +63,22 @@ final class GearItems {
             return new SwordItem(Tiers.NETHERITE, props.attributes(FieldGear.attributes(spec))
                     .component(DataComponents.UNBREAKABLE, new Unbreakable(true)));
         if (spec.family().equals("resonance_drill")) {
-            float speed = (float) spec.rating();
-            var insufficient = spec.workshop() == null ? BlockTags.INCORRECT_FOR_NETHERITE_TOOL
-                    : spec.workshopIndex() < 4 ? BlockTags.INCORRECT_FOR_IRON_TOOL : BlockTags.INCORRECT_FOR_DIAMOND_TOOL;
-            var tool = new Tool(List.of(Tool.Rule.deniesDrops(insufficient),
-                    Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_PICKAXE, speed),
-                    Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_AXE, speed),
-                    Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_SHOVEL, speed)), 1, 0);
-            props.component(DataComponents.TOOL, tool).attributes(FieldGear.attributes(spec));
+            props.component(DataComponents.TOOL, drill((float) spec.rating())).attributes(FieldGear.attributes(spec));
+            return new Item(props) {
+                @Override
+                public boolean canPerformAction(ItemStack stack, ItemAbility ability) {
+                    return ability == ItemAbilities.SHEARS_DIG || ability == ItemAbilities.SHEARS_HARVEST
+                            || ability == ItemAbilities.PICKAXE_DIG || ability == ItemAbilities.AXE_DIG
+                            || ability == ItemAbilities.SHOVEL_DIG || ability == ItemAbilities.HOE_DIG
+                            || ability == ItemAbilities.SWORD_DIG || super.canPerformAction(stack, ability);
+                }
+            };
         }
         return new Item(props);
+    }
+
+    static Tool drill(float speed) {
+        var all = new AnyHolderSet<>(BuiltInRegistries.BLOCK.asLookup());
+        return new Tool(List.of(new Tool.Rule(all, Optional.of(speed), Optional.of(true))), speed, 0);
     }
 }

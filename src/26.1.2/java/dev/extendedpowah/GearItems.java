@@ -4,7 +4,10 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.ItemInstance;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.ItemAbility;
+import net.neoforged.neoforge.registries.holdersets.AnyHolderSet;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
@@ -12,6 +15,7 @@ import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.Equippable;
 import net.neoforged.bus.api.IEventBus;
+import java.util.Optional;
 
 import java.util.List;
 
@@ -31,16 +35,19 @@ final class GearItems {
             props.sword(ToolMaterial.NETHERITE, 3, -2.4F).attributes(FieldGear.attributes(spec))
                     .component(DataComponents.UNBREAKABLE, Unit.INSTANCE);
         if (spec.family().equals("resonance_drill")) {
-            var blocks = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
-            float speed = (float) spec.rating();
-            var insufficient = spec.workshop() == null ? BlockTags.INCORRECT_FOR_NETHERITE_TOOL
-                    : spec.workshopIndex() < 4 ? BlockTags.INCORRECT_FOR_IRON_TOOL : BlockTags.INCORRECT_FOR_DIAMOND_TOOL;
-            var tool = new Tool(List.of(Tool.Rule.deniesDrops(blocks.getOrThrow(insufficient)),
-                    Tool.Rule.minesAndDrops(blocks.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), speed),
-                    Tool.Rule.minesAndDrops(blocks.getOrThrow(BlockTags.MINEABLE_WITH_AXE), speed),
-                    Tool.Rule.minesAndDrops(blocks.getOrThrow(BlockTags.MINEABLE_WITH_SHOVEL), speed)), 1, 0, true);
-            props.component(DataComponents.TOOL, tool).attributes(FieldGear.attributes(spec));
+            props.component(DataComponents.TOOL, drill((float) spec.rating())).attributes(FieldGear.attributes(spec));
+            return new Item(props) {
+                @Override
+                public boolean canPerformAction(ItemInstance stack, ItemAbility ability) {
+                    return ability == ItemAbilities.SHEARS_DIG || ability == ItemAbilities.SHEARS_HARVEST || super.canPerformAction(stack, ability);
+                }
+            };
         }
         return new Item(props);
+    }
+
+    static Tool drill(float speed) {
+        var all = new AnyHolderSet<>(BuiltInRegistries.BLOCK);
+        return new Tool(List.of(new Tool.Rule(all, Optional.of(speed), Optional.of(true))), speed, 0, true);
     }
 }
