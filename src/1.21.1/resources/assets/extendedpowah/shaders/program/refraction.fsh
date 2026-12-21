@@ -5,4 +5,6 @@ uniform float Radius;
 uniform float Pulse;
 uniform float NearDepth;
 uniform float Phase;
+uniform float Shear;
+uniform float Spectrum;
 ${refraction}

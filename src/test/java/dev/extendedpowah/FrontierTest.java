@@ -99,7 +99,7 @@ class FrontierTest {
                     && v.y() < 12 && Math.abs(v.z()) < 10), "Missing central instrument for " + line.name());
             for (int time : List.of(0, 12, 28, 36, 53, 71)) {
                 int[] points = {0};
-                CollisionMesh.experiment(time, line, 0, 102, 0, (x,y,z,color,alpha) -> {
+                CollisionMesh.experiment(time, time, line, 0, 102, 0, (x,y,z,color,alpha) -> {
                     assertTrue(Double.isFinite(x + y + z + alpha));
                     assertTrue(alpha >= 0 && alpha <= 1);
                     points[0]++;

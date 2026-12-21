@@ -32,10 +32,14 @@ public final class QuantumVisuals {
     private static final Map<BlockPos, Playback> machines = new LinkedHashMap<>();
     private static final Map<BlockPos, Beam> beams = new LinkedHashMap<>();
     private record Beam(long started) {}
+    private static final Map<Chamber, BeamHull> chambers = new java.util.EnumMap<>(Chamber.class);
+    private static final Map<Chamber, BeamHull> distantChambers = new java.util.EnumMap<>(Chamber.class);
+    private static final Map<Frontier, BeamHull> distant = new java.util.EnumMap<>(Frontier.class);
     private static final Map<MachineEntity, Mount> mounts = new java.util.WeakHashMap<>();
     private record Dimensions(int span, int west, int up, int east, int westLens, int upLens, int eastLens) {}
     private static final class Mount {
         long checked = Long.MIN_VALUE;
+        boolean valid;
         Dimensions size;
         BeamHull hull;
 
@@ -62,7 +66,7 @@ public final class QuantumVisuals {
     private static int budget;
 
     record Frame(int stage, float time, boolean giant, double xCamera, double yCamera, double zCamera,
-                 Dimensions path, BeamHull hull) {
+                 Dimensions path, BeamHull hull, float clock) {
         void casing(PoseStack.Pose pose, VertexConsumer buffer) {
             if (hull != null) {
                 for (var v : hull.vertices())
@@ -82,8 +86,10 @@ public final class QuantumVisuals {
             CollisionMesh.Vertex draw = (x, y, z, color, alpha) ->
                     buffer.addVertex(pose, (float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F)
                             .setColor(color | ((int) (255 * alpha) << 24));
-            if (hull != null && hull.facility != null)
-                CollisionMesh.experiment(time, hull.facility, xCamera, yCamera, zCamera, draw);
+            if (hull != null && hull.chamber != null)
+                CollisionMesh.chamber(time, clock, hull.chamber, xCamera, yCamera, zCamera, draw);
+            else if (hull != null && hull.facility != null)
+                CollisionMesh.experiment(time, clock, hull.facility, xCamera, yCamera, zCamera, draw);
             else if (path != null) CollisionMesh.beamline(time, path.span, path.west, path.up,
                     path.east, xCamera, yCamera, zCamera, draw);
             else if (stage == AcceleratorShell.ASSEMBLY_STAGE) CollisionMesh.assemble(time, xCamera, yCamera, zCamera, draw);
@@ -101,6 +107,8 @@ public final class QuantumVisuals {
         var block = new AABB(machine.getBlockPos());
         var facility = Frontier.of(machine.station());
         if (facility != null) return block.inflate(facility.x + 5, facility.y + 5, facility.z + 5);
+        var chamber = Chamber.of(machine.station());
+        if (chamber != null) return block.inflate(chamber.radius + 2);
         if (machine.station() == Beamline.Station.PEDESTAL) return block.inflate(2.5);
         if (machine.station() == Beamline.Station.SPLITTER)
             return block.inflate(BeamOptics.MAX_OFFSET + 6, BeamOptics.MAX_OFFSET + 6, 6)
@@ -111,17 +119,43 @@ public final class QuantumVisuals {
     }
 
     static Frame frame(MachineEntity machine, float partial, Vec3 camera) {
-        var line = Frontier.of(machine.station());
+        var station = machine.station();
+        var chamber = Chamber.of(station);
+        if (chamber != null) {
+            if (world == null || world != machine.getLevel()) return null;
+            var pos = machine.getBlockPos();
+            var mount = mounts.computeIfAbsent(machine, key -> new Mount());
+            if (world.getGameTime() >= mount.checked + 10) {
+                mount.checked = world.getGameTime();
+                mount.valid = LineOperations.towerFault(world, pos, chamber.radius, -1) == null;
+            }
+            if (!mount.valid) return null;
+            var eye = camera.subtract(Vec3.atCenterOf(pos));
+            var beam = beams.get(pos);
+            float time = beam == null ? Chamber.PERIOD
+                    : world.getGameTime() - beam.started + partial;
+            if (eye.lengthSqr() > 4096 && time >= Chamber.PERIOD) time = -1;
+            boolean far = eye.lengthSqr() > 1600;
+            var hull = (far ? distantChambers : chambers).computeIfAbsent(chamber, k -> new BeamHull(k, far));
+            return new Frame(BeamHull.STAGE, time, false, eye.x, eye.y, eye.z, null, hull,
+                    world.getGameTime() % 160 + partial);
+        }
+        var line = Frontier.of(station);
         if (line != null) {
             if (world == null || world != machine.getLevel()) return null;
             var mount = mounts.computeIfAbsent(machine, key -> new Mount());
             if (world.getGameTime() >= mount.checked + 20) {
                 mount.checked = world.getGameTime();
-                var check = FrontierRig.inspect(world, machine.getBlockPos(), line);
-                mount.hull = check.error() == null ? completed.computeIfAbsent(line, k -> new BeamHull(k, false)) : null;
+                var pos = machine.getBlockPos();
+                mount.valid = FrontierRig.showHull(world, pos, line, mount.valid || beams.containsKey(pos));
             }
-            var model = mount.hull;
-            if (model == null) {
+            var eye = camera.subtract(Vec3.atCenterOf(machine.getBlockPos()));
+            BeamHull model;
+            if (mount.valid) {
+                double threshold = 78 + .89 * Math.max(line.x, line.z);
+                boolean far = eye.lengthSqr() > threshold * threshold;
+                model = (far ? distant : completed).computeIfAbsent(line, k -> new BeamHull(k, false, far));
+            } else {
                 var player = Minecraft.getInstance().player;
                 if (player == null || !(player.getMainHandItem().getItem() instanceof QuantumKey)
                         && !(player.getOffhandItem().getItem() instanceof QuantumKey)
@@ -129,10 +163,9 @@ public final class QuantumVisuals {
                 model = blueprints.computeIfAbsent(line, k -> new BeamHull(k, true));
             }
             var pulse = beams.get(machine.getBlockPos());
-            float time = model.preview ? -1 : pulse == null ? 60 + world.getGameTime() % 240 + partial
+            float time = model.preview ? -1 : pulse == null ? 60
                     : world.getGameTime() - pulse.started + partial;
-            var eye = camera.subtract(Vec3.atCenterOf(machine.getBlockPos()));
-            return new Frame(BeamHull.STAGE, time, false, eye.x, eye.y, eye.z, null, model);
+            return new Frame(BeamHull.STAGE, time, false, eye.x, eye.y, eye.z, null, model, world.getGameTime() % 240 + partial);
         }
         if (machine.station() == Beamline.Station.SPLITTER) {
             if (world == null || world != machine.getLevel()) return null;
@@ -142,20 +175,25 @@ public final class QuantumVisuals {
             var beam = beams.get(machine.getBlockPos());
             float time = beam == null ? -1 : world.getGameTime() - beam.started + partial;
             var eye = camera.subtract(Vec3.atCenterOf(machine.getBlockPos()));
-            return new Frame(BeamHull.STAGE, time, false, eye.x, eye.y, eye.z, mount.size, mount.hull);
+            return new Frame(BeamHull.STAGE, time, false, eye.x, eye.y, eye.z, mount.size, mount.hull, 0);
         }
         var playback = machines.get(machine.getBlockPos());
         int stage = machine.casingStage;
         if (playback == null || playback.show != COLLISION && !(stage == AcceleratorShell.ASSEMBLY_STAGE && playback.show == CONDENSE))
-            return stage > 0 ? new Frame(stage, -1, false, 0, 0, 0, null, null) : null;
+            return stage > 0 ? new Frame(stage, -1, false, 0, 0, 0, null, null, 0) : null;
         var view = camera.subtract(playback.origin);
-        return new Frame(stage, Math.max(0, playback.tick - 1 + partial), playback.giant, view.x, view.y, view.z, null, null);
+        return new Frame(stage, Math.max(0, playback.tick - 1 + partial), playback.giant, view.x, view.y, view.z, null, null, 0);
     }
 
     static void start(Level level, BlockPos pos, QuantumShow show, boolean giant) {
         var player = Minecraft.getInstance().player;
         int distance = show == COLLISION ? 176 : 48;
         if (level != world || player == null || !player.blockPosition().closerThan(pos, distance)) return;
+        if (level.getBlockEntity(pos) instanceof MachineEntity machine && Chamber.of(machine.station()) != null) {
+            var previous = beams.get(pos);
+            if (previous == null || level.getGameTime() - previous.started >= Chamber.PERIOD) illuminate(level, pos);
+            return;
+        }
         var current = machines.get(pos);
         if (current != null && current.show.ordinal() <= show.ordinal()) return;
         if (show == HARVEST && machines.size() >= 12) return;
@@ -190,31 +228,88 @@ public final class QuantumVisuals {
                         || entry.getValue().advance());
     }
 
-    record Field(float u, float v, float radius, float strength, float nearDepth, float phase) {}
-
-    static Field field(Vec3 camera, Matrix4fc view, Matrix4fc projection, float partial) {
-        Field nearest = null;
-        float best = Float.MAX_VALUE;
-        for (var playback : machines.values()) {
-            if (playback.show != COLLISION) continue;
-            float time = playback.tick - 1 + partial;
-            float strength = (float) CollisionMesh.strength(time);
-            if (strength < 0.01F) continue;
-            Vec3 source = playback.origin.add(0, CollisionMesh.focus(playback.giant), 0).subtract(camera);
-            var eye = view.transform(new Vector4f((float) source.x, (float) source.y, (float) source.z, 1));
-            var clip = projection.transform(new Vector4f(eye));
-            if (clip.w <= 0.3F || clip.w >= best) continue;
-            float size = playback.giant ? 55 : 9;
-            float radius = Math.min(0.54F, size * projection.m11() * 0.5F / clip.w);
-            float u = 0.5F + 0.5F * clip.x / clip.w;
-            float v = 0.5F + 0.5F * clip.y / clip.w;
-            if (u < -radius || u > 1 + radius || v < -radius || v > 1 + radius) continue;
-            eye.z = Math.min(-0.1F, eye.z + 0.42F * size);
-            var front = projection.transform(eye);
-            best = clip.w;
-            nearest = new Field(u, v, radius, strength, front.z / front.w, time / 20);
+    record Field(float u, float v, float radius, float strength, float nearDepth, float phase,
+                 float shear, float spectrum) {
+        private float priority() {
+            return strength * radius;
         }
-        return nearest;
+    }
+
+    private static final class Optics {
+        private static final boolean ENABLED = FieldOptics.enabled(System.getProperty("extendedpowah.refraction", "auto"),
+                java.util.stream.Stream.of("iris", "oculus", "vulkanmod", "distanthorizons")
+                        .anyMatch(net.neoforged.fml.ModList.get()::isLoaded));
+    }
+
+    static Field field(Vec3 camera, Matrix4fc view, Matrix4fc projection, float partial, boolean zeroToOne) {
+        if (world == null || world != Minecraft.getInstance().level || !Optics.ENABLED || machines.isEmpty() && beams.isEmpty()) return null;
+        Field best = null;
+        for (var playback : machines.values()) {
+            float time = playback.tick - 1 + partial;
+            if (playback.show == COLLISION) {
+                best = project(best, camera, view, projection, zeroToOne,
+                        playback.origin.add(0, CollisionMesh.focus(playback.giant), 0), playback.giant ? 51 : 8.4,
+                        CollisionMesh.strength(time), time * .13, .37, .1);
+            } else if (playback.show == CONDENSE && world.getBlockState(BlockPos.containing(playback.origin)).is(ExtendedPowah.MATRIX.get())) {
+                best = project(best, camera, view, projection, zeroToOne, playback.origin.add(0, 1.12, 0),
+                        2, .63 * FieldOptics.envelope(time, 40), time*.17, .47, .26);
+            }
+        }
+        for (var entry : beams.entrySet()) {
+            var pos = entry.getKey();
+            if (!world.isLoaded(pos) || !(world.getBlockEntity(pos) instanceof MachineEntity target)) continue;
+            var mount = mounts.get(target);
+            if (mount == null) continue;
+            double t = world.getGameTime() - entry.getValue().started + partial;
+            var origin = Vec3.atCenterOf(pos);
+            var station = target.station();
+            var line = Frontier.of(station);
+            var chamber = Chamber.of(station);
+            if (line != null && mount.valid) {
+                double size = switch (line) {
+                    case HALOSCOPE -> 19;
+                    case TPC -> 34;
+                    case COLLIDER -> 41;
+                    case INFLATOR -> 51;
+                    case OBSERVATORY -> 47;
+                };
+                best = project(best, camera, view, projection, zeroToOne, origin.add(0,4,0), size,
+                        FieldOptics.envelope(t,60), t*.104, line == Frontier.INFLATOR ? .64 : .34,
+                        (line.tier - 6) * .25);
+            } else if (chamber != null && mount.valid) {
+                best = project(best, camera, view, projection, zeroToOne, origin.add(0,chamber.focus(),0),
+                        chamber.radius*.82, .78*FieldOptics.envelope(t, Chamber.PERIOD), t*.18,
+                        chamber == Chamber.DIRAC ? .81 : .36, chamber.ordinal()*.22);
+            } else if (mount.size != null) {
+                var path = mount.size;
+                boolean bench = path.span >= 32 && Math.min(path.up, Math.min(path.west,path.east)) >= 12;
+                var focus = bench ? origin.add(0,path.up*.29,path.span*.5) : origin.add(0,0,path.span);
+                best = project(best, camera, view, projection, zeroToOne, focus, bench ? 9.6 : 2,
+                        .66*FieldOptics.envelope(t,16), t*.18, .58, .13);
+            }
+        }
+        return best;
+    }
+
+    private static Field project(Field best, Vec3 camera, Matrix4fc view, Matrix4fc projection,
+                                 boolean zeroToOne, Vec3 center, double size, double strength,
+                                 double phase, double shear, double spectrum) {
+        if (strength < .025) return best;
+        var delta = center.subtract(camera);
+        var eye = view.transform(new Vector4f((float)delta.x, (float)delta.y, (float)delta.z, 1));
+        var clip = projection.transform(new Vector4f(eye));
+        if (clip.w <= .35) return best;
+        float radius = (float)Math.min(.49, size * Math.abs(projection.m11()) * .5 / clip.w);
+        if (radius < .014 || best != null && best.priority() >= radius*strength) return best;
+        float u = .5F + .5F*clip.x/clip.w;
+        float v = .5F + .5F*clip.y/clip.w;
+        float halfWidth = radius * Math.abs(projection.m00() / projection.m11());
+        if (u < -halfWidth || u > 1+halfWidth || v < -radius || v > 1+radius) return best;
+        eye.z = Math.min(-.1F, eye.z + (float)size*.58F);
+        var front = projection.transform(eye);
+        float z = front.z / front.w;
+        return new Field(u, v, radius, (float)strength, zeroToOne ? z : z*.5F+.5F,
+                (float)phase, (float)shear, (float)spectrum);
     }
 
     private static void sky(Vec3 center, long time) {

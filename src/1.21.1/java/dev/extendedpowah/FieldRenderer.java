@@ -34,7 +34,7 @@ public final class FieldRenderer {
     public static void afterLevel(RenderLevelStageEvent event) {
         if (disabled || event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) return;
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
-        var field = QuantumVisuals.field(event.getCamera().getPosition(), event.getModelViewMatrix(), event.getProjectionMatrix(), partial);
+        var field = QuantumVisuals.field(event.getCamera().getPosition(), event.getModelViewMatrix(), event.getProjectionMatrix(), partial, false);
         if (field == null) return;
         var mc = Minecraft.getInstance();
         var target = mc.getMainRenderTarget();
@@ -55,6 +55,8 @@ public final class FieldRenderer {
             filter.setUniform("Pulse", field.strength());
             filter.setUniform("NearDepth", field.nearDepth());
             filter.setUniform("Phase", field.phase());
+            filter.setUniform("Shear", field.shear());
+            filter.setUniform("Spectrum", field.spectrum());
             RenderSystem.disableBlend();
             RenderSystem.resetTextureMatrix();
             filter.process(partial);

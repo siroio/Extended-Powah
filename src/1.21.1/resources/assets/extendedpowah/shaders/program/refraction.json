@@ -92,6 +92,22 @@
       "values": [
         0
       ]
+    },
+    {
+      "name": "Shear",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "Spectrum",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0
+      ]
     }
   ]
 }

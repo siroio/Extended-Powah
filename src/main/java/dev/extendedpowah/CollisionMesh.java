@@ -50,80 +50,214 @@ final class CollisionMesh {
         up = eye.cross(right).unit();
     }
 
-    static void experiment(double time, Frontier line, double x, double y, double z, Vertex out) {
+    private static final int[] SIGNS = {-1, 1};
+    private static final int FLARE_SIDES = 12;
+    private static final double[] COS = new double[FLARE_SIDES+1];
+    private static final double[] SIN = new double[FLARE_SIDES+1];
+
+    static {
+        for (int i = 0; i <= FLARE_SIDES; i++) {
+            COS[i] = cos(TAU*i/FLARE_SIDES);
+            SIN[i] = sin(TAU*i/FLARE_SIDES);
+        }
+    }
+
+    static void experiment(double time, double clock, Frontier line, double x, double y, double z, Vertex out) {
+        if (time < 0) return;
         var mesh = new CollisionMesh(out, 30, false, x, y + focus(false), z);
-        int color = Integer.parseInt(Technology.STAGES.get(line.tier - 1).color(), 16);
+        int color = line.light;
         boolean live = time < 60;
-        double t = live ? time / 60 : (time - 60) / 240;
-        double sweep = .5 - .5 * cos(TAU * t);
-        double width = live ? .15 + .22 * sweep : .05;
-        for (int a : new int[]{-1, 1}) for (int b : new int[]{-1, 1}) {
-            var bank = new Point(line.x * a, 0, line.z * b);
-            var focus = new Point(0, 4, 0);
-            mesh.stroke(bank, focus, .23, color, .38, .12);
-            if (live) {
-                double fraction = max(0, 1 - time / 34);
-                var head = new Point(bank.x * fraction, 4 * (1 - fraction), bank.z * fraction);
-                mesh.strand(head, new Point(head.x + a * 7, head.y, head.z + b * 7), width, color);
-                mesh.flash(head.x, head.y, head.z, 2.4, 2.4, color, .85);
+        double drive = FieldOptics.envelope(time, 60);
+        double t = FieldOptics.turns(clock, 240, time, 60) % 1;
+        double spin = TAU*t;
+        double peak = live ? exp(-abs(time - 34)*.16) : 0;
+        double width = .12 + .18*drive;
+        double energy = .39 + .37*drive;
+        var origin = new Point(0,4,0);
+        if (live) {
+            double progress = min(1, time/34);
+            for (int sx : SIGNS) for (int sz : SIGNS) {
+                var source = new Point(line.x*sx, 0, line.z*sz);
+                var head = between(source, origin, progress);
+                var tail = between(source, origin, max(0,progress - .24*(1-peak)));
+                mesh.stroke(source, origin, width, color, energy*.48, energy*.6);
+                mesh.stroke(tail, head, width*4, color, 0, energy);
+                mesh.stroke(tail, head, width*.87, WHITE, 0, energy);
+                if (progress < 1) mesh.flash(head.x,head.y,head.z, 2.4,2.4,color,energy);
             }
         }
         switch (line) {
             case HALOSCOPE -> {
-                for (int sign : new int[]{-1, 1}) {
-                    double u = (2 * sweep - 1) * line.x * sign;
-                    for (int i = -3; i <= 3; i++) {
-                        double offset = 1.8 * i + sign * 12;
-                        mesh.strand(new Point(-line.x, 0, offset), new Point(line.x, 0, offset), width * .4, color);
-                        mesh.flash(u, 0, offset, width * 10, width * 5, color, .75);
+                for (int bank : SIGNS) {
+                    double f = .5 - .5*cos(spin);
+                    for (int side : SIGNS) {
+                        var a = new Point(66*side, 0, 12*bank);
+                        var b = new Point(0, 0, 12*bank);
+                        mesh.flow(a, b, f, width*1.4, color, energy);
+                        mesh.stroke(b, origin, width, color, energy, energy);
+                        if (live) for (int lane : SIGNS) {
+                            Point last = a;
+                            for (int i = 1; i <= 20; i++) {
+                                double u = i / 20.0, wave = (u*3-t)*TAU;
+                                double r = (1-u)*4.5*lane;
+                                var p = new Point(66*side*(1-u), r*sin(wave),12*bank+r*cos(wave));
+                                mesh.stroke(last,p,width*.57,ICE,energy,energy);
+                                last = p;
+                            }
+                        }
                     }
                 }
             }
             case TPC -> {
-                double h = (2 * sweep - 1) * line.y;
-                for (int i = -3; i <= 3; i++) {
-                    mesh.strand(new Point(-64, h, i * 16), new Point(64, h, i * 16), width * .45, color);
-                    mesh.strand(new Point(i * 16, -h, -64), new Point(i * 16, -h, 64), width * .45, ICE);
+                double h = 19*cos(spin);
+                for (int i = 0; i < 12; i++) {
+                    double a = i*TAU/12;
+                    double u = 43*cos(a), v = 43*sin(a);
+                    var charge = new Point(u,h,v);
+                    mesh.stroke(new Point(u, -19, v), new Point(u,19,v), width*.44,color,.21,.42);
+                    mesh.stroke(charge, new Point(u, h + 4*sin(spin), v), width*2, ICE, energy, 0);
+                    mesh.flash(u,h,v,.8+drive,1+drive*2,color,energy);
+                    if (live) {
+                        var scatter = new Point(13*cos(a*5),h*.27,13*sin(a*5));
+                        mesh.stroke(charge, scatter, width, color, .05,energy);
+                        mesh.stroke(scatter, origin, width, ICE,energy,.12);
+                    }
                 }
+                mesh.cones(4,11,20,spin,drive,color,live ? 16 : 8);
             }
             case COLLIDER -> {
-                for (int i = 0; i < 64; i++) {
-                    double angle = i * TAU / 64;
-                    double u = angle + TAU / 64;
-                    double r = 7 + sweep * 4;
-                    for (int sign : new int[]{-1, 1}) {
-                        var a = new Point(72 * sin(angle), 57 * cos(angle), r * sin(2 * angle + sign * t * TAU));
-                        var b = new Point(72 * sin(u), 57 * cos(u), r * sin(2 * u + sign * t * TAU));
-                        if (sign < 0) mesh.strand(a, b, width, color);
-                        else mesh.strand(new Point(a.z, a.y, a.x), new Point(b.z, b.y, b.x), width, ICE);
+                for (int sign : SIGNS) {
+                    Point last = null;
+                    int steps = live ? 42 : 24;
+                    for (int i = 0; i <= steps; i++) {
+                        double a = spin*sign*2 - i*.039*sign;
+                        double u = 65*sin(a), h = 54*cos(a), v = 1.4*sin(3*a);
+                        var p = sign > 0 ? new Point(u,h,v) : new Point(v,h,u);
+                        double decay = 1 - (double)i/steps;
+                        if (last != null) mesh.strand(last,p,width*decay*1.25,sign > 0 ? color : ICE);
+                        else mesh.flash(p.x,p.y,p.z,5,5,WHITE,.88);
+                        last = p;
+                    }
+                    for (int side : SIGNS) {
+                        var inlet = new Point(sign > 0 ? 53*side : 0, 0, sign > 0 ? 0 : 53*side);
+                        mesh.flow(inlet, origin, min(1,time/34), width,sign > 0 ? color : ICE,energy);
                     }
                 }
+                if (live) mesh.tracks(origin, 25, spin, drive, color);
             }
-            case INFLATOR -> {
-                for (int j = 0; j < 3; j++) {
-                    double r = 3 + 70 * ((t + j / 3.0) % 1);
-                    for (int a : new int[]{-1, 1}) for (int b : new int[]{-1, 1}) {
-                        mesh.strand(new Point(-r, a*r*.6, b*r), new Point(r, a*r*.6, b*r), width, color);
-                        mesh.strand(new Point(a*r, -r*.6, b*r), new Point(a*r, r*.6, b*r), width, color);
-                        mesh.strand(new Point(a*r, b*r*.6, -r), new Point(a*r, b*r*.6, r), width, color);
-                    }
-                }
-            }
+            case INFLATOR -> mesh.polytope(4, spin, 39 - 16*drive + 4*peak, 4, width*1.64, color, .64+.34*drive, live);
             case OBSERVATORY -> {
-                double angle = TAU * t;
-                var apex = new Point(19 * sin(angle), 64 * cos(angle), 19 * sin(2 * angle));
-                for (int a : new int[]{-1, 1}) for (int b : new int[]{-1, 1})
-                    for (int h : new int[]{-80, 80})
-                        mesh.strand(new Point(a * 96, h, b * 96), apex, width, color);
-                mesh.strand(new Point(0,-80,0), new Point(0,80,0), width * 2, WHITE);
-                mesh.flash(apex.x, apex.y, apex.z, 9, 9, color, .9);
+                for (int sign : SIGNS) {
+                    var source = new Point(0,sign*35,0);
+                    mesh.flow(source, origin, live ? min(1,time/34) : t, width*1.8,color,energy);
+                    for (int a : SIGNS) for (int b : SIGNS) {
+                        Point lens = new Point(48*a, 69*sign,48*b);
+                        mesh.stroke(lens, origin, width*1.2, color, .26*energy,energy);
+                        if (live) {
+                            mesh.flash(lens.x,lens.y,lens.z,7,7,color,.62*drive);
+                            mesh.flow(lens,origin, min(1,time/34),width*.61,ICE,energy);
+                        }
+                    }
+                }
+                mesh.polytope(5,spin,44 - 17*drive,4,width*1.3,color,.51+.33*drive,live);
             }
         }
-        if (live) {
-            double flash = exp(-abs(time - 34) * .17);
-            mesh.flash(0, 4, 0, 36, 1.1, WHITE, flash);
-            mesh.flash(0, 4, 0, 12, 12, color, flash * .82);
+        if (live) mesh.caustic(origin, line == Frontier.HALOSCOPE ? 8 : 18, color, peak);
+    }
+
+    private void polytope(int dimensions, double phase, double radius, double center, double width,
+                          int tint, double energy, boolean live) {
+        Hypercube.project(dimensions, phase, radius, (i, j, p, q) -> {
+            var a = new Point(p.x, p.y+center, p.z);
+            var b = new Point(q.x, q.y+center, q.z);
+            int color = (i ^ j) >= 8 ? WHITE : (j & 8) != 0 ? tint : ICE;
+            double alpha = energy * (.77 + .22 * (p.z + q.z) / (2*radius));
+            stroke(a,b, width*1.83, color,alpha,alpha);
+            if (!live) return;
+            stroke(a,b, width*4.7,color,alpha*.2,alpha*.2);
+            if (dimensions == 4 && radius > 8 && (i ^ j) == 8) {
+                var source = new Point((i & 1) == 0 ? -19 : 19, (i & 2) == 0 ? -11.4 : 11.4, (i & 4) == 0 ? -19 : 19);
+                stroke(source,a,width*.47,tint,energy*.61,energy*.12);
+            }
+            if ((j ^ i) == 1) {
+                flash(a.x,a.y,a.z,width*4,width*4,tint,energy);
+                flash(b.x,b.y,b.z,width*4,width*4,WHITE,energy);
+            }
+        });
+    }
+
+    private void flow(Point a, Point b, double t, double width, int tint, double energy) {
+        stroke(a,b,width*3.8,tint, .1,energy*.39);
+        stroke(a,b,width*.67,tint, energy*.45,energy);
+        var head = between(a,b,t);
+        var tail = between(a,b,max(0,t-.33));
+        stroke(tail,head,width*1.3,WHITE,0,energy);
+        if (t < 1) flash(head.x,head.y,head.z,4*width,4*width,WHITE,energy);
+    }
+
+    private void caustic(Point p, double size, int color, double gain) {
+        flash(p.x,p.y,p.z,size*2.8,size*.054,WHITE,gain);
+        flash(p.x,p.y,p.z,size*.72,size*.72,color,gain*.43);
+        flash(p.x,p.y,p.z,size*.19,size*.16,WHITE,gain*.75);
+    }
+
+    private void tracks(Point center, double size, double spin, double power, int tint) {
+        if (power < .01) return;
+        for (int sign : SIGNS) for (int track = 0; track < 4; track++) {
+            double angle = spin + track*PI*.5;
+            Point previous = center;
+            for (int i = 1; i <= 14; i++) {
+                double u = i/14.0;
+                double a = angle+sign*u*2.1;
+                double radius = size * power * u * (.51 + .1*track);
+                var p = new Point(radius*cos(a), center.y + radius*(.63-.18*track)*sign, radius*sin(a));
+                stroke(previous,p,size*.011,sign < 0 ? tint : ICE,power*(1-u),power*(1-u));
+                previous = p;
+            }
         }
+    }
+
+    private void cones(double center, double halfHeight, double aperture, double phase,
+                       double gain, int color, int rays) {
+        for (int sign : SIGNS) {
+            int band = sign > 0 ? color : ICE;
+            var tip = new Point(0, center, 0);
+            for (int i = 0; i < rays; i++) {
+                double a = sign*phase+i*TAU/rays;
+                var start = new Point(aperture*cos(a), center+sign*halfHeight, aperture*sin(a));
+                double k = .14 + .5*gain;
+                stroke(start,tip,aperture*.022,band,.16,k);
+                double progress = (phase*2/TAU + (double)i/rays) % 1;
+                stroke(between(start,tip,max(0,progress-.27)),between(start,tip,progress),aperture*.038,band,0,k);
+            }
+        }
+    }
+
+    static void chamber(double age, double clock, Chamber tower, double x, double y, double z, Vertex out) {
+        if (age < 0) return;
+        double center = tower.focus();
+        var mesh = new CollisionMesh(out, 30, false, x, y + focus(false) - center, z);
+        double gain = FieldOptics.envelope(age, Chamber.PERIOD);
+        double phase = TAU * FieldOptics.turns(clock,160,age,Chamber.PERIOD);
+        double radius = tower.radius;
+        int tint = tower.tint;
+        var point = new Point(0,center,0);
+        switch (tower) {
+            case DIRAC -> mesh.cones(center, .83, .96, phase, gain, tint, 16);
+            case LAMINATOR -> mesh.polytope(4,phase,.72-.34*gain,center,.018,tint,.32+.64*gain,gain>.1);
+            case COLUMN -> mesh.cones(center,.54,1.2,phase,gain,tint,10);
+            case COMPRESSOR -> mesh.polytope(4,phase,1.9-gain,center,.034,tint,.28+.69*gain,gain>.1);
+            case FORGE -> {
+                mesh.cones(center,1.84,2.42,phase,gain,tint,14);
+                mesh.tracks(point,3,phase,gain,tint);
+            }
+        }
+        if (gain <= 0) return;
+        for (int a : SIGNS) for (int b : SIGNS) {
+            var source = new Point(a*radius,0,b*radius);
+            mesh.flow(source,point,min(1,age/17),radius*.018,tint,.79*gain);
+        }
+        mesh.caustic(point,radius*.46,tint,gain*gain);
     }
 
     static void assemble(double time, double x, double y, double z, Vertex out) {
@@ -142,6 +276,7 @@ final class CollisionMesh {
             mesh.flash(target.x, target.y, target.z, 0.24, 0.24, ICE, fade * 0.62);
             mesh.flash(source.x, source.y, source.z, 0.34, 0.24, ICE, fade * 0.74);
         }
+        mesh.polytope(4,time*.17,.73-.61*converge,1.12,.016,0x5bffdf,fade*.84,false);
         mesh.flash(0, 1.12, 0, 2.7, 0.09, WHITE, pulse);
         mesh.flash(0, 1.12, 0, 1.35, 1.35, ICE, pulse * 0.82);
         mesh.flash(0, 1.12, 0, 0.43, 0.43, WHITE, pulse);
@@ -159,6 +294,7 @@ final class CollisionMesh {
             double y = top * .29, z = span * .5;
             double scale = min(2.7, min(span / 7.5, min(top, min(west, east)) / 3.8));
             double radius = scale * 2.18;
+            mesh.conesAtBench(time, y, z, radius, envelope);
             double limit = min(span * .255, scale * 8);
             for (int side : new int[]{-1,1}) {
                 double start = side < 0 ? 0 : span;
@@ -181,6 +317,18 @@ final class CollisionMesh {
         double peak = exp(-abs(time - 10) * 1.2) * envelope;
         mesh.flash(0, 0, span, 0.95, 0.74, ICE, peak);
         mesh.flash(0, 0, span, 0.86, 0.08, WHITE, peak);
+    }
+
+    private void conesAtBench(double time, double y, double z, double radius, double envelope) {
+        var center = new Point(0, y, z);
+        for (int sign : SIGNS) for (int i = 0; i < 12; i++) {
+            double phase = TAU*i/12 + time*.12*sign;
+            var lens = new Point(radius*cos(phase),y+radius*sin(phase),z+sign*radius*1.65);
+            var packet = between(lens,center,min(1,time/10));
+            stroke(lens,center,.18,ICE,.23*envelope,.65*envelope);
+            stroke(lens,packet,.14,WHITE,0,envelope);
+        }
+        caustic(center,radius,ICE,envelope*exp(-abs(time-10)*.5));
     }
 
     private void arm(double time, int span, int x, int y, int color, double envelope) {
@@ -292,6 +440,7 @@ final class CollisionMesh {
         double y = focus(giant);
         double pulse = exp(-pow((tick - QuantumShow.IMPACT) / 4, 2));
         double w = scale * (0.08 + amount * 0.51 + pulse * 0.29);
+        tracks(new Point(0,y,0),scale*2.65,tick*.044,amount,0xb6a5ff);
         flash(0, y, 0, w * 4, w * 2.5, BLUE, 0.32);
         flash(0, y, 0, w * 2.4, w * 1.26, ICE, 0.68);
         flash(0, y, 0, w * 1.42, w * 0.63, WHITE, 1);
@@ -322,11 +471,10 @@ final class CollisionMesh {
     }
 
     private void flash(double x, double y, double z, double w, double h, int color, double alpha) {
-        for (int i = 0; i < 32; i++) {
-            double a = TAU * i / 32;
-            double b = TAU * (i + 1) / 32;
-            double x0 = w * cos(a), y0 = h * sin(a);
-            double x1 = w * cos(b), y1 = h * sin(b);
+        if (alpha * power < 1.0 / 255) return;
+        for (int i = 0; i < FLARE_SIDES; i++) {
+            double x0 = w * COS[i], y0 = h * SIN[i];
+            double x1 = w * COS[i+1], y1 = h * SIN[i+1];
             vertex.put(x, y, z, color, alpha * power);
             vertex.put(x + right.x * x0 + up.x * y0, y + right.y * x0 + up.y * y0, z + right.z * x0 + up.z * y0, color, 0);
             vertex.put(x + right.x * x1 + up.x * y1, y + right.y * x1 + up.y * y1, z + right.z * x1 + up.z * y1, color, 0);

@@ -33,6 +33,7 @@ public final class FieldRenderer {
     private static TextureTarget scene;
     private static GpuBuffer data;
     private static boolean disabled;
+    private static int inactive;
 
     @SubscribeEvent
     public static void register(RegisterRenderPipelinesEvent event) {
@@ -52,11 +53,13 @@ public final class FieldRenderer {
         var mc = Minecraft.getInstance();
         var camera = event.getLevelRenderState().cameraRenderState;
         float partial = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
-        var field = QuantumVisuals.field(camera.pos, camera.viewRotationMatrix, camera.projectionMatrix, partial);
+        var field = QuantumVisuals.field(camera.pos, camera.viewRotationMatrix, camera.projectionMatrix, partial,
+                RenderSystem.getDevice().isZZeroToOne());
         if (field == null) {
-            if (scene != null) release();
+            if (scene != null && (mc.level == null || ++inactive >= 120)) release();
             return;
         }
+        inactive = 0;
         var target = mc.getMainRenderTarget();
         var device = RenderSystem.getDevice();
         try (var stack = MemoryStack.stackPush()) {
@@ -68,7 +71,7 @@ public final class FieldRenderer {
             var encoder = device.createCommandEncoder();
             var values = stack.calloc(32);
             values.asFloatBuffer().put(field.u()).put(field.v()).put(field.radius()).put(field.strength())
-                    .put(field.nearDepth()).put(field.phase());
+                    .put(field.nearDepth()).put(field.phase()).put(field.shear()).put(field.spectrum());
             encoder.writeToBuffer(data.slice(), values);
             encoder.copyTextureToTexture(target.getColorTexture(), scene.getColorTexture(), 0, 0, 0, 0, 0, target.width, target.height);
             try (var pass = encoder.createRenderPass(() -> "Extended Powah refraction", target.getColorTextureView(), OptionalInt.empty())) {

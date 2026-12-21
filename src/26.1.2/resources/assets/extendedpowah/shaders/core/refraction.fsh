@@ -6,5 +6,7 @@ layout(std140) uniform Field {
     float Pulse;
     float NearDepth;
     float Phase;
+    float Shear;
+    float Spectrum;
 };
 ${refraction}
