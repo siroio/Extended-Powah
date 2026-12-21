@@ -270,6 +270,8 @@
   "message.extendedpowah.fluid_empty": "Empty tank",
   "message.extendedpowah.empty": "Empty tank",
   "message.extendedpowah.thermo": "%1$s FE • %2$s %3$s/%4$s mB • overclock ×%5$s",
+  "message.extendedpowah.construction": "Iron frame • placed %1$s • empty %2$s • blocked %3$s • unloaded %4$s",
+  "message.extendedpowah.survey": "±%1$s blocks • %2$s machines • %3$s FE + %4$s Q",
   "message.extendedpowah.balance": "%1$s FE • %2$s Q • fuel %3$s ticks • coolant %4$s • ×%5$s",
   "message.extendedpowah.link": "Link saved at %1$s, %2$s, %3$s",
   "message.extendedpowah.rejected": "Check owner, loaded chunks and selected cell.",

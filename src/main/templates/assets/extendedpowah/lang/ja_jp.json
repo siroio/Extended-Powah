@@ -270,6 +270,8 @@
   "message.extendedpowah.fluid_empty": "空のタンク",
   "message.extendedpowah.empty": "冷却液なし",
   "message.extendedpowah.thermo": "%1$s FE ｜ %2$s %3$s/%4$s mB ｜ 強化 ×%5$s",
+  "message.extendedpowah.construction": "鉄骨格 ｜ 設置 %1$s ｜ 残りの空き %2$s ｜ 障害 %3$s ｜ 未読込 %4$s",
+  "message.extendedpowah.survey": "±%1$s ブロック ｜ %2$s 台 ｜ %3$s FE ＋ %4$s Q",
   "message.extendedpowah.balance": "%1$s FE ｜ %2$s Q ｜ 燃料 %3$s tick ｜ 冷却材 %4$s ｜ ×%5$s",
   "message.extendedpowah.link": "接続を記録しました（%1$s, %2$s, %3$s）",
   "message.extendedpowah.rejected": "所有者とセルの選択、接続元のチャンク読み込みを確認してください",

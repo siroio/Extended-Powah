@@ -132,6 +132,7 @@ final class FrontierChecks {
             level.setBlockAndUpdate(center, Blocks.AIR.defaultBlockState());
         }
         TraceChecks.verify(helper, center);
+        FieldGearChecks.verify(helper);
         var seed = place(level, center, "universe_seed");
         for (int i = 0; i < 10; i++) LineOperations.run(level, seed, true);
         helper.assertTrue(seed.grid.stored().equals(Beamline.flux(1000)), "Idle seed carries at most one pulse");

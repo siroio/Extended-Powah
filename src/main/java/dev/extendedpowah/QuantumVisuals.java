@@ -124,7 +124,8 @@ public final class QuantumVisuals {
             if (model == null) {
                 var player = Minecraft.getInstance().player;
                 if (player == null || !(player.getMainHandItem().getItem() instanceof QuantumKey)
-                        && !(player.getOffhandItem().getItem() instanceof QuantumKey)) return null;
+                        && !(player.getOffhandItem().getItem() instanceof QuantumKey)
+                        && FieldGear.rank(player.getMainHandItem(), "frame_projector") == 0) return null;
                 model = blueprints.computeIfAbsent(line, k -> new BeamHull(k, true));
             }
             var pulse = beams.get(machine.getBlockPos());

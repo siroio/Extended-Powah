@@ -1,0 +1,138 @@
+package dev.extendedpowah;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import top.theillusivec4.curios.api.CuriosApi;
+
+import static dev.extendedpowah.TechnologyChecks.place;
+
+final class FieldGearChecks {
+    private static ItemStack gear(String id) {
+        return MachineEntity.item("extendedpowah:" + id).getDefaultInstance();
+    }
+
+    private static double bonus(ItemStack stack, EquipmentSlot slot, Holder<Attribute> stat) {
+        double[] total = { 0 };
+        stack.forEachModifier(slot, (attribute, modifier) -> {
+            if (attribute.equals(stat)) total[0] += modifier.amount();
+        });
+        return total[0];
+    }
+
+    static void verify(GameTestHelper helper) {
+        var player = GameTests.player(helper);
+        var level = helper.getLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        var center = new BlockPos(0, 194, 0);
+        player.setPos(1.5, 194, 0.5);
+        float speed = 0;
+        var curios = CuriosApi.getCuriosInventory(player).orElseThrow();
+        var baseReach = player.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE);
+        for (var stage : Technology.STAGES) {
+            String suffix = "_" + stage.id();
+            var drill = gear("resonance_drill" + suffix);
+            float current = drill.getDestroySpeed(Blocks.OBSIDIAN.defaultBlockState());
+            helper.assertTrue(current > speed && drill.isCorrectToolForDrops(Blocks.ANCIENT_DEBRIS.defaultBlockState())
+                    && drill.getDestroySpeed(Blocks.OAK_LOG.defaultBlockState()) == current
+                    && drill.getDestroySpeed(Blocks.DIRT.defaultBlockState()) == current, "Multi-tool " + suffix);
+            speed = current;
+            for (var slot : new String[]{"ring", "bracelet", "necklace"}) {
+                String kind = switch (slot) { case "ring" -> "gravity"; case "bracelet" -> "reach"; default -> "vitality"; };
+                var item = gear(kind + "_" + slot + suffix);
+                curios.setEquippedCurio(slot, 0, item);
+                helper.assertTrue(curios.isEquipped(item.getItem()), "Curios " + slot + suffix);
+            }
+            player.setItemSlot(EquipmentSlot.HEAD, gear("field_helmet" + suffix));
+            player.setItemSlot(EquipmentSlot.CHEST, gear("field_chestplate" + suffix));
+            player.setItemSlot(EquipmentSlot.LEGS, gear("field_leggings" + suffix));
+            player.setItemSlot(EquipmentSlot.FEET, gear("field_boots" + suffix));
+            FieldGear.update(player, 0);
+            int tier = Technology.STAGES.indexOf(stage) + 1;
+            var blade = gear("phase_blade" + suffix);
+            helper.assertTrue(!drill.isDamageableItem() && !blade.isDamageableItem()
+                    && bonus(blade, EquipmentSlot.MAINHAND, Attributes.ATTACK_DAMAGE)
+                       == Technology.byId("phase_blade" + suffix).rating()
+                    && bonus(blade, EquipmentSlot.MAINHAND, Attributes.ENTITY_INTERACTION_RANGE) == .3 * tier, "Blade " + suffix);
+            helper.assertTrue(bonus(player.getItemBySlot(EquipmentSlot.HEAD), EquipmentSlot.HEAD, Attributes.OXYGEN_BONUS) == tier
+                    && bonus(player.getItemBySlot(EquipmentSlot.CHEST), EquipmentSlot.CHEST, Attributes.MAX_HEALTH) == 2 * tier
+                    && bonus(player.getItemBySlot(EquipmentSlot.LEGS), EquipmentSlot.LEGS, Attributes.MOVEMENT_SPEED) == (4 * tier) / 100.0
+                    && bonus(player.getItemBySlot(EquipmentSlot.FEET), EquipmentSlot.FEET, Attributes.SAFE_FALL_DISTANCE) == 4 * tier,
+                    "Field armor abilities " + suffix);
+            for (var slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+                var piece = player.getItemBySlot(slot);
+                helper.assertTrue(bonus(piece, slot, Attributes.ARMOR) == FieldGear.defense(slot, tier)
+                        && !piece.isDamageableItem(), "Armor " + slot + suffix);
+            }
+            helper.assertTrue(player.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE) == baseReach + tier,
+                    "Reach progression without stacking " + suffix);
+            helper.assertTrue((player.getAttributeValue(NeoForgeMod.CREATIVE_FLIGHT) > 0) == (tier >= 5),
+                    "Flight threshold " + suffix);
+        }
+        player.setItemSlot(EquipmentSlot.HEAD, gear("field_helmet_higgs"));
+        player.setHealth(3);
+        var drop = new ItemEntity(level, 6, 194, 0, new ItemStack(Items.EMERALD, 2));
+        level.addFreshEntity(drop);
+        var delayed = new ItemEntity(level, 8, 194, 0, new ItemStack(Items.LAPIS_LAZULI));
+        delayed.setPickUpDelay(40);
+        level.addFreshEntity(delayed);
+        player.setShiftKeyDown(true);
+        FieldGear.update(player, 5);
+        helper.assertTrue(!drop.isRemoved(), "Sneaking pauses the ring");
+        player.setShiftKeyDown(false);
+        FieldGear.update(player, 40);
+        helper.assertTrue(player.getHealth() == 13 && drop.isRemoved() && !delayed.isRemoved(),
+                "Planck recovery and pickup delay");
+        helper.assertTrue(player.getAttributeValue(NeoForgeMod.CREATIVE_FLIGHT) == 0, "Weakest suit piece limits flight");
+        delayed.discard();
+        for (var slot : new String[]{"ring", "bracelet", "necklace"}) curios.setEquippedCurio(slot, 0, ItemStack.EMPTY);
+        FieldGear.update(player, 80);
+        helper.assertTrue(player.getHealth() == 13 && player.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE) == baseReach,
+                "Removing accessories must remove effects");
+        var controller = place(level, center, "axion_haloscope");
+        var line = Frontier.HALOSCOPE;
+        var iron = line.frame.parts().stream().filter(p -> p.kind() == Megastructure.Kind.IRON).limit(5)
+                .map(p -> center.offset(p.point().x(), p.point().y(), p.point().z())).toList();
+        level.setBlockAndUpdate(iron.getFirst(), Blocks.GLASS.defaultBlockState());
+        player.getInventory().setItem(2, new ItemStack(Items.IRON_BLOCK, 3));
+        player.setItemInHand(InteractionHand.MAIN_HAND, gear("frame_projector_photon"));
+        var hit = new BlockHitResult(center.getCenter(), Direction.UP, center, false);
+        var result = FieldTools.construct(level, player, center, line, 1, true);
+        helper.assertTrue(result.placed() == 0 && player.getInventory().getItem(2).getCount() == 3, "Preview is free");
+        var click = new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, center, hit);
+        MachineControls.use(click);
+        helper.assertTrue(click.isCanceled() && player.getInventory().getItem(2).getCount() == 1
+                && player.getMainHandItem().is(gear("frame_projector_photon").getItem()),
+                "Photon projector places two blocks per use");
+        result = FieldTools.construct(level, player, center, line, 10, false);
+        helper.assertTrue(result.placed() == 1 && player.getInventory().getItem(2).isEmpty()
+                && level.getBlockState(iron.getFirst()).is(Blocks.GLASS)
+                && level.getBlockState(iron.get(3)).is(Blocks.IRON_BLOCK), "Only place real stock into empty cells");
+        var other = place(level, center.east(5), "energy_cell_planck");
+        controller.grid.credit(Beamline.GENERATION);
+        other.grid.credit(Beamline.flux(1000));
+        player.setItemInHand(InteractionHand.MAIN_HAND, gear("flux_probe_planck"));
+        var probe = new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, center, hit);
+        MachineControls.use(probe);
+        helper.assertTrue(probe.isCanceled() && controller.grid.stored().equals(Beamline.GENERATION), "Non-consuming probe");
+        helper.assertTrue(FieldTools.survey(level, center, 1).balance().equals(Beamline.GENERATION), "Small survey");
+        helper.assertTrue(FieldTools.survey(level, center, 10).balance().equals(Beamline.GENERATION.plus(Beamline.flux(1000))),
+                "Arbitrary precision machine balance");
+        for (var p : iron) level.setBlockAndUpdate(p, Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(center.east(5), Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(center, Blocks.AIR.defaultBlockState());
+    }
+}

@@ -32,6 +32,7 @@ final class MachineControls {
     }
 
     static void use(PlayerInteractEvent.RightClickBlock event) {
+        if (FieldTools.use(event)) return;
         var level = event.getLevel();
         if (!(level.getBlockState(event.getPos()).getBlock() instanceof MachineBlock block)) return;
         var item = event.getItemStack();
