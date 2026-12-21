@@ -59,6 +59,19 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
 
     static List<RecipeGuide> all() {
         var pages = new ArrayList<RecipeGuide>();
+        for (var recipe : Beamline.Process.values()) {
+            var product = BarrelBatch.stack(recipe.outputs.getFirst());
+            var station = stack("extendedpowah:" + recipe.station.id, 1);
+            var id = "beamline/" + recipe.name().toLowerCase(java.util.Locale.ROOT);
+            pages.add(new RecipeGuide(id, recipe.inputs.stream().map(BarrelBatch::stack).toList(),
+                    List.of(station), product, price(recipe.cost), List.of(), 0, 0));
+        }
+        for (var id : Beamline.materials()) {
+            pages.add(new RecipeGuide("synthesis/" + id.replace(':', '/'),
+                    MatterSynthesis.REAGENTS.stream().map(BarrelBatch::stack).toList(),
+                    List.of(stack("extendedpowah:dirac_core", 1)), stack(id, 1),
+                    price(Beamline.SYNTHESIS), List.of(), 0, 0));
+        }
         for (var spec : Technology.ASSEMBLY) pages.add(assembly(spec, spec.input(), spec.id()));
         for (var spec : Technology.ALL) {
             if (spec.workshop() == null) continue;
@@ -94,11 +107,22 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
         return List.copyOf(pages);
     }
 
+    private Beamline.Process line() {
+        return id.startsWith("beamline/") ? Beamline.Process.valueOf(id.substring(9).toUpperCase(java.util.Locale.ROOT)) : null;
+    }
+
     List<Slot> slots() {
         var slots = new ArrayList<Slot>();
         for (int i = 0; i < inputs.size(); i++)
             slots.add(new Slot(3 + i % 3 * 19, 3 + i / 3 * 19, Role.INPUT, List.of(inputs.get(i))));
-        slots.add(new Slot(82, 4, Role.MACHINE, machines));
+        var recipe = line();
+        slots.add(new Slot(recipe == null ? 82 : 62, 4, Role.MACHINE, machines));
+        if (recipe != null) {
+            for (int i = 1; i < recipe.outputs.size(); i++)
+                slots.add(new Slot(143 - 19 * i, 4, Role.OUTPUT, List.of(BarrelBatch.stack(recipe.outputs.get(i)))));
+            if (recipe.station == Beamline.Station.SPLITTER)
+                slots.add(new Slot(81, 4, Role.MACHINE, List.of(stack("extendedpowah:beam_receiver", 1))));
+        }
         slots.add(new Slot(143, 4, Role.OUTPUT, List.of(output)));
         if (id.equals("assembly/vacuum_resonator"))
             slots.add(new Slot(4, 51, Role.MACHINE, List.of(stack("extendedpowah:energy_cell_graviton", 4))));
@@ -116,7 +140,17 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
 
     List<Label> labels() {
         var captions = new ArrayList<Label>();
-        captions.add(new Label(111, 8, Component.literal("→")));
+        var recipe = line();
+        captions.add(new Label(recipe != null && recipe.outputs.size() == 3 ? 87 : 111, 8, Component.literal("→")));
+        if (recipe != null) {
+            captions.add(new Label(4, inputs.size() > 3 ? 60 : 40, Component.translatable("guide.extendedpowah." + id.substring(9))));
+            if (recipe.station == Beamline.Station.SPLITTER)
+                captions.add(new Label(4, 54, Component.translatable("guide.extendedpowah.both")));
+        }
+        if (id.startsWith("synthesis/")) {
+            captions.add(new Label(4, 40, Component.translatable("guide.extendedpowah.sample")));
+            captions.add(new Label(4, 54, Component.translatable("guide.extendedpowah.lot")));
+        }
         captions.add(new Label(4, inputs.size() > 3 ? 46 : 26, Component.literal(cost)));
         if (id.equals("accelerator/antiproton_trap"))
             captions.add(new Label(4, 40, Component.literal("129 × 129 × 49")));

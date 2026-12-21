@@ -32,7 +32,9 @@ final class CoolantPort extends SnapshotJournal<CoolantTank> implements Resource
 
     @Override
     public boolean isValid(int index, FluidResource fluid) {
-        return index == 0 && fluid.getComponentsPatch().isEmpty() && QuantumCoolant.tier(fluid.getFluid()) != 0;
+        int tier = QuantumCoolant.tier(fluid.getFluid());
+        return index == 0 && fluid.getComponentsPatch().isEmpty() && tier != 0
+                && (machine.station() != Beamline.Station.CRYOSTAT || tier == 5);
     }
 
     @Override

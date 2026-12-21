@@ -1,0 +1,39 @@
+package dev.extendedpowah;
+
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+
+final class LineBlock extends MachineBlock {
+    static final int BEAM = 12;
+    final Beamline.Station station;
+
+    LineBlock(Properties properties, Beamline.Station station) {
+        super(properties.noOcclusion());
+        this.station = station;
+    }
+
+    @Override
+    protected boolean triggerEvent(BlockState state, Level level, net.minecraft.core.BlockPos pos, int id, int data) {
+        if (id != BEAM || station != Beamline.Station.SPLITTER) return super.triggerEvent(state, level, pos, id, data);
+        if (level.isClientSide()) QuantumVisuals.illuminate(level, pos);
+        return true;
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (type != ExtendedPowah.MACHINE.get() || !(level instanceof ServerLevel server)
+                || station == Beamline.Station.RECEIVER) return null;
+        return (world, pos, block, entity) -> {
+            var machine = (MachineEntity) entity;
+            if (station == Beamline.Station.CORE && machine.emitting()) machine.output(server);
+            if (server.hasNeighborSignal(pos) && server.getGameTime() >= machine.nextLineCheck) {
+                var result = LineOperations.run(server, machine, true);
+                if (!result.status().equals("success")) machine.nextLineCheck = server.getGameTime() + 4;
+            }
+        };
+    }
+}

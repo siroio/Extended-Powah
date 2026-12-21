@@ -17,6 +17,13 @@ final class GuideChecks {
         for (var mod : java.util.List.of("architectury", "geckolib", "curios"))
             helper.assertTrue(net.neoforged.fml.ModList.get().isLoaded(mod), "Required mod missing " + mod);
         var pages = RecipeGuide.all();
+        var split = pages.stream().filter(page -> page.id().equals("beamline/separate")).findFirst().orElseThrow();
+        helper.assertTrue(split.slots().stream().filter(slot -> slot.role() == RecipeGuide.Role.OUTPUT).count() == 3,
+                "The viewer must expose both bunches and the spent cartridge");
+        helper.assertTrue(pages.stream().filter(page -> page.id().startsWith("synthesis/")).count() == 16,
+                "All synthesis samples need a lookup page");
+        helper.assertTrue(pages.stream().filter(page -> page.id().startsWith("beamline/")).count() == 9,
+                "Each optical and recycling step must be visible");
         helper.assertTrue(pages.size() == expected && pages.stream().map(RecipeGuide::id).distinct().count() == expected,
                 "Each assembly path, process, collision and orb recipe needs its own page");
         helper.assertTrue(pages.stream().allMatch(page -> !page.output().isEmpty() && !page.machines().isEmpty()

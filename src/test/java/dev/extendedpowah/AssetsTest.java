@@ -157,7 +157,10 @@ class AssetsTest {
         Technology.ALL.forEach(spec -> ids.add(spec.id()));
         Industry.PRODUCTS.forEach(product -> ids.add(product.id()));
         ids.addAll(List.of("positron_trap", "antiproton_trap", "vacuum_resonator"));
-        assertEquals(226, ids.size());
+        ids.addAll(Beamline.ITEMS);
+        ids.add("beam_prism");
+        for (var station : Beamline.Station.values()) ids.add(station.id);
+        assertEquals(244, ids.size());
         for (var id : ids) {
             var model = json("models/item/" + id);
             boolean block = getClass().getResource(ASSETS + "blockstates/" + id + ".json") != null;

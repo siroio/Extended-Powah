@@ -1,0 +1,115 @@
+ext.beamlineModels = { register, write ->
+    def root = 'assets/extendedpowah'
+    def products = ['cold_cartridge','electron_bunch','positron_bunch','hot_cartridge','photonic_lattice',
+                    'muon_catalyst','tau_condensate','phonon_crystal','chiral_substrate','left_winding','right_winding']
+    products.each { id ->
+        register(id, id, 5, '', 'item')
+        write("$root/models/item/$id", [parent:'minecraft:item/generated', textures:[layer0:"extendedpowah:item/$id"]])
+    }
+    def metal = ['steel', 'case', 'copper', 'light', 'gold', 'violet']
+    def parts = []
+    def box = { String skin, x1, y1, z1, x2, y2, z2, rotation = null ->
+        def panels = ['north','south','east','west','up','down'].collectEntries { side ->
+            [(side):[texture:"#$skin"]]
+        }
+        def part = [from:[x1,y1,z1], to:[x2,y2,z2], faces:panels, shade:!(skin in ['gold','light','violet'])]
+        if (rotation) part.rotation = [origin:[8,8,8], axis:rotation, angle:45]
+        parts.add(part)
+    }
+    def publish = { id ->
+        register(id, id, 5, '', id == 'beam_prism' ? 'solid' : 'line')
+        def key = "extendedpowah:block/$id"
+        def textures = metal.collectEntries { name -> [(name):"extendedpowah:block/beam_$name"] }
+        textures.particle = textures.steel
+        write("$root/blockstates/$id", [variants:['':[model:key]]])
+        write("$root/models/block/$id", [parent:'minecraft:block/block', textures:textures, elements:parts])
+        write("$root/models/item/$id", [parent:key])
+        write("$root/dynamiclights/item/$id", [match:[items:"extendedpowah:$id"], luminance:13])
+        parts.clear()
+    }
+    def base = {
+        box('case',0.125,0.125,0.125,15.875,2,15.875)
+        box('steel',1,2,1,15,2.95,15)
+        for (x in [0,13]) for (z in [0,13]) box('steel',x,0,z,x+3,3,z+3)
+    }
+    base()
+    for (x in [1,9]) {
+        box(x == 1 ? 'light' : 'gold',x+1,3,5,x+5,14,11)
+        for (y in [3,8,13]) box('case',x-0.1,y,4,x+6.1,y+1,12)
+        for (z in [5,10]) for (i in [0,5]) box('copper',x+i,4,z,x+i+1,13,z+1)
+        box('steel',x+1,14,5,x+5,15,11)
+    }
+    box('steel',5,5,11,11,8,14)
+    box('case',4,4,1,12,8,4)
+    box('light',5,5,0,8,7,1)
+    box('gold',8,5,0,11,7,1)
+    publish('pair_separator')
+    base()
+    box('case',3,3,3,13,12,13)
+    box('violet',5,12,5,11,16,11)
+    box('steel',4,13,4,12,15,12)
+    for (x in [0,12]) {
+        box(x == 0 ? 'light' : 'gold',x,6,6,x+4,10,10)
+        box('steel',x+1,4,4,x+3,12,12)
+    }
+    box('copper',4,4,2,12,12,4)
+    box('case',5,5,1,11,11,2)
+    box('violet',6,6,0,10,10,1)
+    publish('beam_splitter')
+    for (y in [1,13]) {
+        box('case',2,y,2,14,y+2,14)
+        box('steel',4,y-1,4,12,y+3,12)
+    }
+    box('light',4,4,4,12,12,12,'y')
+    for (x in [1,13]) for (z in [1,13]) {
+        box('steel',x,2,z,x+2,14,z+2)
+        box('copper',x-0.2,6,z-0.2,x+2.2,10,z+2.2)
+    }
+    publish('beam_prism')
+    base()
+    box('case',2,3,5,14,14,14)
+    box('copper',1,3.25,4,15,14.25,7)
+    box('steel',2.1,3,2,13.9,14,5)
+    box('case',3,4,1,13,13,2)
+    box('light',4,5,0,12,12,1)
+    box('violet',5,14,7,11,15,12)
+    for (x in [0,14]) for (z in [7,10,13]) box('steel',x,4,z,x+2,13,z+2)
+    publish('beam_receiver')
+    base()
+    box('light',4,3,4,12,16,12)
+    for (y in [3,6,9,12,15]) box('steel',3,y,3,13,y+1,13)
+    for (x in [1,13]) {
+        box('case',x,3,6,x+2,14,10)
+        box('copper',x-0.15,13,7,x+2.15,15,9)
+    }
+    box('case',5,3,1,11,11,3)
+    for (y in [4,6,8]) box('light',6,y,0,10,y+1,1)
+    publish('cryostat')
+    base()
+    for (x in [1,12]) {
+        box('case',x,3,4,x+3,15,12)
+        box('copper',x+1,4,3,x+2,14,4)
+    }
+    box('steel',0.9,14,3,15.1,16,13)
+    box('steel',6,11,6,10,14,10)
+    box('case',4,9,4,12,11,12)
+    box('violet',5,8,4,11,9,12)
+    box('gold',5,6,4,11,7,12)
+    box('steel',4,3,2,12,5,14)
+    box('light',5,5,2,11,6,14)
+    publish('quantum_laminator')
+    base()
+    box('violet',4,4,4,12,12,12,'y')
+    box('light',4,4,3,12,12,13,'z')
+    for (x in [0,13]) for (z in [1,12]) {
+        box('case',x,3,z,x+3,15,z+3)
+        box('gold',x-0.125,7,z-0.125,x+3.125,9,z+3.125)
+        box('steel',x-0.125,14,z-0.125,x+3.125,16,z+3.125)
+    }
+    for (z in [1,13]) {
+        box('copper',2,14,z,14,15,z+2)
+        box('steel',5,13,z-0.125,11,16,z+2.125)
+    }
+    box('light',6,12,6,10,15,10)
+    publish('dirac_core')
+}

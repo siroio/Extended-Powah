@@ -21,6 +21,9 @@ abstract class GridMachine extends BlockEntity {
     PowerGrid grid = new PowerGrid();
     final AssemblyCrafter crafter;
     final Factory factory;
+    final MatterSynthesis synthesis;
+    long nextLineCheck;
+    long nextLineFlash;
     int casingStage = -1;
     int fuel;
     boolean resonant;
@@ -45,8 +48,10 @@ abstract class GridMachine extends BlockEntity {
         super(ExtendedPowah.MACHINE.get(), pos, state);
         crafter = state.is(ExtendedPowah.MATRIX.get()) ? new AssemblyCrafter() : null;
         factory = spec() != null && spec().kind().equals("factory") ? new Factory() : null;
+        synthesis = station() == Beamline.Station.CORE ? new MatterSynthesis() : null;
     }
 
+    Beamline.Station station() { return block() instanceof LineBlock line ? line.station : null; }
     MachineBlock block() { return (MachineBlock) getBlockState().getBlock(); }
     Technology.Spec spec() { return block().spec; }
 
@@ -64,6 +69,7 @@ abstract class GridMachine extends BlockEntity {
     boolean isPipe() { return spec() != null && spec().kind().equals("pipe"); }
 
     boolean emitting() {
+        if (synthesis != null) return level != null && !level.getBlockState(worldPosition.above()).is(net.minecraft.world.level.block.Blocks.BARREL);
         if (spec() != null && (spec().kind().equals("generator") || spec().family().equals("ender_gate")
                 || spec().family().equals("energy_discharger"))) return true;
         return (block().isPress() || spec() != null && spec().kind().equals("storage"))
@@ -71,7 +77,7 @@ abstract class GridMachine extends BlockEntity {
     }
 
     boolean accepts(ServerLevel level, Technology.Medium medium) {
-        if (block().isPress()) return !emitting();
+        if (block().isPress() || station() != null) return !emitting();
         if (block() == ExtendedPowah.MATRIX.get()) return true;
         if (spec() == null) return false;
         return switch (spec().kind()) {
@@ -152,6 +158,7 @@ abstract class GridMachine extends BlockEntity {
         resonant = Resonator.supports(spec()) && Resonator.installed(tag);
         if (crafter != null) crafter.load(tag);
         if (factory != null) factory.load(tag);
+        if (synthesis != null) synthesis.load(tag);
         if (FluidMachine.isTank(this)) liquid = BulkLiquid.restore(MachineEntity.text(tag, "fluidKind"), QuantumKey.readLong(tag, "fluidAmount"));
         tank = CoolantTank.restore(QuantumKey.readLong(tag, "coolantTier"), QuantumKey.readLong(tag, "coolantTicks"));
         owner = MachineEntity.text(tag, "owner");
@@ -190,6 +197,7 @@ abstract class GridMachine extends BlockEntity {
         tag.putString("ingredients", String.join(",", ingredients));
         if (crafter != null) crafter.save(tag);
         if (factory != null) factory.save(tag);
+        if (synthesis != null) synthesis.save(tag);
         return tag;
     }
 

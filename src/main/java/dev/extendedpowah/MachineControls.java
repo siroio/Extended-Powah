@@ -18,6 +18,20 @@ final class MachineControls {
         var level = event.getLevel();
         if (!(level.getBlockState(event.getPos()).getBlock() instanceof MachineBlock block)) return;
         var item = event.getItemStack();
+        if (block instanceof LineBlock line) {
+            if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
+            boolean coolant = line.station == Beamline.Station.CRYOSTAT && (item.is(net.minecraft.world.item.Items.BUCKET)
+                    || item.is(QuantumCoolant.ALL.getLast().bucket.get()));
+            if (!item.isEmpty() && !coolant) return;
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            if (level instanceof ServerLevel server && event.getEntity() instanceof ServerPlayer player
+                    && !player.isSpectator() && server.getBlockEntity(event.getPos()) instanceof MachineEntity machine) {
+                if (coolant && QuantumCoolant.exchange(machine, player)) machine.setChanged();
+                LineOperations.inspect(server, machine, player, !coolant && player.isShiftKeyDown());
+            }
+            return;
+        }
         if (Resonator.supports(block.spec) && event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND
                 && (item.is(RESONATOR.get()) || item.isEmpty() && event.getEntity().isShiftKeyDown())
                 && level.getBlockEntity(event.getPos()) instanceof MachineEntity target

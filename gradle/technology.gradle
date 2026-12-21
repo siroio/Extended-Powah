@@ -6,6 +6,7 @@ import javax.imageio.ImageIO
 apply from: 'gradle/powah-models.gradle'
 apply from: 'gradle/coolants.gradle'
 apply from: 'gradle/factory-models.gradle'
+apply from: 'gradle/beamline-models.gradle'
 def generateTechnology = tasks.register('generateTechnology') {
     def catalog = file('src/main/resources/extendedpowah-progression.json')
     def atlas = file('src/main/tech-glyphs.json')
@@ -15,6 +16,7 @@ def generateTechnology = tasks.register('generateTechnology') {
     def output = layout.buildDirectory.dir('generated/equipment')
     inputs.files(catalog, atlas, industrial, file('gradle/coolants.gradle'), file('gradle/powah-models.gradle'))
     inputs.file file('gradle/factory-models.gradle')
+    inputs.file file('gradle/beamline-models.gradle')
     inputs.dir templates
     inputs.property 'minecraft', mc
     outputs.dir output
@@ -124,6 +126,7 @@ def generateTechnology = tasks.register('generateTechnology') {
             return block ? 'block' : 'item'
         }
         register('assembly_matrix', 'assembly_matrix', 5, '48ffce', 'assembly')
+        beamlineModels(register, write)
         catalogData.families.each { family ->
             if (family.kind == 'bulk_fluid') {
                 register(family.id, family.id, 5, family.color, family.kind, family.crafting == null)

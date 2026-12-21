@@ -115,6 +115,90 @@
       "powah:crystal_nitro"
     ]
   },
+  "pair_separator": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:vacuum_resonator",
+      "extendedpowah:magnetic_coil_graviton",
+      "extendedpowah:photonic_wafer",
+      "extendedpowah:superconductor",
+      "ae2:singularity",
+      "powah:crystal_nitro"
+    ]
+  },
+  "beam_splitter": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:vacuum_resonator",
+      "extendedpowah:crystal_block_graviton",
+      "extendedpowah:photonic_wafer",
+      "extendedpowah:magnetic_coil_graviton",
+      "extendedpowah:tachyon_particle",
+      "ae2:singularity"
+    ]
+  },
+  "beam_prism": {
+    "energy": 2000000000,
+    "count": 6,
+    "ingredients": [
+      "extendedpowah:crystal_graviton",
+      "extendedpowah:crystal_higgs",
+      "extendedpowah:crystal_tachyon",
+      "extendedpowah:photonic_wafer",
+      "minecraft:amethyst_shard",
+      "minecraft:tinted_glass"
+    ]
+  },
+  "beam_receiver": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:capacitor_graviton",
+      "extendedpowah:magnetic_coil_graviton",
+      "extendedpowah:superconductor",
+      "extendedpowah:photonic_wafer",
+      "extendedpowah:tachyon_particle",
+      "ae2:singularity"
+    ]
+  },
+  "cryostat": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:capacitor_graviton",
+      "extendedpowah:magnetic_coil_graviton",
+      "extendedpowah:superconductor",
+      "extendedpowah:cryogel",
+      "powah:dry_ice",
+      "minecraft:blue_ice"
+    ]
+  },
+  "quantum_laminator": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:vacuum_resonator",
+      "extendedpowah:capacitor_graviton",
+      "extendedpowah:magnetic_coil_graviton",
+      "extendedpowah:photonic_wafer",
+      "extendedpowah:copper_foil",
+      "extendedpowah:superconductor"
+    ]
+  },
+  "cold_cartridge": {
+    "energy": 2000000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:capacitor_graviton",
+      "extendedpowah:cryogel",
+      "extendedpowah:superconductor",
+      "extendedpowah:copper_foil",
+      "minecraft:blue_ice",
+      "powah:crystal_nitro"
+    ]
+  },
   "assembly_matrix": {
     "energy": 1600000000,
     "count": 1,

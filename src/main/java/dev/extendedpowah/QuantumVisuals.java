@@ -30,11 +30,13 @@ public final class QuantumVisuals {
     private static final ParticleOptions GOLD = BeamColor.dust(0xffda5c, 1.5F);
     private static final ParticleOptions VIOLET = BeamColor.dust(0x976aff, 1.1F);
     private static final Map<BlockPos, Playback> machines = new LinkedHashMap<>();
+    private static final Map<BlockPos, Beam> beams = new LinkedHashMap<>();
+    private record Beam(BeamOptics.Layout path, long started) {}
     private static Level world;
     private static Playback arrival;
     private static int budget;
 
-    record Frame(int stage, float time, boolean giant, double xCamera, double yCamera, double zCamera) {
+    record Frame(int stage, float time, boolean giant, double xCamera, double yCamera, double zCamera, BeamOptics.Layout path) {
         void casing(PoseStack.Pose pose, VertexConsumer buffer) {
             if (stage == AcceleratorShell.ASSEMBLY_STAGE) shell(AcceleratorShell.MATRIX, pose, buffer);
             else if (stage >= 1) shell(AcceleratorShell.INNER, pose, buffer);
@@ -51,26 +53,42 @@ public final class QuantumVisuals {
             CollisionMesh.Vertex draw = (x, y, z, color, alpha) ->
                     buffer.addVertex(pose, (float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F)
                             .setColor(color | ((int) (255 * alpha) << 24));
-            if (stage == AcceleratorShell.ASSEMBLY_STAGE) CollisionMesh.assemble(time, xCamera, yCamera, zCamera, draw);
+            if (path != null) CollisionMesh.beamline(time, path.span(), path.west().reach(), path.up().reach(),
+                    path.east().reach(), xCamera, yCamera, zCamera, draw);
+            else if (stage == AcceleratorShell.ASSEMBLY_STAGE) CollisionMesh.assemble(time, xCamera, yCamera, zCamera, draw);
             else CollisionMesh.draw(time, giant, xCamera, yCamera, zCamera, draw);
         }
+    }
+
+    static void illuminate(Level level, BlockPos pos) {
+        if (level != world || beams.size() >= 32 && !beams.containsKey(pos)) return;
+        var scan = BeamOptics.trace(level, pos);
+        if (scan.layout() != null) beams.put(pos.immutable(), new Beam(scan.layout(), level.getGameTime()));
     }
 
     static AABB bounds(MachineEntity machine) {
         int stage = machine.casingStage;
         var block = new AABB(machine.getBlockPos());
+        if (machine.station() == Beamline.Station.SPLITTER)
+            return block.inflate(BeamOptics.MAX_OFFSET + 1, BeamOptics.MAX_OFFSET + 1, BeamOptics.MAX_SPAN + 1);
         if (stage == 2) return block.inflate(70);
         if (stage == AcceleratorShell.ASSEMBLY_STAGE) return block.inflate(5);
         return stage == 1 || machines.containsKey(machine.getBlockPos()) ? block.inflate(16) : block;
     }
 
     static Frame frame(MachineEntity machine, float partial, Vec3 camera) {
+        if (machine.station() == Beamline.Station.SPLITTER) {
+            var beam = beams.get(machine.getBlockPos());
+            if (beam == null) return null;
+            var eye = camera.subtract(Vec3.atCenterOf(machine.getBlockPos()));
+            return new Frame(0, world.getGameTime() - beam.started + partial, false, eye.x, eye.y, eye.z, beam.path);
+        }
         var playback = machines.get(machine.getBlockPos());
         int stage = machine.casingStage;
         if (playback == null || playback.show != COLLISION && !(stage == AcceleratorShell.ASSEMBLY_STAGE && playback.show == CONDENSE))
-            return stage > 0 ? new Frame(stage, -1, false, 0, 0, 0) : null;
+            return stage > 0 ? new Frame(stage, -1, false, 0, 0, 0, null) : null;
         var view = camera.subtract(playback.origin);
-        return new Frame(stage, Math.max(0, playback.tick - 1 + partial), playback.giant, view.x, view.y, view.z);
+        return new Frame(stage, Math.max(0, playback.tick - 1 + partial), playback.giant, view.x, view.y, view.z, null);
     }
 
     static void start(Level level, BlockPos pos, QuantumShow show, boolean giant) {
@@ -89,6 +107,7 @@ public final class QuantumVisuals {
         var level = mc.level;
         if (level != world) {
             machines.clear();
+            beams.clear();
             boolean returning = world != null && world.dimension().equals(QuantumKey.DESTINATION);
             world = level;
             arrival = level != null && (returning || level.dimension().equals(QuantumKey.DESTINATION))
@@ -97,6 +116,7 @@ public final class QuantumVisuals {
         var player = mc.player;
         if (mc.isPaused() || level == null || player == null) return;
         budget = 144;
+        if (!beams.isEmpty()) beams.values().removeIf(beam -> level.getGameTime() - beam.started >= 16);
         if (arrival != null && mc.screen == null) {
             if (arrival.origin == null) arrival.origin = player.position();
             if (arrival.advance()) arrival = null;

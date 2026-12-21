@@ -53,7 +53,7 @@ public final class GameTests {
     }
 
     static void verifyStorage(GameTestHelper helper, net.minecraft.core.BlockPos pos) {
-        GuideChecks.verify(helper, 235);
+        GuideChecks.verify(helper, 267);
         GuideChecks.checkCharm(helper);
         var manual = helper.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, ModIds.key("field_manual")));
         helper.assertTrue(manual.isPresent() == net.neoforged.fml.ModList.get().isLoaded("patchouli"),

@@ -28,6 +28,7 @@ final class Transfer extends SnapshotJournal<BigInteger> implements EnergyHandle
     static void register(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, ExtendedPowah.MACHINE.get(),
                 (entity, side) -> {
+                    if (entity.station() == Beamline.Station.CRYOSTAT) return new CoolantPort(entity);
                     if (entity.spec() == null) return null;
                     if (entity.spec().line().bulkFluid()) return new BulkPort(entity);
                     return entity.spec().family().equals("thermo_generator") ? new CoolantPort(entity) : null;

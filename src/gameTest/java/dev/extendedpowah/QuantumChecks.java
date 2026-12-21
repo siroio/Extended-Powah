@@ -31,6 +31,7 @@ final class QuantumChecks {
         helper.assertTrue(PowahAPI.getHeatSource(ExtendedPowah.QUARK_CORE.get()) == 12000, "Missing powered heat source");
         var coolant = PowahAPI.getSolidCoolant(ExtendedPowah.CRYOGEL.get());
         helper.assertTrue(coolant != null && coolant.temperature() == -96, "Missing reactor coolant");
+        BeamlineChecks.verify(helper);
         TechnologyChecks.verify(helper);
         verifyGrid(helper);
         verifyAccelerator(helper);

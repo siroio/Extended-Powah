@@ -40,7 +40,7 @@ public final class GameTests {
 
     @GameTest(template = "empty")
     public static void recipeGuide(GameTestHelper helper) {
-        GuideChecks.verify(helper, 239);
+        GuideChecks.verify(helper, 271);
         helper.succeed();
     }
 

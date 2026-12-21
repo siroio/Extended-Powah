@@ -61,6 +61,8 @@ public final class ExtendedPowah {
     static final DeferredItem<Item> POSITRON = ITEMS.registerSimpleItem("positron_trap");
     static final DeferredItem<Item> ANTIPROTON = ITEMS.registerSimpleItem("antiproton_trap");
     static final DeferredItem<Item> RESONATOR = ITEMS.registerSimpleItem("vacuum_resonator");
+    static final DeferredBlock<Block> PRISM = BLOCKS.registerBlock("beam_prism",
+            p -> new Block(p.noOcclusion().strength(6, 1200).requiresCorrectToolForDrops().lightLevel(s -> 12)));
 
     private static final DeferredRegister<BlockEntityType<?>> MACHINES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
     static final Supplier<BlockEntityType<MachineEntity>> MACHINE = MACHINES.register("machine", MachineEntity::createType);
@@ -69,6 +71,10 @@ public final class ExtendedPowah {
         QuantumCoolant.register(bus, BLOCKS, ITEMS);
         ITEMS.registerItem("quantum_key", QuantumKey::new);
         for (var product : Industry.PRODUCTS) ITEMS.registerSimpleItem(product.id());
+        ITEMS.registerSimpleBlockItem(PRISM);
+        for (var id : Beamline.ITEMS) ITEMS.registerSimpleItem(id);
+        for (var station : Beamline.Station.values())
+            ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(station.id, p -> new LineBlock(p, station)));
         for (var block : List.of(QUANTUM_ORE, COLLECTOR, PRESS, MATRIX, PIPE, COIL, QUARK_CORE, TACHYON_CORE, HIGGS_CORE)) {
             ITEMS.registerSimpleBlockItem(block);
         }
