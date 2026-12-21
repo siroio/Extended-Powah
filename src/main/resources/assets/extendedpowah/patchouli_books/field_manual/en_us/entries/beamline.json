@@ -1,0 +1,69 @@
+{
+  "name": "Interferometry and matter",
+  "icon": "extendedpowah:dirac_core",
+  "category": "extendedpowah:engineering",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:pair_separator",
+      "title": "1  Separation",
+      "text": "Energize your first cold cartridge. Put it below the separator with a Graviton Crystal and eight Photon Capsules. Collect six electron bunches, six positron bunches and a hot cartridge above."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:beam_splitter",
+      "title": "2  Interferometer",
+      "text": "Place the receiver 12 blocks south of the splitter. From both ends go 4 blocks west, up and east to place six prisms. Add one Higgs Crystal Block on each of the three north–south paths."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Feeds and power",
+      "text": "Keep the rest of each beam path clear. Supply FE and quarks to both ends. Barrels go below the splitter (electrons), below the receiver (positrons) and south of it (output).$(br2)Use empty-handed to inspect. Sneak and use to run once. Apply redstone for continuous production."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:beam_prism",
+      "title": "3  Phase shifts",
+      "text": "Phase equals the span plus twice the arm reach, crystal tier (1–5) and redstone shifts, modulo 12. Span is 8–48. Reach is 2–24 per arm. Power the near prism for +4 or the far prism for +8."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Read west, top, east",
+      "text": "Only phases 0, 4 and 8 work.$(br2)Three equal phases give a lattice. Start at 0/0/0.$(br2)For muons (+4), power near top and far east (0/4/8).$(br2)For tau (−4), switch to far top and near east (0/8/4)."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:cryostat",
+      "title": "4  Recovery",
+      "text": "Send the hot cartridge and one lattice to the lower barrel. Supply 250 mB of Graviton coolant by pipe or bucket. Route the cold cartridge back to the separator and the phonon crystal to the laminator."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:quantum_laminator",
+      "title": "5  Field towers",
+      "text": "Both the laminator and Dirac core require a 5×5×3 frame. Place a Higgs Field Core at each corner, two blocks along both X and Z. Stack a Graviton coil immediately above and below each corner."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lamination order",
+      "text": "Input below, products above.$(br2)Phonon crystal, lattice and 8 wafers yield two substrates. Combine one with a muon catalyst and 4 superconductors. Use the other with a tau condensate and 4 copper foils.$(br2)Join both layers with a lattice and a Vacuum Resonator."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:dirac_core",
+      "title": "6  Power generation",
+      "text": "Leave the top free. Feed one muon catalyst and one tau condensate below for 10^100 FE and 10^96 quarks. Export both with a suitable pipe. The next burn waits until both buffers are empty."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Matter synthesis",
+      "text": "Place a sample in the first slot of a barrel above. Connect an active ME Interface or public QIO Dashboard to a side. Feed a lattice and phonon crystal below.$(br2)Pay 10^92 FE and 10^88 Q for 10^20 items. A paid batch keeps its original material until delivered."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Supported samples",
+      "text": "Iron, gold or copper ingots, glass, redstone, quartz, obsidian and ender pearls.$(br2)AE2 logic and engineering processors.$(br2)Extended Powah iron, copper and gold dust, superconductor, precision copper foil and photonic wafer. Use unmodified samples."
+    }
+  ]
+}
