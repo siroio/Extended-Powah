@@ -1,10 +1,12 @@
 # Extended Powah!
 
+**0.19.0** で[現場装備187点の外観](docs/catalog/gear-animation.gif)と[着用時の防具](docs/catalog/crafting/field-armor.png)を更新しました。全段階の共振ドリルで全ブロックに採掘適正が付きます。主手に装備を持ち、空中で **Shift＋右クリック** すると[装備強化](docs/catalog/README.md#装備強化)を開けます。[画面と必要素材](docs/catalog/crafting/gear-tuning.png)
+
 **0.18.0** で[双極縮退炉](docs/degeneracy.md)を追加しました。パルサーコアの両側に圧縮器を建て、上位5施設の副産物を使って次の実験に必要なFEとクォークを発生させます。[配置図と5段階の点火表](docs/catalog/crafting/degeneracy.png) ・ [8秒の実機映像](docs/degeneracy.mp4)（発光と歪みあり）
 
 **0.17.0** で[マルチブロックの外装と光学演出](docs/optics.md)を更新しました。インフラトン真空膨張槽では4次元、プランク時空干渉天文台では5次元の超立方体が回転して収束します。ディラックコアは上下の円錐が一点で接する形です。既存の設備はそのまま使えます。[実機動画を開く](docs/quantum-optics.mp4)（発光と歪みあり）
 
-**0.16.0** で[ツール・武器、Curiosアクセサリ、場制御防具の全187点](docs/catalog/README.md#現場装備と飛行)を追加しました。スターターの共振ドリルから始めて、巨大施設の鉄骨施工や重力子防具での飛行に進めます。[通常7段階の性能表](docs/catalog/crafting/gear-workshop.png) ・ [光子～プランクの性能表](docs/catalog/crafting/gear.png) ・ [光子防具の着用例](docs/catalog/crafting/field-armor.png)
+**0.16.0** で[ツール・武器、Curiosアクセサリ、場制御防具の全187点](docs/catalog/README.md#現場装備と飛行)を追加しました。スターターの共振ドリルから始めて、巨大施設の鉄骨施工や重力子防具での飛行に進めます。[通常7段階の性能表](docs/catalog/crafting/gear-workshop.png) ・ [光子～プランクの性能表](docs/catalog/crafting/gear.png) ・ [3段階の防具の着用例](docs/catalog/crafting/field-armor.png)
 
 **0.15.0** で[微量副産物5種と粒子再結合器](docs/catalog/README.md#微量副産物と粒子再結合器)を追加しました。上位施設の第3工程で1個ずつ回収できます。[信号1～11の配合](docs/catalog/crafting/traces.png)を選び、前工程の材料を再生したり、設備の収量を2～8倍に強化したりできます。既存の自動化では[副産物の搬出](docs/frontier.md#副産物の搬出と再利用)も設定してください。
 
@@ -607,7 +609,7 @@ IntelliJ IDEA でこのフォルダーを開き、Gradle プロジェクトと�
 
 [共有実行構成](.run) から対象版の `build`、`runClient`、`runGameTestServer` を実行できます。開発用の依存ファイルは Gradle が取得します。`runClient` の既定は JEI、MezzConfig、LambDynamicLights 付きです。追加分を外すには `-Pextras=false` を指定します。
 
-配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.18.0.html` に出力できます。793枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
+配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.19.0.html` に出力できます。794枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
 
 `modsZip` は `build/` に手元の導入用ZIPを作ります。標準は必須MOD入りです。`-Pintegrations=true` でPatchouliを追加し、`-Pviewer=jei`（標準）、`rei`、`emi`（1.21.1のみ）、`none` を選択できます。アドオン単体は `build` で作成できます。
 
