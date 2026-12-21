@@ -11,6 +11,8 @@ final class FieldChecks {
     static void verify(GameTestHelper helper) {
         var level = helper.getLevel();
         var pos = new BlockPos(0, 157, 0);
+        for (var block : BlockPos.betweenClosed(pos, pos.offset(3, 1, 1)))
+            level.setBlock(block, Blocks.AIR.defaultBlockState(), 2);
         var cell = place(level, pos, "field_cell");
         var pulsar = place(level, pos.east(3), "pulsar_core");
         var core = place(level, pos.east(2).above(), "dirac_core");

@@ -25,7 +25,7 @@ final class LineBlock extends MachineBlock {
             return true;
         }
         if (id != BEAM || station != Beamline.Station.SPLITTER
-                && station != Beamline.Station.PULSAR && Frontier.of(station) == null) return super.triggerEvent(state, level, pos, id, data);
+                && station != Beamline.Station.PULSAR && station != Beamline.Station.CONTROL && Frontier.of(station) == null) return super.triggerEvent(state, level, pos, id, data);
         if (level.isClientSide()) QuantumVisuals.illuminate(level, pos);
         return true;
     }
@@ -38,6 +38,8 @@ final class LineBlock extends MachineBlock {
             var machine = (MachineEntity) entity;
             if ((station == Beamline.Station.CORE || station == Beamline.Station.PULSAR || station == Beamline.Station.UNIVERSE) && machine.emitting())
                 machine.output(server);
+            if (station == Beamline.Station.CONTROL && server.getGameTime() % 4 == 0)
+                CosmicRig.updateProbes(server, machine);
             if (server.hasNeighborSignal(pos) && server.getGameTime() >= machine.nextLineCheck) {
                 var result = LineOperations.run(server, machine, true);
                 if (station == Beamline.Station.FIELD_CELL) machine.nextLineCheck = server.getGameTime() + 10;

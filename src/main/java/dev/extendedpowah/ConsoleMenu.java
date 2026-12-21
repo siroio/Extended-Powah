@@ -25,10 +25,12 @@ final class ConsoleMenu extends AbstractContainerMenu {
             "warehouse", "sample", "reagents", "pending", "buffered", "fuel", "field_isotope", "field_neutron",
             "field_plasma", "field_pulsar", "baseline", "awaiting", "winding_fuel", "iron", "coil", "cell", "lamp",
             "detuned", "bank", "locked", "ambiguous", "compression_core", "compression_sensor",
-            "compression_cell", "compression_coil", "compression_mixed", "compression_phase", "compression_fuel", "compression_bank");
+            "compression_cell", "compression_coil", "compression_mixed", "compression_phase", "compression_fuel", "compression_bank",
+            "need_field_cell", "need_fields", "negative_full", "feedback", "probe_missing", "need_vacuum_cavity",
+            "need_neutron_reflector", "need_coherence_array", "need_seed");
     final Layout layout;
     final int playerStart;
-    final SimpleContainerData readings = new SimpleContainerData(18);
+    final SimpleContainerData readings = new SimpleContainerData(26);
     private final MachineEntity machine;
     private final SimpleContainer projections = new SimpleContainer(4);
     private long nextRefresh;
@@ -56,7 +58,7 @@ final class ConsoleMenu extends AbstractContainerMenu {
             boolean input = i < layout.inputs;
             int n = input ? i : i - layout.inputs;
             int x = (input ? 15 : 177) + 20 * (n % 3);
-            int y = 52 + 20 * (n / 3);
+            int y = (layout == Layout.CONTROL ? 42 : 52) + 20 * (n / 3);
             if (layout == Layout.PEDESTAL) {
                 x = input ? 32 : 104 + n * 25;
                 y = 62;
@@ -89,7 +91,7 @@ final class ConsoleMenu extends AbstractContainerMenu {
         addDataSlots(readings);
         if (owner != null) {
             refresh();
-            if (layout == Layout.SOURCE || layout == Layout.ARRAY) scan((ServerLevel) owner.getLevel(), false);
+            if (layout == Layout.SOURCE || layout == Layout.ARRAY || layout == Layout.CONTROL) scan((ServerLevel) owner.getLevel(), false);
         }
     }
 
@@ -97,7 +99,23 @@ final class ConsoleMenu extends AbstractContainerMenu {
         return layout == Layout.ARRAY || layout == Layout.LINE || layout == Layout.CORE || layout == Layout.PULSAR || layout == Layout.MATRIX;
     }
 
-    boolean canStart() { return linked() || layout == Layout.SOURCE; }
+    boolean canStart() { return linked() || layout == Layout.SOURCE || layout == Layout.CONTROL; }
+
+    CosmicProgram program() {
+        return CosmicProgram.ALL.get(Math.clamp(readings.get(17), 0, CosmicProgram.ALL.size() - 1));
+    }
+
+    private void sampleFields(ServerLevel level) {
+        var center = machine.getBlockPos();
+        var cell = CosmicRig.cell(level, center);
+        readings.set(17, machine.program.ordinal());
+        for (var channel : FieldBank.CHANNELS)
+            readings.set(18 + channel.ordinal(), cell == null ? 0 : cell.fields.stored(channel));
+        for (int side : CosmicRig.SIDES) {
+            readings.set(side < 0 ? 15 : 16, CosmicRig.actual(level, center, side));
+            readings.set(side < 0 ? 24 : 25, cell == null ? 0 : machine.program.target(cell.fields, side));
+        }
+    }
 
     private void measure(int index, BigInteger value) {
         var digits = value.toString();
@@ -118,6 +136,13 @@ final class ConsoleMenu extends AbstractContainerMenu {
 
     Component message() {
         int id = readings.get(4);
+        if (layout == Layout.CONTROL) {
+            if (id == 0) return label("control");
+            var result = LineOperations.message(RESULTS.get(id));
+            if (readings.get(11) == 2)
+                return Component.literal("Δ " + readings.get(12) + " " + readings.get(13) + " " + readings.get(14) + "  ").append(result);
+            return result;
+        }
         if (readings.get(7) > 0 && (id == 0 || id == RESULTS.indexOf("job")))
             return label("working", readings.get(7) - 1, amount(8));
         var burn = burn();
@@ -164,6 +189,7 @@ final class ConsoleMenu extends AbstractContainerMenu {
         readings.set(5, level.hasNeighborSignal(center) ? 1 : 0);
         readings.set(10, machine.inventory.destination(level) != machine.inventory.auxiliary
                 || machine.inventory.feed(level) != machine.inventory.input ? 1 : 0);
+        if (layout == Layout.CONTROL) sampleFields(level);
         if (machine.station() == Beamline.Station.RECOMBINER) {
             int signal = level.getBestNeighborSignal(center);
             if (readings.get(15) != signal + 1) readings.set(4, 0);
@@ -234,12 +260,21 @@ final class ConsoleMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int button) {
-        if ((button != 0 && (button != 1 || layout != Layout.SOURCE && layout != Layout.ARRAY && layout != Layout.PULSAR)) || !canStart() || machine == null || !stillValid(player)) return false;
+        if (!canStart() || machine == null || !stillValid(player)) return false;
+        boolean probe = layout == Layout.SOURCE || layout == Layout.ARRAY || layout == Layout.PULSAR || layout == Layout.CONTROL;
+        if (button != 0 && !(button == 1 && probe) && !(button == 2 && layout == Layout.CONTROL)) return false;
         var level = (ServerLevel) machine.getLevel();
         if (layout == Layout.MATRIX) {
             clearMessage = level.getGameTime() + 80;
             readings.set(4, Math.max(0, RESULTS.indexOf(Assembly.poll(level, machine, true))));
-        } else scan(level, button == 0);
+        } else {
+            if (button == 2) {
+                machine.program = CosmicProgram.ALL.get((machine.program.ordinal() + 1) % CosmicProgram.ALL.size());
+                machine.setChanged();
+                CosmicRig.updateProbes(level, machine);
+            }
+            scan(level, button == 0);
+        }
         refresh();
         broadcastChanges();
         return true;

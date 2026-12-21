@@ -18,7 +18,7 @@ import java.util.stream.IntStream;
 final class ConsoleInventory extends SimpleContainer implements WorldlyContainer {
     enum Layout {
         MATRIX(9, 3), ARRAY(6, 6), FACTORY(6, 6), LINE(6, 6), SOURCE(3, 0), RECEIVER(3, 6),
-        CORE(3, 1), PULSAR(3, 0), PEDESTAL(1, 5);
+        CORE(3, 1), PULSAR(3, 0), CONTROL(6, 6), PEDESTAL(1, 5);
 
         final int inputs;
         final int auxiliary;
@@ -38,6 +38,7 @@ final class ConsoleInventory extends SimpleContainer implements WorldlyContainer
             return switch (machine.station()) {
                 case PEDESTAL -> PEDESTAL;
                 case CORE -> CORE;
+                case CONTROL -> CONTROL;
                 case PULSAR -> PULSAR;
                 case SPLITTER -> SOURCE;
                 case RECEIVER -> RECEIVER;
@@ -116,6 +117,7 @@ final class ConsoleInventory extends SimpleContainer implements WorldlyContainer
 
     Container destination(ServerLevel level) {
         var pos = owner.getBlockPos();
+        if (layout == Layout.CONTROL) return auxiliary;
         return attached(level, layout == Layout.RECEIVER ? pos.south() : pos.above(), auxiliary);
     }
 

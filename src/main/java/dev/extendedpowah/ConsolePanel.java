@@ -57,6 +57,29 @@ final class ConsolePanel {
         rect(x, y + 1, 16, 15, 0xff1a2b3b);
     }
 
+    private void fields(ConsoleMenu menu) {
+        var program = menu.program();
+        for (var channel : FieldBank.CHANNELS) {
+            int n = channel.ordinal();
+            int x = n < 3 ? 11 : 172;
+            int y = 81 + (n % 3) * 10;
+            int stored = menu.readings.get(18 + n);
+            int need = program.required(channel);
+            int color = stored < need ? GOLD : need == 0 ? MUTED : CYAN;
+            print(channel.symbol, x, y, color);
+            print(stored + "/" + need, x + 18, y, color);
+        }
+        for (int i = 0; i < 2; i++) {
+            int value = menu.readings.get(15 + i);
+            int goal = menu.readings.get(24 + i);
+            String prefix = i == 0 ? "W  " : "E  ";
+            print(prefix + value + " / " + (goal == 0 ? "--" : goal), 15 + i * 85, 114, value == goal && goal != 0 ? CYAN : GOLD);
+        }
+        print((program.radius * 2 + 1) + " × " + (program.radius * 2 + 1), 179, 114, MUTED);
+        var status = font.plainSubstrByWidth(menu.message().getString(), 231);
+        print(status, 9, 125, WHITE);
+    }
+
     void draw(ConsoleMenu menu, Component title) {
         var layout = menu.layout;
         boolean pedestal = layout == Layout.PEDESTAL;
@@ -68,6 +91,8 @@ final class ConsolePanel {
         rect(4, 4, 6, 2, CYAN);
         for (int i = 0; i < 3; i++) rect(233 + 3 * i, 8, 2, 8, i == 2 ? CYAN : STEEL);
         var burn = menu.burn();
+        if (layout == Layout.CONTROL) title = Component.literal("0" + (menu.program().ordinal() + 1) + "  /  ")
+                .append(ItemBatch.stack(menu.program().product).getHoverName());
         if (burn != null) title = label("compression_title", burn.tier);
         print(font.plainSubstrByWidth(title.getString(), 180), 13, 8, WHITE);
         String signal = menu.readings.get(5) == 1 ? "RS  ON" : "RS  OFF";
@@ -80,7 +105,8 @@ final class ConsolePanel {
             print(menu.amount(2), 155, 26, WHITE);
         }
         rect(6, 38, 236, 72, DECK);
-        if (pedestal) {
+        if (layout == Layout.CONTROL) fields(menu);
+        else if (pedestal) {
             center(label("material"), 40, 46, CYAN);
             center(label("settings"), 162, 46, GOLD);
             for (int i = 0; i < 5; i++) center(Component.literal("0" + (i + 1)), 112 + 25 * i, 86, MUTED);
@@ -115,10 +141,12 @@ final class ConsolePanel {
             rect(83, 106, 82, 2, STEEL);
             rect(83, 106, (menu.readings.get(7) - 1) * 82 / 100, 2, CYAN);
         }
-        var lines = font.split(menu.message(), 230);
-        int status = menu.readings.get(4);
-        for (int i = 0; i < Math.min(2, lines.size()); i++)
-            text.draw(lines.get(i), 9, (lines.size() > 1 ? 114 : 119) + i * 10, status == 0 ? MUTED : WHITE);
+        if (layout != Layout.CONTROL) {
+            var lines = font.split(menu.message(), 230);
+            int status = menu.readings.get(4);
+            for (int i = 0; i < Math.min(2, lines.size()); i++)
+                text.draw(lines.get(i), 9, (lines.size() > 1 ? 114 : 119) + i * 10, status == 0 ? MUTED : WHITE);
+        }
         rect(7, 137, WIDTH - 14, 1, STEEL);
         for (int x : new int[]{20, 226}) {
             rect(x, 145, 1, 72, STEEL);

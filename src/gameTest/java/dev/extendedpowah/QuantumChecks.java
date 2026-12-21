@@ -28,6 +28,8 @@ final class QuantumChecks {
                 "particle_accelerator", "photon_capsule", "magnetic_coil", "tachyon_core", "assembly_matrix"}) {
             helper.assertTrue(GameTests.hasRecipe(helper, name), "Missing recipe " + name);
         }
+        for (String name : List.of("field_conduit", "field_cell", "field_probe", "spacetime_controller"))
+            helper.assertTrue(GameTests.hasRecipeId(helper, name), "Missing crafting recipe " + name);
         helper.assertTrue(PowahAPI.getHeatSource(ExtendedPowah.QUARK_CORE.get()) == 12000, "Missing powered heat source");
         var coolant = PowahAPI.getSolidCoolant(ExtendedPowah.CRYOGEL.get());
         helper.assertTrue(coolant != null && coolant.temperature() == -96, "Missing reactor coolant");
@@ -42,6 +44,7 @@ final class QuantumChecks {
         FrontierChecks.verify(helper);
         CompressionChecks.verify(helper);
         FieldChecks.verify(helper);
+        CosmicChecks.verify(helper);
         var ore = BlockPos.betweenClosedStream(-16, 20, -16, 15, 96, 15)
                 .anyMatch(pos -> level.getBlockState(pos).is(ExtendedPowah.QUANTUM_ORE.get()));
         helper.assertTrue(ore, "No mineable ore close to the landing");

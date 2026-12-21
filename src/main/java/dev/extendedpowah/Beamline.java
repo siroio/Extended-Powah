@@ -23,7 +23,7 @@ final class Beamline {
         COLLIDER("gravitino_collider"),
         INFLATOR("inflaton_chamber"),
         OBSERVATORY("planck_observatory"),
-        FIELD_CELL("field_cell"),
+        FIELD_CELL("field_cell"), CONTROL("spacetime_controller"),
         UNIVERSE("universe_seed"), RECOMBINER("particle_recombiner");
 
         final String id;
@@ -40,7 +40,8 @@ final class Beamline {
             "slepton_bunch", "antislepton_bunch", "gravitino_residue",
             "vacuum_bubble", "expanded_domain", "inflaton_mode",
             "planck_clock", "planck_ruler", "planck_metric",
-            "sideband_photon", "drift_electron", "secondary_muon", "relic_bubble", "metric_fluctuation");
+            "sideband_photon", "drift_electron", "secondary_muon", "relic_bubble", "metric_fluctuation",
+            "casimir_plate", "stellar_nucleus");
 
     private static final List<String> MATERIALS = List.of("minecraft:iron_ingot", "minecraft:gold_ingot",
             "minecraft:copper_ingot", "minecraft:glass", "minecraft:redstone", "minecraft:quartz",

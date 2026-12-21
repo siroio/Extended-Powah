@@ -143,6 +143,11 @@ def generateTechnology = tasks.register('generateTechnology') {
                 [A:'quantum_alloy', B:'photonic_lattice', M:'magnetic_coil'])
         fieldRecipe('field_cell', 1, ['CMC','LPL','CMC'],
                 [C:'field_conduit', M:'magnetic_coil', L:'neutron_lamella', P:'phonon_crystal'])
+        fieldRecipe('field_probe', 2, [' M ','CFC',' L '],
+                [M:'magnetic_coil', C:'field_conduit', F:'flavor_detector', L:'photonic_lattice'])
+        fieldRecipe('spacetime_controller', 1, ['LAL','PCP','NQN'],
+                [L:'photonic_lattice', A:'axion_condensate', P:'field_probe', C:'superconductor',
+                 N:'neutralino_relic', Q:'quark_plasma'])
         generateGear(catalogData, root, write, mc)
         catalogData.families.each { family ->
             if (family.kind == 'bulk_fluid') {

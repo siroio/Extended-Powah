@@ -18,7 +18,7 @@ ext.beamlineModels = { register, write ->
         parts.add(part)
     }
     def publish = { id ->
-        register(id, id, 5, '', (id in ['beam_prism','matter_bus','field_conduit','flavor_detector',
+        register(id, id, 5, '', (id in ['beam_prism','matter_bus','field_conduit','field_probe','flavor_detector',
                 'photon_multiplier','spin_aligner','neutron_reflector','vacuum_cavity','pair_trap','coherence_array']) ? 'solid' : 'line')
         def key = "extendedpowah:block/$id"
         def textures = metal.collectEntries { name -> [(name):"extendedpowah:block/beam_$name"] }
@@ -392,6 +392,32 @@ ext.beamlineModels = { register, write ->
     box('light',6,15,6,10,16.1,10,'y')
     publish('field_cell')
 
+    base()
+    for (j in [3,10]) {
+        box('case',j,3,5,j+3,14,11)
+        box('light',j+.6,5,4.7,j+2.4,12,11.3)
+        box('steel',j-.6,13,4,j+3.6,15,12)
+    }
+    box('violet',7,4,7,9,16,9,'y')
+    for (j in [6,9,12]) box('gold',6.5,j,6.5,9.5,j+.55,9.5,'y')
+    publish('field_probe')
+
+    base()
+    box('case',1,3,1,15,7,15)
+    for (j in [2,12]) for (k in [2,12]) {
+        box('steel',j,7,k,j+2,15,k+2)
+        box('gold',j-.3,11,k-.3,j+2.3,12,k+2.3)
+        box('light',j+.2,15,k+.2,j+1.8,16,k+1.8)
+    }
+    for (i in 0..5) box(['light','violet','gold'][i%3],2.5+i*1.9,4,.8,3.9+i*1.9,6,15.2)
+    box('violet',4,7,4,12,8,12,'y')
+    box('light',6,10,6,10,14,10,'z')
+    for (j in [4,11]) {
+        box('copper',j,9,4,j+1,15,12,'y')
+        box('steel',4,9,j,12,15,j+1,'y')
+    }
+    publish('spacetime_controller')
+
     def specimen = { id ->
         register(id, id, 5, '', 'item')
         def textures = metal.collectEntries { name -> [(name):"extendedpowah:block/beam_$name"] }
@@ -399,6 +425,32 @@ ext.beamlineModels = { register, write ->
         write("$root/models/item/$id", [parent:'minecraft:block/block', textures:textures, elements:parts])
         parts.clear()
     }
+
+    for (i in [2,9]) {
+        box('steel',2,1,i,14,15,i+2)
+        box('violet',3,2,i-.15,13,14,i+2.15)
+        for (j in [2,12]) box('gold',j,0,i-.5,j+2,16,i+2.5)
+    }
+    box('light',4,4,5,12,12,8,'z')
+    specimen('casimir_plate')
+
+    box('light',4,4,4,12,12,12,'z')
+    for (i in [2,12]) {
+        box('gold',i,3,3,i+2,13,13,'y')
+        box('copper',3,i,3,13,i+2,13,'z')
+        box('gold',3,3,i,13,13,i+2,'x')
+    }
+    specimen('stellar_nucleus')
+
+    box('violet',5,5,5,11,11,11,'z')
+    for (i in [2.8,11.2]) {
+        box('light',i,2.8,7,i+2,13.2,9,'z')
+        box('light',2.8,i,7,13.2,i+2,9,'z')
+        for (j in [2.8,11.2]) box('gold',i-.35,j-.35,6,i+2.35,j+2.35,10,'z')
+    }
+    box('case',7,0,7,9,9,9)
+    box('gold',8,1,7,12,3,9)
+    specimen('cosmic_anchor')
 
     for (i in [2,6,10]) {
         def y = i==6 ? 1 : 4

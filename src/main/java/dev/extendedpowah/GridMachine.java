@@ -27,6 +27,8 @@ abstract class GridMachine extends BlockEntity {
     final Stellar.Delivery delivery;
     final FieldBank fields;
     String sample = "";
+    CosmicProgram program;
+    int sensorBits = -1;
     long nextLineCheck;
     long nextLineFlash;
     int casingStage = -1;
@@ -53,6 +55,7 @@ abstract class GridMachine extends BlockEntity {
         super(ExtendedPowah.MACHINE.get(), pos, state);
         crafter = state.is(ExtendedPowah.MATRIX.get()) ? new AssemblyCrafter() : null;
         factory = spec() != null && spec().kind().equals("factory") ? new Factory() : null;
+        if (station() == Beamline.Station.CONTROL) program = CosmicProgram.CASIMIR;
         fields = FieldBank.forStation(station());
         inventory = ConsoleInventory.create(this);
         synthesis = station() == Beamline.Station.CORE ? new MatterSynthesis() : null;
@@ -174,6 +177,7 @@ abstract class GridMachine extends BlockEntity {
         if (synthesis != null) synthesis.load(tag);
         if (vault != null) vault.load(tag);
         if (fields != null) fields.load(tag);
+        if (program != null) program = CosmicProgram.ALL.get(Math.clamp(QuantumKey.readLong(tag, "cosmicProgram"), 0, CosmicProgram.ALL.size() - 1));
         if (vault != null || station() == Beamline.Station.DRILL) {
             String id = MachineEntity.text(tag, "sample");
             sample = BulkStock.ALLOWED.contains(id) ? id : "";
@@ -228,6 +232,7 @@ abstract class GridMachine extends BlockEntity {
         if (synthesis != null) synthesis.save(tag);
         if (vault != null) vault.save(tag);
         if (fields != null) fields.save(tag);
+        if (program != null) tag.putLong("cosmicProgram", program.ordinal());
         if (!sample.isEmpty()) tag.putString("sample", sample);
         if (delivery != null && delivery.plan() != null) {
             tag.putString("stellar", delivery.plan().name());

@@ -73,6 +73,10 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
             pages.add(new RecipeGuide(id, recipe.inputs.stream().map(ItemBatch::stack).toList(),
                     List.of(station), product, price(recipe.cost), plan == null ? List.of() : plan.parts, 0, 0));
         }
+        for (var program : CosmicProgram.ALL)
+            pages.add(new RecipeGuide("cosmos/" + program.name().toLowerCase(java.util.Locale.ROOT),
+                    program.inputs.stream().map(ItemBatch::stack).toList(), List.of(stack("extendedpowah:spacetime_controller", 1)),
+                    ItemBatch.stack(program.product), price(program.cost), List.of(), 0, 0));
         for (var id : Beamline.materials()) {
             pages.add(new RecipeGuide("synthesis/" + id.replace(':', '/'),
                     MatterSynthesis.REAGENTS.stream().map(ItemBatch::stack).toList(),
@@ -136,6 +140,10 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
             slots.add(new Slot(23, 4, Role.MACHINE, List.of(stack("extendedpowah:quark_core", 1))));
             slots.add(new Slot(42, 4, Role.MACHINE, List.of(stack("extendedpowah:resource_vault", 1))));
         }
+        if (id.startsWith("cosmos/")) {
+            slots.add(new Slot(62, 4, Role.MACHINE, List.of(stack("extendedpowah:field_cell", 1))));
+            if (id.equals("cosmos/cosmos")) slots.add(new Slot(102, 4, Role.MACHINE, List.of(stack("extendedpowah:universe_seed", 1))));
+        }
         if (id.endsWith("_scan")) slots.add(new Slot(4, 60, Role.MACHINE,
                 List.of(stack("extendedpowah:flavor_detector", 1))));
         if (id.equals("assembly/vacuum_resonator"))
@@ -156,7 +164,16 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
     List<Label> labels() {
         var captions = new ArrayList<Label>();
         var recipe = line();
-        captions.add(new Label(recipe != null && recipe.outputs.size() == 3 ? 87 : 111, 8, Component.literal("→")));
+        captions.add(new Label(id.equals("cosmos/cosmos") ? 126 : recipe != null && recipe.outputs.size() == 3 ? 87 : 111, 8, Component.literal("→")));
+        if (id.startsWith("cosmos/")) {
+            var program = CosmicProgram.valueOf(id.substring(7).toUpperCase(java.util.Locale.ROOT));
+            for (int row = 0; row < 2; row++) {
+                var fields = new StringBuilder();
+                for (var channel : FieldBank.CHANNELS.subList(3 * row, 3 * row + 3))
+                    fields.append(channel.symbol).append(" ").append(program.required(channel)).append("  ");
+                captions.add(new Label(4, 56 + row * 12, Component.literal(fields.toString())));
+            }
+        }
         if (id.startsWith("strata/")) {
             captions.add(new Label(4, 42, Component.translatable("guide.extendedpowah.drill")));
             captions.add(new Label(4, 56, Component.translatable("guide.extendedpowah.drill_lot")));

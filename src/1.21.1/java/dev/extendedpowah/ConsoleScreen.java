@@ -28,6 +28,12 @@ public final class ConsoleScreen extends AbstractContainerScreen<ConsoleMenu> {
     protected void init() {
         super.init();
         if (!menu.canStart()) return;
+        if (menu.layout == ConsoleInventory.Layout.CONTROL) {
+            addControl(2, 42, "program");
+            addControl(1, 64, "check");
+            addControl(0, 86, "start");
+            return;
+        }
         if (menu.layout == ConsoleInventory.Layout.ARRAY || menu.layout == ConsoleInventory.Layout.PULSAR) {
             addControl(1, 71, menu.layout == ConsoleInventory.Layout.PULSAR ? "compression_check" : "probe");
             addControl(0, 92, "start");

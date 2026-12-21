@@ -40,7 +40,7 @@ public final class GameTests {
 
     @GameTest(template = "empty")
     public static void recipeGuide(GameTestHelper helper) {
-        GuideChecks.verify(helper, 631);
+        GuideChecks.verify(helper, 634);
         helper.succeed();
     }
 
@@ -84,7 +84,11 @@ public final class GameTests {
     }
 
     static boolean hasRecipe(GameTestHelper helper, String name) {
+        return hasRecipeId(helper, "energizing/" + name);
+    }
+
+    static boolean hasRecipeId(GameTestHelper helper, String name) {
         return helper.getLevel().getRecipeManager()
-                .byKey(ResourceLocation.fromNamespaceAndPath(ExtendedPowah.ID, "energizing/" + name)).isPresent();
+                .byKey(ResourceLocation.fromNamespaceAndPath(ExtendedPowah.ID, name)).isPresent();
     }
 }
