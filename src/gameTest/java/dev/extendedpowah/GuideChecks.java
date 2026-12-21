@@ -26,7 +26,7 @@ final class GuideChecks {
                 "Every resource sample needs an acquisition route");
         helper.assertTrue(pages.stream().filter(page -> page.parts().size() == 3).count() == 4,
                 "All four stellar loads must list the inventory quantities");
-        helper.assertTrue(pages.stream().filter(page -> page.id().startsWith("beamline/")).count() == 32,
+        helper.assertTrue(pages.stream().filter(page -> page.id().startsWith("beamline/")).count() == 43,
                 "Each optical and recycling step must be visible");
         helper.assertTrue(pages.size() == expected && pages.stream().map(RecipeGuide::id).distinct().count() == expected,
                 "Each assembly path, process, collision and orb recipe needs its own page");
@@ -36,6 +36,11 @@ final class GuideChecks {
         helper.assertTrue(pages.stream().filter(page -> page.layers() > 0).count() == 170, "Missing phase requirement");
         helper.assertTrue(pages.stream().filter(page -> page.parts().size() == 4).count() == 6,
                 "Five seed runs and the universe must list all four real bulk charges");
+        for (var id : java.util.List.of("axion", "neutralino", "gravitino", "inflaton", "planck")) {
+            var page = pages.stream().filter(p -> p.id().equals("beamline/" + id)).findFirst().orElseThrow();
+            helper.assertTrue(page.slots().stream().filter(s -> s.role() == RecipeGuide.Role.OUTPUT).count() == 2,
+                    "The trace and main product must both be searchable for " + id);
+        }
         var resonance = pages.stream().filter(page -> page.id().equals("assembly/vacuum_resonator")).findFirst().orElseThrow();
         helper.assertTrue(resonance.inputs().size() == 2 && resonance.layers() == 5 && resonance.coil() == 5
                 && resonance.slots().stream().anyMatch(slot -> slot.role() == RecipeGuide.Role.MACHINE

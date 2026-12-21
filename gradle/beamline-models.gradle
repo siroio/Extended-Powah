@@ -18,7 +18,8 @@ ext.beamlineModels = { register, write ->
         parts.add(part)
     }
     def publish = { id ->
-        register(id, id, 5, '', (id in ['beam_prism','matter_bus','flavor_detector']) ? 'solid' : 'line')
+        register(id, id, 5, '', (id in ['beam_prism','matter_bus','flavor_detector',
+                'photon_multiplier','spin_aligner','neutron_reflector','vacuum_cavity','pair_trap','coherence_array']) ? 'solid' : 'line')
         def key = "extendedpowah:block/$id"
         def textures = metal.collectEntries { name -> [(name):"extendedpowah:block/beam_$name"] }
         textures.particle = textures.steel
@@ -291,6 +292,127 @@ ext.beamlineModels = { register, write ->
     box('gold',6,6,0,10,10,16)
     publish('universe_seed')
 
+    base()
+    for (i in [1,12]) {
+        box('case',i,3,5,i+3,14,11)
+        for (j in [5,8,11]) box('copper',i-.3,j,4,i+3.3,j+1.6,12)
+        box('light',i+.6,4,3.8,i+2.4,13,4)
+    }
+    for (j in [3,13]) {
+        box('steel',2,j,5,14,j+2,11)
+        box('gold',6,j-.1,4,10,j+2.1,12)
+    }
+    box('violet',5,6,5,11,12,11,'y')
+    box('light',6.5,5,6.5,9.5,13,9.5,'z')
+    box('case',3,3,1,13,5,4)
+    for (i in 0..4) box(i%2 ? 'light' : 'violet',4+i*1.7,3.6,.75,5+i*1.7,4.4,1.2)
+    publish('particle_recombiner')
+
+    base()
+    for (i in 0..3) {
+        box('steel', 1+i,3+i*2.6,1+i,15-i,4.5+i*2.6,15-i)
+        box(i%2 ? 'light':'gold', 2+i,4.5+i*2.6,2+i,14-i,5.6+i*2.6,14-i)
+    }
+    box('case',5,12,5,11,15,11)
+    box('light',6,14.8,6,10,16,10)
+    publish('photon_multiplier')
+
+    base()
+    for (i in [2,10]) {
+        box('case', i,3,5,i+4,15,11)
+        for (j in 0..3) box(i==2 ? 'light':'violet',i-.7,4+2.6*j,4,i+4.7,5.2+2.6*j,12)
+        box('steel', i-.5,14,4.5,i+4.5,16,11.5)
+    }
+    box('gold',7,4,7,9,14,9)
+    publish('spin_aligner')
+
+    base()
+    box('copper',4,3,4,12,11,12,'y')
+    box('gold',6,9,6,10,15,10)
+    for (i in [1,12]) {
+        box('steel',i,3,3,i+3,13,13)
+        box('case',3,3,i,13,10,i+3)
+        for (j in [4,7]) box('copper',5,j,i-.2,11,j+1.3,i+3.2)
+        box('light',i+.5,12,6,i+2.5,14,10)
+    }
+    publish('neutron_reflector')
+
+    base()
+    for (i in [1,13]) {
+        box('case',i,3,1,i+2,15,3)
+        box('case',i,3,13,i+2,15,15)
+        box('steel',i,13,2,i+2,15,14)
+        box('steel',2,13,i,14,15,i+2)
+    }
+    for (j in [3.1,11.5]) box('violet',4,j,4,12,j+1.4,12,'y')
+    box('light',6,6,6,10,10,10,'z')
+    publish('vacuum_cavity')
+
+    base()
+    for (i in [1,9]) {
+        box('case',i,3,5,i+6,5,11)
+        box(i==1 ? 'gold' : 'light',i+1.4,5,6.4,i+4.6,14,9.6)
+        for (j in [6,9,12]) box('copper',i+.5,j,5.5,i+5.5,j+1,10.5)
+        box('steel',i,14,5,i+6,15.5,11)
+    }
+    publish('pair_trap')
+
+    base()
+    for (i in [1,11]) for (j in [1,11]) {
+        box('case',i,3,j,i+4,12,j+4)
+        box('light',i-.15,8,j-.15,i+4.15,10,j+4.15)
+        box('gold',i+.75,12,j+.75,i+3.25,15,j+3.25)
+    }
+    for (j in [4,10]) box('steel',3,j,3,13,j+1,13,'y')
+    box('violet',6,3,6,10,15,10,'y')
+    box('light',5,12,5,11,16,11,'y')
+    publish('coherence_array')
+
+    def specimen = { id ->
+        register(id, id, 5, '', 'item')
+        def textures = metal.collectEntries { name -> [(name):"extendedpowah:block/beam_$name"] }
+        textures.particle = textures.steel
+        write("$root/models/item/$id", [parent:'minecraft:block/block', textures:textures, elements:parts])
+        parts.clear()
+    }
+
+    for (i in [2,6,10]) {
+        def y = i==6 ? 1 : 4
+        box(i==6 ? 'light':'steel',i,y,7,i+2,16-y,9,'z')
+        box('gold',i-.35,6,6.5,i+2.35,8,9.5,'z')
+    }
+    specimen('sideband_photon')
+
+    for (i in 0..3) {
+        def x = 2+i*3
+        box('case',x,2+i*2,7,x+1,13+i,9)
+        box('light',x-.7,10+i,6,x+1.7,13+i,10)
+        box('violet',x-.5,2+i*2,6.5,x+1.5,4+i*2,9.5)
+    }
+    specimen('drift_electron')
+
+    box('copper',6,1,6,10,15,10,'z')
+    for (j in [2,11]) box('gold',5,j,5,11,j+3,11,'z')
+    box('light',5,7,5,11,9,11,'z')
+    box('copper',10,1,7,12,7,9)
+    specimen('secondary_muon')
+
+    for (j in [2,11]) {
+        box('violet',j,3,6,j+3,13,10,'z')
+        box('steel',3,j,6,13,j+3,10,'z')
+    }
+    box('light',6,6,6,10,10,10,'z')
+    specimen('relic_bubble')
+
+    for (i in 0..4) {
+        def x = 1+i*3
+        def y = [4,2,6,1,5][i]
+        box('gold',x,y,6,x+2,16-y,10)
+        box('light',x-.3,y-.3,5.7,x+2.3,y+1.5,10.3)
+    }
+    box('steel',1,7,7,15,9,9)
+    specimen('metric_fluctuation')
+
     def specimens = [
         ['axial_photon','axion_echo','axion_condensate'],
         ['nuclear_recoil','veto_trace','neutralino_relic'],
@@ -332,11 +454,7 @@ ext.beamlineModels = { register, write ->
                 }
                 if (t == 4 && !step) box('light',6,4,3,10,12,5,'z')
             }
-            register(id, id, 5, '', 'item')
-            def textures = metal.collectEntries { name -> [(name):"extendedpowah:block/beam_$name"] }
-            textures.particle = textures.steel
-            write("$root/models/item/$id", [parent:'minecraft:block/block', textures:textures, elements:parts])
-            parts.clear()
+            specimen(id)
         }
     }
 }

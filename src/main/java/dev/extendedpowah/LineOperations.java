@@ -86,6 +86,7 @@ final class LineOperations {
         var output = device.inventory.destination(level);
         if (station == Station.CORE) return core(level, device, input, output, execute);
         if (station == Station.PULSAR) return generate(level, device, input, execute, true);
+        if (station == Station.RECOMBINER) return recombine(level, device, input, output, execute);
         var choices = switch (station) {
             case SEPARATOR -> List.of(Process.SEPARATE);
             case CRYOSTAT -> List.of(Process.RECOVER);
@@ -111,6 +112,27 @@ final class LineOperations {
             return finish(level, device, null, recipe, output, null, List.of(batch), execute);
         }
         return new Result("ingredients");
+    }
+
+    static Process selectedRoute(int signal) {
+        return signal >= 1 && signal <= LineUpgrade.ROUTES.size() ? LineUpgrade.ROUTES.get(signal - 1) : null;
+    }
+
+    private static Result recombine(ServerLevel level, MachineEntity device, Container input, Container output, boolean execute) {
+        if (input.isEmpty()) return new Result("ingredients");
+        var selected = selectedRoute(level.getBestNeighborSignal(device.getBlockPos()));
+        Process match = null;
+        ItemBatch feed = null;
+        for (var recipe : LineUpgrade.ROUTES) {
+            if (selected != null && selected != recipe) continue;
+            var batch = new ItemBatch(input);
+            if (!batch.take(recipe.inputs)) continue;
+            if (match != null) return new Result("ambiguous");
+            match = recipe;
+            feed = batch;
+        }
+        if (match == null) return new Result("ingredients", null, selected, null);
+        return finish(level, device, null, match, output, null, List.of(feed), execute);
     }
 
     private static Result experiment(ServerLevel level, MachineEntity machine, Frontier line, boolean execute) {
@@ -188,6 +210,15 @@ final class LineOperations {
         return finish(level, source, receiver, recipe, output, path, List.of(electrons, positrons), execute);
     }
 
+    private static List<Beamline.Part> yields(ServerLevel level, MachineEntity source, MachineEntity receiver, Process recipe) {
+        var upgrade = LineUpgrade.forRecipe(recipe);
+        if (upgrade == null) return recipe.outputs;
+        var pos = receiver == null ? source.getBlockPos().above() : receiver.getBlockPos().south();
+        if (!level.isLoaded(pos) || !level.getBlockState(pos).is(ExtendedPowah.UPGRADES.get(upgrade).get()))
+            return recipe.outputs;
+        return upgrade.products(recipe);
+    }
+
     private static Result finish(ServerLevel level, MachineEntity source, MachineEntity receiver, Process recipe,
                                  Container output, BeamOptics.Layout path, List<ItemBatch> inputs, boolean execute) {
         if (!source.grid.stored().covers(recipe.cost))
@@ -195,7 +226,8 @@ final class LineOperations {
         if (receiver != null && !receiver.grid.stored().covers(recipe.cost))
             return new Result("power", receiver.getBlockPos(), recipe, path);
         var products = new ItemBatch(output);
-        if (!products.give(recipe.outputs)) return new Result("full", (receiver == null ? source : receiver).getBlockPos(), recipe, path);
+        if (!products.give(yields(level, source, receiver, recipe)))
+            return new Result("full", (receiver == null ? source : receiver).getBlockPos(), recipe, path);
         var plan = Stellar.from(recipe);
         if (plan != null && !source.delivery.complete()) {
             var storage = MaterialStorage.adjacent(level, source.getBlockPos());

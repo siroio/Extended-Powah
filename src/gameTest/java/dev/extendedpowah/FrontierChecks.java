@@ -53,6 +53,8 @@ final class FrontierChecks {
                     case LAMP -> level.setBlock(pos, Blocks.REDSTONE_LAMP.defaultBlockState(), 2);
                 }
             }
+            boolean boosted = line.tier >= 8;
+            if (boosted) place(level, center.above(), "coherence_array");
             for (var run : line.runs) {
                 var recipe = run.recipe();
                 var plan = Stellar.from(recipe);
@@ -78,6 +80,15 @@ final class FrontierChecks {
                     output.setItem(i, ItemBatch.stack(new Beamline.Part("quantum_alloy", 64)));
                 helper.assertTrue(LineOperations.run(level, machine, true).status().equals("full"), "Full output " + recipe);
                 output.clearContent();
+                if (recipe.outputs.size() == 2) {
+                    for (i = 1; i < output.getContainerSize(); i++)
+                        output.setItem(i, ItemBatch.stack(new Beamline.Part("quantum_alloy", 64)));
+                    helper.assertTrue(LineOperations.run(level, machine, true).status().equals("full")
+                            && output.getItem(0).isEmpty() && machine.delivery.plan() == null && !source.isEmpty()
+                            && cells.stream().allMatch(c -> c.grid.stored().equals(recipe.cost)),
+                            "No partial payout when only the primary fits " + recipe);
+                    output.clearContent();
+                }
                 if (plan != null) {
                     var first = plan.parts.getFirst();
                     vault.store(first.item(), BigInteger.ONE, false);
@@ -96,8 +107,14 @@ final class FrontierChecks {
                         "Inspection must not debit " + recipe);
                 var result = LineOperations.run(level, machine, true);
                 var product = recipe.outputs.getFirst();
+                int factor = boosted && recipe != Beamline.Process.GENESIS ? 2 : 1;
+                if (recipe.outputs.size() == 2) {
+                    var trace = recipe.outputs.getLast();
+                    helper.assertTrue(output.getItem(1).is(ItemBatch.stack(trace).getItem())
+                            && output.getItem(1).getCount() == 1, "Exactly one trace " + trace);
+                }
                 helper.assertTrue(result.status().equals("success") && source.isEmpty()
-                        && output.getItem(0).is(ItemBatch.stack(product).getItem()) && output.getItem(0).getCount() == product.count()
+                        && output.getItem(0).is(ItemBatch.stack(product).getItem()) && output.getItem(0).getCount() == product.count() * factor
                         && machine.grid.stored().equals(Flux.EMPTY) && cells.stream().allMatch(c -> c.grid.stored().equals(Flux.EMPTY)),
                         "Expected exact inputs and five independent payments for " + recipe + " " + result);
                 if (plan != null) for (var part : plan.parts)
@@ -110,9 +127,11 @@ final class FrontierChecks {
                 if (part.kind() == Megastructure.Kind.LAMP) level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), 2);
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
             }
+            if (boosted) level.setBlockAndUpdate(center.above(), Blocks.AIR.defaultBlockState());
             level.setBlockAndUpdate(center.west(), Blocks.AIR.defaultBlockState());
             level.setBlockAndUpdate(center, Blocks.AIR.defaultBlockState());
         }
+        TraceChecks.verify(helper, center);
         var seed = place(level, center, "universe_seed");
         for (int i = 0; i < 10; i++) LineOperations.run(level, seed, true);
         helper.assertTrue(seed.grid.stored().equals(Beamline.flux(1000)), "Idle seed carries at most one pulse");

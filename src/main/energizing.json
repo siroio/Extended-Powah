@@ -364,5 +364,17 @@
       "extendedpowah:vacuum_resonator",
       "ae2:singularity"
     ]
+  },
+  "particle_recombiner": {
+    "energy": 1800000000,
+    "count": 1,
+    "ingredients": [
+      "extendedpowah:magnetic_coil_graviton",
+      "extendedpowah:beam_prism",
+      "extendedpowah:phonon_crystal",
+      "extendedpowah:chiral_substrate",
+      "extendedpowah:photonic_wafer",
+      "ae2:singularity"
+    ]
   }
 }

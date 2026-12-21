@@ -83,7 +83,7 @@ class FrontierTest {
             assertEquals("extendedpowah:" + seed, Technology.STAGES.get(line.tier - 1).seed());
             assertTrue(Process.GENESIS.inputs.stream().anyMatch(part -> part.id().equals(seed)));
         }
-        assertEquals(16, produced.size());
+        assertEquals(21, produced.size());
         assertEquals(List.of(new Beamline.Part("universe_seed")), Process.GENESIS.outputs);
     }
 

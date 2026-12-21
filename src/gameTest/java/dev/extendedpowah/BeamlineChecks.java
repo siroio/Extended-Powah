@@ -138,6 +138,10 @@ final class BeamlineChecks {
         helper.assertTrue(output.getItem(0).is(stack("dirac_core", 1).getItem()) && input.isEmpty(),
                 "One closed production cycle must assemble a Dirac core");
         output.clearContent();
+        place(level, receiver.south(), "photon_multiplier");
+        helper.assertTrue(LineOperations.run(level, emitter, true).status().equals("success")
+                && end.inventory.auxiliary.getItem(0).getCount() == 4,
+                "The multiplier must leave the upward optical path clear");
         verifyCore(helper, level, pos, input, output);
     }
 

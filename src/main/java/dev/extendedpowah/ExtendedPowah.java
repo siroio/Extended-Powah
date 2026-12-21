@@ -23,6 +23,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.EnumMap;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -68,6 +69,7 @@ public final class ExtendedPowah {
     static final DeferredItem<Item> RESONATOR = ITEMS.registerSimpleItem("vacuum_resonator");
     static final DeferredBlock<Block> BUS = BLOCKS.registerBlock("matter_bus",
             p -> new Block(p.noOcclusion().strength(5, 12).requiresCorrectToolForDrops().lightLevel(s -> 7)));
+    static final EnumMap<LineUpgrade, DeferredBlock<Block>> UPGRADES = new EnumMap<>(LineUpgrade.class);
     static final DeferredBlock<Block> DETECTOR = BLOCKS.registerBlock("flavor_detector",
             p -> new Block(p.noOcclusion().strength(6, 1200).requiresCorrectToolForDrops().lightLevel(s -> 12)));
     static final DeferredBlock<Block> PRISM = BLOCKS.registerBlock("beam_prism",
@@ -83,6 +85,12 @@ public final class ExtendedPowah {
         ITEMS.registerSimpleBlockItem(PRISM);
         ITEMS.registerSimpleBlockItem(BUS);
         ITEMS.registerSimpleBlockItem(DETECTOR);
+        for (var upgrade : LineUpgrade.values()) {
+            var block = BLOCKS.registerBlock(upgrade.id,
+                    p -> new Block(p.noOcclusion().strength(6, 1200).requiresCorrectToolForDrops().lightLevel(s -> 12)));
+            UPGRADES.put(upgrade, block);
+            ITEMS.registerSimpleBlockItem(block);
+        }
         for (var id : Beamline.ITEMS) ITEMS.registerSimpleItem(id);
         for (var station : Beamline.Station.values())
             ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(station.id, p -> new LineBlock(p, station)));
