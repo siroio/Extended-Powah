@@ -16,6 +16,7 @@ public final class ConsoleScreen extends AbstractContainerScreen<ConsoleMenu> {
     public static void register(RegisterMenuScreensEvent event) {
         event.register(ExtendedPowah.CONSOLE.get(), ConsoleScreen::new);
         event.register(ExtendedPowah.TUNING.get(), GearScreen::new);
+        event.register(ExtendedPowah.VAULT_MENU.get(), VaultScreen::new);
     }
 
     private ConsoleScreen(ConsoleMenu menu, Inventory inventory, Component title) {
@@ -28,7 +29,7 @@ public final class ConsoleScreen extends AbstractContainerScreen<ConsoleMenu> {
         if (!menu.canStart()) return;
         if (menu.layout == ConsoleInventory.Layout.CONTROL) {
             addControl(2, 42, "program");
-            addControl(1, 64, "check");
+            addControl(1, 64, "field_scan");
             addControl(0, 86, "start");
             return;
         }

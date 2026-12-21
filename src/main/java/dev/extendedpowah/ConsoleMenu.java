@@ -138,6 +138,7 @@ final class ConsoleMenu extends AbstractContainerMenu {
         int id = readings.get(4);
         if (layout == Layout.CONTROL) {
             if (id == 0) return label("control");
+            if (id == RESULTS.indexOf("ready")) return label("field_ready");
             var result = LineOperations.message(RESULTS.get(id));
             if (readings.get(11) == 2)
                 return Component.literal("Δ " + readings.get(12) + " " + readings.get(13) + " " + readings.get(14) + "  ").append(result);

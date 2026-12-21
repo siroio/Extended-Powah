@@ -66,6 +66,8 @@ final class ResourceVault implements MaterialStorage {
         return used;
     }
 
+    BigInteger count(String id) { return stock.count(id); }
+
     BigInteger store(String id, BigInteger count, boolean simulate) {
         var added = stock.insert(id, count, simulate);
         if (!simulate && added.signum() > 0) device.setChanged();
@@ -110,8 +112,6 @@ final class ResourceVault implements MaterialStorage {
         }
         player.sendSystemMessage(message("vault", stock.keys().size()));
         if (!device.sample.isEmpty()) show(player, device.sample);
-        if (hand.isEmpty() && !player.isShiftKeyDown())
-            stock.keys().stream().sorted().filter(id -> !id.equals(device.sample)).forEach(id -> show(player, id));
     }
 
     private void show(ServerPlayer player, String id) {

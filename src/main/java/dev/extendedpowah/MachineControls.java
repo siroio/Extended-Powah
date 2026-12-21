@@ -61,7 +61,8 @@ final class MachineControls {
                 event.setCancellationResult(InteractionResult.SUCCESS);
                 if (level instanceof ServerLevel server && event.getEntity() instanceof ServerPlayer player
                         && !player.isSpectator() && server.getBlockEntity(event.getPos()) instanceof MachineEntity machine) {
-                    if (vault) machine.vault.interact(player, item);
+                    if (vault && item.isEmpty() && !player.isShiftKeyDown()) VaultMenu.open(machine, player);
+                    else if (vault) machine.vault.interact(player, item);
                     else if (Strata.SAMPLES.contains(ResourceVault.key(item))) {
                         machine.sample = ResourceVault.key(item);
                         machine.setChanged();

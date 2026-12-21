@@ -37,6 +37,7 @@ final class StellarChecks {
                 "isotope_column", "neutron_compressor", "stellar_forge"))
             helper.assertTrue(GameTests.hasRecipe(helper, id), "Missing orb recipe " + id);
 
+        verifyLedger(helper, pos.above(12));
         var vault = place(level, pos.east(2), "resource_vault");
         place(level, pos.east(), "matter_bus");
         place(level, pos.east().north(), "matter_bus");
@@ -139,5 +140,34 @@ final class StellarChecks {
         input.setItem(1, ItemBatch.stack(new Part("right_winding")));
         LineOperations.run(level, core, true);
         helper.assertTrue(core.grid.stored().equals(Beamline.flux(128)) && input.isEmpty(), "Pulsar ignition");
+    }
+    private static void verifyLedger(GameTestHelper helper, BlockPos pos) {
+        var level = helper.getLevel();
+        var player = GameTests.player(helper);
+        var home = player.position();
+        player.setPos(pos.getCenter());
+        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+        var vault = place(level, pos, "resource_vault");
+        var id = "minecraft:diamond";
+        var stock = BulkStock.LIMIT.subtract(java.math.BigInteger.ONE);
+        vault.vault.store(id, stock, false);
+        var menu = new VaultMenu(36, player.getInventory(), vault);
+        helper.assertTrue(menu.key(0).equals(id) && menu.quantity(0).equals(stock),
+                "The ledger preserves all forty digits of stock");
+        int first = menu.button(0);
+        helper.assertTrue(menu.clickMenuButton(player, first) && menu.selected().equals(id) && vault.sample.equals(id)
+                && vault.vault.count(id).equals(stock), "Choosing an export never spends stock");
+        helper.assertTrue(menu.clickMenuButton(player, 1) && !menu.clickMenuButton(player, first),
+                "An old page cannot select a hidden product");
+        helper.assertTrue(menu.clickMenuButton(player, 2) && vault.sample.isEmpty(), "Clear the export target");
+        var seen = new java.util.HashSet<String>();
+        for (int page = 0; page < VaultMenu.PAGES; page++) {
+            for (int row = 0; row < VaultMenu.ROWS; row++) if (!menu.key(row).isEmpty()) seen.add(menu.key(row));
+            menu.clickMenuButton(player, 1);
+        }
+        helper.assertTrue(seen.equals(BulkStock.ALLOWED), "Every supported material has a row");
+        player.setPos(pos.above(12).getCenter());
+        helper.assertTrue(!menu.clickMenuButton(player, 1), "No remote control of a vault");
+        player.setPos(home);
     }
 }
