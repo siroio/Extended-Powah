@@ -37,10 +37,14 @@ final class Transfer extends SnapshotJournal<BigInteger> implements EnergyHandle
                     if (entity.spec().line().bulkFluid()) return new BulkPort(entity);
                     return entity.spec().family().equals("thermo_generator") ? new CoolantPort(entity) : null;
                 });
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, ExtendedPowah.MACHINE.get(),
-                (entity, side) -> entity.block().isCollector() || entity.isPipe()
-                        || entity.station() == Beamline.Station.PEDESTAL
-                        || entity.spec() != null && entity.spec().line().bulkFluid() ? null : new Transfer(entity, null));
+        event.registerBlock(Capabilities.Energy.BLOCK,
+                (level, pos, state, entity, side) -> new CablePort(new PowerLink(level, pos.immutable(), side)),
+                ExtendedPowah.PIPE.get());
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ExtendedPowah.MACHINE.get(), (entity, side) -> {
+            if (!entity.hasPowerPort()) return null;
+            if (entity.isPipe()) return new CablePort(new PowerLink(entity.getLevel(), entity.getBlockPos(), side));
+            return new Transfer(entity, null);
+        });
         for (var spec : Technology.ALL) if (spec.kind().equals("portable"))
             event.registerItem(Capabilities.Energy.ITEM, (stack, context) -> new Transfer(null, context),
                     MachineEntity.item("extendedpowah:" + spec.id()));
@@ -68,13 +72,13 @@ final class Transfer extends SnapshotJournal<BigInteger> implements EnergyHandle
 
     @Override
     public int insert(int amount, TransactionContext tx) {
-        if (amount <= 0 || machine != null && machine.emitting()) return 0;
-        return set(balance().add(valueOf(amount)), tx) ? amount : 0;
+        int accepted = machine == null ? amount : machine.acceptedPower(amount);
+        return accepted > 0 && set(balance().add(valueOf(accepted)), tx) ? accepted : 0;
     }
 
     @Override
     public int extract(int amount, TransactionContext tx) {
-        if (amount <= 0 || machine != null && !machine.emitting()) return 0;
+        if (amount <= 0 || machine != null && (machine.isRemoved() || !machine.emitting())) return 0;
         int used = (int) Math.min(getAmountAsLong(), amount);
         return used > 0 && set(balance().subtract(valueOf(used)), tx) ? used : 0;
     }
@@ -100,8 +104,11 @@ final class Transfer extends SnapshotJournal<BigInteger> implements EnergyHandle
                     level.getCapability(Capabilities.Item.BLOCK, to.pos(), to.face()), any -> true, amount, null);
             case FLUID -> ResourceHandlerUtil.move(level.getCapability(Capabilities.Fluid.BLOCK, from.pos(), from.face()),
                     level.getCapability(Capabilities.Fluid.BLOCK, to.pos(), to.face()), any -> true, amount, null);
-            case POWER -> EnergyHandlerUtil.move(level.getCapability(Capabilities.Energy.BLOCK, from.pos(), from.face()),
-                    level.getCapability(Capabilities.Energy.BLOCK, to.pos(), to.face()), amount, null);
+            case POWER -> {
+                var source = level.getCapability(Capabilities.Energy.BLOCK, from.pos(), from.face());
+                var dest = level.getCapability(Capabilities.Energy.BLOCK, to.pos(), to.face());
+                yield source == null || dest == null || source == dest ? 0 : EnergyHandlerUtil.move(source, dest, amount, null);
+            }
             case QUARKS -> 0;
         };
     }

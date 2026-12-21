@@ -33,10 +33,14 @@ final class Transfer implements IEnergyStorage {
                     if (entity.spec().line().bulkFluid()) return new BulkPort(entity);
                     return entity.spec().family().equals("thermo_generator") ? new CoolantPort(entity) : null;
                 });
-        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ExtendedPowah.MACHINE.get(),
-                (entity, side) -> entity.block().isCollector() || entity.isPipe()
-                        || entity.station() == Beamline.Station.PEDESTAL
-                        || entity.spec() != null && entity.spec().line().bulkFluid() ? null : new Transfer(entity, null));
+        event.registerBlock(Capabilities.EnergyStorage.BLOCK,
+                (level, pos, state, entity, side) -> new CablePort(new PowerLink(level, pos.immutable(), side)),
+                ExtendedPowah.PIPE.get());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ExtendedPowah.MACHINE.get(), (entity, side) -> {
+            if (!entity.hasPowerPort()) return null;
+            if (entity.isPipe()) return new CablePort(new PowerLink(entity.getLevel(), entity.getBlockPos(), side));
+            return new Transfer(entity, null);
+        });
         for (var spec : Technology.ALL) if (spec.kind().equals("portable"))
             event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, context) -> new Transfer(null, stack),
                     MachineEntity.item("extendedpowah:" + spec.id()));
@@ -56,14 +60,15 @@ final class Transfer implements IEnergyStorage {
 
     @Override public int getEnergyStored() { return balance().min(valueOf(Integer.MAX_VALUE)).intValue(); }
     @Override public int getMaxEnergyStored() { return Integer.MAX_VALUE; }
-    @Override public boolean canExtract() { return machine == null || machine.emitting(); }
-    @Override public boolean canReceive() { return machine == null || !machine.emitting(); }
+    @Override public boolean canExtract() { return machine == null || !machine.isRemoved() && machine.emitting(); }
+    @Override public boolean canReceive() { return machine == null || machine.acceptedPower(1) > 0; }
 
     @Override
     public int receiveEnergy(int amount, boolean simulate) {
-        if (amount <= 0 || !canReceive()) return 0;
-        if (!simulate) set(balance().add(valueOf(amount)));
-        return amount;
+        int accepted = machine == null ? amount : machine.acceptedPower(amount);
+        if (accepted <= 0) return 0;
+        if (!simulate) set(balance().add(valueOf(accepted)));
+        return accepted;
     }
 
     @Override
@@ -114,8 +119,10 @@ final class Transfer implements IEnergyStorage {
         }
         var source = level.getCapability(Capabilities.EnergyStorage.BLOCK, from.pos(), from.face());
         var dest = level.getCapability(Capabilities.EnergyStorage.BLOCK, to.pos(), to.face());
-        if (source == null || dest == null || source == dest) return 0;
-        int accepted = dest.receiveEnergy(source.extractEnergy(amount, true), true);
+        if (source == null || dest == null || source == dest || !source.canExtract() || !dest.canReceive()) return 0;
+        int available = Math.clamp(source.extractEnergy(amount, true), 0, amount);
+        if (available == 0) return 0;
+        int accepted = Math.clamp(dest.receiveEnergy(available, true), 0, available);
         if (accepted == 0) return 0;
         int sent = source.extractEnergy(accepted, false);
         int used = dest.receiveEnergy(sent, false);

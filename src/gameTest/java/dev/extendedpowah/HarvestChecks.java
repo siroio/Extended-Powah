@@ -19,7 +19,7 @@ final class HarvestChecks {
             helper.assertTrue(GameTests.hasRecipeId(helper, recipe), "Craftable " + recipe);
 
         var world = helper.getLevel();
-        var pos = new BlockPos(2, 185, 2);
+        var pos = helper.absolutePos(new BlockPos(3, 231, 3));
         for (int i = -1; i <= 3; i++) world.setBlock(pos.east(i), Blocks.AIR.defaultBlockState(), 2);
         var extractor = place(world, pos, "vacuum_extractor");
         var cost = Extraction.power(0);

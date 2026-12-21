@@ -1,7 +1,6 @@
 package dev.extendedpowah;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -14,7 +13,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.math.BigInteger;
 
 abstract class GridMachine extends BlockEntity {
-    private static final Direction[] SIDES = Direction.values();
     private BulkLiquid liquid = BulkLiquid.EMPTY;
     private BulkLiquid.Supply supply;
     CoolantTank tank = CoolantTank.EMPTY;
@@ -82,6 +80,20 @@ abstract class GridMachine extends BlockEntity {
     }
 
     boolean isPipe() { return spec() != null && spec().kind().equals("pipe"); }
+
+    boolean hasPowerPort() {
+        if (isPipe()) return spec().carries(Technology.Medium.POWER);
+        return !block().isCollector() && vault == null && station() != Beamline.Station.PEDESTAL
+                && station() != Beamline.Station.FIELD_CELL && (spec() == null || !spec().line().bulkFluid());
+    }
+
+    int acceptedPower(int request) {
+        if (request <= 0 || isRemoved() || emitting()) return 0;
+        var limit = inputLimit();
+        if (limit == null) return request;
+        return limit.energy().subtract(grid.stored().energy()).max(BigInteger.ZERO)
+                .min(BigInteger.valueOf(request)).intValue();
+    }
 
     boolean emitting() {
         if (station() == Beamline.Station.PULSAR || station() == Beamline.Station.UNIVERSE) return true;
@@ -165,22 +177,11 @@ abstract class GridMachine extends BlockEntity {
 
     void output(ServerLevel level) {
         if (grid.stored().equals(Flux.EMPTY)) return;
-        PipeNetwork.push(level, this);
-        PipeNetwork.exportPower(level, this);
-        adjacent(level);
+        PipeNetwork.distribute(level, this, true);
     }
 
     void export(ServerLevel level) {
         if (!grid.stored().equals(Flux.EMPTY) && level.hasNeighborSignal(worldPosition)) output(level);
-    }
-
-    private void adjacent(ServerLevel level) {
-        for (Direction side : SIDES) {
-            var target = worldPosition.relative(side);
-            if (!level.isLoaded(target) || level.getBlockEntity(target) instanceof GridMachine) continue;
-            int sent = grid.export(amount -> MachineEntity.send(level, target, side.getOpposite(), amount));
-            if (sent > 0) setChanged();
-        }
     }
 
     void loadState(CompoundTag tag) {

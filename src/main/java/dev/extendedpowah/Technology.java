@@ -69,6 +69,10 @@ final class Technology {
     }
 
     static BigInteger thermalFactor(int tier) { return THERMAL_FACTORS.get(tier - 1); }
+    static int powerBatch(int tier) {
+        return tier >= GRAVITON ? Integer.MAX_VALUE : 1 << (10 + 5 * tier);
+    }
+
     static int fluidBatch(int tier) {
         return tier >= GRAVITON ? Integer.MAX_VALUE : 1000 << (4 * (tier - 1));
     }
@@ -143,7 +147,7 @@ final class Technology {
             return switch (medium) {
                 case ITEM -> 16 << (3 * (tier - 1));
                 case FLUID -> fluidBatch(tier);
-                default -> Math.min(Integer.MAX_VALUE, 1 << (10 + 5 * tier));
+                default -> powerBatch(tier);
             };
         }
     }

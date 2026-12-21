@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.math.BigInteger;
 import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -19,7 +20,7 @@ final class PipeNetwork {
         Technology.Stage stage() { return Technology.STAGES.get(tier - 1); }
     }
 
-    private static int rank(BlockState state, Medium medium) {
+    static int rank(BlockState state, Medium medium) {
         if (state.is(ExtendedPowah.PIPE.get())) return medium == Medium.POWER || medium == Medium.QUARKS ? 5 : 0;
         if (state.getBlock() instanceof MachineBlock block && block.spec != null && block.spec.carries(medium))
             return block.spec.tier();
@@ -27,9 +28,20 @@ final class PipeNetwork {
     }
 
     static List<Port> routes(ServerLevel level, BlockPos origin, Medium medium, boolean external) {
+        return routes(level, origin, medium, external, false, false);
+    }
+
+    static List<Port> powerPorts(ServerLevel level, BlockPos cable, boolean extracting) {
+        return routes(level, cable, Medium.POWER, true, true, extracting);
+    }
+
+    private record Exit(BlockPos pos, Direction face) {}
+
+    private static List<Port> routes(ServerLevel level, BlockPos origin, Medium medium, boolean external,
+                                     boolean bridge, boolean extracting) {
         var queue = new ArrayDeque<BlockPos>();
         var best = new HashMap<BlockPos, Integer>();
-        var exits = new LinkedHashMap<BlockPos, Port>();
+        var exits = new LinkedHashMap<Exit, Port>();
         queue.add(origin);
         best.put(origin, external && rank(level.getBlockState(origin), medium) > 0 ? rank(level.getBlockState(origin), medium) : Technology.STAGES.size());
         boolean automatic = medium == Medium.FLUID && level.getBlockEntity(origin) instanceof MachineEntity device
@@ -37,7 +49,8 @@ final class PipeNetwork {
         while (!queue.isEmpty()) {
             var current = queue.remove();
             int tier = best.get(current);
-            boolean outlet = !current.equals(origin) && (!external || automatic || !level.hasNeighborSignal(current));
+            boolean outlet = bridge && (current.equals(origin) || extracting)
+                    || !current.equals(origin) && (!external || automatic || !level.hasNeighborSignal(current));
             for (var side : SIDES) {
                 var next = current.relative(side);
                 if (!level.isLoaded(next) || best.getOrDefault(next, 0) >= tier) continue;
@@ -51,8 +64,10 @@ final class PipeNetwork {
                 } else if (outlet && (state.hasBlockEntity() || external && !state.isAir())) {
                     if (state.getBlock() instanceof MachineBlock block && block.spec != null && block.spec.kind().equals("pipe")) continue;
                     if (!external && (!(level.getBlockEntity(next) instanceof MachineEntity target) || !target.accepts(level, medium))) continue;
-                    var old = exits.get(next);
-                    if (old == null || old.tier() < tier) exits.put(next, new Port(next, side.getOpposite(), tier));
+                    var face = side.getOpposite();
+                    var key = new Exit(next, external && medium == Medium.POWER ? face : null);
+                    var old = exits.get(key);
+                    if (old == null || old.tier() < tier) exits.put(key, new Port(next, face, tier));
                 }
             }
         }
@@ -77,6 +92,10 @@ final class PipeNetwork {
     }
 
     static void push(ServerLevel level, GridMachine source) {
+        distribute(level, source, false);
+    }
+
+    static void distribute(ServerLevel level, GridMachine source, boolean export) {
         for (var medium : List.of(Medium.POWER, Medium.QUARKS)) {
             boolean power = medium == Medium.POWER;
             var stored = source.grid.stored();
@@ -84,6 +103,11 @@ final class PipeNetwork {
             if (amount.signum() == 0) continue;
             if (source.spec() != null && source.spec().kind().equals("storage")) amount = source.spec().stage().limit(amount);
             var ports = routes(level, source.getBlockPos(), medium, false);
+            if (power && export) {
+                var reserve = ports.isEmpty() ? ZERO : amount.shiftRight(1);
+                exportPower(level, source, reserve);
+                amount = amount.min(source.grid.stored().energy());
+            }
             int remaining = ports.size();
             for (var port : ports) {
                 var share = amount.add(valueOf(remaining - 1)).divide(valueOf(remaining--));
@@ -104,13 +128,14 @@ final class PipeNetwork {
         }
     }
 
-    static void exportPower(ServerLevel level, GridMachine source) {
-        if (source.grid.stored().energy().signum() == 0) return;
-        for (var to : routes(level, source.getBlockPos(), Medium.POWER, true)) {
+    private static void exportPower(ServerLevel level, GridMachine source, BigInteger reserve) {
+        for (var to : powerPorts(level, source.getBlockPos(), false)) {
             if (level.getBlockEntity(to.pos()) instanceof GridMachine) continue;
-            int sent = source.grid.export(amount -> MachineEntity.send(level, to.pos(), to.face(), amount));
+            var available = source.grid.stored().energy().subtract(reserve);
+            if (available.signum() <= 0) break;
+            int max = available.min(valueOf(Technology.powerBatch(to.tier()))).intValue();
+            int sent = source.grid.export(amount -> MachineEntity.send(level, to.pos(), to.face(), Math.min(amount, max)));
             if (sent > 0) source.setChanged();
-            if (source.grid.stored().energy().signum() == 0) break;
         }
     }
 
@@ -119,7 +144,7 @@ final class PipeNetwork {
         if (!level.hasNeighborSignal(origin)) return;
         for (var medium : List.of(Medium.POWER, Medium.ITEM, Medium.FLUID)) {
             if (!source.spec().carries(medium)) continue;
-            var outputs = routes(level, origin, medium, true);
+            var outputs = medium == Medium.POWER ? powerPorts(level, origin, false) : routes(level, origin, medium, true);
             for (var dir : SIDES) {
                 var pos = origin.relative(dir);
                 if (!level.isLoaded(pos) || level.getBlockState(pos).isAir()) continue;
@@ -132,10 +157,13 @@ final class PipeNetwork {
                         continue;
                     }
                 }
+                if (rank(level.getBlockState(pos), medium) != 0) continue;
                 var from = new Port(pos, dir.getOpposite(), source.spec().tier());
                 int remaining = source.spec().batch(medium);
                 for (var to : outputs) {
-                    if (to.pos().equals(pos) || to.pos().distManhattan(origin) == 1) continue;
+                    if (to.pos().equals(pos)) continue;
+                    if (to.pos().distManhattan(origin) == 1
+                            && (medium != Medium.POWER || !(level.getBlockEntity(to.pos()) instanceof GridMachine))) continue;
                     int limit = Math.min(remaining, new Technology.Spec(source.spec().line(), to.tier()).batch(medium));
                     remaining -= Transfer.move(level, from, to, medium, limit);
                     if (remaining <= 0) break;
