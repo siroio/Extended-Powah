@@ -2,7 +2,9 @@
 
 **0.34.0**　[工場制御・場分離炉・残光海・研究と追加12品のレシピ / Factory controls and recipes](docs/stellar-industry.md)
 
-量子診断器と副手のコンパレーターで機械をShift＋右クリックすると制御盤を開けます。研究は本と副手の量子合金で空中をShift＋右クリック。全665品のオフライン一覧は `./gradlew recipeHtml` で生成できます。
+量子診断器と副手のコンパレーターで機械をShift＋右クリックすると制御盤を開けます。研究は本と副手の量子合金で空中をShift＋右クリック。[実機画面と負荷試験](docs/stellar-tests.md)も参照してください。
+
+全665品のオフライン一覧は[GitHub Actions](https://github.com/siroio/Extended-Powah/actions/workflows/build.yml?query=branch%3Acodex%2Fstellar-industry)の成功した実行から `extended-powah-recipes-665` を取得し、展開してHTMLを開きます。画像をすべて埋め込んでいるため単一ファイルで読めます。Java 21で `./gradlew -Pmc=1.21.1 recipeHtml` を実行しても `build/ExtendedPowah-Recipes-0.34.0.html` を生成できます。[追加12品の画像生成手順](docs/catalog/README.md#場分離炉星織機と残光海)
 
 **0.26.0** で[人工恒星の発電と6件の新しい進捗](docs/spacetime.md)を追加しました。場制御ヘルメットを手に持って空中でShift＋右クリックすると、制御Lv.2で工具情報、Lv.4で測距のHUDを選べます。[ツール4種の全17段階](docs/catalog/crafting/tools.png)と各レシピも更新しました。
 
@@ -44,13 +46,13 @@
 
 [開発状況と検証範囲](docs/development.md) ・ [位相の配置と計算例](docs/catalog/crafting/phase.png) ・ [実験ノートの作り方](docs/catalog/crafting/field-manual.png)
 
-[従来の653種のレシピ・採掘画像](docs/catalog/README.md) ・ [加工機85台の作り方](docs/catalog/README.md#加工機のクラフト) ・ [手持ちの2×2配置](docs/catalog/crafting/fluids.png) ・ [量子組立炉の層別配置図](docs/catalog/crafting/assembly.png)
+[全665種のレシピ・採掘画像](docs/catalog/README.md) ・ [加工機85台の作り方](docs/catalog/README.md#加工機のクラフト) ・ [手持ちの2×2配置](docs/catalog/crafting/fluids.png) ・ [量子組立炉の層別配置図](docs/catalog/crafting/assembly.png)
 
 **0.8.0** で作業台から始められる通常7段階の加工機35台を追加しました。ニトロ型は量子組立炉で光子型に更新できます。従来の道具から直接作るレシピも使えます。[通常ランクの配合表](docs/catalog/README.md#加工機のクラフト) ・ [Powah! 本体の機器](docs/catalog/powah/README.md)
 
 **0.7.2** では、電気精錬炉、衝撃粉砕機、精密圧延機、遠心分離機、レーザー加工機の全5段階を立体化しました。[5機種を比較](docs/catalog/factories.png) ・ [設置例](docs/catalog/factory-floor.png) ・ [稼働中](docs/catalog/factory-running.png)
 
-**0.7.1** で[工業素材6種](docs/catalog/materials.gif)のドット絵を16×16で描き直しました。クリエイティブでは紫色のタキオン粒子が目印の「Powah! 拡張」タブ（英語表示は「Ext. Powah!」）で従来の653種を検索できます。従来の「材料」タブからも取り出せます。
+**0.7.1** で[工業素材6種](docs/catalog/materials.gif)のドット絵を16×16で描き直しました。クリエイティブでは紫色のタキオン粒子が目印の「Powah! 拡張」タブ（英語表示は「Ext. Powah!」）で全665種を検索できます。従来の「材料」タブからも取り出せます。
 
 Powah! に序盤の流体供給とニトロ到達後の発電・加工設備を追加する NeoForge アドオンです。Powah! 本体のレシピはそのままです。新次元「量子真空」で光子パルスを捕まえ、発電した電力とクォークを再投資し、大型粒子加速器でタキオン粒子を生成します。さらに外周を増設すると、超大型加速器でヒッグス場コアを合成できます。
 
@@ -72,7 +74,7 @@ Powah! の素材に付ける光のアニメーションは、クライアント�
 
 配管の継ぎ手は運ぶ資源ごとに形が異なり、隣接する接続先に向かって伸びます。オーブ、ロッド、エンダーゲートは設置した面に沿って向きが変わります。プレイヤートランスミッターは上に空間があるとアンテナを展開します。
 
-[従来の653種の画像とレシピ](docs/catalog/README.md) ・ [検索できるローカル図鑑](docs/catalog/index.html) ・ [量子組立炉](#量子組立炉) ・ [加速器の建設図](docs/accelerator.svg) ・ [開発とビルド](#開発とビルド)
+[全665種の画像とレシピ](docs/catalog/README.md) ・ [検索できるローカル図鑑](docs/catalog/index.html) ・ [量子組立炉](#量子組立炉) ・ [加速器の建設図](docs/accelerator.svg) ・ [開発とビルド](#開発とビルド)
 
 | [大型粒子加速器の動画](docs/particle-accelerator.mp4) | [超大型加速器の動画](docs/giant-collider.mp4) |
 | --- | --- |

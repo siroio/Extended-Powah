@@ -1,4 +1,4 @@
-# Extended Powah! 0.26.0 アイテム図鑑
+# Extended Powah! 0.34.0 アイテム図鑑
 
 [双極縮退炉の配置図と点火表](crafting/degeneracy.png) ・ [建設から最初の発電まで](../degeneracy.md)
 
@@ -6,7 +6,7 @@
 
 タキオン以上で実物納入が必要な169配合は、支払い前に四方向の信号を合わせます。炉に更新元を使うと、設定品、現在の値、目標が表示されます。
 
-クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全653種を検索できます。英語表示は「Ext. Powah!」です。 [初期5段階での「ウェハー」の検索例](creative-search.png)では、光子ウェハーとレーザー加工機5段階が並びます。
+クリエイティブでは紫色のタキオン粒子が目印の[「Powah! 拡張」タブ](creative.png)から全665種を検索できます。英語表示は「Ext. Powah!」です。 [初期5段階での「ウェハー」の検索例](creative-search.png)では、光子ウェハーとレーザー加工機5段階が並びます。
 
 [工業素材6種のアニメーション](materials.gif) では、183〜188の16×16ドット絵を8倍で見比べられます。
 
@@ -14,13 +14,41 @@
 
 [上位機器の設置例](../equipment.png) では Powah! の機器モデル、接続方向に伸びる配管、各段階の発光部を確認できます。
 
-[全653種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
+[全665種のレシピ・採掘画像](index.html#recipes) をローカルで開くと、名前、素材、ID、段階で絞り込めます。GitHub では表の名前や番号から大きな画像を開けます。材料から完成品まで左から右へ読みます。Q はクォーク、`10^20` は 10 の 20 乗です。
 
 [手持ちの2×2配置](crafting/fluids.png) ・ [組立炉の制御ブロック](recipes/assembly_matrix.png) ・ [組立炉の層別配置図](crafting/assembly.png) ・ [加工機85台の作り方](#加工機のクラフト)
 
 [無限生成と貯蔵](#無限生成と貯蔵) ・ [冷却液の性能表](coolant.png) ・ [冷却液の色見本](../coolants.png) ・ [プラズマ熱源の性能表](heat.png) ・ [熱源の設置例](../heat-sources.png) ・ [エンダーセルとエンダーゲートの一覧](ender.png) ・ [組立炉の建て方](../../README.md#量子組立炉) ・ [アイコンの原寸画像](items) ・ [レシピと採掘の画像](recipes)
 
 鉄インゴット3個でバケツを作ったら、[無限水生成機](recipes/infinite_water_generator.png)と[無限溶岩生成機](recipes/infinite_lava_generator.png)を手持ちの2×2欄で作れます。
+
+## 場分離炉・星織機と残光海
+
+[工場の操作、研究と必要な在庫](../stellar-industry.md) ・ [実機画面と負荷試験](../stellar-tests.md)
+
+| 番号 | アイテム | レシピ | 完成数 |
+| --- | --- | --- | --- |
+| 654 | [場分離炉](items/field_refinery.png) | [作業台（3×3）](recipes/field_refinery.png) | 1 |
+| 655 | [星織機](items/star_loom.png) | [作業台（3×3）](recipes/star_loom.png) | 1 |
+| 656 | [反粒子束](items/antipacket.png) | [場分離炉　信号 1](recipes/antipacket.png) | 8 |
+| 657 | [反物質レンズ](items/am_lens.png) | [場分離炉　信号 2](recipes/am_lens.png) | 1 |
+| 658 | [連星質量体](items/binary_mass.png) | [場分離炉　信号 3](recipes/binary_mass.png) | 8 |
+| 659 | [重力波レンズ](items/gw_lens.png) | [場分離炉　信号 4](recipes/gw_lens.png) | 1 |
+| 660 | [真空薄膜](items/vacuum_film.png) | [場分離炉　信号 5](recipes/vacuum_film.png) | 8 |
+| 661 | [真空レンズ](items/ve_lens.png) | [場分離炉　信号 6](recipes/ve_lens.png) | 1 |
+| 662 | [三場合流核](items/confluence_core.png) | [場分離炉　信号 7](recipes/confluence_core.png) | 1 |
+| 663 | [地平線の鍵](items/horizon_key.png) | [星織機　人工宇宙](recipes/horizon_key.png) | 1 |
+| 664 | [残光片](items/horizon_shard.png) | [星織機　残光海](recipes/horizon_shard.png) | 8（晶塔で16） |
+| 665 | [恒星冠](items/stellar_crown.png) | [星織機　人工宇宙](recipes/stellar_crown.png) | 1 |
+
+654〜665のアイコンは生成済みのMinecraftモデルとテクスチャから描画しています。再生成にはLinux、Java 21、Python 3、NumPy、Pillow、Noto Sans CJK JP（Debianの fonts-noto-cjk）が必要です。リポジトリ直下で以下を実行します。
+
+```sh
+./gradlew -Pmc=1.21.1 generateTechnology
+python3 scripts/stellar_catalog.py
+./gradlew -Pmc=1.21.1 recipeHtml
+python3 scripts/check_catalog.py build/ExtendedPowah-Recipes-0.34.0.html
+```
 
 ## 真空からの資材調達
 
@@ -486,4 +514,4 @@ T6からT10まで、各施設の第3工程を1回完了すると主産物16個�
 
 [183 鉄粉](recipes/iron_dust.png) ・ [184 金粉](recipes/gold_dust.png) ・ [185 銅粉](recipes/copper_dust.png) ・ [186 精密銅箔](recipes/copper_foil.png) ・ [187 超伝導材](recipes/superconductor.png) ・ [188 光子ウェハー](recipes/photonic_wafer.png)
 
-画像は Minecraft 1.21.1 版のゲーム内アイテム描画を使った説明図です。基礎レシピは標準設定の消費量で、上位オーブと上位加速器の割引適用前です。採掘はツルハシを素材として消費しません。
+1〜653の画像は Minecraft 1.21.1 版のゲーム内アイテム描画を使った説明図です。基礎レシピは標準設定の消費量で、上位オーブと上位加速器の割引適用前です。採掘はツルハシを素材として消費しません。

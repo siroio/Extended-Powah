@@ -29,3 +29,13 @@ jobs:
           name: extended-powah-${{ matrix.minecraft }}
           path: build/${{ matrix.minecraft }}/libs/*.jar
           if-no-files-found: error
+      - if: matrix.minecraft == '1.21.1'
+        run: |
+          ./gradlew -Pmc=1.21.1 recipeHtml
+          python3 scripts/check_catalog.py build/ExtendedPowah-Recipes-*.html
+      - if: matrix.minecraft == '1.21.1'
+        uses: actions/upload-artifact@v7
+        with:
+          name: extended-powah-recipes-665
+          path: build/ExtendedPowah-Recipes-*.html
+          if-no-files-found: error

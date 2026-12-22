@@ -16,7 +16,7 @@ tasks.register('recipeHtml') {
     def powah = fileTree(catalog) { include 'powah/*.png' }
     def stellar = file('docs/stellar-industry.md')
     inputs.files(index, progression, powah, stellar)
-    inputs.files(fileTree(catalog) { include 'crafting/*.png', 'recipes/*.png', 'process-*.png' })
+    inputs.files(fileTree(catalog) { include 'crafting/*.png', 'recipes/*.png', 'items/*.png', 'process-*.png' })
     inputs.property 'pageTitle', pageTitle
     outputs.file output
 
@@ -26,6 +26,9 @@ tasks.register('recipeHtml') {
         def entries = index.getText('UTF-8') =~ /(?s)const entries = (\[.*?\r?\n\])/
         if (!entries.find()) throw new GradleException('図鑑のアイテム一覧を読み取れません。')
         def recipes = json.parseText(entries.group(1))
+        if (recipes.size() != 665 || recipes.collect { it[0] }.toSet().size() != 665)
+            throw new GradleException('図鑑の665品に過不足または重複があります。')
+        def originals = recipes.take(653)
         def machines = data.families.findAll { it.kind == 'factory' }
         output.withWriter('UTF-8') { writer ->
             writer.println('<!doctype html>')
@@ -38,12 +41,20 @@ tasks.register('recipeHtml') {
                         loading: 'lazy', decoding: 'async', src: 'data:image/png;base64,' + png.encodeBase64())
                 }
             }
+            def recipe = { item ->
+                def icon = new File(catalog, "items/${item[0]}.png").bytes
+                html.h3 {
+                    img(alt: '', width: 48, height: 48, loading: 'lazy', src: 'data:image/png;base64,' + icon.encodeBase64())
+                    mkp.yield " ${item[1]} ×${item[6]}　${item[2]}"
+                }
+                image("recipes/${item[0]}.png", "${item[1]}　${item[4]}　${item[5]}　${item[8] ?: ''}")
+            }
             html.html(lang: 'ja') {
                 head {
                     meta(charset: 'utf-8')
                     meta(name: 'viewport', content: 'width=device-width, initial-scale=1')
                     title(pageTitle)
-                    style('body {margin: 2em auto; max-width: 72em; padding: 0 1em; font: 16px/1.7 sans-serif; color: #162b40} h2 {border-left: 5px solid #137f91; padding-left: .6em} img { max-width: 100%; height: auto }')
+                    style('img {max-width: 100%; height: auto}')
                 }
                 body {
                     h1(pageTitle)
@@ -52,6 +63,10 @@ tasks.register('recipeHtml') {
                     stellar.getText('UTF-8').split('## Factory operation')[0].readLines().each { line ->
                         if (line.startsWith('## ')) h2(line.substring(3))
                         else if (line && !line.startsWith('#')) p(line)
+                    }
+                    h2('場分離炉・星織機と残光海の12品')
+                    recipes.drop(653).each { item ->
+                        recipe(item)
                     }
                     h2('手持ちクラフトと量子組立炉の配置')
                     image('crafting/fluids.png', '無限水生成機と無限溶岩生成機の2×2レシピ')
@@ -110,8 +125,8 @@ tasks.register('recipeHtml') {
                     h2('通常加工機・装備・制御盤の作業台レシピ')
                     p('通常装備は568～644番です。作業台でスターターからニトロに強化し、量子組立炉で光子に更新できます。')
                     image('crafting/gear-workshop.png', 'スターターからニトロまでの現場装備7段階と性能')
-                    recipes.findAll { it[2].startsWith('作業台') }.each { item ->
-                        image("recipes/${item[0]}.png", "${item[1]}　${item[4]}")
+                    originals.findAll { it[2].startsWith('作業台') }.each { item ->
+                        recipe(item)
                     }
                     h2('アクシオンからプランクまで')
                     image('crafting/upper-tiers.png', '上位5段階の結晶、触媒、電力、実物搬入数、最低コイル')
@@ -155,8 +170,8 @@ tasks.register('recipeHtml') {
                         image("crafting/factory-${i + 1}.png", "T${i + 1} ${stage.ja}の加工機")
                     }
                     h2('個別レシピと採掘')
-                    recipes.findAll { !it[2].startsWith('作業台') }.each { item ->
-                        image("recipes/${item[0]}.png", "${item[1]} ×${item[6]}　${item[2]}　${item[4]}　${item[5]}")
+                    originals.findAll { !it[2].startsWith('作業台') }.each { item ->
+                        recipe(item)
                     }
                     h2('機種別の加工レシピ')
                     machines.each { machine ->
