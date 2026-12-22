@@ -61,6 +61,12 @@
       "item": "extendedpowah:metric_fluctuation",
       "title": "副産物で昇級する",
       "text": "T6以降は巨大施設の第3工程の副産物を触媒に使う。コイルは前の段階以上が必要。$(br2)T6 側帯光子$(br)T7 ドリフト電子束$(br)T8 二次ミューオン$(br)T9 残留真空泡$(br)T10 計量揺らぎ$(br2)各1個。必要なFEとQはレシピ表示で確認しよう。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:field_helmet_photon",
+      "title": "ヘルメットのHUD",
+      "text": "場制御ヘルメットを手に持ち、空中でShift＋右クリック。右上でモジュールを切り替えてから装備する。$(br2)制御2で手持ち装備の強化値と採掘モード、制御4で狙ったブロックの名前、座標、面の軸、距離を表示。再度切り替えるとオフ。"
     }
   ]
 }

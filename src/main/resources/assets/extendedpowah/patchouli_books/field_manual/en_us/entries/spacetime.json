@@ -54,6 +54,18 @@
       "item": "extendedpowah:resource_vault",
       "title": "Vault and drill",
       "text": "Open the vault empty-handed. Select a row and power to export. Sneak-use a drill in air. Control 2 unlocks a 3×3 face, 4 unlocks veins. Sneak to mine one block."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:pulsar_core",
+      "title": "Artificial star",
+      "text": "In the artificial universe, place a field cell under a Pulsar Core. At the four corners X ±24 and Z ±24, fit neutron reflectors at Y −12 and coherence arrays at Y +12, relative to the core."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:stellar_nucleus",
+      "title": "Ignition",
+      "text": "Supply one Stellar Nucleus, 8 neutron lamellae, 8 quark plasma and 4 each of DE, AM, GW and VE.$(br2)Drain all 10^1200 FE and 10^1196 Q before repeating. Allow 8 NE space per burn. Witness ignition within 48 blocks for the advancement."
     }
   ]
 }

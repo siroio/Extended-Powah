@@ -107,5 +107,68 @@ final class CosmicChecks {
         device.loadState(state);
         helper.assertTrue(device.program == CosmicProgram.COSMOS, "Program survives reload");
         player.setPos(home);
+        verifyStar(helper, player);
+    }
+
+    private static void verifyStar(GameTestHelper helper, net.minecraft.server.level.ServerPlayer player) {
+        var center = new BlockPos(0, 154, 0);
+        var world = helper.getLevel();
+        var ordinary = place(world, center, "pulsar_core");
+        ordinary.inventory.input.setItem(0, ItemBatch.stack(new Beamline.Part("stellar_nucleus")));
+        helper.assertTrue(LineOperations.run(world, ordinary, true).status().equals("star_dimension")
+                && !ordinary.inventory.input.isEmpty(), "An artificial star can only ignite inside the artificial universe");
+        var cosmos = world.getServer().getLevel(QuantumTravel.COSMOS);
+        for (var id : java.util.List.of("field_cell", "casimir_plate", "stellar_nucleus", "cosmic_anchor",
+                "artificial_universe", "artificial_star"))
+            helper.assertTrue(world.getServer().getAdvancements().get(ModIds.key("frontier/" + id)) != null,
+                    "Server loads the " + id + " quest");
+        QuantumTravel.useKey(player, true);
+        var quests = world.getServer().getAdvancements();
+        var travel = quests.get(ModIds.key("frontier/artificial_universe"));
+        var ignition = quests.get(ModIds.key("frontier/artificial_star"));
+        helper.assertTrue(player.level() == cosmos && player.getAdvancements().getOrStartProgress(travel).isDone(),
+                "Entering the artificial universe completes the arrival quest");
+        player.setPos(center.above().getCenter());
+        for (var pos : java.util.List.of(center, center.below()))
+            cosmos.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+        var star = place(cosmos, center, "pulsar_core");
+        var input = star.inventory.input;
+        input.setItem(0, ItemBatch.stack(new Beamline.Part("stellar_nucleus")));
+        input.setItem(1, ItemBatch.stack(new Beamline.Part("neutron_lamella", 8)));
+        input.setItem(2, ItemBatch.stack(new Beamline.Part("quark_plasma", 8)));
+        helper.assertTrue(LineOperations.run(cosmos, star, true).status().equals("need_field_cell"), "Star requires a cell");
+        var bank = place(cosmos, center.below(), "field_cell").fields;
+        for (var channel : ArtificialStar.FIELDS) bank.receive(channel, 4);
+        for (int x : CosmicProgram.SIDES) for (int z : CosmicProgram.SIDES) {
+            place(cosmos, center.offset(24 * x, -12, 24 * z), "neutron_reflector");
+            place(cosmos, center.offset(24 * x, 12, 24 * z), "coherence_array");
+        }
+        var corner = center.offset(24, 12, 24);
+        cosmos.setBlock(corner, Blocks.AIR.defaultBlockState(), 2);
+        helper.assertTrue(corner.equals(LineOperations.run(cosmos, star, true).fault()), "The missing star corner is pinpointed");
+        place(cosmos, corner, "coherence_array");
+        bank.debit(FieldBank.Channel.GRAVITY, 1);
+        helper.assertTrue(LineOperations.run(cosmos, star, true).status().equals("star_fields")
+                && input.getItem(1).getCount() == 8, "A single missing field unit blocks ignition without consuming fuel");
+        bank.receive(FieldBank.Channel.GRAVITY, 1);
+        bank.receive(NEGATIVE, bank.capacity - 7);
+        helper.assertTrue(LineOperations.run(cosmos, star, true).status().equals("star_full"),
+                "Ignition needs room for all eight units of negative energy");
+        bank.debit(NEGATIVE, bank.stored(NEGATIVE));
+        helper.assertTrue(LineOperations.run(cosmos, star, false).status().equals("ready")
+                && star.grid.stored().equals(Flux.EMPTY) && bank.stored(NEGATIVE) == 0, "Inspection cannot ignite the star");
+        helper.assertTrue(!player.getAdvancements().getOrStartProgress(ignition).isDone(),
+                "Failed ignitions and preview checks do not complete the quest");
+        helper.assertTrue(LineOperations.run(cosmos, star, true).status().equals("success")
+                && star.grid.stored().equals(Beamline.flux(1200)) && bank.stored(NEGATIVE) == 8
+                && input.isEmpty(), "One ignition produces the full FE, Q and negative energy output");
+        for (var channel : ArtificialStar.FIELDS)
+            helper.assertTrue(bank.stored(channel) == 0, "Ignition spends four units of " + channel);
+        input.setItem(0, ItemBatch.stack(new Beamline.Part("stellar_nucleus")));
+        helper.assertTrue(LineOperations.run(cosmos, star, true).status().equals("buffered")
+                && !input.isEmpty(), "A second star cannot accumulate in the buffer");
+        helper.assertTrue(player.getAdvancements().getOrStartProgress(ignition).isDone(),
+                "Nearby observers complete the ignition quest");
+        QuantumTravel.useKey(player, true);
     }
 }

@@ -27,7 +27,7 @@ final class ConsoleMenu extends AbstractContainerMenu {
             "detuned", "bank", "locked", "ambiguous", "compression_core", "compression_sensor",
             "compression_cell", "compression_coil", "compression_mixed", "compression_phase", "compression_fuel", "compression_bank",
             "need_field_cell", "need_fields", "negative_full", "feedback", "probe_missing", "need_vacuum_cavity",
-            "need_neutron_reflector", "need_coherence_array", "need_seed");
+            "need_neutron_reflector", "need_coherence_array", "need_seed", "star_dimension", "star_fields", "star_fuel", "star_full");
     final Layout layout;
     final int playerStart;
     final SimpleContainerData readings = new SimpleContainerData(26);
@@ -129,6 +129,10 @@ final class ConsoleMenu extends AbstractContainerMenu {
         return exponent < 4 ? number : number.charAt(0) + "." + number.substring(1) + "E" + exponent;
     }
 
+    boolean star() {
+        return layout == Layout.PULSAR && readings.get(17) == -1;
+    }
+
     Degeneracy burn() {
         int mode = readings.get(17);
         return layout == Layout.PULSAR && mode > 0 ? Degeneracy.values()[mode - 1] : null;
@@ -146,6 +150,7 @@ final class ConsoleMenu extends AbstractContainerMenu {
         }
         if (readings.get(7) > 0 && (id == 0 || id == RESULTS.indexOf("job")))
             return label("working", readings.get(7) - 1, amount(8));
+        if (star() && id == 0) return label("star_setup");
         var burn = burn();
         if (burn != null && (id == 0 || readings.get(11) != 2)) {
             var header = label("compression_dial", readings.get(15), burn.west, readings.get(16), burn.east);
@@ -197,8 +202,9 @@ final class ConsoleMenu extends AbstractContainerMenu {
             readings.set(15, signal + 1);
         }
         if (layout == Layout.PULSAR) {
-            var modes = CompressionRig.modes(PhaseStation.ingredients(level, machine));
-            int selection = modes.size() == 1 ? modes.getFirst().ordinal() + 1 : 0;
+            var input = PhaseStation.ingredients(level, machine);
+            var modes = CompressionRig.modes(input);
+            int selection = ArtificialStar.selected(input) ? -1 : modes.size() == 1 ? modes.getFirst().ordinal() + 1 : 0;
             if (selection != readings.get(17) && readings.get(4) != RESULTS.indexOf("success")) readings.set(4, 0);
             readings.set(17, selection);
             if (selection > 0) {

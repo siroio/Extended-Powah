@@ -1,0 +1,23 @@
+{
+  "parent": "extendedpowah:frontier/artificial_universe",
+  "display": {
+    "icon": {
+      "id": "extendedpowah:pulsar_core"
+    },
+    "title": {
+      "translate": "advancement.extendedpowah.artificial_star"
+    },
+    "description": {
+      "translate": "advancement.extendedpowah.artificial_star.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ignite": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

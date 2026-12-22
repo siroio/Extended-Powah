@@ -307,6 +307,10 @@ final class LineOperations {
         var fuel = new ItemBatch(input);
         if (pulsar) {
             var modes = CompressionRig.modes(input);
+            if (ArtificialStar.selected(input)) {
+                if (!modes.isEmpty()) return new Result("compression_mixed");
+                return ArtificialStar.ignite(level, device, fuel, execute);
+            }
             if (modes.size() > 1) return new Result("compression_mixed");
             if (!modes.isEmpty()) return CompressionRig.ignite(level, device, input, modes.getFirst(), execute);
             if (!fuel.take(List.of(new Beamline.Part("left_winding"), new Beamline.Part("right_winding"))))

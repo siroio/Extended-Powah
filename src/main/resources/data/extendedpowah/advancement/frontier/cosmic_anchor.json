@@ -1,0 +1,30 @@
+{
+  "parent": "extendedpowah:frontier/stellar_nucleus",
+  "display": {
+    "icon": {
+      "id": "extendedpowah:cosmic_anchor"
+    },
+    "title": {
+      "translate": "advancement.extendedpowah.cosmic_anchor"
+    },
+    "description": {
+      "translate": "advancement.extendedpowah.cosmic_anchor.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "collect": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "extendedpowah:cosmic_anchor"
+          }
+        ]
+      }
+    }
+  }
+}

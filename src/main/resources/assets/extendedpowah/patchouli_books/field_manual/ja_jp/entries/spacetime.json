@@ -54,6 +54,18 @@
       "item": "extendedpowah:resource_vault",
       "title": "在庫と掘削",
       "text": "素手で資源庫を開き行を選んで搬出。見本も使える。通電で自動搬出。$(br2)共振ドリルは空中でShift＋右クリック。制御Lv.2で面、4で鉱脈を選択。Shift中は単体採掘。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:pulsar_core",
+      "title": "人工恒星の配置",
+      "text": "人工宇宙にパルサーコアを置き、直下に場蓄積セルを設置する。$(br2)中心から東西と南北へ各24離れた四隅に、下12で中性子反射体、上12でコヒーレンス増幅器。合計8基。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:stellar_nucleus",
+      "title": "恒星を点火する",
+      "text": "人工恒星核1、中性子縮退層8、クォークプラズマ8。セル内のDE、AM、GW、VEを各4消費。$(br2)10^1200 FE、10^1196 QとNE 8を生成。次の点火前にFEとQを全量搬出する。中心から48ブロック未満で点火を見ると進捗達成。"
     }
   ]
 }

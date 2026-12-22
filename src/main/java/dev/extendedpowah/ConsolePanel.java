@@ -94,6 +94,7 @@ final class ConsolePanel {
         if (layout == Layout.CONTROL) title = Component.literal("0" + (menu.program().ordinal() + 1) + "  /  ")
                 .append(ItemBatch.stack(menu.program().product).getHoverName());
         if (burn != null) title = label("compression_title", burn.tier);
+        if (menu.star()) title = label("star");
         print(font.plainSubstrByWidth(title.getString(), 180), 13, 8, WHITE);
         String signal = menu.readings.get(5) == 1 ? "RS  ON" : "RS  OFF";
         if (!pedestal) print(signal, 192, 8, menu.readings.get(5) == 1 ? GOLD : MUTED);
@@ -128,6 +129,14 @@ final class ConsolePanel {
             int tint = i >= menu.playerStart ? STEEL : i < layout.inputs ? 0xff388a89
                     : i < layout.inputs + layout.auxiliary ? 0xffa97b51 : 0xff5f678e;
             slot(slot.x, slot.y, tint);
+        }
+        if (menu.star()) {
+            print("DE 4  AM 4", 175, 43, CYAN);
+            print("GW 4  VE 4", 175, 53, CYAN);
+            center(label("compression_yield"), 203, 66, MUTED);
+            print("FE 1E1200", 175, 77, CYAN);
+            print("Q  1E1196", 175, 87, GOLD);
+            print("NE +8", 175, 97, WHITE);
         }
         if (burn != null) {
             center(label("compression_cost"), 203, 42, MUTED);

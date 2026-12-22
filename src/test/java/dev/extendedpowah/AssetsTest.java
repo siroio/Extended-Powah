@@ -286,7 +286,7 @@ class AssetsTest {
     }
 
     @Test
-    void milestonesLeadFromTheQuantumKeyToTheUniverseSeed() throws IOException {
+    void milestonesLeadFromTheQuantumKeyToStellarIgnition() throws IOException {
         String previous = null;
         for (String id : List.of("quantum_key",
                 "assembly_matrix",
@@ -300,14 +300,36 @@ class AssetsTest {
                 "inflaton_mode",
                 "planck_metric",
                 "crystal_planck",
-                "universe_seed")) {
+                "universe_seed",
+                "field_cell",
+                "casimir_plate",
+                "stellar_nucleus",
+                "cosmic_anchor",
+                "artificial_universe",
+                "artificial_star")) {
             try (var in = getClass().getResourceAsStream("/data/extendedpowah/advancement/frontier/" + id + ".json")) {
                 assertNotNull(in, id);
                 var node = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
                 if (previous == null) assertFalse(node.has("parent"));
                 else assertEquals("extendedpowah:frontier/" + previous, node.get("parent").getAsString());
-                assertEquals("extendedpowah:" + id, node.getAsJsonObject("criteria").getAsJsonObject("collect")
-                        .getAsJsonObject("conditions").getAsJsonArray("items").get(0).getAsJsonObject().get("items").getAsString());
+                var criteria = node.getAsJsonObject("criteria");
+                if (id.equals("artificial_universe")) {
+                    var arrival = criteria.getAsJsonObject("arrive");
+                    assertEquals("minecraft:changed_dimension", arrival.get("trigger").getAsString());
+                    assertEquals("extendedpowah:artificial_universe", arrival.getAsJsonObject("conditions").get("to").getAsString());
+                } else if (id.equals("artificial_star")) {
+                    assertEquals("minecraft:impossible", criteria.getAsJsonObject("ignite").get("trigger").getAsString());
+                } else {
+                    var parts = id.equals("field_cell") ? List.of("field_cell", "field_conduit", "field_probe", "spacetime_controller")
+                            : List.of(id);
+                    assertEquals(parts.size(), criteria.size());
+                    for (String part : parts) {
+                        var task = criteria.getAsJsonObject(parts.size() == 1 ? "collect" : part);
+                        assertEquals("minecraft:inventory_changed", task.get("trigger").getAsString());
+                        assertEquals("extendedpowah:" + part, task.getAsJsonObject("conditions").getAsJsonArray("items")
+                                .get(0).getAsJsonObject().get("items").getAsString());
+                    }
+                }
                 for (var lang : List.of("lang/en_us", "lang/ja_jp"))
                     for (var label : List.of("title", "description"))
                         assertTrue(json(lang).has(node.getAsJsonObject("display").getAsJsonObject(label).get("translate").getAsString()));

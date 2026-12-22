@@ -1,0 +1,26 @@
+{
+  "parent": "extendedpowah:frontier/cosmic_anchor",
+  "display": {
+    "icon": {
+      "id": "extendedpowah:cosmic_anchor"
+    },
+    "title": {
+      "translate": "advancement.extendedpowah.artificial_universe"
+    },
+    "description": {
+      "translate": "advancement.extendedpowah.artificial_universe.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "arrive": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "extendedpowah:artificial_universe"
+      }
+    }
+  }
+}

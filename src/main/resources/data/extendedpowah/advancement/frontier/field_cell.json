@@ -1,0 +1,60 @@
+{
+  "parent": "extendedpowah:frontier/universe_seed",
+  "display": {
+    "icon": {
+      "id": "extendedpowah:field_cell"
+    },
+    "title": {
+      "translate": "advancement.extendedpowah.field_cell"
+    },
+    "description": {
+      "translate": "advancement.extendedpowah.field_cell.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "field_cell": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "extendedpowah:field_cell"
+          }
+        ]
+      }
+    },
+    "field_conduit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "extendedpowah:field_conduit"
+          }
+        ]
+      }
+    },
+    "field_probe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "extendedpowah:field_probe"
+          }
+        ]
+      }
+    },
+    "spacetime_controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "extendedpowah:spacetime_controller"
+          }
+        ]
+      }
+    }
+  }
+}

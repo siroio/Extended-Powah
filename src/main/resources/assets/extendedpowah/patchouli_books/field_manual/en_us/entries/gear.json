@@ -61,6 +61,12 @@
       "item": "extendedpowah:metric_fluctuation",
       "title": "Trace upgrades",
       "text": "From T6 use a trace from the third process of each facility. Fit coils of at least the previous tier.$(br2)T6 Sideband Photon$(br)T7 Drift Electron$(br)T8 Secondary Muon$(br)T9 Relic Bubble$(br)T10 Metric Fluctuation$(br2)Use one per item, plus FE and Q."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "extendedpowah:field_helmet_photon",
+      "title": "Helmet HUD",
+      "text": "Sneak-use the helmet in air and select a module in the upper right before equipping it.$(br2)Control 2 shows held gear levels and drill mode. Control 4 shows the targeted block, coordinates, face axis and range. Cycle back to Off to hide the HUD."
     }
   ]
 }
