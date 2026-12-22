@@ -1,0 +1,5103 @@
+{
+  "parts": [
+    {
+      "id": "flux_blank_starter",
+      "ja": "スターター・磁束母材",
+      "en": "Starter Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 0,
+      "inputs": [
+        "minecraft:copper_ingot",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "powah:capacitor_basic_tiny"
+      ]
+    },
+    {
+      "id": "alloy_grit_starter",
+      "ja": "スターター・磁性微粉",
+      "en": "Starter Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:flux_blank_starter"
+      ]
+    },
+    {
+      "id": "ferrite_tile_starter",
+      "ja": "スターター・焼結フェライト",
+      "en": "Starter Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:alloy_grit_starter"
+      ]
+    },
+    {
+      "id": "ribbon_foil_starter",
+      "ja": "スターター・導電薄帯",
+      "en": "Starter Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:ferrite_tile_starter"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_starter",
+      "ja": "スターター・絶縁織膜",
+      "en": "Starter Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:flux_blank_starter"
+      ]
+    },
+    {
+      "id": "etched_filament_starter",
+      "ja": "スターター・微細導波路",
+      "en": "Starter Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:ribbon_foil_starter"
+      ]
+    },
+    {
+      "id": "bifilar_winding_starter",
+      "ja": "スターター・二重巻線",
+      "en": "Starter Bifilar Winding",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:ribbon_foil_starter",
+        "extendedpowah:dielectric_mesh_starter",
+        "extendedpowah:ribbon_foil_starter",
+        "minecraft:redstone"
+      ]
+    },
+    {
+      "id": "thermal_fin_starter",
+      "ja": "スターター・熱交換フィン",
+      "en": "Starter Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:ferrite_tile_starter",
+        "extendedpowah:ribbon_foil_starter",
+        "extendedpowah:dielectric_mesh_starter",
+        "minecraft:iron_ingot"
+      ]
+    },
+    {
+      "id": "laminated_board_starter",
+      "ja": "スターター・積層基板",
+      "en": "Starter Laminated Board",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_starter",
+        "extendedpowah:etched_filament_starter",
+        "extendedpowah:ribbon_foil_starter",
+        "minecraft:redstone"
+      ]
+    },
+    {
+      "id": "phase_lens_starter",
+      "ja": "スターター・位相レンズ",
+      "en": "Starter Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 10000,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:etched_filament_starter",
+        "extendedpowah:dielectric_mesh_starter",
+        "minecraft:redstone",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_starter",
+      "ja": "スターター・複合装甲",
+      "en": "Starter Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:ferrite_tile_starter",
+        "extendedpowah:dielectric_mesh_starter",
+        "extendedpowah:ferrite_tile_starter",
+        "powah:capacitor_basic_tiny"
+      ]
+    },
+    {
+      "id": "induction_rotor_starter",
+      "ja": "スターター・誘導回転子",
+      "en": "Starter Induction Rotor",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:bifilar_winding_starter",
+        "extendedpowah:thermal_fin_starter",
+        "extendedpowah:ribbon_foil_starter",
+        "powah:capacitor_basic_tiny"
+      ]
+    },
+    {
+      "id": "charge_stack_starter",
+      "ja": "スターター・蓄電積層体",
+      "en": "Starter Charge Stack",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:laminated_board_starter",
+        "extendedpowah:dielectric_mesh_starter",
+        "extendedpowah:bifilar_winding_starter",
+        "powah:capacitor_basic_tiny"
+      ]
+    },
+    {
+      "id": "relay_array_starter",
+      "ja": "スターター・干渉アンテナ",
+      "en": "Starter Interference Array",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:phase_lens_starter",
+        "extendedpowah:etched_filament_starter",
+        "extendedpowah:bifilar_winding_starter",
+        "powah:capacitor_basic_tiny"
+      ]
+    },
+    {
+      "id": "pressure_valve_starter",
+      "ja": "スターター・差圧弁",
+      "en": "Starter Differential Valve",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:thermal_fin_starter",
+        "extendedpowah:ceramic_shell_starter",
+        "extendedpowah:dielectric_mesh_starter",
+        "powah:capacitor_basic_tiny"
+      ]
+    },
+    {
+      "id": "routing_fork_starter",
+      "ja": "スターター・分岐整流器",
+      "en": "Starter Routing Fork",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:laminated_board_starter",
+        "extendedpowah:bifilar_winding_starter",
+        "extendedpowah:etched_filament_starter",
+        "powah:capacitor_basic_tiny"
+      ]
+    },
+    {
+      "id": "servo_core_starter",
+      "ja": "スターター・制御演算核",
+      "en": "Starter Servo Core",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:phase_lens_starter",
+        "extendedpowah:laminated_board_starter",
+        "extendedpowah:etched_filament_starter",
+        "powah:capacitor_basic_tiny"
+      ]
+    },
+    {
+      "id": "field_harness_starter",
+      "ja": "スターター・場結合ハーネス",
+      "en": "Starter Field Harness",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 0,
+      "inputs": [
+        "extendedpowah:ceramic_shell_starter",
+        "extendedpowah:laminated_board_starter",
+        "extendedpowah:bifilar_winding_starter",
+        "powah:capacitor_basic_tiny"
+      ]
+    },
+    {
+      "id": "flux_blank_basic",
+      "ja": "ベーシック・磁束母材",
+      "en": "Basic Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 1,
+      "inputs": [
+        "minecraft:iron_ingot",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "powah:capacitor_basic"
+      ]
+    },
+    {
+      "id": "alloy_grit_basic",
+      "ja": "ベーシック・磁性微粉",
+      "en": "Basic Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:flux_blank_basic"
+      ]
+    },
+    {
+      "id": "ferrite_tile_basic",
+      "ja": "ベーシック・焼結フェライト",
+      "en": "Basic Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:alloy_grit_basic"
+      ]
+    },
+    {
+      "id": "ribbon_foil_basic",
+      "ja": "ベーシック・導電薄帯",
+      "en": "Basic Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:ferrite_tile_basic"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_basic",
+      "ja": "ベーシック・絶縁織膜",
+      "en": "Basic Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:flux_blank_basic"
+      ]
+    },
+    {
+      "id": "etched_filament_basic",
+      "ja": "ベーシック・微細導波路",
+      "en": "Basic Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:ribbon_foil_basic"
+      ]
+    },
+    {
+      "id": "bifilar_winding_basic",
+      "ja": "ベーシック・二重巻線",
+      "en": "Basic Bifilar Winding",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:ribbon_foil_basic",
+        "extendedpowah:dielectric_mesh_basic",
+        "extendedpowah:ribbon_foil_basic",
+        "minecraft:quartz"
+      ]
+    },
+    {
+      "id": "thermal_fin_basic",
+      "ja": "ベーシック・熱交換フィン",
+      "en": "Basic Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:ferrite_tile_basic",
+        "extendedpowah:ribbon_foil_basic",
+        "extendedpowah:dielectric_mesh_basic",
+        "minecraft:iron_ingot"
+      ]
+    },
+    {
+      "id": "laminated_board_basic",
+      "ja": "ベーシック・積層基板",
+      "en": "Basic Laminated Board",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_basic",
+        "extendedpowah:etched_filament_basic",
+        "extendedpowah:ribbon_foil_basic",
+        "minecraft:quartz"
+      ]
+    },
+    {
+      "id": "phase_lens_basic",
+      "ja": "ベーシック・位相レンズ",
+      "en": "Basic Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 40000,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:etched_filament_basic",
+        "extendedpowah:dielectric_mesh_basic",
+        "minecraft:quartz",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_basic",
+      "ja": "ベーシック・複合装甲",
+      "en": "Basic Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:ferrite_tile_basic",
+        "extendedpowah:dielectric_mesh_basic",
+        "extendedpowah:ferrite_tile_basic",
+        "powah:capacitor_basic"
+      ]
+    },
+    {
+      "id": "induction_rotor_basic",
+      "ja": "ベーシック・誘導回転子",
+      "en": "Basic Induction Rotor",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:bifilar_winding_basic",
+        "extendedpowah:thermal_fin_basic",
+        "extendedpowah:ribbon_foil_basic",
+        "powah:capacitor_basic"
+      ]
+    },
+    {
+      "id": "charge_stack_basic",
+      "ja": "ベーシック・蓄電積層体",
+      "en": "Basic Charge Stack",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:laminated_board_basic",
+        "extendedpowah:dielectric_mesh_basic",
+        "extendedpowah:bifilar_winding_basic",
+        "powah:capacitor_basic"
+      ]
+    },
+    {
+      "id": "relay_array_basic",
+      "ja": "ベーシック・干渉アンテナ",
+      "en": "Basic Interference Array",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:phase_lens_basic",
+        "extendedpowah:etched_filament_basic",
+        "extendedpowah:bifilar_winding_basic",
+        "powah:capacitor_basic"
+      ]
+    },
+    {
+      "id": "pressure_valve_basic",
+      "ja": "ベーシック・差圧弁",
+      "en": "Basic Differential Valve",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:thermal_fin_basic",
+        "extendedpowah:ceramic_shell_basic",
+        "extendedpowah:dielectric_mesh_basic",
+        "powah:capacitor_basic"
+      ]
+    },
+    {
+      "id": "routing_fork_basic",
+      "ja": "ベーシック・分岐整流器",
+      "en": "Basic Routing Fork",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:laminated_board_basic",
+        "extendedpowah:bifilar_winding_basic",
+        "extendedpowah:etched_filament_basic",
+        "powah:capacitor_basic"
+      ]
+    },
+    {
+      "id": "servo_core_basic",
+      "ja": "ベーシック・制御演算核",
+      "en": "Basic Servo Core",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:phase_lens_basic",
+        "extendedpowah:laminated_board_basic",
+        "extendedpowah:etched_filament_basic",
+        "powah:capacitor_basic"
+      ]
+    },
+    {
+      "id": "field_harness_basic",
+      "ja": "ベーシック・場結合ハーネス",
+      "en": "Basic Field Harness",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 1,
+      "inputs": [
+        "extendedpowah:ceramic_shell_basic",
+        "extendedpowah:laminated_board_basic",
+        "extendedpowah:bifilar_winding_basic",
+        "powah:capacitor_basic"
+      ]
+    },
+    {
+      "id": "flux_blank_hardened",
+      "ja": "ハーデンド・磁束母材",
+      "en": "Hardened Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 2,
+      "inputs": [
+        "minecraft:lapis_lazuli",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "powah:capacitor_hardened"
+      ]
+    },
+    {
+      "id": "alloy_grit_hardened",
+      "ja": "ハーデンド・磁性微粉",
+      "en": "Hardened Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:flux_blank_hardened"
+      ]
+    },
+    {
+      "id": "ferrite_tile_hardened",
+      "ja": "ハーデンド・焼結フェライト",
+      "en": "Hardened Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:alloy_grit_hardened"
+      ]
+    },
+    {
+      "id": "ribbon_foil_hardened",
+      "ja": "ハーデンド・導電薄帯",
+      "en": "Hardened Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:ferrite_tile_hardened"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_hardened",
+      "ja": "ハーデンド・絶縁織膜",
+      "en": "Hardened Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:flux_blank_hardened"
+      ]
+    },
+    {
+      "id": "etched_filament_hardened",
+      "ja": "ハーデンド・微細導波路",
+      "en": "Hardened Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:ribbon_foil_hardened"
+      ]
+    },
+    {
+      "id": "bifilar_winding_hardened",
+      "ja": "ハーデンド・二重巻線",
+      "en": "Hardened Bifilar Winding",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:ribbon_foil_hardened",
+        "extendedpowah:dielectric_mesh_hardened",
+        "extendedpowah:ribbon_foil_hardened",
+        "minecraft:amethyst_shard"
+      ]
+    },
+    {
+      "id": "thermal_fin_hardened",
+      "ja": "ハーデンド・熱交換フィン",
+      "en": "Hardened Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:ferrite_tile_hardened",
+        "extendedpowah:ribbon_foil_hardened",
+        "extendedpowah:dielectric_mesh_hardened",
+        "minecraft:iron_ingot"
+      ]
+    },
+    {
+      "id": "laminated_board_hardened",
+      "ja": "ハーデンド・積層基板",
+      "en": "Hardened Laminated Board",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_hardened",
+        "extendedpowah:etched_filament_hardened",
+        "extendedpowah:ribbon_foil_hardened",
+        "minecraft:amethyst_shard"
+      ]
+    },
+    {
+      "id": "phase_lens_hardened",
+      "ja": "ハーデンド・位相レンズ",
+      "en": "Hardened Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 90000,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:etched_filament_hardened",
+        "extendedpowah:dielectric_mesh_hardened",
+        "minecraft:amethyst_shard",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_hardened",
+      "ja": "ハーデンド・複合装甲",
+      "en": "Hardened Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:ferrite_tile_hardened",
+        "extendedpowah:dielectric_mesh_hardened",
+        "extendedpowah:ferrite_tile_hardened",
+        "powah:capacitor_hardened"
+      ]
+    },
+    {
+      "id": "induction_rotor_hardened",
+      "ja": "ハーデンド・誘導回転子",
+      "en": "Hardened Induction Rotor",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:bifilar_winding_hardened",
+        "extendedpowah:thermal_fin_hardened",
+        "extendedpowah:ribbon_foil_hardened",
+        "powah:capacitor_hardened",
+        "minecraft:amethyst_shard"
+      ]
+    },
+    {
+      "id": "charge_stack_hardened",
+      "ja": "ハーデンド・蓄電積層体",
+      "en": "Hardened Charge Stack",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:laminated_board_hardened",
+        "extendedpowah:dielectric_mesh_hardened",
+        "extendedpowah:bifilar_winding_hardened",
+        "powah:capacitor_hardened",
+        "minecraft:amethyst_shard"
+      ]
+    },
+    {
+      "id": "relay_array_hardened",
+      "ja": "ハーデンド・干渉アンテナ",
+      "en": "Hardened Interference Array",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:phase_lens_hardened",
+        "extendedpowah:etched_filament_hardened",
+        "extendedpowah:bifilar_winding_hardened",
+        "powah:capacitor_hardened",
+        "minecraft:amethyst_shard"
+      ]
+    },
+    {
+      "id": "pressure_valve_hardened",
+      "ja": "ハーデンド・差圧弁",
+      "en": "Hardened Differential Valve",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:thermal_fin_hardened",
+        "extendedpowah:ceramic_shell_hardened",
+        "extendedpowah:dielectric_mesh_hardened",
+        "powah:capacitor_hardened",
+        "minecraft:amethyst_shard"
+      ]
+    },
+    {
+      "id": "routing_fork_hardened",
+      "ja": "ハーデンド・分岐整流器",
+      "en": "Hardened Routing Fork",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:laminated_board_hardened",
+        "extendedpowah:bifilar_winding_hardened",
+        "extendedpowah:etched_filament_hardened",
+        "powah:capacitor_hardened",
+        "minecraft:amethyst_shard"
+      ]
+    },
+    {
+      "id": "servo_core_hardened",
+      "ja": "ハーデンド・制御演算核",
+      "en": "Hardened Servo Core",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:phase_lens_hardened",
+        "extendedpowah:laminated_board_hardened",
+        "extendedpowah:etched_filament_hardened",
+        "powah:capacitor_hardened",
+        "minecraft:amethyst_shard"
+      ]
+    },
+    {
+      "id": "field_harness_hardened",
+      "ja": "ハーデンド・場結合ハーネス",
+      "en": "Hardened Field Harness",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 2,
+      "inputs": [
+        "extendedpowah:ceramic_shell_hardened",
+        "extendedpowah:laminated_board_hardened",
+        "extendedpowah:bifilar_winding_hardened",
+        "powah:capacitor_hardened",
+        "minecraft:amethyst_shard"
+      ]
+    },
+    {
+      "id": "flux_blank_blazing",
+      "ja": "ブレイジング・磁束母材",
+      "en": "Blazing Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 3,
+      "inputs": [
+        "minecraft:blaze_powder",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "powah:capacitor_blazing"
+      ]
+    },
+    {
+      "id": "alloy_grit_blazing",
+      "ja": "ブレイジング・磁性微粉",
+      "en": "Blazing Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:flux_blank_blazing"
+      ]
+    },
+    {
+      "id": "ferrite_tile_blazing",
+      "ja": "ブレイジング・焼結フェライト",
+      "en": "Blazing Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:alloy_grit_blazing"
+      ]
+    },
+    {
+      "id": "ribbon_foil_blazing",
+      "ja": "ブレイジング・導電薄帯",
+      "en": "Blazing Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:ferrite_tile_blazing"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_blazing",
+      "ja": "ブレイジング・絶縁織膜",
+      "en": "Blazing Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:flux_blank_blazing"
+      ]
+    },
+    {
+      "id": "etched_filament_blazing",
+      "ja": "ブレイジング・微細導波路",
+      "en": "Blazing Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:ribbon_foil_blazing"
+      ]
+    },
+    {
+      "id": "bifilar_winding_blazing",
+      "ja": "ブレイジング・二重巻線",
+      "en": "Blazing Bifilar Winding",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:ribbon_foil_blazing",
+        "extendedpowah:dielectric_mesh_blazing",
+        "extendedpowah:ribbon_foil_blazing",
+        "minecraft:blaze_powder"
+      ]
+    },
+    {
+      "id": "thermal_fin_blazing",
+      "ja": "ブレイジング・熱交換フィン",
+      "en": "Blazing Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:ferrite_tile_blazing",
+        "extendedpowah:ribbon_foil_blazing",
+        "extendedpowah:dielectric_mesh_blazing",
+        "minecraft:iron_ingot"
+      ]
+    },
+    {
+      "id": "laminated_board_blazing",
+      "ja": "ブレイジング・積層基板",
+      "en": "Blazing Laminated Board",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_blazing",
+        "extendedpowah:etched_filament_blazing",
+        "extendedpowah:ribbon_foil_blazing",
+        "minecraft:blaze_powder"
+      ]
+    },
+    {
+      "id": "phase_lens_blazing",
+      "ja": "ブレイジング・位相レンズ",
+      "en": "Blazing Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 160000,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:etched_filament_blazing",
+        "extendedpowah:dielectric_mesh_blazing",
+        "minecraft:blaze_powder",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_blazing",
+      "ja": "ブレイジング・複合装甲",
+      "en": "Blazing Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:ferrite_tile_blazing",
+        "extendedpowah:dielectric_mesh_blazing",
+        "extendedpowah:ferrite_tile_blazing",
+        "powah:capacitor_blazing"
+      ]
+    },
+    {
+      "id": "induction_rotor_blazing",
+      "ja": "ブレイジング・誘導回転子",
+      "en": "Blazing Induction Rotor",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:bifilar_winding_blazing",
+        "extendedpowah:thermal_fin_blazing",
+        "extendedpowah:ribbon_foil_blazing",
+        "powah:capacitor_blazing",
+        "minecraft:blaze_powder"
+      ]
+    },
+    {
+      "id": "charge_stack_blazing",
+      "ja": "ブレイジング・蓄電積層体",
+      "en": "Blazing Charge Stack",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:laminated_board_blazing",
+        "extendedpowah:dielectric_mesh_blazing",
+        "extendedpowah:bifilar_winding_blazing",
+        "powah:capacitor_blazing",
+        "minecraft:blaze_powder"
+      ]
+    },
+    {
+      "id": "relay_array_blazing",
+      "ja": "ブレイジング・干渉アンテナ",
+      "en": "Blazing Interference Array",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:phase_lens_blazing",
+        "extendedpowah:etched_filament_blazing",
+        "extendedpowah:bifilar_winding_blazing",
+        "powah:capacitor_blazing",
+        "minecraft:blaze_powder"
+      ]
+    },
+    {
+      "id": "pressure_valve_blazing",
+      "ja": "ブレイジング・差圧弁",
+      "en": "Blazing Differential Valve",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:thermal_fin_blazing",
+        "extendedpowah:ceramic_shell_blazing",
+        "extendedpowah:dielectric_mesh_blazing",
+        "powah:capacitor_blazing",
+        "minecraft:blaze_powder"
+      ]
+    },
+    {
+      "id": "routing_fork_blazing",
+      "ja": "ブレイジング・分岐整流器",
+      "en": "Blazing Routing Fork",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:laminated_board_blazing",
+        "extendedpowah:bifilar_winding_blazing",
+        "extendedpowah:etched_filament_blazing",
+        "powah:capacitor_blazing",
+        "minecraft:blaze_powder"
+      ]
+    },
+    {
+      "id": "servo_core_blazing",
+      "ja": "ブレイジング・制御演算核",
+      "en": "Blazing Servo Core",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:phase_lens_blazing",
+        "extendedpowah:laminated_board_blazing",
+        "extendedpowah:etched_filament_blazing",
+        "powah:capacitor_blazing",
+        "minecraft:blaze_powder"
+      ]
+    },
+    {
+      "id": "field_harness_blazing",
+      "ja": "ブレイジング・場結合ハーネス",
+      "en": "Blazing Field Harness",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 3,
+      "inputs": [
+        "extendedpowah:ceramic_shell_blazing",
+        "extendedpowah:laminated_board_blazing",
+        "extendedpowah:bifilar_winding_blazing",
+        "powah:capacitor_blazing",
+        "minecraft:blaze_powder"
+      ]
+    },
+    {
+      "id": "flux_blank_niotic",
+      "ja": "ニオティック・磁束母材",
+      "en": "Niotic Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 4,
+      "inputs": [
+        "minecraft:diamond",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "powah:capacitor_niotic"
+      ]
+    },
+    {
+      "id": "alloy_grit_niotic",
+      "ja": "ニオティック・磁性微粉",
+      "en": "Niotic Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:flux_blank_niotic"
+      ]
+    },
+    {
+      "id": "ferrite_tile_niotic",
+      "ja": "ニオティック・焼結フェライト",
+      "en": "Niotic Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:alloy_grit_niotic"
+      ]
+    },
+    {
+      "id": "ribbon_foil_niotic",
+      "ja": "ニオティック・導電薄帯",
+      "en": "Niotic Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:ferrite_tile_niotic"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_niotic",
+      "ja": "ニオティック・絶縁織膜",
+      "en": "Niotic Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:flux_blank_niotic"
+      ]
+    },
+    {
+      "id": "etched_filament_niotic",
+      "ja": "ニオティック・微細導波路",
+      "en": "Niotic Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:ribbon_foil_niotic"
+      ]
+    },
+    {
+      "id": "bifilar_winding_niotic",
+      "ja": "ニオティック・二重巻線",
+      "en": "Niotic Bifilar Winding",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:ribbon_foil_niotic",
+        "extendedpowah:dielectric_mesh_niotic",
+        "extendedpowah:ribbon_foil_niotic",
+        "minecraft:prismarine_crystals"
+      ]
+    },
+    {
+      "id": "thermal_fin_niotic",
+      "ja": "ニオティック・熱交換フィン",
+      "en": "Niotic Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:ferrite_tile_niotic",
+        "extendedpowah:ribbon_foil_niotic",
+        "extendedpowah:dielectric_mesh_niotic",
+        "minecraft:iron_ingot"
+      ]
+    },
+    {
+      "id": "laminated_board_niotic",
+      "ja": "ニオティック・積層基板",
+      "en": "Niotic Laminated Board",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_niotic",
+        "extendedpowah:etched_filament_niotic",
+        "extendedpowah:ribbon_foil_niotic",
+        "minecraft:prismarine_crystals"
+      ]
+    },
+    {
+      "id": "phase_lens_niotic",
+      "ja": "ニオティック・位相レンズ",
+      "en": "Niotic Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 250000,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:etched_filament_niotic",
+        "extendedpowah:dielectric_mesh_niotic",
+        "minecraft:prismarine_crystals",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_niotic",
+      "ja": "ニオティック・複合装甲",
+      "en": "Niotic Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:ferrite_tile_niotic",
+        "extendedpowah:dielectric_mesh_niotic",
+        "extendedpowah:ferrite_tile_niotic",
+        "powah:capacitor_niotic"
+      ]
+    },
+    {
+      "id": "induction_rotor_niotic",
+      "ja": "ニオティック・誘導回転子",
+      "en": "Niotic Induction Rotor",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:bifilar_winding_niotic",
+        "extendedpowah:thermal_fin_niotic",
+        "extendedpowah:ribbon_foil_niotic",
+        "powah:capacitor_niotic",
+        "minecraft:prismarine_crystals"
+      ]
+    },
+    {
+      "id": "charge_stack_niotic",
+      "ja": "ニオティック・蓄電積層体",
+      "en": "Niotic Charge Stack",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:laminated_board_niotic",
+        "extendedpowah:dielectric_mesh_niotic",
+        "extendedpowah:bifilar_winding_niotic",
+        "powah:capacitor_niotic",
+        "minecraft:prismarine_crystals"
+      ]
+    },
+    {
+      "id": "relay_array_niotic",
+      "ja": "ニオティック・干渉アンテナ",
+      "en": "Niotic Interference Array",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:phase_lens_niotic",
+        "extendedpowah:etched_filament_niotic",
+        "extendedpowah:bifilar_winding_niotic",
+        "powah:capacitor_niotic",
+        "minecraft:prismarine_crystals"
+      ]
+    },
+    {
+      "id": "pressure_valve_niotic",
+      "ja": "ニオティック・差圧弁",
+      "en": "Niotic Differential Valve",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:thermal_fin_niotic",
+        "extendedpowah:ceramic_shell_niotic",
+        "extendedpowah:dielectric_mesh_niotic",
+        "powah:capacitor_niotic",
+        "minecraft:prismarine_crystals"
+      ]
+    },
+    {
+      "id": "routing_fork_niotic",
+      "ja": "ニオティック・分岐整流器",
+      "en": "Niotic Routing Fork",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:laminated_board_niotic",
+        "extendedpowah:bifilar_winding_niotic",
+        "extendedpowah:etched_filament_niotic",
+        "powah:capacitor_niotic",
+        "minecraft:prismarine_crystals"
+      ]
+    },
+    {
+      "id": "servo_core_niotic",
+      "ja": "ニオティック・制御演算核",
+      "en": "Niotic Servo Core",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:phase_lens_niotic",
+        "extendedpowah:laminated_board_niotic",
+        "extendedpowah:etched_filament_niotic",
+        "powah:capacitor_niotic",
+        "minecraft:prismarine_crystals"
+      ]
+    },
+    {
+      "id": "field_harness_niotic",
+      "ja": "ニオティック・場結合ハーネス",
+      "en": "Niotic Field Harness",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 4,
+      "inputs": [
+        "extendedpowah:ceramic_shell_niotic",
+        "extendedpowah:laminated_board_niotic",
+        "extendedpowah:bifilar_winding_niotic",
+        "powah:capacitor_niotic",
+        "minecraft:prismarine_crystals"
+      ]
+    },
+    {
+      "id": "flux_blank_spirited",
+      "ja": "スピリテッド・磁束母材",
+      "en": "Spirited Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 5,
+      "inputs": [
+        "minecraft:emerald",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "powah:capacitor_spirited"
+      ]
+    },
+    {
+      "id": "alloy_grit_spirited",
+      "ja": "スピリテッド・磁性微粉",
+      "en": "Spirited Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:flux_blank_spirited"
+      ]
+    },
+    {
+      "id": "ferrite_tile_spirited",
+      "ja": "スピリテッド・焼結フェライト",
+      "en": "Spirited Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:alloy_grit_spirited"
+      ]
+    },
+    {
+      "id": "ribbon_foil_spirited",
+      "ja": "スピリテッド・導電薄帯",
+      "en": "Spirited Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:ferrite_tile_spirited"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_spirited",
+      "ja": "スピリテッド・絶縁織膜",
+      "en": "Spirited Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:flux_blank_spirited"
+      ]
+    },
+    {
+      "id": "etched_filament_spirited",
+      "ja": "スピリテッド・微細導波路",
+      "en": "Spirited Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:ribbon_foil_spirited"
+      ]
+    },
+    {
+      "id": "bifilar_winding_spirited",
+      "ja": "スピリテッド・二重巻線",
+      "en": "Spirited Bifilar Winding",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:ribbon_foil_spirited",
+        "extendedpowah:dielectric_mesh_spirited",
+        "extendedpowah:ribbon_foil_spirited",
+        "minecraft:ender_pearl"
+      ]
+    },
+    {
+      "id": "thermal_fin_spirited",
+      "ja": "スピリテッド・熱交換フィン",
+      "en": "Spirited Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:ferrite_tile_spirited",
+        "extendedpowah:ribbon_foil_spirited",
+        "extendedpowah:dielectric_mesh_spirited",
+        "minecraft:iron_ingot"
+      ]
+    },
+    {
+      "id": "laminated_board_spirited",
+      "ja": "スピリテッド・積層基板",
+      "en": "Spirited Laminated Board",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_spirited",
+        "extendedpowah:etched_filament_spirited",
+        "extendedpowah:ribbon_foil_spirited",
+        "minecraft:ender_pearl"
+      ]
+    },
+    {
+      "id": "phase_lens_spirited",
+      "ja": "スピリテッド・位相レンズ",
+      "en": "Spirited Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 360000,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:etched_filament_spirited",
+        "extendedpowah:dielectric_mesh_spirited",
+        "minecraft:ender_pearl",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_spirited",
+      "ja": "スピリテッド・複合装甲",
+      "en": "Spirited Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:ferrite_tile_spirited",
+        "extendedpowah:dielectric_mesh_spirited",
+        "extendedpowah:ferrite_tile_spirited",
+        "powah:capacitor_spirited"
+      ]
+    },
+    {
+      "id": "induction_rotor_spirited",
+      "ja": "スピリテッド・誘導回転子",
+      "en": "Spirited Induction Rotor",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:bifilar_winding_spirited",
+        "extendedpowah:thermal_fin_spirited",
+        "extendedpowah:ribbon_foil_spirited",
+        "powah:capacitor_spirited",
+        "minecraft:ender_pearl"
+      ]
+    },
+    {
+      "id": "charge_stack_spirited",
+      "ja": "スピリテッド・蓄電積層体",
+      "en": "Spirited Charge Stack",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:laminated_board_spirited",
+        "extendedpowah:dielectric_mesh_spirited",
+        "extendedpowah:bifilar_winding_spirited",
+        "powah:capacitor_spirited",
+        "minecraft:ender_pearl"
+      ]
+    },
+    {
+      "id": "relay_array_spirited",
+      "ja": "スピリテッド・干渉アンテナ",
+      "en": "Spirited Interference Array",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:phase_lens_spirited",
+        "extendedpowah:etched_filament_spirited",
+        "extendedpowah:bifilar_winding_spirited",
+        "powah:capacitor_spirited",
+        "minecraft:ender_pearl"
+      ]
+    },
+    {
+      "id": "pressure_valve_spirited",
+      "ja": "スピリテッド・差圧弁",
+      "en": "Spirited Differential Valve",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:thermal_fin_spirited",
+        "extendedpowah:ceramic_shell_spirited",
+        "extendedpowah:dielectric_mesh_spirited",
+        "powah:capacitor_spirited",
+        "minecraft:ender_pearl"
+      ]
+    },
+    {
+      "id": "routing_fork_spirited",
+      "ja": "スピリテッド・分岐整流器",
+      "en": "Spirited Routing Fork",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:laminated_board_spirited",
+        "extendedpowah:bifilar_winding_spirited",
+        "extendedpowah:etched_filament_spirited",
+        "powah:capacitor_spirited",
+        "minecraft:ender_pearl"
+      ]
+    },
+    {
+      "id": "servo_core_spirited",
+      "ja": "スピリテッド・制御演算核",
+      "en": "Spirited Servo Core",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:phase_lens_spirited",
+        "extendedpowah:laminated_board_spirited",
+        "extendedpowah:etched_filament_spirited",
+        "powah:capacitor_spirited",
+        "minecraft:ender_pearl"
+      ]
+    },
+    {
+      "id": "field_harness_spirited",
+      "ja": "スピリテッド・場結合ハーネス",
+      "en": "Spirited Field Harness",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 5,
+      "inputs": [
+        "extendedpowah:ceramic_shell_spirited",
+        "extendedpowah:laminated_board_spirited",
+        "extendedpowah:bifilar_winding_spirited",
+        "powah:capacitor_spirited",
+        "minecraft:ender_pearl"
+      ]
+    },
+    {
+      "id": "flux_blank_nitro",
+      "ja": "ニトロ・磁束母材",
+      "en": "Nitro Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 6,
+      "inputs": [
+        "minecraft:nether_star",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "powah:capacitor_nitro"
+      ]
+    },
+    {
+      "id": "alloy_grit_nitro",
+      "ja": "ニトロ・磁性微粉",
+      "en": "Nitro Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:flux_blank_nitro"
+      ]
+    },
+    {
+      "id": "ferrite_tile_nitro",
+      "ja": "ニトロ・焼結フェライト",
+      "en": "Nitro Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:alloy_grit_nitro"
+      ]
+    },
+    {
+      "id": "ribbon_foil_nitro",
+      "ja": "ニトロ・導電薄帯",
+      "en": "Nitro Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:ferrite_tile_nitro"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_nitro",
+      "ja": "ニトロ・絶縁織膜",
+      "en": "Nitro Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:flux_blank_nitro"
+      ]
+    },
+    {
+      "id": "etched_filament_nitro",
+      "ja": "ニトロ・微細導波路",
+      "en": "Nitro Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:ribbon_foil_nitro"
+      ]
+    },
+    {
+      "id": "bifilar_winding_nitro",
+      "ja": "ニトロ・二重巻線",
+      "en": "Nitro Bifilar Winding",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:ribbon_foil_nitro",
+        "extendedpowah:dielectric_mesh_nitro",
+        "extendedpowah:ribbon_foil_nitro",
+        "minecraft:ghast_tear"
+      ]
+    },
+    {
+      "id": "thermal_fin_nitro",
+      "ja": "ニトロ・熱交換フィン",
+      "en": "Nitro Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:ferrite_tile_nitro",
+        "extendedpowah:ribbon_foil_nitro",
+        "extendedpowah:dielectric_mesh_nitro",
+        "minecraft:iron_ingot"
+      ]
+    },
+    {
+      "id": "laminated_board_nitro",
+      "ja": "ニトロ・積層基板",
+      "en": "Nitro Laminated Board",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_nitro",
+        "extendedpowah:etched_filament_nitro",
+        "extendedpowah:ribbon_foil_nitro",
+        "minecraft:ghast_tear"
+      ]
+    },
+    {
+      "id": "phase_lens_nitro",
+      "ja": "ニトロ・位相レンズ",
+      "en": "Nitro Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 490000,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:etched_filament_nitro",
+        "extendedpowah:dielectric_mesh_nitro",
+        "minecraft:ghast_tear",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_nitro",
+      "ja": "ニトロ・複合装甲",
+      "en": "Nitro Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:ferrite_tile_nitro",
+        "extendedpowah:dielectric_mesh_nitro",
+        "extendedpowah:ferrite_tile_nitro",
+        "powah:capacitor_nitro"
+      ]
+    },
+    {
+      "id": "induction_rotor_nitro",
+      "ja": "ニトロ・誘導回転子",
+      "en": "Nitro Induction Rotor",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:bifilar_winding_nitro",
+        "extendedpowah:thermal_fin_nitro",
+        "extendedpowah:ribbon_foil_nitro",
+        "powah:capacitor_nitro",
+        "minecraft:ghast_tear"
+      ]
+    },
+    {
+      "id": "charge_stack_nitro",
+      "ja": "ニトロ・蓄電積層体",
+      "en": "Nitro Charge Stack",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:laminated_board_nitro",
+        "extendedpowah:dielectric_mesh_nitro",
+        "extendedpowah:bifilar_winding_nitro",
+        "powah:capacitor_nitro",
+        "minecraft:ghast_tear"
+      ]
+    },
+    {
+      "id": "relay_array_nitro",
+      "ja": "ニトロ・干渉アンテナ",
+      "en": "Nitro Interference Array",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:phase_lens_nitro",
+        "extendedpowah:etched_filament_nitro",
+        "extendedpowah:bifilar_winding_nitro",
+        "powah:capacitor_nitro",
+        "minecraft:ghast_tear"
+      ]
+    },
+    {
+      "id": "pressure_valve_nitro",
+      "ja": "ニトロ・差圧弁",
+      "en": "Nitro Differential Valve",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:thermal_fin_nitro",
+        "extendedpowah:ceramic_shell_nitro",
+        "extendedpowah:dielectric_mesh_nitro",
+        "powah:capacitor_nitro",
+        "minecraft:ghast_tear"
+      ]
+    },
+    {
+      "id": "routing_fork_nitro",
+      "ja": "ニトロ・分岐整流器",
+      "en": "Nitro Routing Fork",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:laminated_board_nitro",
+        "extendedpowah:bifilar_winding_nitro",
+        "extendedpowah:etched_filament_nitro",
+        "powah:capacitor_nitro",
+        "minecraft:ghast_tear"
+      ]
+    },
+    {
+      "id": "servo_core_nitro",
+      "ja": "ニトロ・制御演算核",
+      "en": "Nitro Servo Core",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:phase_lens_nitro",
+        "extendedpowah:laminated_board_nitro",
+        "extendedpowah:etched_filament_nitro",
+        "powah:capacitor_nitro",
+        "minecraft:ghast_tear"
+      ]
+    },
+    {
+      "id": "field_harness_nitro",
+      "ja": "ニトロ・場結合ハーネス",
+      "en": "Nitro Field Harness",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 6,
+      "inputs": [
+        "extendedpowah:ceramic_shell_nitro",
+        "extendedpowah:laminated_board_nitro",
+        "extendedpowah:bifilar_winding_nitro",
+        "powah:capacitor_nitro",
+        "minecraft:ghast_tear"
+      ]
+    },
+    {
+      "id": "flux_blank_photon",
+      "ja": "光子・磁束母材",
+      "en": "Photon Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:quantum_alloy",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "minecraft:glowstone_dust"
+      ]
+    },
+    {
+      "id": "alloy_grit_photon",
+      "ja": "光子・磁性微粉",
+      "en": "Photon Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:flux_blank_photon"
+      ]
+    },
+    {
+      "id": "ferrite_tile_photon",
+      "ja": "光子・焼結フェライト",
+      "en": "Photon Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:alloy_grit_photon"
+      ]
+    },
+    {
+      "id": "ribbon_foil_photon",
+      "ja": "光子・導電薄帯",
+      "en": "Photon Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:ferrite_tile_photon"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_photon",
+      "ja": "光子・絶縁織膜",
+      "en": "Photon Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:flux_blank_photon"
+      ]
+    },
+    {
+      "id": "etched_filament_photon",
+      "ja": "光子・微細導波路",
+      "en": "Photon Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:ribbon_foil_photon"
+      ]
+    },
+    {
+      "id": "bifilar_winding_photon",
+      "ja": "光子・二重巻線",
+      "en": "Photon Bifilar Winding",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:ribbon_foil_photon",
+        "extendedpowah:dielectric_mesh_photon",
+        "extendedpowah:ribbon_foil_photon",
+        "extendedpowah:quantum_alloy"
+      ]
+    },
+    {
+      "id": "thermal_fin_photon",
+      "ja": "光子・熱交換フィン",
+      "en": "Photon Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:ferrite_tile_photon",
+        "extendedpowah:ribbon_foil_photon",
+        "extendedpowah:dielectric_mesh_photon",
+        "extendedpowah:crystal_block_photon"
+      ]
+    },
+    {
+      "id": "laminated_board_photon",
+      "ja": "光子・積層基板",
+      "en": "Photon Laminated Board",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_photon",
+        "extendedpowah:etched_filament_photon",
+        "extendedpowah:ribbon_foil_photon",
+        "extendedpowah:crystal_photon"
+      ]
+    },
+    {
+      "id": "phase_lens_photon",
+      "ja": "光子・位相レンズ",
+      "en": "Photon Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 640000,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:etched_filament_photon",
+        "extendedpowah:dielectric_mesh_photon",
+        "extendedpowah:crystal_photon",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_photon",
+      "ja": "光子・複合装甲",
+      "en": "Photon Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:ferrite_tile_photon",
+        "extendedpowah:dielectric_mesh_photon",
+        "extendedpowah:ferrite_tile_photon",
+        "extendedpowah:capacitor_photon"
+      ]
+    },
+    {
+      "id": "induction_rotor_photon",
+      "ja": "光子・誘導回転子",
+      "en": "Photon Induction Rotor",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:bifilar_winding_photon",
+        "extendedpowah:thermal_fin_photon",
+        "extendedpowah:ribbon_foil_photon",
+        "extendedpowah:capacitor_photon",
+        "minecraft:glowstone_dust",
+        "extendedpowah:photonic_wafer"
+      ]
+    },
+    {
+      "id": "charge_stack_photon",
+      "ja": "光子・蓄電積層体",
+      "en": "Photon Charge Stack",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:laminated_board_photon",
+        "extendedpowah:dielectric_mesh_photon",
+        "extendedpowah:bifilar_winding_photon",
+        "extendedpowah:capacitor_photon",
+        "minecraft:glowstone_dust",
+        "extendedpowah:superconductor"
+      ]
+    },
+    {
+      "id": "relay_array_photon",
+      "ja": "光子・干渉アンテナ",
+      "en": "Photon Interference Array",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:phase_lens_photon",
+        "extendedpowah:etched_filament_photon",
+        "extendedpowah:bifilar_winding_photon",
+        "extendedpowah:capacitor_photon",
+        "minecraft:glowstone_dust",
+        "extendedpowah:copper_foil"
+      ]
+    },
+    {
+      "id": "pressure_valve_photon",
+      "ja": "光子・差圧弁",
+      "en": "Photon Differential Valve",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:thermal_fin_photon",
+        "extendedpowah:ceramic_shell_photon",
+        "extendedpowah:dielectric_mesh_photon",
+        "extendedpowah:capacitor_photon",
+        "minecraft:glowstone_dust",
+        "extendedpowah:photonic_wafer"
+      ]
+    },
+    {
+      "id": "routing_fork_photon",
+      "ja": "光子・分岐整流器",
+      "en": "Photon Routing Fork",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:laminated_board_photon",
+        "extendedpowah:bifilar_winding_photon",
+        "extendedpowah:etched_filament_photon",
+        "extendedpowah:capacitor_photon",
+        "minecraft:glowstone_dust",
+        "extendedpowah:superconductor"
+      ]
+    },
+    {
+      "id": "servo_core_photon",
+      "ja": "光子・制御演算核",
+      "en": "Photon Servo Core",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:phase_lens_photon",
+        "extendedpowah:laminated_board_photon",
+        "extendedpowah:etched_filament_photon",
+        "extendedpowah:capacitor_photon",
+        "minecraft:glowstone_dust",
+        "extendedpowah:copper_foil"
+      ]
+    },
+    {
+      "id": "field_harness_photon",
+      "ja": "光子・場結合ハーネス",
+      "en": "Photon Field Harness",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 7,
+      "inputs": [
+        "extendedpowah:ceramic_shell_photon",
+        "extendedpowah:laminated_board_photon",
+        "extendedpowah:bifilar_winding_photon",
+        "extendedpowah:capacitor_photon",
+        "minecraft:glowstone_dust",
+        "extendedpowah:photonic_wafer"
+      ]
+    },
+    {
+      "id": "flux_blank_gluon",
+      "ja": "グルーオン・磁束母材",
+      "en": "Gluon Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:quark_core",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "minecraft:obsidian"
+      ]
+    },
+    {
+      "id": "alloy_grit_gluon",
+      "ja": "グルーオン・磁性微粉",
+      "en": "Gluon Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:flux_blank_gluon"
+      ]
+    },
+    {
+      "id": "ferrite_tile_gluon",
+      "ja": "グルーオン・焼結フェライト",
+      "en": "Gluon Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:alloy_grit_gluon"
+      ]
+    },
+    {
+      "id": "ribbon_foil_gluon",
+      "ja": "グルーオン・導電薄帯",
+      "en": "Gluon Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:ferrite_tile_gluon"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_gluon",
+      "ja": "グルーオン・絶縁織膜",
+      "en": "Gluon Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:flux_blank_gluon"
+      ]
+    },
+    {
+      "id": "etched_filament_gluon",
+      "ja": "グルーオン・微細導波路",
+      "en": "Gluon Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:ribbon_foil_gluon"
+      ]
+    },
+    {
+      "id": "bifilar_winding_gluon",
+      "ja": "グルーオン・二重巻線",
+      "en": "Gluon Bifilar Winding",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:ribbon_foil_gluon",
+        "extendedpowah:dielectric_mesh_gluon",
+        "extendedpowah:ribbon_foil_gluon",
+        "extendedpowah:quark_core"
+      ]
+    },
+    {
+      "id": "thermal_fin_gluon",
+      "ja": "グルーオン・熱交換フィン",
+      "en": "Gluon Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:ferrite_tile_gluon",
+        "extendedpowah:ribbon_foil_gluon",
+        "extendedpowah:dielectric_mesh_gluon",
+        "extendedpowah:crystal_block_gluon"
+      ]
+    },
+    {
+      "id": "laminated_board_gluon",
+      "ja": "グルーオン・積層基板",
+      "en": "Gluon Laminated Board",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_gluon",
+        "extendedpowah:etched_filament_gluon",
+        "extendedpowah:ribbon_foil_gluon",
+        "extendedpowah:crystal_gluon"
+      ]
+    },
+    {
+      "id": "phase_lens_gluon",
+      "ja": "グルーオン・位相レンズ",
+      "en": "Gluon Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 810000,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:etched_filament_gluon",
+        "extendedpowah:dielectric_mesh_gluon",
+        "extendedpowah:crystal_gluon",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_gluon",
+      "ja": "グルーオン・複合装甲",
+      "en": "Gluon Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:ferrite_tile_gluon",
+        "extendedpowah:dielectric_mesh_gluon",
+        "extendedpowah:ferrite_tile_gluon",
+        "extendedpowah:capacitor_gluon"
+      ]
+    },
+    {
+      "id": "induction_rotor_gluon",
+      "ja": "グルーオン・誘導回転子",
+      "en": "Gluon Induction Rotor",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:bifilar_winding_gluon",
+        "extendedpowah:thermal_fin_gluon",
+        "extendedpowah:ribbon_foil_gluon",
+        "extendedpowah:capacitor_gluon",
+        "minecraft:obsidian",
+        "extendedpowah:photonic_wafer"
+      ]
+    },
+    {
+      "id": "charge_stack_gluon",
+      "ja": "グルーオン・蓄電積層体",
+      "en": "Gluon Charge Stack",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:laminated_board_gluon",
+        "extendedpowah:dielectric_mesh_gluon",
+        "extendedpowah:bifilar_winding_gluon",
+        "extendedpowah:capacitor_gluon",
+        "minecraft:obsidian",
+        "extendedpowah:superconductor"
+      ]
+    },
+    {
+      "id": "relay_array_gluon",
+      "ja": "グルーオン・干渉アンテナ",
+      "en": "Gluon Interference Array",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:phase_lens_gluon",
+        "extendedpowah:etched_filament_gluon",
+        "extendedpowah:bifilar_winding_gluon",
+        "extendedpowah:capacitor_gluon",
+        "minecraft:obsidian",
+        "extendedpowah:copper_foil"
+      ]
+    },
+    {
+      "id": "pressure_valve_gluon",
+      "ja": "グルーオン・差圧弁",
+      "en": "Gluon Differential Valve",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:thermal_fin_gluon",
+        "extendedpowah:ceramic_shell_gluon",
+        "extendedpowah:dielectric_mesh_gluon",
+        "extendedpowah:capacitor_gluon",
+        "minecraft:obsidian",
+        "extendedpowah:photonic_wafer"
+      ]
+    },
+    {
+      "id": "routing_fork_gluon",
+      "ja": "グルーオン・分岐整流器",
+      "en": "Gluon Routing Fork",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:laminated_board_gluon",
+        "extendedpowah:bifilar_winding_gluon",
+        "extendedpowah:etched_filament_gluon",
+        "extendedpowah:capacitor_gluon",
+        "minecraft:obsidian",
+        "extendedpowah:superconductor"
+      ]
+    },
+    {
+      "id": "servo_core_gluon",
+      "ja": "グルーオン・制御演算核",
+      "en": "Gluon Servo Core",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:phase_lens_gluon",
+        "extendedpowah:laminated_board_gluon",
+        "extendedpowah:etched_filament_gluon",
+        "extendedpowah:capacitor_gluon",
+        "minecraft:obsidian",
+        "extendedpowah:copper_foil"
+      ]
+    },
+    {
+      "id": "field_harness_gluon",
+      "ja": "グルーオン・場結合ハーネス",
+      "en": "Gluon Field Harness",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 8,
+      "inputs": [
+        "extendedpowah:ceramic_shell_gluon",
+        "extendedpowah:laminated_board_gluon",
+        "extendedpowah:bifilar_winding_gluon",
+        "extendedpowah:capacitor_gluon",
+        "minecraft:obsidian",
+        "extendedpowah:photonic_wafer"
+      ]
+    },
+    {
+      "id": "flux_blank_tachyon",
+      "ja": "タキオン・磁束母材",
+      "en": "Tachyon Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:tachyon_particle",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "minecraft:ender_eye"
+      ]
+    },
+    {
+      "id": "alloy_grit_tachyon",
+      "ja": "タキオン・磁性微粉",
+      "en": "Tachyon Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:flux_blank_tachyon"
+      ]
+    },
+    {
+      "id": "ferrite_tile_tachyon",
+      "ja": "タキオン・焼結フェライト",
+      "en": "Tachyon Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:alloy_grit_tachyon"
+      ]
+    },
+    {
+      "id": "ribbon_foil_tachyon",
+      "ja": "タキオン・導電薄帯",
+      "en": "Tachyon Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:ferrite_tile_tachyon"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_tachyon",
+      "ja": "タキオン・絶縁織膜",
+      "en": "Tachyon Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:flux_blank_tachyon"
+      ]
+    },
+    {
+      "id": "etched_filament_tachyon",
+      "ja": "タキオン・微細導波路",
+      "en": "Tachyon Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:ribbon_foil_tachyon"
+      ]
+    },
+    {
+      "id": "bifilar_winding_tachyon",
+      "ja": "タキオン・二重巻線",
+      "en": "Tachyon Bifilar Winding",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:ribbon_foil_tachyon",
+        "extendedpowah:dielectric_mesh_tachyon",
+        "extendedpowah:ribbon_foil_tachyon",
+        "extendedpowah:tachyon_particle"
+      ]
+    },
+    {
+      "id": "thermal_fin_tachyon",
+      "ja": "タキオン・熱交換フィン",
+      "en": "Tachyon Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:ferrite_tile_tachyon",
+        "extendedpowah:ribbon_foil_tachyon",
+        "extendedpowah:dielectric_mesh_tachyon",
+        "extendedpowah:crystal_block_tachyon"
+      ]
+    },
+    {
+      "id": "laminated_board_tachyon",
+      "ja": "タキオン・積層基板",
+      "en": "Tachyon Laminated Board",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_tachyon",
+        "extendedpowah:etched_filament_tachyon",
+        "extendedpowah:ribbon_foil_tachyon",
+        "extendedpowah:crystal_tachyon"
+      ]
+    },
+    {
+      "id": "phase_lens_tachyon",
+      "ja": "タキオン・位相レンズ",
+      "en": "Tachyon Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 1000000,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:etched_filament_tachyon",
+        "extendedpowah:dielectric_mesh_tachyon",
+        "extendedpowah:crystal_tachyon",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_tachyon",
+      "ja": "タキオン・複合装甲",
+      "en": "Tachyon Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:ferrite_tile_tachyon",
+        "extendedpowah:dielectric_mesh_tachyon",
+        "extendedpowah:ferrite_tile_tachyon",
+        "extendedpowah:capacitor_tachyon"
+      ]
+    },
+    {
+      "id": "induction_rotor_tachyon",
+      "ja": "タキオン・誘導回転子",
+      "en": "Tachyon Induction Rotor",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:bifilar_winding_tachyon",
+        "extendedpowah:thermal_fin_tachyon",
+        "extendedpowah:ribbon_foil_tachyon",
+        "extendedpowah:capacitor_tachyon",
+        "minecraft:ender_eye",
+        "extendedpowah:photonic_wafer"
+      ]
+    },
+    {
+      "id": "charge_stack_tachyon",
+      "ja": "タキオン・蓄電積層体",
+      "en": "Tachyon Charge Stack",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:laminated_board_tachyon",
+        "extendedpowah:dielectric_mesh_tachyon",
+        "extendedpowah:bifilar_winding_tachyon",
+        "extendedpowah:capacitor_tachyon",
+        "minecraft:ender_eye",
+        "extendedpowah:superconductor"
+      ]
+    },
+    {
+      "id": "relay_array_tachyon",
+      "ja": "タキオン・干渉アンテナ",
+      "en": "Tachyon Interference Array",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:phase_lens_tachyon",
+        "extendedpowah:etched_filament_tachyon",
+        "extendedpowah:bifilar_winding_tachyon",
+        "extendedpowah:capacitor_tachyon",
+        "minecraft:ender_eye",
+        "extendedpowah:copper_foil"
+      ]
+    },
+    {
+      "id": "pressure_valve_tachyon",
+      "ja": "タキオン・差圧弁",
+      "en": "Tachyon Differential Valve",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:thermal_fin_tachyon",
+        "extendedpowah:ceramic_shell_tachyon",
+        "extendedpowah:dielectric_mesh_tachyon",
+        "extendedpowah:capacitor_tachyon",
+        "minecraft:ender_eye",
+        "extendedpowah:photonic_wafer"
+      ]
+    },
+    {
+      "id": "routing_fork_tachyon",
+      "ja": "タキオン・分岐整流器",
+      "en": "Tachyon Routing Fork",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:laminated_board_tachyon",
+        "extendedpowah:bifilar_winding_tachyon",
+        "extendedpowah:etched_filament_tachyon",
+        "extendedpowah:capacitor_tachyon",
+        "minecraft:ender_eye",
+        "extendedpowah:superconductor"
+      ]
+    },
+    {
+      "id": "servo_core_tachyon",
+      "ja": "タキオン・制御演算核",
+      "en": "Tachyon Servo Core",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:phase_lens_tachyon",
+        "extendedpowah:laminated_board_tachyon",
+        "extendedpowah:etched_filament_tachyon",
+        "extendedpowah:capacitor_tachyon",
+        "minecraft:ender_eye",
+        "extendedpowah:copper_foil"
+      ]
+    },
+    {
+      "id": "field_harness_tachyon",
+      "ja": "タキオン・場結合ハーネス",
+      "en": "Tachyon Field Harness",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 9,
+      "inputs": [
+        "extendedpowah:ceramic_shell_tachyon",
+        "extendedpowah:laminated_board_tachyon",
+        "extendedpowah:bifilar_winding_tachyon",
+        "extendedpowah:capacitor_tachyon",
+        "minecraft:ender_eye",
+        "extendedpowah:photonic_wafer"
+      ]
+    },
+    {
+      "id": "flux_blank_higgs",
+      "ja": "ヒッグス・磁束母材",
+      "en": "Higgs Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:higgs_core",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "minecraft:netherite_scrap"
+      ]
+    },
+    {
+      "id": "alloy_grit_higgs",
+      "ja": "ヒッグス・磁性微粉",
+      "en": "Higgs Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:flux_blank_higgs"
+      ]
+    },
+    {
+      "id": "ferrite_tile_higgs",
+      "ja": "ヒッグス・焼結フェライト",
+      "en": "Higgs Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:alloy_grit_higgs"
+      ]
+    },
+    {
+      "id": "ribbon_foil_higgs",
+      "ja": "ヒッグス・導電薄帯",
+      "en": "Higgs Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:ferrite_tile_higgs"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_higgs",
+      "ja": "ヒッグス・絶縁織膜",
+      "en": "Higgs Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:flux_blank_higgs"
+      ]
+    },
+    {
+      "id": "etched_filament_higgs",
+      "ja": "ヒッグス・微細導波路",
+      "en": "Higgs Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:ribbon_foil_higgs"
+      ]
+    },
+    {
+      "id": "bifilar_winding_higgs",
+      "ja": "ヒッグス・二重巻線",
+      "en": "Higgs Bifilar Winding",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:ribbon_foil_higgs",
+        "extendedpowah:dielectric_mesh_higgs",
+        "extendedpowah:ribbon_foil_higgs",
+        "extendedpowah:higgs_core"
+      ]
+    },
+    {
+      "id": "thermal_fin_higgs",
+      "ja": "ヒッグス・熱交換フィン",
+      "en": "Higgs Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:ferrite_tile_higgs",
+        "extendedpowah:ribbon_foil_higgs",
+        "extendedpowah:dielectric_mesh_higgs",
+        "extendedpowah:crystal_block_higgs"
+      ]
+    },
+    {
+      "id": "laminated_board_higgs",
+      "ja": "ヒッグス・積層基板",
+      "en": "Higgs Laminated Board",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_higgs",
+        "extendedpowah:etched_filament_higgs",
+        "extendedpowah:ribbon_foil_higgs",
+        "extendedpowah:crystal_higgs"
+      ]
+    },
+    {
+      "id": "phase_lens_higgs",
+      "ja": "ヒッグス・位相レンズ",
+      "en": "Higgs Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 1210000,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:etched_filament_higgs",
+        "extendedpowah:dielectric_mesh_higgs",
+        "extendedpowah:crystal_higgs",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_higgs",
+      "ja": "ヒッグス・複合装甲",
+      "en": "Higgs Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:ferrite_tile_higgs",
+        "extendedpowah:dielectric_mesh_higgs",
+        "extendedpowah:ferrite_tile_higgs",
+        "extendedpowah:capacitor_higgs"
+      ]
+    },
+    {
+      "id": "induction_rotor_higgs",
+      "ja": "ヒッグス・誘導回転子",
+      "en": "Higgs Induction Rotor",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:bifilar_winding_higgs",
+        "extendedpowah:thermal_fin_higgs",
+        "extendedpowah:ribbon_foil_higgs",
+        "extendedpowah:capacitor_higgs",
+        "minecraft:netherite_scrap",
+        "extendedpowah:photonic_wafer"
+      ]
+    },
+    {
+      "id": "charge_stack_higgs",
+      "ja": "ヒッグス・蓄電積層体",
+      "en": "Higgs Charge Stack",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:laminated_board_higgs",
+        "extendedpowah:dielectric_mesh_higgs",
+        "extendedpowah:bifilar_winding_higgs",
+        "extendedpowah:capacitor_higgs",
+        "minecraft:netherite_scrap",
+        "extendedpowah:superconductor"
+      ]
+    },
+    {
+      "id": "relay_array_higgs",
+      "ja": "ヒッグス・干渉アンテナ",
+      "en": "Higgs Interference Array",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:phase_lens_higgs",
+        "extendedpowah:etched_filament_higgs",
+        "extendedpowah:bifilar_winding_higgs",
+        "extendedpowah:capacitor_higgs",
+        "minecraft:netherite_scrap",
+        "extendedpowah:copper_foil"
+      ]
+    },
+    {
+      "id": "pressure_valve_higgs",
+      "ja": "ヒッグス・差圧弁",
+      "en": "Higgs Differential Valve",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:thermal_fin_higgs",
+        "extendedpowah:ceramic_shell_higgs",
+        "extendedpowah:dielectric_mesh_higgs",
+        "extendedpowah:capacitor_higgs",
+        "minecraft:netherite_scrap",
+        "extendedpowah:photonic_wafer"
+      ]
+    },
+    {
+      "id": "routing_fork_higgs",
+      "ja": "ヒッグス・分岐整流器",
+      "en": "Higgs Routing Fork",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:laminated_board_higgs",
+        "extendedpowah:bifilar_winding_higgs",
+        "extendedpowah:etched_filament_higgs",
+        "extendedpowah:capacitor_higgs",
+        "minecraft:netherite_scrap",
+        "extendedpowah:superconductor"
+      ]
+    },
+    {
+      "id": "servo_core_higgs",
+      "ja": "ヒッグス・制御演算核",
+      "en": "Higgs Servo Core",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:phase_lens_higgs",
+        "extendedpowah:laminated_board_higgs",
+        "extendedpowah:etched_filament_higgs",
+        "extendedpowah:capacitor_higgs",
+        "minecraft:netherite_scrap",
+        "extendedpowah:copper_foil"
+      ]
+    },
+    {
+      "id": "field_harness_higgs",
+      "ja": "ヒッグス・場結合ハーネス",
+      "en": "Higgs Field Harness",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 10,
+      "inputs": [
+        "extendedpowah:ceramic_shell_higgs",
+        "extendedpowah:laminated_board_higgs",
+        "extendedpowah:bifilar_winding_higgs",
+        "extendedpowah:capacitor_higgs",
+        "minecraft:netherite_scrap",
+        "extendedpowah:photonic_wafer"
+      ]
+    },
+    {
+      "id": "flux_blank_graviton",
+      "ja": "重力子・磁束母材",
+      "en": "Graviton Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:higgs_core",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "minecraft:prismarine_shard"
+      ]
+    },
+    {
+      "id": "alloy_grit_graviton",
+      "ja": "重力子・磁性微粉",
+      "en": "Graviton Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:flux_blank_graviton"
+      ]
+    },
+    {
+      "id": "ferrite_tile_graviton",
+      "ja": "重力子・焼結フェライト",
+      "en": "Graviton Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:alloy_grit_graviton"
+      ]
+    },
+    {
+      "id": "ribbon_foil_graviton",
+      "ja": "重力子・導電薄帯",
+      "en": "Graviton Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:ferrite_tile_graviton"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_graviton",
+      "ja": "重力子・絶縁織膜",
+      "en": "Graviton Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:flux_blank_graviton"
+      ]
+    },
+    {
+      "id": "etched_filament_graviton",
+      "ja": "重力子・微細導波路",
+      "en": "Graviton Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:ribbon_foil_graviton"
+      ]
+    },
+    {
+      "id": "bifilar_winding_graviton",
+      "ja": "重力子・二重巻線",
+      "en": "Graviton Bifilar Winding",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:ribbon_foil_graviton",
+        "extendedpowah:dielectric_mesh_graviton",
+        "extendedpowah:ribbon_foil_graviton",
+        "extendedpowah:higgs_core"
+      ]
+    },
+    {
+      "id": "thermal_fin_graviton",
+      "ja": "重力子・熱交換フィン",
+      "en": "Graviton Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:ferrite_tile_graviton",
+        "extendedpowah:ribbon_foil_graviton",
+        "extendedpowah:dielectric_mesh_graviton",
+        "extendedpowah:crystal_block_graviton"
+      ]
+    },
+    {
+      "id": "laminated_board_graviton",
+      "ja": "重力子・積層基板",
+      "en": "Graviton Laminated Board",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_graviton",
+        "extendedpowah:etched_filament_graviton",
+        "extendedpowah:ribbon_foil_graviton",
+        "extendedpowah:crystal_graviton"
+      ]
+    },
+    {
+      "id": "phase_lens_graviton",
+      "ja": "重力子・位相レンズ",
+      "en": "Graviton Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 1440000,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:etched_filament_graviton",
+        "extendedpowah:dielectric_mesh_graviton",
+        "extendedpowah:crystal_graviton",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_graviton",
+      "ja": "重力子・複合装甲",
+      "en": "Graviton Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:ferrite_tile_graviton",
+        "extendedpowah:dielectric_mesh_graviton",
+        "extendedpowah:ferrite_tile_graviton",
+        "extendedpowah:capacitor_graviton"
+      ]
+    },
+    {
+      "id": "induction_rotor_graviton",
+      "ja": "重力子・誘導回転子",
+      "en": "Graviton Induction Rotor",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:bifilar_winding_graviton",
+        "extendedpowah:thermal_fin_graviton",
+        "extendedpowah:ribbon_foil_graviton",
+        "extendedpowah:capacitor_graviton",
+        "minecraft:prismarine_shard",
+        "extendedpowah:photonic_wafer"
+      ]
+    },
+    {
+      "id": "charge_stack_graviton",
+      "ja": "重力子・蓄電積層体",
+      "en": "Graviton Charge Stack",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:laminated_board_graviton",
+        "extendedpowah:dielectric_mesh_graviton",
+        "extendedpowah:bifilar_winding_graviton",
+        "extendedpowah:capacitor_graviton",
+        "minecraft:prismarine_shard",
+        "extendedpowah:superconductor"
+      ]
+    },
+    {
+      "id": "relay_array_graviton",
+      "ja": "重力子・干渉アンテナ",
+      "en": "Graviton Interference Array",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:phase_lens_graviton",
+        "extendedpowah:etched_filament_graviton",
+        "extendedpowah:bifilar_winding_graviton",
+        "extendedpowah:capacitor_graviton",
+        "minecraft:prismarine_shard",
+        "extendedpowah:copper_foil"
+      ]
+    },
+    {
+      "id": "pressure_valve_graviton",
+      "ja": "重力子・差圧弁",
+      "en": "Graviton Differential Valve",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:thermal_fin_graviton",
+        "extendedpowah:ceramic_shell_graviton",
+        "extendedpowah:dielectric_mesh_graviton",
+        "extendedpowah:capacitor_graviton",
+        "minecraft:prismarine_shard",
+        "extendedpowah:photonic_wafer"
+      ]
+    },
+    {
+      "id": "routing_fork_graviton",
+      "ja": "重力子・分岐整流器",
+      "en": "Graviton Routing Fork",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:laminated_board_graviton",
+        "extendedpowah:bifilar_winding_graviton",
+        "extendedpowah:etched_filament_graviton",
+        "extendedpowah:capacitor_graviton",
+        "minecraft:prismarine_shard",
+        "extendedpowah:superconductor"
+      ]
+    },
+    {
+      "id": "servo_core_graviton",
+      "ja": "重力子・制御演算核",
+      "en": "Graviton Servo Core",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:phase_lens_graviton",
+        "extendedpowah:laminated_board_graviton",
+        "extendedpowah:etched_filament_graviton",
+        "extendedpowah:capacitor_graviton",
+        "minecraft:prismarine_shard",
+        "extendedpowah:copper_foil"
+      ]
+    },
+    {
+      "id": "field_harness_graviton",
+      "ja": "重力子・場結合ハーネス",
+      "en": "Graviton Field Harness",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 11,
+      "inputs": [
+        "extendedpowah:ceramic_shell_graviton",
+        "extendedpowah:laminated_board_graviton",
+        "extendedpowah:bifilar_winding_graviton",
+        "extendedpowah:capacitor_graviton",
+        "minecraft:prismarine_shard",
+        "extendedpowah:photonic_wafer"
+      ]
+    },
+    {
+      "id": "flux_blank_axion",
+      "ja": "アクシオン・磁束母材",
+      "en": "Axion Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:quantum_alloy",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "extendedpowah:axion_condensate"
+      ]
+    },
+    {
+      "id": "alloy_grit_axion",
+      "ja": "アクシオン・磁性微粉",
+      "en": "Axion Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:flux_blank_axion"
+      ]
+    },
+    {
+      "id": "ferrite_tile_axion",
+      "ja": "アクシオン・焼結フェライト",
+      "en": "Axion Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:alloy_grit_axion"
+      ]
+    },
+    {
+      "id": "ribbon_foil_axion",
+      "ja": "アクシオン・導電薄帯",
+      "en": "Axion Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:ferrite_tile_axion"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_axion",
+      "ja": "アクシオン・絶縁織膜",
+      "en": "Axion Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:flux_blank_axion"
+      ]
+    },
+    {
+      "id": "etched_filament_axion",
+      "ja": "アクシオン・微細導波路",
+      "en": "Axion Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:ribbon_foil_axion"
+      ]
+    },
+    {
+      "id": "bifilar_winding_axion",
+      "ja": "アクシオン・二重巻線",
+      "en": "Axion Bifilar Winding",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:ribbon_foil_axion",
+        "extendedpowah:dielectric_mesh_axion",
+        "extendedpowah:ribbon_foil_axion",
+        "extendedpowah:axion_condensate"
+      ]
+    },
+    {
+      "id": "thermal_fin_axion",
+      "ja": "アクシオン・熱交換フィン",
+      "en": "Axion Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:ferrite_tile_axion",
+        "extendedpowah:ribbon_foil_axion",
+        "extendedpowah:dielectric_mesh_axion",
+        "extendedpowah:crystal_block_axion"
+      ]
+    },
+    {
+      "id": "laminated_board_axion",
+      "ja": "アクシオン・積層基板",
+      "en": "Axion Laminated Board",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_axion",
+        "extendedpowah:etched_filament_axion",
+        "extendedpowah:ribbon_foil_axion",
+        "extendedpowah:crystal_axion"
+      ]
+    },
+    {
+      "id": "phase_lens_axion",
+      "ja": "アクシオン・位相レンズ",
+      "en": "Axion Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 1690000,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:etched_filament_axion",
+        "extendedpowah:dielectric_mesh_axion",
+        "extendedpowah:crystal_axion",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_axion",
+      "ja": "アクシオン・複合装甲",
+      "en": "Axion Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:ferrite_tile_axion",
+        "extendedpowah:dielectric_mesh_axion",
+        "extendedpowah:ferrite_tile_axion",
+        "extendedpowah:capacitor_axion"
+      ]
+    },
+    {
+      "id": "induction_rotor_axion",
+      "ja": "アクシオン・誘導回転子",
+      "en": "Axion Induction Rotor",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:bifilar_winding_axion",
+        "extendedpowah:thermal_fin_axion",
+        "extendedpowah:ribbon_foil_axion",
+        "extendedpowah:capacitor_axion",
+        "extendedpowah:sideband_photon",
+        "extendedpowah:photonic_wafer",
+        "extendedpowah:casimir_plate"
+      ]
+    },
+    {
+      "id": "charge_stack_axion",
+      "ja": "アクシオン・蓄電積層体",
+      "en": "Axion Charge Stack",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:laminated_board_axion",
+        "extendedpowah:dielectric_mesh_axion",
+        "extendedpowah:bifilar_winding_axion",
+        "extendedpowah:capacitor_axion",
+        "extendedpowah:sideband_photon",
+        "extendedpowah:superconductor",
+        "extendedpowah:neutron_lamella"
+      ]
+    },
+    {
+      "id": "relay_array_axion",
+      "ja": "アクシオン・干渉アンテナ",
+      "en": "Axion Interference Array",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:phase_lens_axion",
+        "extendedpowah:etched_filament_axion",
+        "extendedpowah:bifilar_winding_axion",
+        "extendedpowah:capacitor_axion",
+        "extendedpowah:sideband_photon",
+        "extendedpowah:copper_foil",
+        "extendedpowah:quark_plasma"
+      ]
+    },
+    {
+      "id": "pressure_valve_axion",
+      "ja": "アクシオン・差圧弁",
+      "en": "Axion Differential Valve",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:thermal_fin_axion",
+        "extendedpowah:ceramic_shell_axion",
+        "extendedpowah:dielectric_mesh_axion",
+        "extendedpowah:capacitor_axion",
+        "extendedpowah:sideband_photon",
+        "extendedpowah:photonic_wafer",
+        "extendedpowah:casimir_plate"
+      ]
+    },
+    {
+      "id": "routing_fork_axion",
+      "ja": "アクシオン・分岐整流器",
+      "en": "Axion Routing Fork",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:laminated_board_axion",
+        "extendedpowah:bifilar_winding_axion",
+        "extendedpowah:etched_filament_axion",
+        "extendedpowah:capacitor_axion",
+        "extendedpowah:sideband_photon",
+        "extendedpowah:superconductor",
+        "extendedpowah:neutron_lamella"
+      ]
+    },
+    {
+      "id": "servo_core_axion",
+      "ja": "アクシオン・制御演算核",
+      "en": "Axion Servo Core",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:phase_lens_axion",
+        "extendedpowah:laminated_board_axion",
+        "extendedpowah:etched_filament_axion",
+        "extendedpowah:capacitor_axion",
+        "extendedpowah:sideband_photon",
+        "extendedpowah:copper_foil",
+        "extendedpowah:quark_plasma"
+      ]
+    },
+    {
+      "id": "field_harness_axion",
+      "ja": "アクシオン・場結合ハーネス",
+      "en": "Axion Field Harness",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 12,
+      "inputs": [
+        "extendedpowah:ceramic_shell_axion",
+        "extendedpowah:laminated_board_axion",
+        "extendedpowah:bifilar_winding_axion",
+        "extendedpowah:capacitor_axion",
+        "extendedpowah:sideband_photon",
+        "extendedpowah:photonic_wafer",
+        "extendedpowah:casimir_plate"
+      ]
+    },
+    {
+      "id": "flux_blank_neutralino",
+      "ja": "ニュートラリーノ・磁束母材",
+      "en": "Neutralino Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:quark_core",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "extendedpowah:neutralino_relic"
+      ]
+    },
+    {
+      "id": "alloy_grit_neutralino",
+      "ja": "ニュートラリーノ・磁性微粉",
+      "en": "Neutralino Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:flux_blank_neutralino"
+      ]
+    },
+    {
+      "id": "ferrite_tile_neutralino",
+      "ja": "ニュートラリーノ・焼結フェライト",
+      "en": "Neutralino Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:alloy_grit_neutralino"
+      ]
+    },
+    {
+      "id": "ribbon_foil_neutralino",
+      "ja": "ニュートラリーノ・導電薄帯",
+      "en": "Neutralino Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:ferrite_tile_neutralino"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_neutralino",
+      "ja": "ニュートラリーノ・絶縁織膜",
+      "en": "Neutralino Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:flux_blank_neutralino"
+      ]
+    },
+    {
+      "id": "etched_filament_neutralino",
+      "ja": "ニュートラリーノ・微細導波路",
+      "en": "Neutralino Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:ribbon_foil_neutralino"
+      ]
+    },
+    {
+      "id": "bifilar_winding_neutralino",
+      "ja": "ニュートラリーノ・二重巻線",
+      "en": "Neutralino Bifilar Winding",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:ribbon_foil_neutralino",
+        "extendedpowah:dielectric_mesh_neutralino",
+        "extendedpowah:ribbon_foil_neutralino",
+        "extendedpowah:neutralino_relic"
+      ]
+    },
+    {
+      "id": "thermal_fin_neutralino",
+      "ja": "ニュートラリーノ・熱交換フィン",
+      "en": "Neutralino Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:ferrite_tile_neutralino",
+        "extendedpowah:ribbon_foil_neutralino",
+        "extendedpowah:dielectric_mesh_neutralino",
+        "extendedpowah:crystal_block_neutralino"
+      ]
+    },
+    {
+      "id": "laminated_board_neutralino",
+      "ja": "ニュートラリーノ・積層基板",
+      "en": "Neutralino Laminated Board",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_neutralino",
+        "extendedpowah:etched_filament_neutralino",
+        "extendedpowah:ribbon_foil_neutralino",
+        "extendedpowah:crystal_neutralino"
+      ]
+    },
+    {
+      "id": "phase_lens_neutralino",
+      "ja": "ニュートラリーノ・位相レンズ",
+      "en": "Neutralino Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 1960000,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:etched_filament_neutralino",
+        "extendedpowah:dielectric_mesh_neutralino",
+        "extendedpowah:crystal_neutralino",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_neutralino",
+      "ja": "ニュートラリーノ・複合装甲",
+      "en": "Neutralino Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:ferrite_tile_neutralino",
+        "extendedpowah:dielectric_mesh_neutralino",
+        "extendedpowah:ferrite_tile_neutralino",
+        "extendedpowah:capacitor_neutralino"
+      ]
+    },
+    {
+      "id": "induction_rotor_neutralino",
+      "ja": "ニュートラリーノ・誘導回転子",
+      "en": "Neutralino Induction Rotor",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:bifilar_winding_neutralino",
+        "extendedpowah:thermal_fin_neutralino",
+        "extendedpowah:ribbon_foil_neutralino",
+        "extendedpowah:capacitor_neutralino",
+        "extendedpowah:drift_electron",
+        "extendedpowah:photonic_wafer",
+        "extendedpowah:casimir_plate"
+      ]
+    },
+    {
+      "id": "charge_stack_neutralino",
+      "ja": "ニュートラリーノ・蓄電積層体",
+      "en": "Neutralino Charge Stack",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:laminated_board_neutralino",
+        "extendedpowah:dielectric_mesh_neutralino",
+        "extendedpowah:bifilar_winding_neutralino",
+        "extendedpowah:capacitor_neutralino",
+        "extendedpowah:drift_electron",
+        "extendedpowah:superconductor",
+        "extendedpowah:neutron_lamella"
+      ]
+    },
+    {
+      "id": "relay_array_neutralino",
+      "ja": "ニュートラリーノ・干渉アンテナ",
+      "en": "Neutralino Interference Array",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:phase_lens_neutralino",
+        "extendedpowah:etched_filament_neutralino",
+        "extendedpowah:bifilar_winding_neutralino",
+        "extendedpowah:capacitor_neutralino",
+        "extendedpowah:drift_electron",
+        "extendedpowah:copper_foil",
+        "extendedpowah:quark_plasma"
+      ]
+    },
+    {
+      "id": "pressure_valve_neutralino",
+      "ja": "ニュートラリーノ・差圧弁",
+      "en": "Neutralino Differential Valve",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:thermal_fin_neutralino",
+        "extendedpowah:ceramic_shell_neutralino",
+        "extendedpowah:dielectric_mesh_neutralino",
+        "extendedpowah:capacitor_neutralino",
+        "extendedpowah:drift_electron",
+        "extendedpowah:photonic_wafer",
+        "extendedpowah:casimir_plate"
+      ]
+    },
+    {
+      "id": "routing_fork_neutralino",
+      "ja": "ニュートラリーノ・分岐整流器",
+      "en": "Neutralino Routing Fork",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:laminated_board_neutralino",
+        "extendedpowah:bifilar_winding_neutralino",
+        "extendedpowah:etched_filament_neutralino",
+        "extendedpowah:capacitor_neutralino",
+        "extendedpowah:drift_electron",
+        "extendedpowah:superconductor",
+        "extendedpowah:neutron_lamella"
+      ]
+    },
+    {
+      "id": "servo_core_neutralino",
+      "ja": "ニュートラリーノ・制御演算核",
+      "en": "Neutralino Servo Core",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:phase_lens_neutralino",
+        "extendedpowah:laminated_board_neutralino",
+        "extendedpowah:etched_filament_neutralino",
+        "extendedpowah:capacitor_neutralino",
+        "extendedpowah:drift_electron",
+        "extendedpowah:copper_foil",
+        "extendedpowah:quark_plasma"
+      ]
+    },
+    {
+      "id": "field_harness_neutralino",
+      "ja": "ニュートラリーノ・場結合ハーネス",
+      "en": "Neutralino Field Harness",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 13,
+      "inputs": [
+        "extendedpowah:ceramic_shell_neutralino",
+        "extendedpowah:laminated_board_neutralino",
+        "extendedpowah:bifilar_winding_neutralino",
+        "extendedpowah:capacitor_neutralino",
+        "extendedpowah:drift_electron",
+        "extendedpowah:photonic_wafer",
+        "extendedpowah:casimir_plate"
+      ]
+    },
+    {
+      "id": "flux_blank_gravitino",
+      "ja": "グラビティーノ・磁束母材",
+      "en": "Gravitino Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:tachyon_particle",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "extendedpowah:gravitino_residue"
+      ]
+    },
+    {
+      "id": "alloy_grit_gravitino",
+      "ja": "グラビティーノ・磁性微粉",
+      "en": "Gravitino Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:flux_blank_gravitino"
+      ]
+    },
+    {
+      "id": "ferrite_tile_gravitino",
+      "ja": "グラビティーノ・焼結フェライト",
+      "en": "Gravitino Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:alloy_grit_gravitino"
+      ]
+    },
+    {
+      "id": "ribbon_foil_gravitino",
+      "ja": "グラビティーノ・導電薄帯",
+      "en": "Gravitino Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:ferrite_tile_gravitino"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_gravitino",
+      "ja": "グラビティーノ・絶縁織膜",
+      "en": "Gravitino Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:flux_blank_gravitino"
+      ]
+    },
+    {
+      "id": "etched_filament_gravitino",
+      "ja": "グラビティーノ・微細導波路",
+      "en": "Gravitino Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:ribbon_foil_gravitino"
+      ]
+    },
+    {
+      "id": "bifilar_winding_gravitino",
+      "ja": "グラビティーノ・二重巻線",
+      "en": "Gravitino Bifilar Winding",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:ribbon_foil_gravitino",
+        "extendedpowah:dielectric_mesh_gravitino",
+        "extendedpowah:ribbon_foil_gravitino",
+        "extendedpowah:gravitino_residue"
+      ]
+    },
+    {
+      "id": "thermal_fin_gravitino",
+      "ja": "グラビティーノ・熱交換フィン",
+      "en": "Gravitino Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:ferrite_tile_gravitino",
+        "extendedpowah:ribbon_foil_gravitino",
+        "extendedpowah:dielectric_mesh_gravitino",
+        "extendedpowah:crystal_block_gravitino"
+      ]
+    },
+    {
+      "id": "laminated_board_gravitino",
+      "ja": "グラビティーノ・積層基板",
+      "en": "Gravitino Laminated Board",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_gravitino",
+        "extendedpowah:etched_filament_gravitino",
+        "extendedpowah:ribbon_foil_gravitino",
+        "extendedpowah:crystal_gravitino"
+      ]
+    },
+    {
+      "id": "phase_lens_gravitino",
+      "ja": "グラビティーノ・位相レンズ",
+      "en": "Gravitino Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 2250000,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:etched_filament_gravitino",
+        "extendedpowah:dielectric_mesh_gravitino",
+        "extendedpowah:crystal_gravitino",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_gravitino",
+      "ja": "グラビティーノ・複合装甲",
+      "en": "Gravitino Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:ferrite_tile_gravitino",
+        "extendedpowah:dielectric_mesh_gravitino",
+        "extendedpowah:ferrite_tile_gravitino",
+        "extendedpowah:capacitor_gravitino"
+      ]
+    },
+    {
+      "id": "induction_rotor_gravitino",
+      "ja": "グラビティーノ・誘導回転子",
+      "en": "Gravitino Induction Rotor",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:bifilar_winding_gravitino",
+        "extendedpowah:thermal_fin_gravitino",
+        "extendedpowah:ribbon_foil_gravitino",
+        "extendedpowah:capacitor_gravitino",
+        "extendedpowah:secondary_muon",
+        "extendedpowah:photonic_wafer",
+        "extendedpowah:casimir_plate"
+      ]
+    },
+    {
+      "id": "charge_stack_gravitino",
+      "ja": "グラビティーノ・蓄電積層体",
+      "en": "Gravitino Charge Stack",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:laminated_board_gravitino",
+        "extendedpowah:dielectric_mesh_gravitino",
+        "extendedpowah:bifilar_winding_gravitino",
+        "extendedpowah:capacitor_gravitino",
+        "extendedpowah:secondary_muon",
+        "extendedpowah:superconductor",
+        "extendedpowah:neutron_lamella"
+      ]
+    },
+    {
+      "id": "relay_array_gravitino",
+      "ja": "グラビティーノ・干渉アンテナ",
+      "en": "Gravitino Interference Array",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:phase_lens_gravitino",
+        "extendedpowah:etched_filament_gravitino",
+        "extendedpowah:bifilar_winding_gravitino",
+        "extendedpowah:capacitor_gravitino",
+        "extendedpowah:secondary_muon",
+        "extendedpowah:copper_foil",
+        "extendedpowah:quark_plasma"
+      ]
+    },
+    {
+      "id": "pressure_valve_gravitino",
+      "ja": "グラビティーノ・差圧弁",
+      "en": "Gravitino Differential Valve",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:thermal_fin_gravitino",
+        "extendedpowah:ceramic_shell_gravitino",
+        "extendedpowah:dielectric_mesh_gravitino",
+        "extendedpowah:capacitor_gravitino",
+        "extendedpowah:secondary_muon",
+        "extendedpowah:photonic_wafer",
+        "extendedpowah:casimir_plate"
+      ]
+    },
+    {
+      "id": "routing_fork_gravitino",
+      "ja": "グラビティーノ・分岐整流器",
+      "en": "Gravitino Routing Fork",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:laminated_board_gravitino",
+        "extendedpowah:bifilar_winding_gravitino",
+        "extendedpowah:etched_filament_gravitino",
+        "extendedpowah:capacitor_gravitino",
+        "extendedpowah:secondary_muon",
+        "extendedpowah:superconductor",
+        "extendedpowah:neutron_lamella"
+      ]
+    },
+    {
+      "id": "servo_core_gravitino",
+      "ja": "グラビティーノ・制御演算核",
+      "en": "Gravitino Servo Core",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:phase_lens_gravitino",
+        "extendedpowah:laminated_board_gravitino",
+        "extendedpowah:etched_filament_gravitino",
+        "extendedpowah:capacitor_gravitino",
+        "extendedpowah:secondary_muon",
+        "extendedpowah:copper_foil",
+        "extendedpowah:quark_plasma"
+      ]
+    },
+    {
+      "id": "field_harness_gravitino",
+      "ja": "グラビティーノ・場結合ハーネス",
+      "en": "Gravitino Field Harness",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 14,
+      "inputs": [
+        "extendedpowah:ceramic_shell_gravitino",
+        "extendedpowah:laminated_board_gravitino",
+        "extendedpowah:bifilar_winding_gravitino",
+        "extendedpowah:capacitor_gravitino",
+        "extendedpowah:secondary_muon",
+        "extendedpowah:photonic_wafer",
+        "extendedpowah:casimir_plate"
+      ]
+    },
+    {
+      "id": "flux_blank_inflaton",
+      "ja": "インフラトン・磁束母材",
+      "en": "Inflaton Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:higgs_core",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "extendedpowah:inflaton_mode"
+      ]
+    },
+    {
+      "id": "alloy_grit_inflaton",
+      "ja": "インフラトン・磁性微粉",
+      "en": "Inflaton Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:flux_blank_inflaton"
+      ]
+    },
+    {
+      "id": "ferrite_tile_inflaton",
+      "ja": "インフラトン・焼結フェライト",
+      "en": "Inflaton Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:alloy_grit_inflaton"
+      ]
+    },
+    {
+      "id": "ribbon_foil_inflaton",
+      "ja": "インフラトン・導電薄帯",
+      "en": "Inflaton Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:ferrite_tile_inflaton"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_inflaton",
+      "ja": "インフラトン・絶縁織膜",
+      "en": "Inflaton Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:flux_blank_inflaton"
+      ]
+    },
+    {
+      "id": "etched_filament_inflaton",
+      "ja": "インフラトン・微細導波路",
+      "en": "Inflaton Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:ribbon_foil_inflaton"
+      ]
+    },
+    {
+      "id": "bifilar_winding_inflaton",
+      "ja": "インフラトン・二重巻線",
+      "en": "Inflaton Bifilar Winding",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:ribbon_foil_inflaton",
+        "extendedpowah:dielectric_mesh_inflaton",
+        "extendedpowah:ribbon_foil_inflaton",
+        "extendedpowah:inflaton_mode"
+      ]
+    },
+    {
+      "id": "thermal_fin_inflaton",
+      "ja": "インフラトン・熱交換フィン",
+      "en": "Inflaton Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:ferrite_tile_inflaton",
+        "extendedpowah:ribbon_foil_inflaton",
+        "extendedpowah:dielectric_mesh_inflaton",
+        "extendedpowah:crystal_block_inflaton"
+      ]
+    },
+    {
+      "id": "laminated_board_inflaton",
+      "ja": "インフラトン・積層基板",
+      "en": "Inflaton Laminated Board",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_inflaton",
+        "extendedpowah:etched_filament_inflaton",
+        "extendedpowah:ribbon_foil_inflaton",
+        "extendedpowah:crystal_inflaton"
+      ]
+    },
+    {
+      "id": "phase_lens_inflaton",
+      "ja": "インフラトン・位相レンズ",
+      "en": "Inflaton Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 2560000,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:etched_filament_inflaton",
+        "extendedpowah:dielectric_mesh_inflaton",
+        "extendedpowah:crystal_inflaton",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_inflaton",
+      "ja": "インフラトン・複合装甲",
+      "en": "Inflaton Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:ferrite_tile_inflaton",
+        "extendedpowah:dielectric_mesh_inflaton",
+        "extendedpowah:ferrite_tile_inflaton",
+        "extendedpowah:capacitor_inflaton"
+      ]
+    },
+    {
+      "id": "induction_rotor_inflaton",
+      "ja": "インフラトン・誘導回転子",
+      "en": "Inflaton Induction Rotor",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:bifilar_winding_inflaton",
+        "extendedpowah:thermal_fin_inflaton",
+        "extendedpowah:ribbon_foil_inflaton",
+        "extendedpowah:capacitor_inflaton",
+        "extendedpowah:relic_bubble",
+        "extendedpowah:photonic_wafer",
+        "extendedpowah:casimir_plate"
+      ]
+    },
+    {
+      "id": "charge_stack_inflaton",
+      "ja": "インフラトン・蓄電積層体",
+      "en": "Inflaton Charge Stack",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:laminated_board_inflaton",
+        "extendedpowah:dielectric_mesh_inflaton",
+        "extendedpowah:bifilar_winding_inflaton",
+        "extendedpowah:capacitor_inflaton",
+        "extendedpowah:relic_bubble",
+        "extendedpowah:superconductor",
+        "extendedpowah:neutron_lamella"
+      ]
+    },
+    {
+      "id": "relay_array_inflaton",
+      "ja": "インフラトン・干渉アンテナ",
+      "en": "Inflaton Interference Array",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:phase_lens_inflaton",
+        "extendedpowah:etched_filament_inflaton",
+        "extendedpowah:bifilar_winding_inflaton",
+        "extendedpowah:capacitor_inflaton",
+        "extendedpowah:relic_bubble",
+        "extendedpowah:copper_foil",
+        "extendedpowah:quark_plasma"
+      ]
+    },
+    {
+      "id": "pressure_valve_inflaton",
+      "ja": "インフラトン・差圧弁",
+      "en": "Inflaton Differential Valve",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:thermal_fin_inflaton",
+        "extendedpowah:ceramic_shell_inflaton",
+        "extendedpowah:dielectric_mesh_inflaton",
+        "extendedpowah:capacitor_inflaton",
+        "extendedpowah:relic_bubble",
+        "extendedpowah:photonic_wafer",
+        "extendedpowah:casimir_plate"
+      ]
+    },
+    {
+      "id": "routing_fork_inflaton",
+      "ja": "インフラトン・分岐整流器",
+      "en": "Inflaton Routing Fork",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:laminated_board_inflaton",
+        "extendedpowah:bifilar_winding_inflaton",
+        "extendedpowah:etched_filament_inflaton",
+        "extendedpowah:capacitor_inflaton",
+        "extendedpowah:relic_bubble",
+        "extendedpowah:superconductor",
+        "extendedpowah:neutron_lamella"
+      ]
+    },
+    {
+      "id": "servo_core_inflaton",
+      "ja": "インフラトン・制御演算核",
+      "en": "Inflaton Servo Core",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:phase_lens_inflaton",
+        "extendedpowah:laminated_board_inflaton",
+        "extendedpowah:etched_filament_inflaton",
+        "extendedpowah:capacitor_inflaton",
+        "extendedpowah:relic_bubble",
+        "extendedpowah:copper_foil",
+        "extendedpowah:quark_plasma"
+      ]
+    },
+    {
+      "id": "field_harness_inflaton",
+      "ja": "インフラトン・場結合ハーネス",
+      "en": "Inflaton Field Harness",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 15,
+      "inputs": [
+        "extendedpowah:ceramic_shell_inflaton",
+        "extendedpowah:laminated_board_inflaton",
+        "extendedpowah:bifilar_winding_inflaton",
+        "extendedpowah:capacitor_inflaton",
+        "extendedpowah:relic_bubble",
+        "extendedpowah:photonic_wafer",
+        "extendedpowah:casimir_plate"
+      ]
+    },
+    {
+      "id": "flux_blank_planck",
+      "ja": "プランク・磁束母材",
+      "en": "Planck Flux Blank",
+      "station": "table",
+      "count": 8,
+      "energy": 0,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:higgs_core",
+        "minecraft:copper_ingot",
+        "minecraft:redstone",
+        "extendedpowah:planck_metric"
+      ]
+    },
+    {
+      "id": "alloy_grit_planck",
+      "ja": "プランク・磁性微粉",
+      "en": "Planck Magnetic Grit",
+      "station": "impact_crusher",
+      "count": 3,
+      "energy": 4000,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:flux_blank_planck"
+      ]
+    },
+    {
+      "id": "ferrite_tile_planck",
+      "ja": "プランク・焼結フェライト",
+      "en": "Planck Sintered Ferrite",
+      "station": "electric_smelter",
+      "count": 1,
+      "energy": 2000,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:alloy_grit_planck"
+      ]
+    },
+    {
+      "id": "ribbon_foil_planck",
+      "ja": "プランク・導電薄帯",
+      "en": "Planck Conductive Ribbon",
+      "station": "rolling_mill",
+      "count": 3,
+      "energy": 8000,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:ferrite_tile_planck"
+      ]
+    },
+    {
+      "id": "dielectric_mesh_planck",
+      "ja": "プランク・絶縁織膜",
+      "en": "Planck Dielectric Mesh",
+      "station": "centrifuge",
+      "count": 2,
+      "energy": 16000,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:flux_blank_planck"
+      ]
+    },
+    {
+      "id": "etched_filament_planck",
+      "ja": "プランク・微細導波路",
+      "en": "Planck Etched Waveguide",
+      "station": "laser_etcher",
+      "count": 2,
+      "energy": 32000,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:ribbon_foil_planck"
+      ]
+    },
+    {
+      "id": "bifilar_winding_planck",
+      "ja": "プランク・二重巻線",
+      "en": "Planck Bifilar Winding",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:ribbon_foil_planck",
+        "extendedpowah:dielectric_mesh_planck",
+        "extendedpowah:ribbon_foil_planck",
+        "extendedpowah:planck_metric"
+      ]
+    },
+    {
+      "id": "thermal_fin_planck",
+      "ja": "プランク・熱交換フィン",
+      "en": "Planck Heat Exchanger Fin",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:ferrite_tile_planck",
+        "extendedpowah:ribbon_foil_planck",
+        "extendedpowah:dielectric_mesh_planck",
+        "extendedpowah:crystal_block_planck"
+      ]
+    },
+    {
+      "id": "laminated_board_planck",
+      "ja": "プランク・積層基板",
+      "en": "Planck Laminated Board",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:dielectric_mesh_planck",
+        "extendedpowah:etched_filament_planck",
+        "extendedpowah:ribbon_foil_planck",
+        "extendedpowah:crystal_planck"
+      ]
+    },
+    {
+      "id": "phase_lens_planck",
+      "ja": "プランク・位相レンズ",
+      "en": "Planck Phase Lens",
+      "station": "orb",
+      "count": 1,
+      "energy": 2890000,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:etched_filament_planck",
+        "extendedpowah:dielectric_mesh_planck",
+        "extendedpowah:crystal_planck",
+        "minecraft:glass"
+      ]
+    },
+    {
+      "id": "ceramic_shell_planck",
+      "ja": "プランク・複合装甲",
+      "en": "Planck Composite Shell",
+      "station": "table",
+      "count": 2,
+      "energy": 0,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:ferrite_tile_planck",
+        "extendedpowah:dielectric_mesh_planck",
+        "extendedpowah:ferrite_tile_planck",
+        "extendedpowah:capacitor_planck"
+      ]
+    },
+    {
+      "id": "induction_rotor_planck",
+      "ja": "プランク・誘導回転子",
+      "en": "Planck Induction Rotor",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:bifilar_winding_planck",
+        "extendedpowah:thermal_fin_planck",
+        "extendedpowah:ribbon_foil_planck",
+        "extendedpowah:capacitor_planck",
+        "extendedpowah:metric_fluctuation",
+        "extendedpowah:photonic_wafer",
+        "extendedpowah:casimir_plate"
+      ]
+    },
+    {
+      "id": "charge_stack_planck",
+      "ja": "プランク・蓄電積層体",
+      "en": "Planck Charge Stack",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:laminated_board_planck",
+        "extendedpowah:dielectric_mesh_planck",
+        "extendedpowah:bifilar_winding_planck",
+        "extendedpowah:capacitor_planck",
+        "extendedpowah:metric_fluctuation",
+        "extendedpowah:superconductor",
+        "extendedpowah:neutron_lamella"
+      ]
+    },
+    {
+      "id": "relay_array_planck",
+      "ja": "プランク・干渉アンテナ",
+      "en": "Planck Interference Array",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:phase_lens_planck",
+        "extendedpowah:etched_filament_planck",
+        "extendedpowah:bifilar_winding_planck",
+        "extendedpowah:capacitor_planck",
+        "extendedpowah:metric_fluctuation",
+        "extendedpowah:copper_foil",
+        "extendedpowah:quark_plasma"
+      ]
+    },
+    {
+      "id": "pressure_valve_planck",
+      "ja": "プランク・差圧弁",
+      "en": "Planck Differential Valve",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:thermal_fin_planck",
+        "extendedpowah:ceramic_shell_planck",
+        "extendedpowah:dielectric_mesh_planck",
+        "extendedpowah:capacitor_planck",
+        "extendedpowah:metric_fluctuation",
+        "extendedpowah:photonic_wafer",
+        "extendedpowah:casimir_plate"
+      ]
+    },
+    {
+      "id": "routing_fork_planck",
+      "ja": "プランク・分岐整流器",
+      "en": "Planck Routing Fork",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:laminated_board_planck",
+        "extendedpowah:bifilar_winding_planck",
+        "extendedpowah:etched_filament_planck",
+        "extendedpowah:capacitor_planck",
+        "extendedpowah:metric_fluctuation",
+        "extendedpowah:superconductor",
+        "extendedpowah:neutron_lamella"
+      ]
+    },
+    {
+      "id": "servo_core_planck",
+      "ja": "プランク・制御演算核",
+      "en": "Planck Servo Core",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:phase_lens_planck",
+        "extendedpowah:laminated_board_planck",
+        "extendedpowah:etched_filament_planck",
+        "extendedpowah:capacitor_planck",
+        "extendedpowah:metric_fluctuation",
+        "extendedpowah:copper_foil",
+        "extendedpowah:quark_plasma"
+      ]
+    },
+    {
+      "id": "field_harness_planck",
+      "ja": "プランク・場結合ハーネス",
+      "en": "Planck Field Harness",
+      "station": "table",
+      "count": 1,
+      "energy": 0,
+      "rank": 16,
+      "inputs": [
+        "extendedpowah:ceramic_shell_planck",
+        "extendedpowah:laminated_board_planck",
+        "extendedpowah:bifilar_winding_planck",
+        "extendedpowah:capacitor_planck",
+        "extendedpowah:metric_fluctuation",
+        "extendedpowah:photonic_wafer",
+        "extendedpowah:casimir_plate"
+      ]
+    }
+  ],
+  "upgrades": {
+    "electric_smelter_starter": "extendedpowah:flux_blank_starter",
+    "impact_crusher_starter": "extendedpowah:flux_blank_starter",
+    "rolling_mill_starter": "extendedpowah:flux_blank_starter",
+    "centrifuge_starter": "extendedpowah:flux_blank_starter",
+    "laser_etcher_starter": "extendedpowah:flux_blank_starter",
+    "resonance_drill_starter": "extendedpowah:field_harness_starter",
+    "phase_blade_starter": "extendedpowah:induction_rotor_starter",
+    "frame_projector_starter": "extendedpowah:field_harness_starter",
+    "flux_probe_starter": "extendedpowah:servo_core_starter",
+    "gravity_ring_starter": "extendedpowah:relay_array_starter",
+    "reach_bracelet_starter": "extendedpowah:routing_fork_starter",
+    "vitality_necklace_starter": "extendedpowah:charge_stack_starter",
+    "field_helmet_starter": "extendedpowah:field_harness_starter",
+    "field_chestplate_starter": "extendedpowah:pressure_valve_starter",
+    "field_leggings_starter": "extendedpowah:field_harness_starter",
+    "field_boots_starter": "extendedpowah:field_harness_starter",
+    "electric_smelter_basic": "extendedpowah:induction_rotor_basic",
+    "impact_crusher_basic": "extendedpowah:servo_core_basic",
+    "rolling_mill_basic": "extendedpowah:routing_fork_basic",
+    "centrifuge_basic": "extendedpowah:pressure_valve_basic",
+    "laser_etcher_basic": "extendedpowah:servo_core_basic",
+    "resonance_drill_basic": "extendedpowah:field_harness_basic",
+    "phase_blade_basic": "extendedpowah:induction_rotor_basic",
+    "frame_projector_basic": "extendedpowah:field_harness_basic",
+    "flux_probe_basic": "extendedpowah:servo_core_basic",
+    "gravity_ring_basic": "extendedpowah:relay_array_basic",
+    "reach_bracelet_basic": "extendedpowah:routing_fork_basic",
+    "vitality_necklace_basic": "extendedpowah:charge_stack_basic",
+    "field_helmet_basic": "extendedpowah:field_harness_basic",
+    "field_chestplate_basic": "extendedpowah:pressure_valve_basic",
+    "field_leggings_basic": "extendedpowah:field_harness_basic",
+    "field_boots_basic": "extendedpowah:field_harness_basic",
+    "electric_smelter_hardened": "extendedpowah:induction_rotor_hardened",
+    "impact_crusher_hardened": "extendedpowah:servo_core_hardened",
+    "rolling_mill_hardened": "extendedpowah:routing_fork_hardened",
+    "centrifuge_hardened": "extendedpowah:pressure_valve_hardened",
+    "laser_etcher_hardened": "extendedpowah:servo_core_hardened",
+    "resonance_drill_hardened": "extendedpowah:field_harness_hardened",
+    "phase_blade_hardened": "extendedpowah:induction_rotor_hardened",
+    "frame_projector_hardened": "extendedpowah:field_harness_hardened",
+    "flux_probe_hardened": "extendedpowah:servo_core_hardened",
+    "gravity_ring_hardened": "extendedpowah:relay_array_hardened",
+    "reach_bracelet_hardened": "extendedpowah:routing_fork_hardened",
+    "vitality_necklace_hardened": "extendedpowah:charge_stack_hardened",
+    "field_helmet_hardened": "extendedpowah:field_harness_hardened",
+    "field_chestplate_hardened": "extendedpowah:pressure_valve_hardened",
+    "field_leggings_hardened": "extendedpowah:field_harness_hardened",
+    "field_boots_hardened": "extendedpowah:field_harness_hardened",
+    "electric_smelter_blazing": "extendedpowah:induction_rotor_blazing",
+    "impact_crusher_blazing": "extendedpowah:servo_core_blazing",
+    "rolling_mill_blazing": "extendedpowah:routing_fork_blazing",
+    "centrifuge_blazing": "extendedpowah:pressure_valve_blazing",
+    "laser_etcher_blazing": "extendedpowah:servo_core_blazing",
+    "resonance_drill_blazing": "extendedpowah:field_harness_blazing",
+    "phase_blade_blazing": "extendedpowah:induction_rotor_blazing",
+    "frame_projector_blazing": "extendedpowah:field_harness_blazing",
+    "flux_probe_blazing": "extendedpowah:servo_core_blazing",
+    "gravity_ring_blazing": "extendedpowah:relay_array_blazing",
+    "reach_bracelet_blazing": "extendedpowah:routing_fork_blazing",
+    "vitality_necklace_blazing": "extendedpowah:charge_stack_blazing",
+    "field_helmet_blazing": "extendedpowah:field_harness_blazing",
+    "field_chestplate_blazing": "extendedpowah:pressure_valve_blazing",
+    "field_leggings_blazing": "extendedpowah:field_harness_blazing",
+    "field_boots_blazing": "extendedpowah:field_harness_blazing",
+    "electric_smelter_niotic": "extendedpowah:induction_rotor_niotic",
+    "impact_crusher_niotic": "extendedpowah:servo_core_niotic",
+    "rolling_mill_niotic": "extendedpowah:routing_fork_niotic",
+    "centrifuge_niotic": "extendedpowah:pressure_valve_niotic",
+    "laser_etcher_niotic": "extendedpowah:servo_core_niotic",
+    "resonance_drill_niotic": "extendedpowah:field_harness_niotic",
+    "phase_blade_niotic": "extendedpowah:induction_rotor_niotic",
+    "frame_projector_niotic": "extendedpowah:field_harness_niotic",
+    "flux_probe_niotic": "extendedpowah:servo_core_niotic",
+    "gravity_ring_niotic": "extendedpowah:relay_array_niotic",
+    "reach_bracelet_niotic": "extendedpowah:routing_fork_niotic",
+    "vitality_necklace_niotic": "extendedpowah:charge_stack_niotic",
+    "field_helmet_niotic": "extendedpowah:field_harness_niotic",
+    "field_chestplate_niotic": "extendedpowah:pressure_valve_niotic",
+    "field_leggings_niotic": "extendedpowah:field_harness_niotic",
+    "field_boots_niotic": "extendedpowah:field_harness_niotic",
+    "electric_smelter_spirited": "extendedpowah:induction_rotor_spirited",
+    "impact_crusher_spirited": "extendedpowah:servo_core_spirited",
+    "rolling_mill_spirited": "extendedpowah:routing_fork_spirited",
+    "centrifuge_spirited": "extendedpowah:pressure_valve_spirited",
+    "laser_etcher_spirited": "extendedpowah:servo_core_spirited",
+    "resonance_drill_spirited": "extendedpowah:field_harness_spirited",
+    "phase_blade_spirited": "extendedpowah:induction_rotor_spirited",
+    "frame_projector_spirited": "extendedpowah:field_harness_spirited",
+    "flux_probe_spirited": "extendedpowah:servo_core_spirited",
+    "gravity_ring_spirited": "extendedpowah:relay_array_spirited",
+    "reach_bracelet_spirited": "extendedpowah:routing_fork_spirited",
+    "vitality_necklace_spirited": "extendedpowah:charge_stack_spirited",
+    "field_helmet_spirited": "extendedpowah:field_harness_spirited",
+    "field_chestplate_spirited": "extendedpowah:pressure_valve_spirited",
+    "field_leggings_spirited": "extendedpowah:field_harness_spirited",
+    "field_boots_spirited": "extendedpowah:field_harness_spirited",
+    "electric_smelter_nitro": "extendedpowah:induction_rotor_nitro",
+    "impact_crusher_nitro": "extendedpowah:servo_core_nitro",
+    "rolling_mill_nitro": "extendedpowah:routing_fork_nitro",
+    "centrifuge_nitro": "extendedpowah:pressure_valve_nitro",
+    "laser_etcher_nitro": "extendedpowah:servo_core_nitro",
+    "resonance_drill_nitro": "extendedpowah:field_harness_nitro",
+    "phase_blade_nitro": "extendedpowah:induction_rotor_nitro",
+    "frame_projector_nitro": "extendedpowah:field_harness_nitro",
+    "flux_probe_nitro": "extendedpowah:servo_core_nitro",
+    "gravity_ring_nitro": "extendedpowah:relay_array_nitro",
+    "reach_bracelet_nitro": "extendedpowah:routing_fork_nitro",
+    "vitality_necklace_nitro": "extendedpowah:charge_stack_nitro",
+    "field_helmet_nitro": "extendedpowah:field_harness_nitro",
+    "field_chestplate_nitro": "extendedpowah:pressure_valve_nitro",
+    "field_leggings_nitro": "extendedpowah:field_harness_nitro",
+    "field_boots_nitro": "extendedpowah:field_harness_nitro",
+    "crystal_photon": "extendedpowah:bifilar_winding_photon",
+    "capacitor_photon": "extendedpowah:laminated_board_photon",
+    "crystal_block_photon": "extendedpowah:ceramic_shell_photon",
+    "solar_panel_photon": "extendedpowah:servo_core_photon",
+    "furnator_photon": "extendedpowah:induction_rotor_photon",
+    "magmator_photon": "extendedpowah:pressure_valve_photon",
+    "thermo_generator_photon": "extendedpowah:pressure_valve_photon",
+    "reactor_photon": "extendedpowah:induction_rotor_photon",
+    "energy_cell_photon": "extendedpowah:charge_stack_photon",
+    "ender_cell_photon": "extendedpowah:relay_array_photon",
+    "ender_gate_photon": "extendedpowah:relay_array_photon",
+    "player_transmitter_photon": "extendedpowah:relay_array_photon",
+    "battery_photon": "extendedpowah:charge_stack_photon",
+    "energy_hopper_photon": "extendedpowah:charge_stack_photon",
+    "energy_discharger_photon": "extendedpowah:routing_fork_photon",
+    "energizing_rod_photon": "extendedpowah:servo_core_photon",
+    "energizing_orb_photon": "extendedpowah:servo_core_photon",
+    "photon_collector_photon": "extendedpowah:servo_core_photon",
+    "particle_accelerator_photon": "extendedpowah:servo_core_photon",
+    "magnetic_coil_photon": "extendedpowah:induction_rotor_photon",
+    "energy_cable_photon": "extendedpowah:charge_stack_photon",
+    "quark_pipe_photon": "extendedpowah:servo_core_photon",
+    "phase_pipe_photon": "extendedpowah:relay_array_photon",
+    "item_pipe_photon": "extendedpowah:routing_fork_photon",
+    "fluid_pipe_photon": "extendedpowah:pressure_valve_photon",
+    "universal_pipe_photon": "extendedpowah:routing_fork_photon",
+    "plasma_source_photon": "extendedpowah:thermal_fin_photon",
+    "coolant_bucket_photon": "extendedpowah:phase_lens_photon",
+    "electric_smelter_photon": "extendedpowah:induction_rotor_photon",
+    "impact_crusher_photon": "extendedpowah:servo_core_photon",
+    "rolling_mill_photon": "extendedpowah:routing_fork_photon",
+    "centrifuge_photon": "extendedpowah:pressure_valve_photon",
+    "laser_etcher_photon": "extendedpowah:servo_core_photon",
+    "resonance_drill_photon": "extendedpowah:field_harness_photon",
+    "phase_blade_photon": "extendedpowah:induction_rotor_photon",
+    "frame_projector_photon": "extendedpowah:field_harness_photon",
+    "flux_probe_photon": "extendedpowah:servo_core_photon",
+    "gravity_ring_photon": "extendedpowah:relay_array_photon",
+    "reach_bracelet_photon": "extendedpowah:routing_fork_photon",
+    "vitality_necklace_photon": "extendedpowah:charge_stack_photon",
+    "field_helmet_photon": "extendedpowah:field_harness_photon",
+    "field_chestplate_photon": "extendedpowah:pressure_valve_photon",
+    "field_leggings_photon": "extendedpowah:field_harness_photon",
+    "field_boots_photon": "extendedpowah:field_harness_photon",
+    "crystal_gluon": "extendedpowah:bifilar_winding_gluon",
+    "capacitor_gluon": "extendedpowah:laminated_board_gluon",
+    "crystal_block_gluon": "extendedpowah:ceramic_shell_gluon",
+    "solar_panel_gluon": "extendedpowah:servo_core_gluon",
+    "furnator_gluon": "extendedpowah:induction_rotor_gluon",
+    "magmator_gluon": "extendedpowah:pressure_valve_gluon",
+    "thermo_generator_gluon": "extendedpowah:pressure_valve_gluon",
+    "reactor_gluon": "extendedpowah:induction_rotor_gluon",
+    "energy_cell_gluon": "extendedpowah:charge_stack_gluon",
+    "ender_cell_gluon": "extendedpowah:relay_array_gluon",
+    "ender_gate_gluon": "extendedpowah:relay_array_gluon",
+    "player_transmitter_gluon": "extendedpowah:relay_array_gluon",
+    "battery_gluon": "extendedpowah:charge_stack_gluon",
+    "energy_hopper_gluon": "extendedpowah:charge_stack_gluon",
+    "energy_discharger_gluon": "extendedpowah:routing_fork_gluon",
+    "energizing_rod_gluon": "extendedpowah:servo_core_gluon",
+    "energizing_orb_gluon": "extendedpowah:servo_core_gluon",
+    "photon_collector_gluon": "extendedpowah:servo_core_gluon",
+    "particle_accelerator_gluon": "extendedpowah:servo_core_gluon",
+    "magnetic_coil_gluon": "extendedpowah:induction_rotor_gluon",
+    "energy_cable_gluon": "extendedpowah:charge_stack_gluon",
+    "quark_pipe_gluon": "extendedpowah:servo_core_gluon",
+    "phase_pipe_gluon": "extendedpowah:relay_array_gluon",
+    "item_pipe_gluon": "extendedpowah:routing_fork_gluon",
+    "fluid_pipe_gluon": "extendedpowah:pressure_valve_gluon",
+    "universal_pipe_gluon": "extendedpowah:routing_fork_gluon",
+    "plasma_source_gluon": "extendedpowah:thermal_fin_gluon",
+    "coolant_bucket_gluon": "extendedpowah:phase_lens_gluon",
+    "electric_smelter_gluon": "extendedpowah:induction_rotor_gluon",
+    "impact_crusher_gluon": "extendedpowah:servo_core_gluon",
+    "rolling_mill_gluon": "extendedpowah:routing_fork_gluon",
+    "centrifuge_gluon": "extendedpowah:pressure_valve_gluon",
+    "laser_etcher_gluon": "extendedpowah:servo_core_gluon",
+    "resonance_drill_gluon": "extendedpowah:field_harness_gluon",
+    "phase_blade_gluon": "extendedpowah:induction_rotor_gluon",
+    "frame_projector_gluon": "extendedpowah:field_harness_gluon",
+    "flux_probe_gluon": "extendedpowah:servo_core_gluon",
+    "gravity_ring_gluon": "extendedpowah:relay_array_gluon",
+    "reach_bracelet_gluon": "extendedpowah:routing_fork_gluon",
+    "vitality_necklace_gluon": "extendedpowah:charge_stack_gluon",
+    "field_helmet_gluon": "extendedpowah:field_harness_gluon",
+    "field_chestplate_gluon": "extendedpowah:pressure_valve_gluon",
+    "field_leggings_gluon": "extendedpowah:field_harness_gluon",
+    "field_boots_gluon": "extendedpowah:field_harness_gluon",
+    "crystal_tachyon": "extendedpowah:bifilar_winding_tachyon",
+    "capacitor_tachyon": "extendedpowah:laminated_board_tachyon",
+    "crystal_block_tachyon": "extendedpowah:ceramic_shell_tachyon",
+    "solar_panel_tachyon": "extendedpowah:servo_core_tachyon",
+    "furnator_tachyon": "extendedpowah:induction_rotor_tachyon",
+    "magmator_tachyon": "extendedpowah:pressure_valve_tachyon",
+    "thermo_generator_tachyon": "extendedpowah:pressure_valve_tachyon",
+    "reactor_tachyon": "extendedpowah:induction_rotor_tachyon",
+    "energy_cell_tachyon": "extendedpowah:charge_stack_tachyon",
+    "ender_cell_tachyon": "extendedpowah:relay_array_tachyon",
+    "ender_gate_tachyon": "extendedpowah:relay_array_tachyon",
+    "player_transmitter_tachyon": "extendedpowah:relay_array_tachyon",
+    "battery_tachyon": "extendedpowah:charge_stack_tachyon",
+    "energy_hopper_tachyon": "extendedpowah:charge_stack_tachyon",
+    "energy_discharger_tachyon": "extendedpowah:routing_fork_tachyon",
+    "energizing_rod_tachyon": "extendedpowah:servo_core_tachyon",
+    "energizing_orb_tachyon": "extendedpowah:servo_core_tachyon",
+    "photon_collector_tachyon": "extendedpowah:servo_core_tachyon",
+    "particle_accelerator_tachyon": "extendedpowah:servo_core_tachyon",
+    "magnetic_coil_tachyon": "extendedpowah:induction_rotor_tachyon",
+    "energy_cable_tachyon": "extendedpowah:charge_stack_tachyon",
+    "quark_pipe_tachyon": "extendedpowah:servo_core_tachyon",
+    "phase_pipe_tachyon": "extendedpowah:relay_array_tachyon",
+    "item_pipe_tachyon": "extendedpowah:routing_fork_tachyon",
+    "fluid_pipe_tachyon": "extendedpowah:pressure_valve_tachyon",
+    "universal_pipe_tachyon": "extendedpowah:routing_fork_tachyon",
+    "plasma_source_tachyon": "extendedpowah:thermal_fin_tachyon",
+    "coolant_bucket_tachyon": "extendedpowah:phase_lens_tachyon",
+    "electric_smelter_tachyon": "extendedpowah:induction_rotor_tachyon",
+    "impact_crusher_tachyon": "extendedpowah:servo_core_tachyon",
+    "rolling_mill_tachyon": "extendedpowah:routing_fork_tachyon",
+    "centrifuge_tachyon": "extendedpowah:pressure_valve_tachyon",
+    "laser_etcher_tachyon": "extendedpowah:servo_core_tachyon",
+    "resonance_drill_tachyon": "extendedpowah:field_harness_tachyon",
+    "phase_blade_tachyon": "extendedpowah:induction_rotor_tachyon",
+    "frame_projector_tachyon": "extendedpowah:field_harness_tachyon",
+    "flux_probe_tachyon": "extendedpowah:servo_core_tachyon",
+    "gravity_ring_tachyon": "extendedpowah:relay_array_tachyon",
+    "reach_bracelet_tachyon": "extendedpowah:routing_fork_tachyon",
+    "vitality_necklace_tachyon": "extendedpowah:charge_stack_tachyon",
+    "field_helmet_tachyon": "extendedpowah:field_harness_tachyon",
+    "field_chestplate_tachyon": "extendedpowah:pressure_valve_tachyon",
+    "field_leggings_tachyon": "extendedpowah:field_harness_tachyon",
+    "field_boots_tachyon": "extendedpowah:field_harness_tachyon",
+    "crystal_higgs": "extendedpowah:bifilar_winding_higgs",
+    "capacitor_higgs": "extendedpowah:laminated_board_higgs",
+    "crystal_block_higgs": "extendedpowah:ceramic_shell_higgs",
+    "solar_panel_higgs": "extendedpowah:servo_core_higgs",
+    "furnator_higgs": "extendedpowah:induction_rotor_higgs",
+    "magmator_higgs": "extendedpowah:pressure_valve_higgs",
+    "thermo_generator_higgs": "extendedpowah:pressure_valve_higgs",
+    "reactor_higgs": "extendedpowah:induction_rotor_higgs",
+    "energy_cell_higgs": "extendedpowah:charge_stack_higgs",
+    "ender_cell_higgs": "extendedpowah:relay_array_higgs",
+    "ender_gate_higgs": "extendedpowah:relay_array_higgs",
+    "player_transmitter_higgs": "extendedpowah:relay_array_higgs",
+    "battery_higgs": "extendedpowah:charge_stack_higgs",
+    "energy_hopper_higgs": "extendedpowah:charge_stack_higgs",
+    "energy_discharger_higgs": "extendedpowah:routing_fork_higgs",
+    "energizing_rod_higgs": "extendedpowah:servo_core_higgs",
+    "energizing_orb_higgs": "extendedpowah:servo_core_higgs",
+    "photon_collector_higgs": "extendedpowah:servo_core_higgs",
+    "particle_accelerator_higgs": "extendedpowah:servo_core_higgs",
+    "magnetic_coil_higgs": "extendedpowah:induction_rotor_higgs",
+    "energy_cable_higgs": "extendedpowah:charge_stack_higgs",
+    "quark_pipe_higgs": "extendedpowah:servo_core_higgs",
+    "phase_pipe_higgs": "extendedpowah:relay_array_higgs",
+    "item_pipe_higgs": "extendedpowah:routing_fork_higgs",
+    "fluid_pipe_higgs": "extendedpowah:pressure_valve_higgs",
+    "universal_pipe_higgs": "extendedpowah:routing_fork_higgs",
+    "plasma_source_higgs": "extendedpowah:thermal_fin_higgs",
+    "coolant_bucket_higgs": "extendedpowah:phase_lens_higgs",
+    "electric_smelter_higgs": "extendedpowah:induction_rotor_higgs",
+    "impact_crusher_higgs": "extendedpowah:servo_core_higgs",
+    "rolling_mill_higgs": "extendedpowah:routing_fork_higgs",
+    "centrifuge_higgs": "extendedpowah:pressure_valve_higgs",
+    "laser_etcher_higgs": "extendedpowah:servo_core_higgs",
+    "resonance_drill_higgs": "extendedpowah:field_harness_higgs",
+    "phase_blade_higgs": "extendedpowah:induction_rotor_higgs",
+    "frame_projector_higgs": "extendedpowah:field_harness_higgs",
+    "flux_probe_higgs": "extendedpowah:servo_core_higgs",
+    "gravity_ring_higgs": "extendedpowah:relay_array_higgs",
+    "reach_bracelet_higgs": "extendedpowah:routing_fork_higgs",
+    "vitality_necklace_higgs": "extendedpowah:charge_stack_higgs",
+    "field_helmet_higgs": "extendedpowah:field_harness_higgs",
+    "field_chestplate_higgs": "extendedpowah:pressure_valve_higgs",
+    "field_leggings_higgs": "extendedpowah:field_harness_higgs",
+    "field_boots_higgs": "extendedpowah:field_harness_higgs",
+    "crystal_graviton": "extendedpowah:bifilar_winding_graviton",
+    "capacitor_graviton": "extendedpowah:laminated_board_graviton",
+    "crystal_block_graviton": "extendedpowah:ceramic_shell_graviton",
+    "solar_panel_graviton": "extendedpowah:servo_core_graviton",
+    "furnator_graviton": "extendedpowah:induction_rotor_graviton",
+    "magmator_graviton": "extendedpowah:pressure_valve_graviton",
+    "thermo_generator_graviton": "extendedpowah:pressure_valve_graviton",
+    "reactor_graviton": "extendedpowah:induction_rotor_graviton",
+    "energy_cell_graviton": "extendedpowah:charge_stack_graviton",
+    "ender_cell_graviton": "extendedpowah:relay_array_graviton",
+    "ender_gate_graviton": "extendedpowah:relay_array_graviton",
+    "player_transmitter_graviton": "extendedpowah:relay_array_graviton",
+    "battery_graviton": "extendedpowah:charge_stack_graviton",
+    "energy_hopper_graviton": "extendedpowah:charge_stack_graviton",
+    "energy_discharger_graviton": "extendedpowah:routing_fork_graviton",
+    "energizing_rod_graviton": "extendedpowah:servo_core_graviton",
+    "energizing_orb_graviton": "extendedpowah:servo_core_graviton",
+    "photon_collector_graviton": "extendedpowah:servo_core_graviton",
+    "particle_accelerator_graviton": "extendedpowah:servo_core_graviton",
+    "magnetic_coil_graviton": "extendedpowah:induction_rotor_graviton",
+    "energy_cable_graviton": "extendedpowah:charge_stack_graviton",
+    "quark_pipe_graviton": "extendedpowah:servo_core_graviton",
+    "phase_pipe_graviton": "extendedpowah:relay_array_graviton",
+    "item_pipe_graviton": "extendedpowah:routing_fork_graviton",
+    "fluid_pipe_graviton": "extendedpowah:pressure_valve_graviton",
+    "universal_pipe_graviton": "extendedpowah:routing_fork_graviton",
+    "plasma_source_graviton": "extendedpowah:thermal_fin_graviton",
+    "coolant_bucket_graviton": "extendedpowah:phase_lens_graviton",
+    "electric_smelter_graviton": "extendedpowah:induction_rotor_graviton",
+    "impact_crusher_graviton": "extendedpowah:servo_core_graviton",
+    "rolling_mill_graviton": "extendedpowah:routing_fork_graviton",
+    "centrifuge_graviton": "extendedpowah:pressure_valve_graviton",
+    "laser_etcher_graviton": "extendedpowah:servo_core_graviton",
+    "resonance_drill_graviton": "extendedpowah:field_harness_graviton",
+    "phase_blade_graviton": "extendedpowah:induction_rotor_graviton",
+    "frame_projector_graviton": "extendedpowah:field_harness_graviton",
+    "flux_probe_graviton": "extendedpowah:servo_core_graviton",
+    "gravity_ring_graviton": "extendedpowah:relay_array_graviton",
+    "reach_bracelet_graviton": "extendedpowah:routing_fork_graviton",
+    "vitality_necklace_graviton": "extendedpowah:charge_stack_graviton",
+    "field_helmet_graviton": "extendedpowah:field_harness_graviton",
+    "field_chestplate_graviton": "extendedpowah:pressure_valve_graviton",
+    "field_leggings_graviton": "extendedpowah:field_harness_graviton",
+    "field_boots_graviton": "extendedpowah:field_harness_graviton",
+    "crystal_axion": "extendedpowah:bifilar_winding_axion",
+    "capacitor_axion": "extendedpowah:laminated_board_axion",
+    "crystal_block_axion": "extendedpowah:ceramic_shell_axion",
+    "solar_panel_axion": "extendedpowah:servo_core_axion",
+    "furnator_axion": "extendedpowah:induction_rotor_axion",
+    "magmator_axion": "extendedpowah:pressure_valve_axion",
+    "thermo_generator_axion": "extendedpowah:pressure_valve_axion",
+    "reactor_axion": "extendedpowah:induction_rotor_axion",
+    "energy_cell_axion": "extendedpowah:charge_stack_axion",
+    "ender_cell_axion": "extendedpowah:relay_array_axion",
+    "ender_gate_axion": "extendedpowah:relay_array_axion",
+    "player_transmitter_axion": "extendedpowah:relay_array_axion",
+    "battery_axion": "extendedpowah:charge_stack_axion",
+    "energy_hopper_axion": "extendedpowah:charge_stack_axion",
+    "energy_discharger_axion": "extendedpowah:routing_fork_axion",
+    "energizing_rod_axion": "extendedpowah:servo_core_axion",
+    "energizing_orb_axion": "extendedpowah:servo_core_axion",
+    "photon_collector_axion": "extendedpowah:servo_core_axion",
+    "particle_accelerator_axion": "extendedpowah:servo_core_axion",
+    "magnetic_coil_axion": "extendedpowah:induction_rotor_axion",
+    "energy_cable_axion": "extendedpowah:charge_stack_axion",
+    "quark_pipe_axion": "extendedpowah:servo_core_axion",
+    "phase_pipe_axion": "extendedpowah:relay_array_axion",
+    "item_pipe_axion": "extendedpowah:routing_fork_axion",
+    "fluid_pipe_axion": "extendedpowah:pressure_valve_axion",
+    "universal_pipe_axion": "extendedpowah:routing_fork_axion",
+    "plasma_source_axion": "extendedpowah:thermal_fin_axion",
+    "coolant_bucket_axion": "extendedpowah:phase_lens_axion",
+    "electric_smelter_axion": "extendedpowah:induction_rotor_axion",
+    "impact_crusher_axion": "extendedpowah:servo_core_axion",
+    "rolling_mill_axion": "extendedpowah:routing_fork_axion",
+    "centrifuge_axion": "extendedpowah:pressure_valve_axion",
+    "laser_etcher_axion": "extendedpowah:servo_core_axion",
+    "resonance_drill_axion": "extendedpowah:field_harness_axion",
+    "phase_blade_axion": "extendedpowah:induction_rotor_axion",
+    "frame_projector_axion": "extendedpowah:field_harness_axion",
+    "flux_probe_axion": "extendedpowah:servo_core_axion",
+    "gravity_ring_axion": "extendedpowah:relay_array_axion",
+    "reach_bracelet_axion": "extendedpowah:routing_fork_axion",
+    "vitality_necklace_axion": "extendedpowah:charge_stack_axion",
+    "field_helmet_axion": "extendedpowah:field_harness_axion",
+    "field_chestplate_axion": "extendedpowah:pressure_valve_axion",
+    "field_leggings_axion": "extendedpowah:field_harness_axion",
+    "field_boots_axion": "extendedpowah:field_harness_axion",
+    "crystal_neutralino": "extendedpowah:bifilar_winding_neutralino",
+    "capacitor_neutralino": "extendedpowah:laminated_board_neutralino",
+    "crystal_block_neutralino": "extendedpowah:ceramic_shell_neutralino",
+    "solar_panel_neutralino": "extendedpowah:servo_core_neutralino",
+    "furnator_neutralino": "extendedpowah:induction_rotor_neutralino",
+    "magmator_neutralino": "extendedpowah:pressure_valve_neutralino",
+    "thermo_generator_neutralino": "extendedpowah:pressure_valve_neutralino",
+    "reactor_neutralino": "extendedpowah:induction_rotor_neutralino",
+    "energy_cell_neutralino": "extendedpowah:charge_stack_neutralino",
+    "ender_cell_neutralino": "extendedpowah:relay_array_neutralino",
+    "ender_gate_neutralino": "extendedpowah:relay_array_neutralino",
+    "player_transmitter_neutralino": "extendedpowah:relay_array_neutralino",
+    "battery_neutralino": "extendedpowah:charge_stack_neutralino",
+    "energy_hopper_neutralino": "extendedpowah:charge_stack_neutralino",
+    "energy_discharger_neutralino": "extendedpowah:routing_fork_neutralino",
+    "energizing_rod_neutralino": "extendedpowah:servo_core_neutralino",
+    "energizing_orb_neutralino": "extendedpowah:servo_core_neutralino",
+    "photon_collector_neutralino": "extendedpowah:servo_core_neutralino",
+    "particle_accelerator_neutralino": "extendedpowah:servo_core_neutralino",
+    "magnetic_coil_neutralino": "extendedpowah:induction_rotor_neutralino",
+    "energy_cable_neutralino": "extendedpowah:charge_stack_neutralino",
+    "quark_pipe_neutralino": "extendedpowah:servo_core_neutralino",
+    "phase_pipe_neutralino": "extendedpowah:relay_array_neutralino",
+    "item_pipe_neutralino": "extendedpowah:routing_fork_neutralino",
+    "fluid_pipe_neutralino": "extendedpowah:pressure_valve_neutralino",
+    "universal_pipe_neutralino": "extendedpowah:routing_fork_neutralino",
+    "plasma_source_neutralino": "extendedpowah:thermal_fin_neutralino",
+    "coolant_bucket_neutralino": "extendedpowah:phase_lens_neutralino",
+    "electric_smelter_neutralino": "extendedpowah:induction_rotor_neutralino",
+    "impact_crusher_neutralino": "extendedpowah:servo_core_neutralino",
+    "rolling_mill_neutralino": "extendedpowah:routing_fork_neutralino",
+    "centrifuge_neutralino": "extendedpowah:pressure_valve_neutralino",
+    "laser_etcher_neutralino": "extendedpowah:servo_core_neutralino",
+    "resonance_drill_neutralino": "extendedpowah:field_harness_neutralino",
+    "phase_blade_neutralino": "extendedpowah:induction_rotor_neutralino",
+    "frame_projector_neutralino": "extendedpowah:field_harness_neutralino",
+    "flux_probe_neutralino": "extendedpowah:servo_core_neutralino",
+    "gravity_ring_neutralino": "extendedpowah:relay_array_neutralino",
+    "reach_bracelet_neutralino": "extendedpowah:routing_fork_neutralino",
+    "vitality_necklace_neutralino": "extendedpowah:charge_stack_neutralino",
+    "field_helmet_neutralino": "extendedpowah:field_harness_neutralino",
+    "field_chestplate_neutralino": "extendedpowah:pressure_valve_neutralino",
+    "field_leggings_neutralino": "extendedpowah:field_harness_neutralino",
+    "field_boots_neutralino": "extendedpowah:field_harness_neutralino",
+    "crystal_gravitino": "extendedpowah:bifilar_winding_gravitino",
+    "capacitor_gravitino": "extendedpowah:laminated_board_gravitino",
+    "crystal_block_gravitino": "extendedpowah:ceramic_shell_gravitino",
+    "solar_panel_gravitino": "extendedpowah:servo_core_gravitino",
+    "furnator_gravitino": "extendedpowah:induction_rotor_gravitino",
+    "magmator_gravitino": "extendedpowah:pressure_valve_gravitino",
+    "thermo_generator_gravitino": "extendedpowah:pressure_valve_gravitino",
+    "reactor_gravitino": "extendedpowah:induction_rotor_gravitino",
+    "energy_cell_gravitino": "extendedpowah:charge_stack_gravitino",
+    "ender_cell_gravitino": "extendedpowah:relay_array_gravitino",
+    "ender_gate_gravitino": "extendedpowah:relay_array_gravitino",
+    "player_transmitter_gravitino": "extendedpowah:relay_array_gravitino",
+    "battery_gravitino": "extendedpowah:charge_stack_gravitino",
+    "energy_hopper_gravitino": "extendedpowah:charge_stack_gravitino",
+    "energy_discharger_gravitino": "extendedpowah:routing_fork_gravitino",
+    "energizing_rod_gravitino": "extendedpowah:servo_core_gravitino",
+    "energizing_orb_gravitino": "extendedpowah:servo_core_gravitino",
+    "photon_collector_gravitino": "extendedpowah:servo_core_gravitino",
+    "particle_accelerator_gravitino": "extendedpowah:servo_core_gravitino",
+    "magnetic_coil_gravitino": "extendedpowah:induction_rotor_gravitino",
+    "energy_cable_gravitino": "extendedpowah:charge_stack_gravitino",
+    "quark_pipe_gravitino": "extendedpowah:servo_core_gravitino",
+    "phase_pipe_gravitino": "extendedpowah:relay_array_gravitino",
+    "item_pipe_gravitino": "extendedpowah:routing_fork_gravitino",
+    "fluid_pipe_gravitino": "extendedpowah:pressure_valve_gravitino",
+    "universal_pipe_gravitino": "extendedpowah:routing_fork_gravitino",
+    "plasma_source_gravitino": "extendedpowah:thermal_fin_gravitino",
+    "coolant_bucket_gravitino": "extendedpowah:phase_lens_gravitino",
+    "electric_smelter_gravitino": "extendedpowah:induction_rotor_gravitino",
+    "impact_crusher_gravitino": "extendedpowah:servo_core_gravitino",
+    "rolling_mill_gravitino": "extendedpowah:routing_fork_gravitino",
+    "centrifuge_gravitino": "extendedpowah:pressure_valve_gravitino",
+    "laser_etcher_gravitino": "extendedpowah:servo_core_gravitino",
+    "resonance_drill_gravitino": "extendedpowah:field_harness_gravitino",
+    "phase_blade_gravitino": "extendedpowah:induction_rotor_gravitino",
+    "frame_projector_gravitino": "extendedpowah:field_harness_gravitino",
+    "flux_probe_gravitino": "extendedpowah:servo_core_gravitino",
+    "gravity_ring_gravitino": "extendedpowah:relay_array_gravitino",
+    "reach_bracelet_gravitino": "extendedpowah:routing_fork_gravitino",
+    "vitality_necklace_gravitino": "extendedpowah:charge_stack_gravitino",
+    "field_helmet_gravitino": "extendedpowah:field_harness_gravitino",
+    "field_chestplate_gravitino": "extendedpowah:pressure_valve_gravitino",
+    "field_leggings_gravitino": "extendedpowah:field_harness_gravitino",
+    "field_boots_gravitino": "extendedpowah:field_harness_gravitino",
+    "crystal_inflaton": "extendedpowah:bifilar_winding_inflaton",
+    "capacitor_inflaton": "extendedpowah:laminated_board_inflaton",
+    "crystal_block_inflaton": "extendedpowah:ceramic_shell_inflaton",
+    "solar_panel_inflaton": "extendedpowah:servo_core_inflaton",
+    "furnator_inflaton": "extendedpowah:induction_rotor_inflaton",
+    "magmator_inflaton": "extendedpowah:pressure_valve_inflaton",
+    "thermo_generator_inflaton": "extendedpowah:pressure_valve_inflaton",
+    "reactor_inflaton": "extendedpowah:induction_rotor_inflaton",
+    "energy_cell_inflaton": "extendedpowah:charge_stack_inflaton",
+    "ender_cell_inflaton": "extendedpowah:relay_array_inflaton",
+    "ender_gate_inflaton": "extendedpowah:relay_array_inflaton",
+    "player_transmitter_inflaton": "extendedpowah:relay_array_inflaton",
+    "battery_inflaton": "extendedpowah:charge_stack_inflaton",
+    "energy_hopper_inflaton": "extendedpowah:charge_stack_inflaton",
+    "energy_discharger_inflaton": "extendedpowah:routing_fork_inflaton",
+    "energizing_rod_inflaton": "extendedpowah:servo_core_inflaton",
+    "energizing_orb_inflaton": "extendedpowah:servo_core_inflaton",
+    "photon_collector_inflaton": "extendedpowah:servo_core_inflaton",
+    "particle_accelerator_inflaton": "extendedpowah:servo_core_inflaton",
+    "magnetic_coil_inflaton": "extendedpowah:induction_rotor_inflaton",
+    "energy_cable_inflaton": "extendedpowah:charge_stack_inflaton",
+    "quark_pipe_inflaton": "extendedpowah:servo_core_inflaton",
+    "phase_pipe_inflaton": "extendedpowah:relay_array_inflaton",
+    "item_pipe_inflaton": "extendedpowah:routing_fork_inflaton",
+    "fluid_pipe_inflaton": "extendedpowah:pressure_valve_inflaton",
+    "universal_pipe_inflaton": "extendedpowah:routing_fork_inflaton",
+    "plasma_source_inflaton": "extendedpowah:thermal_fin_inflaton",
+    "coolant_bucket_inflaton": "extendedpowah:phase_lens_inflaton",
+    "electric_smelter_inflaton": "extendedpowah:induction_rotor_inflaton",
+    "impact_crusher_inflaton": "extendedpowah:servo_core_inflaton",
+    "rolling_mill_inflaton": "extendedpowah:routing_fork_inflaton",
+    "centrifuge_inflaton": "extendedpowah:pressure_valve_inflaton",
+    "laser_etcher_inflaton": "extendedpowah:servo_core_inflaton",
+    "resonance_drill_inflaton": "extendedpowah:field_harness_inflaton",
+    "phase_blade_inflaton": "extendedpowah:induction_rotor_inflaton",
+    "frame_projector_inflaton": "extendedpowah:field_harness_inflaton",
+    "flux_probe_inflaton": "extendedpowah:servo_core_inflaton",
+    "gravity_ring_inflaton": "extendedpowah:relay_array_inflaton",
+    "reach_bracelet_inflaton": "extendedpowah:routing_fork_inflaton",
+    "vitality_necklace_inflaton": "extendedpowah:charge_stack_inflaton",
+    "field_helmet_inflaton": "extendedpowah:field_harness_inflaton",
+    "field_chestplate_inflaton": "extendedpowah:pressure_valve_inflaton",
+    "field_leggings_inflaton": "extendedpowah:field_harness_inflaton",
+    "field_boots_inflaton": "extendedpowah:field_harness_inflaton",
+    "crystal_planck": "extendedpowah:bifilar_winding_planck",
+    "capacitor_planck": "extendedpowah:laminated_board_planck",
+    "crystal_block_planck": "extendedpowah:ceramic_shell_planck",
+    "solar_panel_planck": "extendedpowah:servo_core_planck",
+    "furnator_planck": "extendedpowah:induction_rotor_planck",
+    "magmator_planck": "extendedpowah:pressure_valve_planck",
+    "thermo_generator_planck": "extendedpowah:pressure_valve_planck",
+    "reactor_planck": "extendedpowah:induction_rotor_planck",
+    "energy_cell_planck": "extendedpowah:charge_stack_planck",
+    "ender_cell_planck": "extendedpowah:relay_array_planck",
+    "ender_gate_planck": "extendedpowah:relay_array_planck",
+    "player_transmitter_planck": "extendedpowah:relay_array_planck",
+    "battery_planck": "extendedpowah:charge_stack_planck",
+    "energy_hopper_planck": "extendedpowah:charge_stack_planck",
+    "energy_discharger_planck": "extendedpowah:routing_fork_planck",
+    "energizing_rod_planck": "extendedpowah:servo_core_planck",
+    "energizing_orb_planck": "extendedpowah:servo_core_planck",
+    "photon_collector_planck": "extendedpowah:servo_core_planck",
+    "particle_accelerator_planck": "extendedpowah:servo_core_planck",
+    "magnetic_coil_planck": "extendedpowah:induction_rotor_planck",
+    "energy_cable_planck": "extendedpowah:charge_stack_planck",
+    "quark_pipe_planck": "extendedpowah:servo_core_planck",
+    "phase_pipe_planck": "extendedpowah:relay_array_planck",
+    "item_pipe_planck": "extendedpowah:routing_fork_planck",
+    "fluid_pipe_planck": "extendedpowah:pressure_valve_planck",
+    "universal_pipe_planck": "extendedpowah:routing_fork_planck",
+    "plasma_source_planck": "extendedpowah:thermal_fin_planck",
+    "coolant_bucket_planck": "extendedpowah:phase_lens_planck",
+    "electric_smelter_planck": "extendedpowah:induction_rotor_planck",
+    "impact_crusher_planck": "extendedpowah:servo_core_planck",
+    "rolling_mill_planck": "extendedpowah:routing_fork_planck",
+    "centrifuge_planck": "extendedpowah:pressure_valve_planck",
+    "laser_etcher_planck": "extendedpowah:servo_core_planck",
+    "resonance_drill_planck": "extendedpowah:field_harness_planck",
+    "phase_blade_planck": "extendedpowah:induction_rotor_planck",
+    "frame_projector_planck": "extendedpowah:field_harness_planck",
+    "flux_probe_planck": "extendedpowah:servo_core_planck",
+    "gravity_ring_planck": "extendedpowah:relay_array_planck",
+    "reach_bracelet_planck": "extendedpowah:routing_fork_planck",
+    "vitality_necklace_planck": "extendedpowah:charge_stack_planck",
+    "field_helmet_planck": "extendedpowah:field_harness_planck",
+    "field_chestplate_planck": "extendedpowah:pressure_valve_planck",
+    "field_leggings_planck": "extendedpowah:field_harness_planck",
+    "field_boots_planck": "extendedpowah:field_harness_planck"
+  }
+}
