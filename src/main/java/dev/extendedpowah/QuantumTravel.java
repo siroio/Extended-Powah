@@ -15,6 +15,8 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 final class QuantumTravel {
     static final net.minecraft.resources.ResourceKey<Level> COSMOS = net.minecraft.resources.ResourceKey.create(
             net.minecraft.core.registries.Registries.DIMENSION, ModIds.key("artificial_universe"));
+    static final net.minecraft.resources.ResourceKey<Level> HORIZON = net.minecraft.resources.ResourceKey.create(
+            net.minecraft.core.registries.Registries.DIMENSION, ModIds.key("afterglow"));
     private static final String HOME = "extendedpowah:home";
     static final String GRACE_END = "extendedpowah:grace_end";
 
@@ -24,7 +26,7 @@ final class QuantumTravel {
     }
 
     static boolean remote(Level level) {
-        return level.dimension().equals(QuantumKey.DESTINATION) || level.dimension().equals(COSMOS);
+        return level.dimension().equals(QuantumKey.DESTINATION) || level.dimension().equals(COSMOS) || level.dimension().equals(HORIZON);
     }
 
     static void useKey(ServerPlayer player) {
@@ -32,16 +34,20 @@ final class QuantumTravel {
     }
 
     static void useKey(ServerPlayer player, boolean anchor) {
+        travel(player, anchor ? COSMOS : QuantumKey.DESTINATION);
+    }
+
+    static void travel(ServerPlayer player, net.minecraft.resources.ResourceKey<Level> key) {
         var source = player.level();
         if (remote(source)) {
             leave(player);
         } else if (source.dimension().equals(Level.OVERWORLD)) {
-            var destination = source.getServer().getLevel(anchor ? COSMOS : QuantumKey.DESTINATION);
+            var destination = source.getServer().getLevel(key);
             var home = player.blockPosition();
             if (destination != null && move(player, destination, BlockPos.ZERO)) {
                 player.getPersistentData().putLong(HOME, home.asLong());
                 player.getPersistentData().putLong(GRACE_END, destination.getGameTime() + 140);
-                player.sendSystemMessage(Component.translatable(anchor ? "message.extendedpowah.cosmic_arrival" : "message.extendedpowah.arrival"));
+                player.sendSystemMessage(Component.translatable(key == HORIZON ? "item.extendedpowah.horizon_key.hint" : key == COSMOS ? "message.extendedpowah.cosmic_arrival" : "message.extendedpowah.arrival"));
             } else if (destination == null) {
                 player.sendSystemMessage(Component.translatable("message.extendedpowah.unavailable"));
             }

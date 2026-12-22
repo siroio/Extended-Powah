@@ -99,6 +99,7 @@ public final class ExtendedPowah {
         ITEMS.registerSimpleBlockItem(BUS);
         ITEMS.registerSimpleBlockItem(FIELD_CONDUIT);
         ITEMS.registerSimpleBlockItem(FIELD_PROBE);
+        ITEMS.registerItem("horizon_key", QuantumKey::new);
         ITEMS.registerItem("cosmic_anchor", QuantumKey::new);
         ITEMS.registerSimpleBlockItem(DETECTOR);
         for (var upgrade : LineUpgrade.values()) {

@@ -1,4 +1,12 @@
 {
+  "item.extendedpowah.horizon_key": "地平線の鍵",
+  "item.extendedpowah.horizon_key.hint": "星織機で製造。地上と残光海を往復。",
+  "item.extendedpowah.horizon_shard": "残光片",
+  "item.extendedpowah.horizon_shard.hint": "残光海で星織機を空に向けて稼働。",
+  "item.extendedpowah.stellar_crown": "恒星冠",
+  "item.extendedpowah.stellar_crown.hint": "発展した宇宙で残光片を織る。宇宙の種に使用して出力を拡張。",
+  "block.extendedpowah.star_loom": "星織機",
+  "block.extendedpowah.star_loom.hint": "人工宇宙では西に点火済みパルサー、東に宇宙の種。残光海では空を開ける。",
   "item.extendedpowah.antipacket": "反粒子束",
   "item.extendedpowah.antipacket.hint": "場分離炉の信号1で製造。",
   "item.extendedpowah.am_lens": "反物質レンズ",

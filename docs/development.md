@@ -119,3 +119,9 @@ Changing a local setting enrolls that machine. Reopen to browse your loaded devi
 直下に場蓄積セル。内部6枠に投入、出力6枠から搬出。各工程で増強倍率分のDEを消費。信号1/2は東西に鉄ブロック、3/4は黒曜石、5/6は遮光ガラス、7はヒッグスコア。偶数信号でAM、GW、VEを各16倍量生成。7は光子以上のセルで3種各8倍量を消費。冷却容器や格子、スペクトルは前段に戻せます。
 
 Use internal slots above a field cell. Each step spends one scaled DE. Place matching east/west iron blocks (signals 1/2), obsidian (3/4), tinted glass (5/6) or Higgs cores (7). Even signals return 16 scaled AM, GW or VE. Signal 7 spends eight of each at Photon scale or above. Recycle cartridges, lattices and spectra.
+
+## 0.32 残光海 / Afterglow
+
+人工宇宙に西からパルサー・星織機・宇宙の種の順に設置。恒星点火後、三場合流核と人工恒星核を織り、地平線の鍵を製造。鍵は地上で使用。残光海の空の下で別の星織機にカシミール板4と真空レンズを入れると残光片8。鍵または /quantumreturn で帰還。点火4回・鍵製造3回の後、同じ材料に残光片32を足して恒星冠を織り、宇宙の種に使用。
+
+In the artificial universe place a pulsar, star loom and universe seed from west to east. Ignite the star and weave a confluence core with a stellar nucleus. Use the resulting key in the Overworld. A second loom under open Afterglow sky turns four Casimir plates and one vacuum lens into eight shards. Return with a key or /quantumreturn. After four ignitions and three keys add 32 shards to the key inputs and apply the crown to the seed.

@@ -49,7 +49,8 @@ final class ArtificialStar {
         for (var channel : FIELDS) bank.debit(channel, device.fields.scale(4));
         bank.receive(NEGATIVE, device.fields.scale(YIELD));
         cell.setChanged();
-        device.grid.credit(OUTPUT.times(device.fields.scale(1)));
+        device.grid.credit(OUTPUT.times(device.fields.scale(1)).times(java.math.BigInteger.TEN.pow(32*device.growth)));
+        device.growth = Math.min(4,device.growth+1);
         device.setChanged();
         if (level.getGameTime() >= device.nextLineFlash) {
             device.nextLineFlash = level.getGameTime() + Degeneracy.PERIOD;

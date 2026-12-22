@@ -27,7 +27,9 @@ final class QuantumKey extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (player instanceof ServerPlayer serverPlayer) {
-            QuantumTravel.useKey(serverPlayer, player.getItemInHand(hand).is(MachineEntity.item("extendedpowah:cosmic_anchor")));
+            if (player.getItemInHand(hand).is(MachineEntity.item("extendedpowah:horizon_key")))
+                QuantumTravel.travel(serverPlayer, QuantumTravel.HORIZON);
+            else QuantumTravel.useKey(serverPlayer, player.getItemInHand(hand).is(MachineEntity.item("extendedpowah:cosmic_anchor")));
         }
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
     }

@@ -1,0 +1,17 @@
+{
+  "type": "extendedpowah:quantum_vacuum",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "minecraft:the_end",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {"block": "minecraft:bedrock", "height": 1},
+        {"block": "minecraft:deepslate", "height": 45},
+        {"block": "minecraft:calcite", "height": 4},
+        {"block": "minecraft:amethyst_block", "height": 1}
+      ]
+    }
+  }
+}

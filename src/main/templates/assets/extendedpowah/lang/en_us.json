@@ -1,4 +1,12 @@
 {
+  "item.extendedpowah.horizon_key": "Horizon key",
+  "item.extendedpowah.horizon_key.hint": "Weave in a star loom. Travel between the Overworld and the Afterglow.",
+  "item.extendedpowah.horizon_shard": "Afterglow shard",
+  "item.extendedpowah.horizon_shard.hint": "Run an open-sky star loom in the Afterglow.",
+  "item.extendedpowah.stellar_crown": "Stellar crown",
+  "item.extendedpowah.stellar_crown.hint": "Weave shards in a developed universe. Use on a universe seed to increase output.",
+  "block.extendedpowah.star_loom": "Star loom",
+  "block.extendedpowah.star_loom.hint": "In the cosmos put an ignited pulsar west and a universe seed east. In the Afterglow keep sky access.",
   "item.extendedpowah.antipacket": "Antiparticle packet",
   "item.extendedpowah.antipacket.hint": "Field refinery signal 1.",
   "item.extendedpowah.am_lens": "Antimatter lens",

@@ -63,6 +63,20 @@ final class MachineControls {
                 return;
             }
         }
+        if (block instanceof LineBlock line && line.station == Beamline.Station.UNIVERSE
+                && item.is(MachineEntity.item("extendedpowah:stellar_crown"))) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            if (level instanceof ServerLevel server && server.dimension().equals(QuantumTravel.COSMOS)
+                    && event.getEntity() instanceof ServerPlayer player && server.getBlockEntity(event.getPos()) instanceof MachineEntity seed
+                    && seed.control.allowed(player,seed) && seed.growth == 3) {
+                seed.growth = 4;
+                item.consume(1,player);
+                seed.setChanged();
+                player.sendSystemMessage(Component.literal("10^1400 FE"),true);
+            }
+            return;
+        }
         if (block instanceof LineBlock line) {
             if (event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
             if ((line.station == Beamline.Station.EXTRACTOR || line.station == Beamline.Station.AMPLIFIER)

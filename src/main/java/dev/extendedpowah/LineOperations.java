@@ -68,14 +68,16 @@ final class LineOperations {
         var pos = device.getBlockPos();
         var station = device.station();
         if (device.harvest != null) return new Result(device.harvest.run(level, device, execute));
+        if (station == Station.STAR_LOOM) return StarLoom.run(level,device,execute);
         if (station == Station.FIELD_REFINERY) return FieldIndustry.run(level,device,execute);
         if (station == Station.CONTROL) return CosmicRig.run(level, device, execute);
         if (station == Station.FIELD_CELL) return FieldNetwork.collect(level, device, execute);
         if (station == Station.UNIVERSE) {
             if (!execute) return new Result("universe");
             var stored = device.grid.stored();
-            var refill = new Flux(UNIVERSE.energy().subtract(stored.energy()).max(java.math.BigInteger.ZERO),
-                    UNIVERSE.particles().subtract(stored.particles()).max(java.math.BigInteger.ZERO));
+            var limit = device.growth == 0 ? UNIVERSE : Beamline.flux(1000 + device.growth*100);
+            var refill = new Flux(limit.energy().subtract(stored.energy()).max(java.math.BigInteger.ZERO),
+                    limit.particles().subtract(stored.particles()).max(java.math.BigInteger.ZERO));
             if (!refill.equals(Flux.EMPTY)) {
                 device.grid.credit(refill);
                 device.setChanged();

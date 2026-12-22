@@ -159,10 +159,11 @@ class AssetsTest {
         ids.addAll(List.of("positron_trap", "antiproton_trap", "vacuum_resonator"));
         ids.addAll(Beamline.ITEMS);
         ids.add("beam_prism");
+        ids.add("horizon_key");
         for (var station : Beamline.Station.values()) ids.add(station.id);
         ids.addAll(List.of("flavor_detector", "matter_bus", "field_conduit", "field_probe", "cosmic_anchor"));
         for (var upgrade : LineUpgrade.values()) ids.add(upgrade.id);
-        assertEquals(661, ids.size());
+        assertEquals(665, ids.size());
         for (var id : ids) {
             var model = json("models/item/" + id);
             boolean block = getClass().getResource(ASSETS + "blockstates/" + id + ".json") != null;
