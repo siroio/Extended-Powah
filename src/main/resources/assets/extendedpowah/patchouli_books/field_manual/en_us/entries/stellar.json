@@ -75,6 +75,26 @@
       "type": "patchouli:text",
       "title": "Signal west / east",
       "text": "T6 Sideband Photon 2 / 13$(br)T7 Drift Electron 11 / 4$(br)T8 Secondary Muon 3 / 12$(br)T9 Relic Bubble 10 / 5$(br)T10 Metric Fluctuation 7 / 8$(br2)Inspect the core. Pay the displayed cost in each cell. Start and extract both FE and quarks from the center before refueling."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Beyond the crown",
+      "text": "In the artificial universe, line up a star ignited four times, a Star Loom and a crowned seed from west to east. Put a lodestone above the loom, a Field Cell below, and a second loom with a beacon on top north of the seed."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Charging the loom",
+      "text": "Link the looms with a Planck phase or universal pipe north of the first. Place Planck phase pipes south of the seed and first loom. Power the seed from the east. Load 15 shards in the first loom and 15 units each of AM, GW and VE in the cell."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Vacuum gain",
+      "text": "Replace the pipe south of the first loom with a redstone block. Spend 10^896 FE per cycle and one shard plus one of each field per step. In 10^(7×2^n) FE, n goes from 7 to 30, 53, 76, 99 and 122. Recover 40% per cycle."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Awakening",
+      "text": "One U is a tenth of the final power. Signal 14 ships early. Signal 15 ships 12 U after three cycles. Place redstone below the receiver to spend 10 U once, retaining 2 U. The seed refills to 10^2048 FE and 10^2044 Q even after moving."
     }
   ]
 }

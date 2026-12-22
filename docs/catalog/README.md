@@ -1,4 +1,4 @@
-# Extended Powah! 0.35.0 アイテム図鑑
+# Extended Powah! 0.36.0 アイテム図鑑
 
 [双極縮退炉の配置図と点火表](crafting/degeneracy.png) ・ [建設から最初の発電まで](../degeneracy.md)
 
@@ -47,7 +47,7 @@
 ./gradlew -Pmc=1.21.1 generateTechnology
 python3 scripts/stellar_catalog.py
 ./gradlew -Pmc=1.21.1 recipeHtml
-python3 scripts/check_catalog.py build/ExtendedPowah-Recipes-0.35.0.html
+python3 scripts/check_catalog.py build/ExtendedPowah-Recipes-0.36.0.html
 ```
 
 ## 真空からの資材調達

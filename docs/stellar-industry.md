@@ -1,4 +1,26 @@
-# Extended Powah! 0.35.0
+# Extended Powah! 0.36.0
+
+## 0.36.0　1不可説不可説転FEで宇宙の種を覚醒
+
+人工宇宙で人工恒星を4回点火し、通常の星織機で段階3まで育てた宇宙の種に恒星冠を右クリックで装着します。星織機は2台使います。上から見て北を上にし、すべて隙間なく並べてください。
+
+北の列　空き　｜　プランク級量子複合管または万能管　｜　受電用の星織機
+
+中央列　人工恒星　｜　増幅用の星織機　｜　恒星冠付きの宇宙の種
+
+南の列　空き　｜　赤石ブロック（最後に設置）　｜　空き
+
+増幅機の真上にロードストーン、真下に場蓄積セル。受電機の真上にはビーコンを置きます。台座は不要です。所有者を登録する場合は各設備で揃えます。目印を外せば通常の星織りに戻り、途中の高密度FEは残ります。
+
+素手で増幅機を右クリックし、投入枠に残光片15個を入れます。セルに反物質AM・重力波GW・真空VEを各15単位用意します。強化セルは1単位が各倍率分なので、初回は未強化がおすすめです。通常電力の準備には、増幅機と種の真南にプランク級量子複合管を1本ずつ並べ、種を東側から赤石で動かします。充電後、増幅機の南の管を赤石ブロックに置き換えます。3周で3×10^896 FEが必要です。増幅の費用は研究で半減しません。
+
+南から信号15を与えると自動運転します。各周の最初に通常の10^896 FEを支払い、以降は直前の段階の電力を使い切ります。各段階で残光片1個と3種の場を各1単位消費。途中で止めても続きから再開できます。
+
+段階ごとの電力は10^(7×2^n) FE。n は 7 → 30 → 53 → 76 → 99 → 122 の順です。E = 7×2^122 = 37218383881977644441306597687849648128 として、1 U = 10^(E−1) FE。最終段の回収率は40%なので1周で4 U、2周で8 U、3周で12 Uです。
+
+12 Uに達したら信号15のまま全量を一括送電します。4 Uや8 Uで送る場合は信号14に切り替えます。プランク級の上記2種を最大512本まで探索し、読込済みで条件を満たす受電機を1台選びます。受電容量は20 U。すでに10 U以上ある受電機や覚醒済みの種は飛ばします。接続先がないときは送電側で保持します。
+
+受電機を素手で右クリックして12 Uを確認し、直下に赤石ブロックを置きます。南の種に対してちょうど10 U（1不可説不可説転FE）を一度だけ決済し、2 Uは次の種に使えます。10 U未満では消費しません。48ブロック以内で進捗を受け取れます。覚醒した種は再設置しても赤石で通常の10^2048 FEと10^2044 Qまで補充できます。
 
 ## 0.35.0　量産の必要電力
 
@@ -61,7 +83,7 @@
 
 恒星冠｜人工宇宙で点火4回、種3。三場合流核＋人工恒星核＋残光片32、10^1200 FE＋10^1196 Q。北か南の同じ資源庫からダイヤモンド10^16個と量子合金10^20個を消費。完成した冠で段階3の種を右クリックすると10^1400 FEまで成長。
 
-研究｜主手に本、副手に量子合金で空中をShift＋右クリック。所持条件を満たし空き枠で報酬を受領。同じ持ち方で炉・星織機にShift＋右クリック。各レンズ・合流核の研究で該当工程、恒星冠の研究で星織機のFEとQが半減します。
+研究｜主手に本、副手に量子合金で空中をShift＋右クリック。所持条件を満たし空き枠で報酬を受領。同じ持ち方で炉・星織機にShift＋右クリック。各レンズ・合流核の研究で該当工程、恒星冠の研究で通常の星織機のFEとQが半減します。
 
 ## Factory operation and the 12 new recipes
 
@@ -113,3 +135,13 @@ Afterglow | Under open sky weave 4 Casimir plates and a vacuum lens for 8 shards
 Stellar crown | Four ignitions and seed stage 3. Add 32 shards to the key ingredients. Pay 10^1200 FE and 10^1196 Q plus 10^16 diamonds and 10^20 quantum alloy from one north or south vault. Use the crown on a stage 3 seed for 10^1400 FE.
 
 Research | Sneak-use a book in air with quantum alloy offhand. Meet the goal and claim with a free slot. Repeat on a machine to apply research. Lenses and focus halve the relevant refinery power costs. Crown halves all loom FE and Q.
+
+## Vacuum amplification and seed awakening
+
+In the artificial universe, ignite a star four times. Grow a seed to stage 3 with ordinary weaving, then right-click the seed with a Stellar Crown. Face north. Put a Star Loom between the star on its west and the crowned seed on its east. Place a lodestone above the loom and a Field Cell below it. Place a Planck phase pipe or Planck universal pipe north of this loom. Immediately east of the pipe, put a second loom with a beacon on top, directly north of the seed. Match ownership across the rig.
+
+Put one Planck phase pipe south of the seed and one south of the first loom. Power the seed from the east to charge the loom. Replace the pipe south of the loom with redstone once charged and stocked. Right-click the first loom empty-handed and load 15 Horizon Shards. Stock the cell with 15 units each of AM, GW and VE. Upgraded cells multiply the raw cost per unit. Apply signal 15 from the south. Each cycle starts with 10^896 ordinary FE, without a research discount. Each of five exchanges spends one shard and one unit of each field. Each replaces the previous charge at 10^(7×2^n) FE, advancing n from 7 to 30, 53, 76, 99 and 122. Removing the cap restores ordinary weaving without losing charge.
+
+E = 7×2^122 = 37218383881977644441306597687849648128. At 40% recovery each cycle stores 4 U, where 1 U = 10^(E−1) FE. Signal 14 ships a partial batch. Signal 15 automatically sends all 12 U after three cycles. Up to 512 loaded Planck pipes are searched for one eligible receiver. Receivers hold 20 U and stop accepting at 10 U or above. A blocked route keeps the batch at its source.
+
+Check the second loom with an empty hand. At 8 U nothing is spent. At 12 U place a redstone block below it to pay exactly 10 U (10^E FE) once and retain 2 U for another seed. Stay within 48 blocks to earn the advancement. The awakened seed refills up to 10^2048 ordinary FE and 10^2044 Q under power, even after reinstallation.

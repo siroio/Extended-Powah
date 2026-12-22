@@ -64,6 +64,7 @@ tasks.register('recipeHtml') {
                         if (line.startsWith('## ')) h2(line.substring(3))
                         else if (line && !line.startsWith('#')) p(line)
                     }
+                    image('crafting/awakening.png', '種の覚醒後。12 Uから10 Uを支払い、受電機に2 Uが残る')
                     h2('場分離炉・星織機と残光海の12品')
                     recipes.drop(653).each { item ->
                         recipe(item)

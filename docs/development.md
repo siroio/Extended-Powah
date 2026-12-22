@@ -1,4 +1,10 @@
-# Extended Powah! 0.35.0 開発状況
+# Extended Powah! 0.36.0 開発状況
+
+0.36.0では人工宇宙で恒星冠付きの種を覚醒できます。星織機2台をプランク級の量子複合管か万能管でつなぎ、通常の10^896 FEから5段階の真空増幅を3周。12 Uのうち1不可説不可説転FEにあたる10 Uを支払い、2 Uを残します。
+
+Use a lodestone above the first Star Loom and a beacon above the second. Three cycles yield 12 U. Pay 10 U once to awaken a crowned seed for 10^2048 FE and 10^2044 Q.
+
+[配置と操作 / Setup and controls](stellar-industry.md) ・ [覚醒後の実機画面 / In-game view](catalog/crafting/awakening.png)
 
 0.35では加工機85台を実投入数に応じた累進制に変更。14帯の開始個数、倍率、累積費用を起動時に計算し、予算から帯内の個数を整数除算で求めます。抽出・増幅の全11段階はFEのみ1万倍です。[料金表と例](stellar-industry.md)
 

@@ -1,5 +1,11 @@
 # Extended Powah!
 
+0.36.0では人工宇宙で恒星冠付きの種を覚醒できます。星織機2台をプランク級の量子複合管か万能管でつなぎ、通常の10^896 FEから5段階の真空増幅を3周。12 Uのうち1不可説不可説転FEにあたる10 Uを支払い、2 Uを残します。
+
+Use a lodestone above the first Star Loom and a beacon above the second. Three cycles yield 12 U. Pay 10 U once to awaken a crowned seed for 10^2048 FE and 10^2044 Q.
+
+[配置と操作 / Setup and controls](docs/stellar-industry.md) ・ [覚醒後の実機画面 / In-game view](docs/catalog/crafting/awakening.png)
+
 **0.35.0**　[量産の必要電力と全14帯の料金 / Production power](docs/stellar-industry.md) ・ [抽出と増幅の全レベル](docs/extraction.md)
 
 [加工機の実投入数と最大FE/t](docs/catalog/crafting/processing.png) ・ [工場制御盤の表示](docs/catalog/crafting/throughput.png)
@@ -10,7 +16,7 @@
 
 量子診断器と副手のコンパレーターで機械をShift＋右クリックすると制御盤を開けます。研究は本と副手の量子合金で空中をShift＋右クリック。[旧版0.34.0の実機画面と負荷試験](docs/stellar-tests.md)も参照してください。
 
-全665品のオフライン一覧は[GitHub Actions](https://github.com/siroio/Extended-Powah/actions/workflows/build.yml?query=branch%3Acodex%2Fstellar-industry)の成功した実行から `extended-powah-recipes-665` を取得し、展開してHTMLを開きます。画像をすべて埋め込んでいるため単一ファイルで読めます。Java 21で `./gradlew -Pmc=1.21.1 recipeHtml` を実行しても `build/ExtendedPowah-Recipes-0.35.0.html` を生成できます。[追加12品の画像生成手順](docs/catalog/README.md#場分離炉星織機と残光海)
+全665品のオフライン一覧は[GitHub Actions](https://github.com/siroio/Extended-Powah/actions/workflows/build.yml?query=branch%3Acodex%2Fstellar-industry)の成功した実行から `extended-powah-recipes-665` を取得し、展開してHTMLを開きます。画像をすべて埋め込んでいるため単一ファイルで読めます。Java 21で `./gradlew -Pmc=1.21.1 recipeHtml` を実行しても `build/ExtendedPowah-Recipes-0.36.0.html` を生成できます。[追加12品の画像生成手順](docs/catalog/README.md#場分離炉星織機と残光海)
 
 **0.26.0** で[人工恒星の発電と6件の新しい進捗](docs/spacetime.md)を追加しました。場制御ヘルメットを手に持って空中でShift＋右クリックすると、制御Lv.2で工具情報、Lv.4で測距のHUDを選べます。[ツール4種の全17段階](docs/catalog/crafting/tools.png)と各レシピも更新しました。
 
