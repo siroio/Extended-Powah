@@ -54,6 +54,7 @@ final class Generator {
         var rate = machine.spec().stage().rate().multiply(machine.grid.multiplier()).multiply(factor);
         if (machine.resonant) rate = rate.multiply(Resonator.GAIN);
         machine.grid.credit(new Flux(rate, BigInteger.ZERO));
+        machine.control.activeUntil = level.getGameTime() + 20;
         machine.setChanged();
     }
 

@@ -26,6 +26,7 @@ public final class ConsoleScreen extends AbstractContainerScreen<ConsoleMenu> {
     @SubscribeEvent
     public static void register(RegisterMenuScreensEvent event) {
         event.register(ExtendedPowah.CONSOLE.get(), ConsoleScreen::new);
+        event.register(ExtendedPowah.REGULATOR.get(), ControlScreen::new);
         event.register(ExtendedPowah.TUNING.get(), GearScreen::new);
         event.register(ExtendedPowah.HARVEST_MENU.get(), HarvestScreen::new);
         event.register(ExtendedPowah.VAULT_MENU.get(), VaultScreen::new);

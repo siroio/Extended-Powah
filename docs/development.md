@@ -101,3 +101,9 @@ Hold a resonance drill and sneak-use in air. At Control 4 use the top-left butto
 場の発生源と場蓄積セルへ、光子→重力子→プランクのコンデンサを順に持って Shift＋右クリック。各段階の容量・生産倍率は 10^12、10^48、10^192。人工恒星はパルサー側の倍率で4場を消費し、発電量とNEも増加。縮退炉でDEを供給し、出力が詰まると燃料を残して停止します。
 
 Sneak-use photon, graviton and Planck capacitors in order on field sources and cells. Capacity and yield scale by 10^12, 10^48 and 10^192 respectively. Stellar ignition scales four field costs, power and NE with the pulsar. Feed DE from compression reactors and drain excess fields to avoid backpressure.
+
+## 0.29 工場制御盤 / Factory control
+
+主手に量子診断器、副手にレッドストーンコンパレーターを持ち、機械に Shift＋右クリック。左から運転方式、計測先、計測量、比較条件。係数×10の指数乗で閾値を指定。通常運転・停止・連続・条件成立時・条件と通常運転の両立を切替。隣のセンサーが未ロードなら条件は不成立。稼働は直近20 tickのライン成功または発電を検知。資源庫は選択中の品目を測ります。
+
+Sneak-use a flux probe on a machine with a comparator in your off hand. Choose mode, sensor direction, quantity and comparison. Set threshold as factor × 10^power. Gate requires the original run condition as well. Missing inputs fail closed. Active tracks recent line cycles or generator output. Vault counts the selected item.

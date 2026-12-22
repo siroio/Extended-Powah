@@ -35,7 +35,20 @@ final class FieldChecks {
         var core = place(level, pos.east(2).above(), "dirac_core");
         var neighbor = place(level, pos.east().above(), "field_cell");
         neighbor.fields.receive(NEGATIVE, 7);
+        var rule = cell.control;
+        rule.owner = "test";
+        rule.input = 12;
+        rule.mode = 3;
+        rule.digits = 7;
+        rule.source = 6;
+        helper.assertTrue(!rule.run(level, cell, true), "Missing sensor cannot start production");
+        rule.source = 0;
+        rule.input = 7;
+        rule.sampleAt = 0;
         cell.fields.receive(DEGENERACY, 4093);
+        helper.assertTrue(rule.run(level, cell, false), "Stored DE starts automatic collection");
+        rule.mode = 4;
+        helper.assertTrue(!rule.run(level, cell, false) && rule.run(level, cell, true), "Redstone interlock");
         pulsar.fields.receive(DEGENERACY, 8);
         core.fields.receive(ANTIMATTER, 4);
         place(level, pos.east(), "field_conduit");
@@ -54,6 +67,8 @@ final class FieldChecks {
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         var restored = place(level, pos, "field_cell");
         restored.applyComponentsFromItemStack(drop);
+        helper.assertTrue(restored.control.mode == 4 && restored.control.digits == 7 && restored.control.input == 7,
+                "Moving a cell preserves its sensor rule");
         helper.assertTrue(restored.fields.stored(DEGENERACY).intValueExact() == 4096 && restored.fields.stored(ANTIMATTER).intValueExact() == 4,
                 "Moving a cell preserves its fields");
         for (var channel : FieldBank.CHANNELS) restored.fields.receive(channel, FieldBank.CELL_LIMIT);

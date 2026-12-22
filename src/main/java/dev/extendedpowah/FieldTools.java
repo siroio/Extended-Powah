@@ -40,6 +40,10 @@ final class FieldTools {
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (event.getLevel() instanceof ServerLevel level && event.getEntity() instanceof ServerPlayer player
                 && !player.isSpectator()) {
+            if (probe && target != null && sneak && player.getOffhandItem().is(Items.COMPARATOR)) {
+                ControlMenu.open(player, target);
+                return true;
+            }
             int rating = (int) GearTuning.OUTPUT.equippedValue(spec, event.getItemStack());
             if (!probe) {
                 var result = construct(level, player, pos, line, rating, sneak);

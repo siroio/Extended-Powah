@@ -23,6 +23,7 @@ abstract class GridMachine extends BlockEntity {
     final MatterSynthesis synthesis;
     final ResourceVault vault;
     final Stellar.Delivery delivery;
+    final Regulator control = new Regulator();
     final FieldBank fields;
     final HarvestMachine harvest;
     String sample = "";
@@ -169,6 +170,7 @@ abstract class GridMachine extends BlockEntity {
             var connected = block().connectedState(getBlockState(), level, worldPosition);
             if (connected != getBlockState()) level.setBlockAndUpdate(worldPosition, connected);
         }
+        if (!control.run(level, this, true)) return;
         if (spec() != null && spec().line().bulkFluid()) {
             FluidMachine.generate(level, this);
             return;
@@ -187,10 +189,11 @@ abstract class GridMachine extends BlockEntity {
     }
 
     void export(ServerLevel level) {
-        if (!grid.stored().equals(Flux.EMPTY) && level.hasNeighborSignal(worldPosition)) output(level);
+        if (!grid.stored().equals(Flux.EMPTY) && control.run(level, this, level.hasNeighborSignal(worldPosition))) output(level);
     }
 
     void loadState(CompoundTag tag) {
+        control.load(tag);
         resonant = Resonator.supports(spec()) && Resonator.installed(tag);
         if (crafter != null) crafter.load(tag);
         if (factory != null) factory.load(tag);
@@ -230,6 +233,7 @@ abstract class GridMachine extends BlockEntity {
 
     CompoundTag contents() {
         var tag = new CompoundTag();
+        control.save(tag);
         tag.putByteArray("energy", grid.stored().energy().toByteArray());
         tag.putByteArray("particles", grid.stored().particles().toByteArray());
         tag.putByteArray("multiplier", grid.multiplier().toByteArray());
@@ -280,6 +284,7 @@ abstract class GridMachine extends BlockEntity {
     @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         var tag = new CompoundTag();
+        control.save(tag);
         if (station() == Beamline.Station.PEDESTAL) {
             var image = net.minecraft.world.item.component.ItemContainerContents.fromItems(
                     java.util.List.of(inventory.getItem(0)));
