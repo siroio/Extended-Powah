@@ -28,7 +28,11 @@ final class HarvestChecks {
                 && extractor.grid.stored().equals(cost), "Disconnection preserves both power channels");
         var vault = place(world, pos.east(), "resource_vault").vault;
         var amplifier = place(world, pos.east(2), "ore_amplifier");
-        amplifier.grid.credit(cost);
+        var shortCharge = new Flux(cost.energy().subtract(ONE), cost.particles());
+        amplifier.grid.credit(shortCharge);
+        helper.assertTrue(LineOperations.run(world, amplifier, true).status().equals("power")
+                && amplifier.grid.stored().equals(shortCharge), "Missing one FE must preserve Q");
+        amplifier.grid.setEnergy(cost.energy());
         helper.assertTrue(LineOperations.run(world, amplifier, true).status().equals("no_ore")
                 && amplifier.grid.stored().equals(cost), "Amplification requires an ore");
         helper.assertTrue(LineOperations.run(world, extractor, false).status().equals("ready")

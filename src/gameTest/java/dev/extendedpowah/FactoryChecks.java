@@ -92,11 +92,47 @@ final class FactoryChecks {
         machine.tick(level);
         helper.assertTrue(input.isEmpty() && output.countItem(MachineEntity.item("extendedpowah:iron_dust")) == 12,
                 "Crushing ore doubles the dust");
+        input.clearContent();
+        output.clearContent();
+        input.setItem(0, new ItemStack(Items.RAW_IRON,64));
+        input.setItem(1, new ItemStack(Items.RAW_IRON,2));
+        machine.grid.setEnergy(valueOf(511999));
+        machine.tick(level);
+        helper.assertTrue(input.countItem(Items.RAW_IRON) == 2 && machine.grid.stored().energy().equals(valueOf(255999))
+                && output.countItem(MachineEntity.item("extendedpowah:iron_dust")) == 128, "Slot boundary shares the first 64");
+        input.clearContent();
+        output.clearContent();
+        verifyRates(helper, pos.south(3));
         verifyPartialOutput(helper, pos.south(3));
         GameTests.verifyStorage(helper, pos.east(4));
         var port = pos.north();
         level.setBlockAndUpdate(port, Block.byItem(MachineEntity.item("ae2:interface")).defaultBlockState());
         level.setBlockAndUpdate(port.north(), Block.byItem(MachineEntity.item("ae2:creative_energy_cell")).defaultBlockState());
+    }
+
+    private static void verifyRates(GameTestHelper helper, BlockPos pos) {
+        var level = helper.getLevel();
+        var machine = TechnologyChecks.place(level,pos,"impact_crusher_photon");
+        var vault = TechnologyChecks.place(level,pos.east(),"resource_vault").vault;
+        level.setBlockAndUpdate(pos.above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        machine.inventory.input.setItem(0,new ItemStack(Items.RAW_IRON));
+        String raw = "minecraft:raw_iron", dust = "extendedpowah:iron_dust";
+        vault.store(raw,TEN.pow(9),false);
+        for (long[] row : new long[][]{{2100000000L,756,2592000},{204521728000L,4096,0},
+                {3983820521727999L,999999,3999999999L},{3983820521728000L,1000000,0}}) {
+            var before = vault.count(raw);
+            var stock = vault.count(dust);
+            machine.grid.setEnergy(valueOf(row[0]));
+            machine.tick(level);
+            helper.assertTrue(before.subtract(vault.count(raw)).equals(valueOf(row[1]))
+                    && vault.count(dust).subtract(stock).equals(valueOf(row[1]*2))
+                    && machine.factory.processed.equals(valueOf(row[1]))
+                    && machine.grid.stored().energy().equals(valueOf(row[2])), "Vault billing " + row[0]);
+            System.out.println("BILL FE=" + row[0] + " used=" + machine.factory.processed + " remaining=" + machine.grid.stored().energy());
+        }
+        level.setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(pos.east(), Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
     }
 
     private static void verifyPartialOutput(GameTestHelper helper, BlockPos pos) {
@@ -130,6 +166,22 @@ final class FactoryChecks {
         restored.tick(level);
         helper.assertTrue(barrel.countItem(dust.getItem()) == 9 && restored.grid.stored().energy().equals(valueOf(16000)),
                 "Relocation must flush each pending output once without charging a second time");
+        var legacy = new net.minecraft.nbt.CompoundTag();
+        legacy.putString("factoryOutput", "extendedpowah:copper_dust");
+        legacy.putLong("factoryCount", 75);
+        restored.factory.load(legacy);
+        restored.grid.setEnergy(ZERO);
+        restored.tick(level);
+        helper.assertTrue(barrel.countItem(dust.getItem()) == 84 && restored.grid.stored().equals(Flux.EMPTY),
+                "Legacy output was already paid for");
+        var partial = new MaterialStorage() {
+            public long extract(ItemStack item, long count, boolean simulate) { return Math.min(count, simulate ? 500 : 65); }
+            public long insert(ItemStack item, long count, boolean simulate) { return count; }
+        };
+        restored.grid.setEnergy(TEN.pow(9));
+        restored.factory.process(restored, partial, raw, dust);
+        helper.assertTrue(restored.grid.stored().energy().equals(TEN.pow(9).subtract(valueOf(512000))),
+                "The actual 65 inputs determine the premium");
     }
 
     static void network(GameTestHelper helper, BlockPos pos) {

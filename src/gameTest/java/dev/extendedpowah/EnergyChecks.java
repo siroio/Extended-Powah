@@ -68,10 +68,22 @@ final class EnergyChecks {
                 "Quark pipes split power networks");
         place(level, end, "resource_vault");
         helper.assertTrue(!EnergyProbe.has(level, end, west), "A material vault does not swallow FE");
-        var device = place(level, end, "vacuum_extractor");
-        helper.assertTrue(EnergyProbe.insert(level, end, west, Integer.MAX_VALUE, false) == 10_000_000
-                && EnergyProbe.insert(level, end, west, 1, false) == 0
-                && device.grid.stored().particles().equals(ZERO), "External FE observes the same batch capacity as native power");
+        for (var id : java.util.List.of("vacuum_extractor","ore_amplifier")) {
+            var device = place(level, end, id);
+            helper.assertTrue(EnergyProbe.insert(level, end, west, Integer.MAX_VALUE, false) == Integer.MAX_VALUE
+                    && device.grid.stored().equals(new Flux(valueOf(Integer.MAX_VALUE), ZERO)), "External FE transfer " + id);
+            for (int rank = 0; rank <= Extraction.MAX; rank++) {
+                device.harvest.level = device.harvest.installed = rank;
+                var cap = Extraction.power(rank);
+                device.grid.setEnergy(cap.energy().subtract(ONE));
+                helper.assertTrue(device.inputLimit().equals(cap)
+                        && EnergyProbe.insert(level,end,west,Integer.MAX_VALUE,true) == 1
+                        && device.grid.stored().energy().equals(cap.energy().subtract(ONE))
+                        && EnergyProbe.insert(level,end,west,Integer.MAX_VALUE,false) == 1
+                        && EnergyProbe.insert(level,end,west,1,false) == 0
+                        && device.grid.stored().equals(new Flux(cap.energy(), ZERO)), "FE limit " + id + " " + rank);
+            }
+        }
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         level.setBlockAndUpdate(end, Blocks.AIR.defaultBlockState());
 

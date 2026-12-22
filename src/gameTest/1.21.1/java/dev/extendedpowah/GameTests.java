@@ -82,6 +82,14 @@ public final class GameTests {
                 "Cannot overcount QIO withdrawal");
         helper.assertTrue(storage.extract(stack, Long.MAX_VALUE, false) == 3000 && frequency.getStored(stack) == 0,
                 "QIO must stop at available stock");
+        var crusher = TechnologyChecks.place(level,pos.above(),"impact_crusher_photon");
+        var raw = new ItemStack(net.minecraft.world.item.Items.RAW_IRON);
+        var dust = new ItemStack(MachineEntity.item("extendedpowah:iron_dust"),2);
+        storage.insert(raw,1000,false);
+        crusher.grid.setEnergy(java.math.BigInteger.valueOf(2100000000L));
+        crusher.factory.process(crusher,storage,raw,dust);
+        helper.assertTrue(storage.extract(raw,1000,true) == 244 && storage.extract(dust.copyWithCount(1),2000,true) == 1512
+                && crusher.grid.stored().energy().intValueExact() == 2592000, "QIO progressive processing");
         frequency.removeDrive(drive, true);
     }
 
