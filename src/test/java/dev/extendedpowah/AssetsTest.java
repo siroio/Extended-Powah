@@ -221,6 +221,41 @@ class AssetsTest {
     }
 
     @Test
+    void toolUpgradesRetainTheirSilhouetteAndOnlyTheEnergyInlaysPulse() throws IOException {
+        var silhouettes = new HashSet<BitSet>();
+        for (var family : List.of("phase_blade", "resonance_drill", "frame_projector", "flux_probe")) {
+            BitSet reference = null;
+            int ranks = 0;
+            for (var spec : Technology.ALL) {
+                if (!family.equals(spec.family())) continue;
+                var path = ASSETS + "textures/item/" + spec.id() + ".png";
+                var sprite = ImageIO.read(getClass().getResource(path));
+                try (var metadata = getClass().getResourceAsStream(path + ".mcmeta")) {
+                    assertNotNull(metadata);
+                    var animation = JsonParser.parseReader(new InputStreamReader(metadata, StandardCharsets.UTF_8))
+                            .getAsJsonObject().getAsJsonObject("animation");
+                    assertEquals(2, animation.get("frametime").getAsInt());
+                }
+                var silhouette = new BitSet(256);
+                for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) {
+                    int base = sprite.getRGB(x, y);
+                    if (base == 0) continue;
+                    silhouette.set(y * 16 + x);
+                    assertEquals(base, sprite.getRGB(x, y + 240), spec.id());
+                    if (base == 0xff080d18 || base == 0xffb5ceda || base == 0xff677e92)
+                        for (int frame = 1; frame < 16; frame++)
+                            assertEquals(base, sprite.getRGB(x, y + 16 * frame), spec.id());
+                }
+                if (reference == null) reference = silhouette;
+                assertEquals(reference, silhouette, spec.id());
+                ranks++;
+            }
+            assertEquals(17, ranks, family);
+            assertTrue(silhouettes.add(reference), family);
+        }
+    }
+
+    @Test
     void everyStageIncludesTwoWearableArmorLayersAndTheCorrectCuriosTags() throws IOException {
         for (var spec : Technology.ALL) {
             if (!spec.family().equals("field_helmet")) continue;

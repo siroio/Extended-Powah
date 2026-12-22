@@ -47,11 +47,20 @@ ext.generateGear = { catalog, File root, write, String mc ->
                        c:shade(tint,0x100f29,54), l:shade(tint,0xffffff,2),
                        '+':shade(tint,0xf4ffff,48), '*':0xffffffff as int]
         def light = [0,0,7,23,54,22,8,0,0,0,0,0,0,0,0,0]
+        int accent = stage.id == 'hardened' ? shade(tint,0x8abfee,32) : tint
+        def toolColors = [
+            k:0x080d18, d:0x202736, m:0x384358, s:0x677e92, h:0xb5ceda, w:0xecf8ff,
+            x:0x8f4928, o:0xff933b, y:0xffdd89, '*':0xecf8ff,
+            z:shade(accent,0x071529,80), b:shade(accent,0x001742,54),
+            c:shade(accent,0x032039,24), l:accent, '+':shade(accent,0xdafcff,50)
+        ]
+        if (stage.id == 'photon') toolColors.putAll(b:0x0e577e, c:0x009bc7, l:0x25ddff, '+':0x9cfcff)
+        if (stage.id == 'tachyon') toolColors.putAll(b:0x542f82, c:0x8956c9, l:0xb177fe, '+':0xe2baff)
         gearSprites.each { family, pattern ->
             String id = family + '_' + stage.id
             int width = pattern.mirror ? 8 : 16
             def shape = (0..<16).collect { y -> new StringBuilder(y < pattern.shell.size() ? pattern.shell[y] : '.' * width) }
-            pattern.fittings.take(finish).each { part ->
+            (pattern.fittings ?: []).take(finish).each { part ->
                 part.drop(2).eachWithIndex { line, y ->
                     for (int x = 0; x < line.size(); x++) {
                         if (line[x] != '.') shape[part[1] + y].setCharAt(part[0] + x, line.charAt(x))
@@ -67,18 +76,25 @@ ext.generateGear = { catalog, File root, write, String mc ->
                 for (int x = 0; x < 16; x++) {
                     String key = pixels[y][x]
                     if (key == '.') {
+                        if (pattern.tool) continue
                         if ((x == 0 || pixels[y][x-1] == '.') && (x == 15 || pixels[y][x+1] == '.') &&
                                 (y == 0 || pixels[y-1][x] == '.') && (y == 15 || pixels[y+1][x] == '.')) continue
                         key = '#'
                     }
-                    int base = palette[key]
+                    int base = pattern.tool ? (toolColors[key] | -16777216) : palette[key]
                     boolean live = key in ['+', 'l', 'c']
                     int offset = pattern.mirror ? Math.abs(2*x-15).intdiv(2) + y : family in ['phase_blade','resonance_drill'] ? y - x : x + y
                     for (int f = 0; f < 16; f++) {
                         int wave = (f + offset) & 15
                         int color = base
-                        if (live) color = shade(base, 0xffffff, light[wave])
-                        if ((key == 'h' || key == 'g') && wave == 4) color = shade(base, 0xffffff, 58)
+                        if (pattern.tool) {
+                            int along = family == 'flux_probe' ? x : 15 - y
+                            int distance = Math.abs(f * 2 - along - 6)
+                            if (live && distance < 5) color = shade(base, 0xffffff, (5 - distance) * 10)
+                        } else {
+                            if (live) color = shade(base, 0xffffff, light[wave])
+                            if ((key == 'h' || key == 'g') && wave == 4) color = shade(base, 0xffffff, 58)
+                        }
                         icon.setRGB(x, f * 16 + y, color)
                     }
                 }
