@@ -99,6 +99,12 @@ final class ResonanceChecks {
         helper.assertTrue(buffer.inputs.equals(count) && buffer.outputs.equals(count.multiply(BigInteger.TWO))
                 && mill.grid.stored().energy().equals(BigInteger.TEN.pow(180).subtract(Throughput.cost(Industry.fee("rolling_mill"), count))),
                 "Sixteen full transfers must conserve materials and energy beyond a signed long");
+        var partial = BigInteger.valueOf(Long.MAX_VALUE / 2).add(BigInteger.valueOf(65));
+        mill.grid.setEnergy(Throughput.cost(Industry.fee("rolling_mill"), partial));
+        mill.factory.process(mill, buffer, new ItemStack(Items.COPPER_INGOT),
+                new ItemStack(MachineEntity.item("extendedpowah:copper_foil"), 2));
+        helper.assertTrue(buffer.inputs.equals(count.add(partial)) && buffer.outputs.equals(buffer.inputs.shiftLeft(1))
+                && mill.grid.stored().equals(Flux.EMPTY), "Second pass shares the first pass budget and rate");
         Resonator.remove(mill, player);
         Resonator.remove(mill, player);
         helper.assertTrue(!mill.resonant && player.getInventory().countItem(item) == before + 2, "Uninstalling returns the device");

@@ -10,6 +10,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
+import java.math.BigInteger;
+
 import static dev.extendedpowah.TechnologyChecks.place;
 
 final class ConsoleChecks {
@@ -33,7 +35,7 @@ final class ConsoleChecks {
         var east = PhaseStation.projector(level, center, Direction.EAST);
         north.inventory.setItem(0, new ItemStack(MachineEntity.item(spec.input())));
         east.inventory.setItem(0, new ItemStack(MachineEntity.item(spec.catalyst())));
-        matrix.grid = new PowerGrid(spec.cost(), java.math.BigInteger.ONE, 0);
+        matrix.grid = new PowerGrid(spec.cost(), BigInteger.ONE, 0);
         var menu = new ConsoleMenu(9, player.getInventory(), matrix);
         helper.assertTrue(!menu.getSlot(9).mayPlace(new ItemStack(Items.DIRT))
                 && !menu.getSlot(12).mayPickup(player) && menu.quickMoveStack(player, 12).isEmpty(),
@@ -112,7 +114,7 @@ final class ConsoleChecks {
                 "A local factory processes ore without a separate container");
         var planck = place(level, center.above(6), "impact_crusher_planck");
         var vault = place(level, planck.getBlockPos().east(), "resource_vault").vault;
-        var amount = java.math.BigInteger.TEN.pow(33);
+        var amount = BigInteger.TEN.pow(33);
         var bill = Throughput.cost(Industry.fee("impact_crusher"), amount);
         var ore = new ItemStack(Items.RAW_IRON);
         var dust = new ItemStack(MachineEntity.item("extendedpowah:iron_dust"), 2);
@@ -122,6 +124,21 @@ final class ConsoleChecks {
         helper.assertTrue(planck.grid.stored().equals(Flux.EMPTY) && vault.take("minecraft:raw_iron", amount).signum() == 0
                 && vault.take("extendedpowah:iron_dust", amount.shiftLeft(1)).equals(amount.shiftLeft(1)),
                 "Planck factories debit and deliver a complete 10^33 batch in one vault transaction");
+        planck.resonant = true;
+        var boosted = amount.shiftLeft(4);
+        var peak = Throughput.cost(Industry.fee("impact_crusher"), boosted);
+        helper.assertTrue(Factory.peak(planck).equals(peak), "Resonant peak matches the vault limit");
+        vault.store("minecraft:raw_iron", boosted, false);
+        planck.grid.setEnergy(peak.subtract(BigInteger.ONE));
+        planck.factory.process(planck, vault, ore, dust);
+        var residue = BigInteger.TEN.pow(390).multiply(BigInteger.valueOf(4000)).subtract(BigInteger.ONE);
+        helper.assertTrue(planck.grid.stored().energy().equals(residue)
+                && vault.count("minecraft:raw_iron").equals(BigInteger.ONE)
+                && vault.take("extendedpowah:iron_dust", BulkStock.LIMIT).equals(boosted.subtract(BigInteger.ONE).shiftLeft(1)),
+                "The last resonant input costs the full marginal rate");
+        vault.take("minecraft:raw_iron", BulkStock.LIMIT);
+        planck.resonant = false;
+        planck.grid.setEnergy(BigInteger.ZERO);
         var job = new Fabrication(Technology.byId("energy_cell_planck"));
         for (var part : job.parts()) vault.store(part.item(), part.amount(), false);
         helper.assertTrue(AssemblyFeed.withdraw(level, planck.getBlockPos(), job) && job.missing().signum() == 0,
