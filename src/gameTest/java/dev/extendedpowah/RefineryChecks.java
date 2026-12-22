@@ -14,6 +14,7 @@ final class RefineryChecks {
         var bank = place(level,pos.below(),"field_cell").fields;
         bank.expand();
         bank.receive(FieldBank.Channel.DEGENERACY,bank.scale(7));
+        level.setBlock(pos.above(), Blocks.REDSTONE_WIRE.defaultBlockState(), 2);
         for (var step : FieldIndustry.ROUTES) {
             int signal = step.ordinal()+1;
             var casing = switch (signal) {
@@ -30,7 +31,7 @@ final class RefineryChecks {
             machine.grid.credit(step.power);
             var before = bank.stored(FieldBank.Channel.DEGENERACY);
             helper.assertTrue(FieldIndustry.run(level,machine,false).status().equals("ready")
-                    && before.equals(bank.stored(FieldBank.Channel.DEGENERACY)), "Preview " + step);
+                    && before.equals(bank.stored(FieldBank.Channel.DEGENERACY)), "Preview " + step + " " + FieldIndustry.run(level,machine,false).status() + " signal " + level.getBestNeighborSignal(pos));
             helper.assertTrue(LineOperations.run(level,machine,true).status().equals("success")
                     && machine.inventory.input.isEmpty() && machine.grid.stored().equals(Flux.EMPTY)
                     && machine.inventory.auxiliary.getItem(0).is(ItemBatch.stack(step.outputs.getFirst()).getItem()), "Refining " + step);
