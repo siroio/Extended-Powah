@@ -35,6 +35,7 @@ final class TechnologyChecks {
         var player = GameTests.player(helper);
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         verifyCreativeTab(helper, level);
+        ComponentChecks.verify(helper,pos.above(64),player);
         verifyModels(helper, level, pos.east(5).above(45));
         verifyPipes(helper, level, pos.above(8));
         FluidMachineChecks.verify(helper, level, pos.north(5).above(55), player);
@@ -74,6 +75,15 @@ final class TechnologyChecks {
                 helper.assertTrue(machine.crafter.job == null && machine.grid.stored().equals(spec.cost()) && !input.isEmpty()
                         && !catalyst.isEmpty() && barrel.getItem(2).getCount() == 16, "Unsynchronized input " + spec.id());
                 north.setItem(0, setting);
+            }
+            if (spec.component()!=null) {
+                var wrong = Technology.byId(spec.family()+"_"+Technology.STAGES.get(spec.tier()%10).id());
+                var foreign = new ItemStack(MachineEntity.item(wrong.component()),spec.catalystCount());
+                player.setItemInHand(InteractionHand.OFF_HAND,foreign);
+                Assembly.operate(level,machine,player);
+                helper.assertTrue(machine.crafter.job==null && machine.grid.stored().equals(spec.cost())
+                        && input.getCount()==spec.inputCount() && foreign.getCount()==spec.catalystCount(),"Wrong component tier " + spec.id());
+                player.setItemInHand(InteractionHand.OFF_HAND,catalyst);
             }
             if (spec.gear()) {
                 var hit = new BlockHitResult(pos.getCenter(), Direction.UP, pos, false);
