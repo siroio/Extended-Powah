@@ -46,6 +46,19 @@ final class TransportChecks {
         vault.sample = id;
         helper.assertTrue(items(level, store, iron, true, true) == 64 && vault.vault.count(id).equals(valueOf(64)),
                 "A simulated withdrawal leaves the selected stock intact");
+        vault.control.reserve = 2;
+        place(level, origin, "item_pipe_photon");
+        place(level, origin.east(), "universal_pipe_graviton");
+        for (var port : java.util.List.of(store, origin, origin.east())) {
+            vault.vault.take(id, valueOf(50));
+            helper.assertTrue(items(level, port, iron, true, true) == 4 && vault.vault.count(id).equals(valueOf(14)),
+                    "Reserve limits previews and transaction cancellation restores all stock");
+            helper.assertTrue(items(level, port, iron, true, false) == 4 && items(level, port, iron, true, false) == 0
+                    && vault.vault.count(id).equals(valueOf(10)), "Only excess stock can leave a vault or either pipe");
+            helper.assertTrue(vault.vault.extract(iron, 10, false) == 10, "Manual collection bypasses export reserve");
+            vault.vault.store(id, valueOf(64), false);
+        }
+        vault.control.reserve = 0;
         vault.vault.store(id, BulkStock.LIMIT.subtract(valueOf(67)), false);
         helper.assertTrue(items(level, store, iron, false, false) == 3 && vault.vault.count(id).equals(BulkStock.LIMIT),
                 "Partial deposit respects the arbitrary-precision limit");

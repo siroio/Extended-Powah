@@ -27,7 +27,7 @@ final class VaultPort implements ResourceHandler<ItemResource> {
     @Override
     public long getAmountAsLong(int index) {
         if (index != 1 || machine.isRemoved()) return 0;
-        return machine.vault.count(machine.sample).min(BigInteger.valueOf(Long.MAX_VALUE)).longValueExact();
+        return machine.vault.exportable().min(BigInteger.valueOf(Long.MAX_VALUE)).longValueExact();
     }
 
     @Override
@@ -51,7 +51,8 @@ final class VaultPort implements ResourceHandler<ItemResource> {
     public int extract(int index, ItemResource resource, int amount, TransactionContext tx) {
         TransferPreconditions.checkNonEmptyNonNegative(resource, amount);
         if (index != 1 || amount == 0 || !resource.equals(getResource(index))) return 0;
-        return entries.computeIfAbsent(machine.sample, Entry::new).change(amount, true, tx);
+        int offer = (int) Math.min(amount, getAmountAsLong(index));
+        return entries.computeIfAbsent(machine.sample, Entry::new).change(offer, true, tx);
     }
 
     private final class Entry extends SnapshotJournal<BigInteger> {

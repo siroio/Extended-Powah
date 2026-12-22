@@ -30,7 +30,8 @@ record VaultPort(MachineEntity machine) implements IItemHandler {
     public ItemStack extractItem(int slot, int amount, boolean simulate) {
         if (slot != 1 || amount <= 0 || machine.isRemoved() || machine.sample.isEmpty()) return ItemStack.EMPTY;
         var stack = MachineEntity.item(machine.sample).getDefaultInstance();
-        int taken = (int) machine.vault.extract(stack, Math.min(amount, stack.getMaxStackSize()), simulate);
+        int offer = machine.vault.exportable().min(java.math.BigInteger.valueOf(Math.min(amount, stack.getMaxStackSize()))).intValueExact();
+        int taken = (int) machine.vault.extract(stack, offer, simulate);
         return stack.copyWithCount(taken);
     }
 }
