@@ -2,7 +2,10 @@ import groovy.json.JsonSlurper
 import groovy.xml.MarkupBuilder
 import java.nio.ByteBuffer
 
+apply from: 'gradle/star-diagram.gradle'
+
 tasks.register('recipeHtml') {
+    mustRunAfter 'starDiagram', 'toolCatalog'
     group = 'documentation'
     description = '配布用のレシピ一覧を1つのHTMLにまとめます。'
     def catalog = file('docs/catalog')
@@ -57,6 +60,7 @@ tasks.register('recipeHtml') {
                     p('設定が外れると納入と加工が止まります。正しい値に戻せば、納入済みの素材と進捗を引き継いで再開します。')
                     p('真空共振器の組立では、四方の4ブロック先に置いた重力子・エネルギーセルの残量も目標に影響します。副手を空けて、主手の反陽子トラップで炉を操作すると確認できます。')
                     image('crafting/field-manual.png', 'Patchouli 導入時に使える粒子工学実験ノート')
+                    p('Patchouli導入時は最初のログインで1冊受け取れます。満杯のときは空きを作って再ログインしてください。')
                     h2('大量の原料を集める')
                     image('crafting/strata.png', '掘削機、物質バス、資源庫の配置と採取できる26種')
                     p('資源庫を素手で右クリックすると在庫を確認できます。見本で選択し、Shiftを押しながら手持ちの品で預け入れ、素手で取り出します。通電で選択品を側面のMEまたは公開QIO（1.21.1）へ搬出します。')
@@ -93,6 +97,9 @@ tasks.register('recipeHtml') {
                     image('crafting/spacetime-running.png', '4本のアームと中央で回転する四次元立方体の投影')
                     image('crafting/spacetime-ignition.png', '場を消費したときの収束と屈折')
                     p('宇宙の種子を通電し、量子パイプで制御盤へ接続します。最終工程には10^960 FEと10^956 Qが必要です。地上で宇宙アンカーを使うと、掘削量16倍の人工宇宙へ移動します。帰還にはアンカーか /quantumreturn を使えます。')
+                    h2('人工恒星の点火')
+                    image('crafting/artificial-star.png', 'パルサーコア中心の配置と、点火1回分の燃料・発電量')
+                    p('人工宇宙で恒星核をパルサーコアに入れて起動します。点火時に中心から48ブロック未満にいると進捗を達成します。')
                     h2('通常加工機・装備・制御盤の作業台レシピ')
                     p('通常装備は568～644番です。作業台でスターターからニトロに強化し、量子組立炉で光子に更新できます。')
                     image('crafting/gear-workshop.png', 'スターターからニトロまでの現場装備7段階と性能')
@@ -124,6 +131,7 @@ tasks.register('recipeHtml') {
                     image('crafting/recovery-4.png', '信号4　残留真空泡 ×1、鉄56試料 ×2 → 中性子縮退層 ×2、クォークプラズマ ×2')
                     image('crafting/recovery-5.png', '信号5　計量揺らぎ ×1、反陽子トラップ ×1 → 真空共振器 ×2')
                     h2('現場装備と飛行')
+                    image('crafting/tools.png', '共振ドリル、位相ブレード、骨格施工器、量子診断器の全17段階')
                     p('458～567番の装備は、主手に元の道具か前段の装備（光子ならニトロも可）、副手に触媒を持って量子組立炉を右クリックします。T6以降の触媒には、対応する巨大施設の第3工程で回収した副産物を1個使います。')
                     image('crafting/gear.png', '全10段階のツール・武器4種、Curiosアクセサリ3種、場制御防具4部位の性能')
                     image('crafting/field-armor.png', 'スターター、光子、プランクの場制御防具の着用例')
@@ -132,6 +140,7 @@ tasks.register('recipeHtml') {
                     p('主手に装備を持ち、空中でShift＋右クリック。出力と制御は別々に5回強化できます。ドリルの出力は1段階につき基本採掘速度の20%、制御は操作距離0.5ブロック分が加わります。')
                     image('crafting/gear-tuning.png', '装備強化の画面と出力・制御の必要素材')
                     image('crafting/drill-mode.png', '共振ドリルの強化画面。右上が採掘モード')
+                    p('ヘルメットは強化画面の右上でHUDを切り替えてから装備します。制御Lv.2で工具情報、Lv.4で狙ったブロックの座標・面の軸・距離を表示します。')
                     p('制御Lv.2で3×3、Lv.4で同種の鉱脈を最大16個、Lv.5で最大32個まで掘れます。右上のボタンで切り替えます。Shiftを押している間は単体採掘です。')
                     h2('光子からプランクまでの加工機')
                     p('各機種の光子型は、図の本体枠の道具を同じ機種のニトロ型に替えても作れます。この経路では蓄電と仕掛品を引き継げます。')

@@ -1,0 +1,79 @@
+import java.awt.BasicStroke
+import java.awt.Color
+import java.awt.Font
+import java.awt.RenderingHints
+import java.awt.image.BufferedImage
+import javax.imageio.ImageIO
+
+tasks.register('starDiagram') {
+    group = 'documentation'
+    description = '人工恒星の配置と1回分の点火レシピを描画します。'
+    def catalog = file('docs/catalog')
+    def output = new File(catalog, 'crafting/artificial-star.png')
+    inputs.dir new File(catalog, 'items')
+    outputs.file output
+    doLast {
+        def img = new BufferedImage(1440, 680, BufferedImage.TYPE_INT_RGB)
+        def g = img.createGraphics()
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR)
+        int ink = 0x0a1321, paper = 0xeaf3ff, hint = 0xb1c2d8, cyan = 0x68ddff, gold = 0xffcf74
+        def label = { String text, int x, int y, int size, int color ->
+            g.color = new Color(color)
+            g.font = new Font('Dialog', Font.BOLD, size)
+            g.drawString(text, x, y)
+        }
+        def icons = [:]
+        def icon = { String item, int x, int y, int size ->
+            def sprite = icons.computeIfAbsent(item) { ImageIO.read(new File(catalog, "items/${item}.png")) }
+            g.drawImage(sprite, x - size.intdiv(2), y - size.intdiv(2), size, size, null)
+        }
+        def edge = { int x, int y, int x2, int y2, int color ->
+            g.color = new Color(color)
+            g.drawLine(x, y, x2, y2)
+        }
+        g.color = new Color(ink)
+        g.fillRect(0, 0, img.width, img.height)
+        label('人工恒星    /    パルサーコアの点火', 36, 55, 32, paper)
+        label('人工宇宙      49 × 25 × 49', 1030, 54, 25, cyan)
+        g.stroke = new BasicStroke(2f)
+        edge(36, 82, 1404, 82, 0x314559)
+        edge(770, 108, 770, 644, 0x314559)
+        def corners = [[110, -22], [470, -80], [646, 22], [286, 80]]
+        for (def p : corners) edge(p[0], 226 + p[1], p[0], 510 + p[1], 0x405a73)
+        [226, 510].eachWithIndex { y, i ->
+            def color = i ? gold : cyan
+            corners.eachWithIndex { p, j ->
+                def q = corners[(j + 1) % 4]
+                edge(p[0], y + p[1], q[0], y + q[1], color)
+            }
+            corners.each { p -> icon(i ? 'neutron_reflector' : 'coherence_array', p[0], y + p[1], 54) }
+        }
+        icon('pulsar_core', 378, 366, 60)
+        icon('field_cell', 378, 416, 40)
+        label('中心', 418, 373, 19, paper)
+        label('直下', 321, 421, 19, hint)
+        label('Y +12', 41, 141, 21, cyan)
+        label('Y −12', 41, 594, 21, gold)
+        label('各段の四隅    X = ±24   /   Z = ±24', 163, 648, 23, paper)
+        label('固定する部品', 806, 139, 25, paper)
+        label('上段    コヒーレンス増幅器   × 4', 806, 181, 22, cyan)
+        label('下段    中性子反射体   × 4', 806, 219, 22, gold)
+        label('中心    パルサーコア   /   直下    場蓄積セル', 806, 257, 22, hint)
+        edge(806, 280, 1404, 280, 0x314559)
+        label('1回の点火に使う素材と場', 806, 324, 25, paper)
+        [['stellar_nucleus','人工恒星核 × 1'], ['neutron_lamella','中性子縮退層 × 8'],
+         ['quark_plasma','クォークプラズマ × 8']].eachWithIndex { part, i ->
+            int x = 892 + i * 199
+            icon(part[0], x, 378, 58)
+            label(part[1], x - 77, 438, 18, paper)
+        }
+        label('DE  4      AM  4      GW  4      VE  4', 806, 488, 23, cyan)
+        edge(806, 510, 1404, 510, 0x314559)
+        label('発電と回収', 806, 552, 25, paper)
+        label('10^1200 FE      10^1196 Q      NE  8', 806, 598, 26, gold)
+        label('再点火の前に FE と Q を全量搬出', 806, 642, 21, hint)
+        g.dispose()
+        ImageIO.write(img, 'png', output)
+    }
+}

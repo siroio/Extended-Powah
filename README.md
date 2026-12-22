@@ -1,5 +1,7 @@
 # Extended Powah!
 
+**0.26.0** で[人工恒星の発電と6件の新しい進捗](docs/spacetime.md)を追加しました。場制御ヘルメットを手に持って空中でShift＋右クリックすると、制御Lv.2で工具情報、Lv.4で測距のHUDを選べます。[ツール4種の全17段階](docs/catalog/crafting/tools.png)と各レシピも更新しました。
+
 **0.25.0** からツール4種は手に持つと部位ごとに厚みが見えます。ランスの刃は先端に向かって細くなり、直剣は刃より鍔に厚みがあります。施工器のキューブはアームから独立し、診断器は表示面を手前に向けます。
 
 **0.24.0** で共振ドリル、位相ブレード、骨格施工器、量子診断器のアイコンを全17段階で更新しました。ドリルは柄から刃先まで一直線のランス型、剣は短い柄とまっすぐな鍔を備えています。
@@ -657,7 +659,7 @@ IntelliJ IDEA でこのフォルダーを開き、Gradle プロジェクトと�
 
 [共有実行構成](.run) から対象版の `build`、`runClient`、`runGameTestServer` を実行できます。開発用の依存ファイルは Gradle が取得します。`runClient` の既定は JEI、MezzConfig、LambDynamicLights 付きです。追加分を外すには `-Pextras=false` を指定します。
 
-配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.25.0.html` に出力できます。815枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
+図鑑のツール画像を再描画するには `./gradlew toolCatalog`、人工恒星の配置図を再描画するには `./gradlew starDiagram` を実行します。配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.26.0.html` に出力できます。817枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
 
 `modsZip` は `build/` に手元の導入用ZIPを作ります。標準は必須MOD入りです。`-Pintegrations=true` でPatchouliを追加し、`-Pviewer=jei`（標準）、`rei`、`emi`（1.21.1のみ）、`none` を選択できます。アドオン単体は `build` で作成できます。
 
