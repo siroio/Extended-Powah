@@ -200,7 +200,8 @@ abstract class GridMachine extends BlockEntity {
     void loadState(CompoundTag tag) {
         control.load(tag);
         research = (int) QuantumKey.readLong(tag,"research") & 2047;
-        growth = Math.clamp(QuantumKey.readLong(tag, "growth"), 0, 4);
+        long savedGrowth = QuantumKey.readLong(tag, "growth");
+        growth = savedGrowth >= 0 && savedGrowth <= 4 ? (int)savedGrowth : 0;
         if (station() == Beamline.Station.STAR_LOOM)
             dense = DenseFlux.decode(MachineEntity.text(tag,"denseFlux"));
         awakened = station() == Beamline.Station.UNIVERSE && growth == 4

@@ -33,6 +33,14 @@ class DenseFluxTest {
 
     @Test
     void malformedOrOverfullBalancesCannotCreateEnergy() {
+        var unit = DenseFlux.E.subtract(BigInteger.ONE);
+        var limit = new DenseFlux(DenseFlux.EMPTY.work(), new DenseFlux.Amount(12,unit), new DenseFlux.Amount(20,unit));
+        assertEquals(85,limit.encode().length());
+        assertEquals(limit,DenseFlux.decode(limit.encode()));
+        for (String pair : new String[]{"-4:0","4:-2","04:2","2:2","4:3","8:22","16:0","4:+2","4:","4:2@"})
+            assertEquals(DenseFlux.EMPTY,DenseFlux.decode("0@" + unit + ":" + pair + "@" + unit));
+        assertEquals(DenseFlux.EMPTY,DenseFlux.decode("1@" + DenseFlux.E + ":4:2@" + unit));
+        assertEquals(DenseFlux.EMPTY,DenseFlux.decode("0@" + unit + ":4:2@" + DenseFlux.E));
         for (String bad : new String[]{"", "-1:4:0","1:4:21","0:13:0","0:2:0","0:4:-10","1:4:1",
                 "0:04:0","1:4:0:0", "9".repeat(4096)})
             assertEquals(DenseFlux.EMPTY, DenseFlux.decode(bad));
