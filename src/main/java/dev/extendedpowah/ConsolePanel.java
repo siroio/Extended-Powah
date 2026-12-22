@@ -83,6 +83,9 @@ final class ConsolePanel {
     void draw(ConsoleMenu menu, Component title) {
         var layout = menu.layout;
         boolean pedestal = layout == Layout.PEDESTAL;
+        boolean dense = layout == Layout.LINE && menu.readings.get(26) > 0;
+        boolean sink = dense && menu.readings.get(26) == VacuumAmplifier.Mode.SINK.ordinal();
+        int units = menu.readings.get(sink ? 29 : 28);
         rect(2, 3, WIDTH, HEIGHT, 0x77000000);
         rect(0, 0, WIDTH, HEIGHT, STEEL);
         rect(1, 1, WIDTH - 2, HEIGHT - 2, DARK);
@@ -94,11 +97,14 @@ final class ConsolePanel {
         if (layout == Layout.CONTROL) title = Component.literal("0" + (menu.program().ordinal() + 1) + "  /  ")
                 .append(ItemBatch.stack(menu.program().product).getHoverName());
         if (burn != null) title = label("compression_title", burn.tier);
+        if (dense) title = label(sink ? "vacuum_sink" : "vacuum_source");
         if (menu.star()) title = label("star");
         print(font.plainSubstrByWidth(title.getString(), 180), 13, 8, WHITE);
         String signal = menu.readings.get(5) == 1 ? "RS  ON" : "RS  OFF";
+        if (dense) signal = "RS  " + menu.readings.get(30);
         if (!pedestal) print(signal, 192, 8, menu.readings.get(5) == 1 ? GOLD : MUTED);
-        if (pedestal) center(label("dial"), 124, 26, CYAN);
+        if (dense) center(label("vacuum_unit"),124,26,CYAN);
+        else if (pedestal) center(label("dial"), 124, 26, CYAN);
         else {
             print("FE", 15, 26, CYAN);
             print(menu.amount(0), 32, 26, WHITE);
@@ -119,7 +125,13 @@ final class ConsolePanel {
         } else {
             center(label(layout == Layout.MATRIX ? "base" : "input"), 43, 41, CYAN);
             if (layout.auxiliary > 0) center(label(layout == Layout.CORE ? "sample" : "output"), 205, 41, GOLD);
-            if (menu.linked()) {
+            if (dense) {
+                center(Component.literal(units+" U / "+(sink ? "10" : "12")+" U"),124,41,GOLD);
+                String step = sink ? "10 U" : "n=" + (7+23*menu.readings.get(27)) + " → " + (30+23*menu.readings.get(27));
+                center(Component.literal(step),124,70,CYAN);
+                rect(10,103,228,4,STEEL);
+                rect(10,103,Math.min(228,228*units/(sink ? 10 : 12)),4,sink ? GOLD : CYAN);
+            } else if (menu.linked()) {
                 for (int i = 0; i < 4; i++) center(label("side" + i), 94 + 20 * i, 41,
                         (menu.readings.get(6) & 1 << i) == 0 ? MUTED : CYAN);
             } else if (layout != Layout.SOURCE) {
@@ -157,7 +169,12 @@ final class ConsolePanel {
             rect(83, 106, 82, 2, STEEL);
             rect(83, 106, (menu.readings.get(7) - 1) * 82 / 100, 2, CYAN);
         }
-        if (layout != Layout.CONTROL) {
+        if (dense) {
+            String key = ConsoleMenu.RESULTS.get(menu.readings.get(4));
+            var status = key.equals("ready") ? label("vacuum_run") : LineOperations.message(key);
+            center(sink ? label("vacuum_reward") : label("vacuum_phase",menu.readings.get(27)+1),124,114,WHITE);
+            print(font.plainSubstrByWidth(status.getString(),230),9,125,GOLD);
+        } else if (layout != Layout.CONTROL) {
             var lines = font.split(menu.message(), 230);
             int status = menu.readings.get(4);
             for (int i = 0; i < Math.min(2, lines.size()); i++)

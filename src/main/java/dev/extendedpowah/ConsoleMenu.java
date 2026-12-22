@@ -28,7 +28,11 @@ final class ConsoleMenu extends AbstractContainerMenu {
             "compression_cell", "compression_coil", "compression_mixed", "compression_phase", "compression_fuel", "compression_bank",
             "need_field_cell", "need_fields", "negative_full", "feedback", "probe_missing", "need_vacuum_cavity",
             "need_neutron_reflector", "need_coherence_array", "need_seed", "star_dimension", "star_fields", "star_fuel", "star_full",
-            "focus_stock", "crown_stock", "missing_vault", "base", "select");
+            "focus_stock", "crown_stock", "missing_vault", "base", "select",
+            "dense_signal", "dense_star", "dense_seed", "dense_done",
+            "dense_owner", "dense_start", "dense_fields", "dense_shard",
+            "dense_empty", "dense_full", "dense_pipe", "dense_send",
+            "dense_ready");
     final Layout layout;
     final int playerStart;
     final SimpleContainerData readings = new SimpleContainerData(38);
@@ -213,6 +217,17 @@ final class ConsoleMenu extends AbstractContainerMenu {
             measure(26, Factory.peak(machine));
             measure(28, machine.factory.processed);
         }
+        if (machine.station() == Beamline.Station.STAR_LOOM) {
+            var mode = VacuumAmplifier.mode(level,machine);
+            readings.set(26,mode.ordinal());
+            if (mode != VacuumAmplifier.Mode.NORMAL) {
+                readings.set(27,machine.dense.stage());
+                readings.set(28,machine.dense.output().coefficient());
+                readings.set(29,machine.dense.input().coefficient());
+                readings.set(30,level.getBestNeighborSignal(center));
+                scan(level,false);
+            }
+        }
         if (machine.station() == Beamline.Station.RECOMBINER) {
             int signal = level.getBestNeighborSignal(center);
             if (readings.get(15) != signal + 1) readings.set(4, 0);
@@ -285,6 +300,8 @@ final class ConsoleMenu extends AbstractContainerMenu {
     @Override
     public boolean clickMenuButton(Player player, int button) {
         if (!canStart() || machine == null || !stillValid(player)) return false;
+        if (VacuumAmplifier.mode((ServerLevel) machine.getLevel(),machine) != VacuumAmplifier.Mode.NORMAL
+                && (!(player instanceof ServerPlayer user) || !machine.control.allowed(user,machine))) return false;
         boolean probe = layout == Layout.SOURCE || layout == Layout.ARRAY || layout == Layout.PULSAR || layout == Layout.CONTROL;
         if (button != 0 && !(button == 1 && probe) && !(button == 2 && layout == Layout.CONTROL)) return false;
         var level = (ServerLevel) machine.getLevel();

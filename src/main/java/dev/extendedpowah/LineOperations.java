@@ -23,7 +23,21 @@ final class LineOperations {
     }
 
     static void inspect(ServerLevel level, MachineEntity device, ServerPlayer player, boolean execute) {
+        var mode = VacuumAmplifier.mode(level,device);
+        if (mode != VacuumAmplifier.Mode.NORMAL && !device.control.allowed(player,device)) {
+            player.sendSystemMessage(message("dense_owner"));
+            return;
+        }
         var result = run(level, device, execute);
+        if (mode != VacuumAmplifier.Mode.NORMAL) {
+            var dense = device.dense;
+            player.sendSystemMessage(message(result.status));
+            player.sendSystemMessage(Component.literal("1 U = 10^(" + DenseFlux.E + " - 1) FE"));
+            player.sendSystemMessage(Component.literal("→ " + dense.output().coefficient() + " U    ← " + dense.input().coefficient() + " U / 10 U"));
+            if (dense.stage() != 0) player.sendSystemMessage(Component.literal("10^" + dense.work().exponent() + " FE"));
+            return;
+        }
+        if (device.awakened) player.sendSystemMessage(ConsoleMenu.label("vacuum_reward"));
         if (device.station() == Station.FIELD_REFINERY && level.getBestNeighborSignal(device.getBlockPos()) == 7)
             player.sendSystemMessage(message("focus_stock"));
         if (device.station() == Station.STAR_LOOM && level.dimension().equals(QuantumTravel.COSMOS))
