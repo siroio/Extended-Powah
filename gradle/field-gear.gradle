@@ -101,8 +101,12 @@ ext.generateGear = { catalog, File root, write, String mc ->
             }
             def png = save("item/$id", icon)
             new File(png.path + '.mcmeta').setText(JsonOutput.toJson([animation:[frametime:2]]), 'UTF-8')
-            def parent = family in ['phase_blade','resonance_drill'] ? 'handheld' : 'generated'
-            write("$assets/models/item/$id", [parent:"minecraft:item/$parent",textures:[layer0:"extendedpowah:item/$id"]])
+            def parent = 'minecraft:item/generated'
+            if (pattern.tool) {
+                parent = "extendedpowah:item/tools/$family"
+                if (rank == 0) write("$assets/models/item/tools/$family", toolModel(family, pixels))
+            }
+            write("$assets/models/item/$id", [parent:parent,textures:[layer0:"extendedpowah:item/$id"]])
         }
         def name = 'field_' + stage.id
         def skin = { boolean inner ->

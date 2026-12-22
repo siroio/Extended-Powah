@@ -1,0 +1,63 @@
+ext.toolModel = { String family, List<String> shell ->
+    def thickness = { int x, int y ->
+        if (shell[y][x] == '.') return 0
+        int axis = x - y
+        switch (family) {
+            case 'phase_blade':
+                return axis < -6 ? 2 : axis <= -4 ? 3 : 1
+            case 'resonance_drill':
+                if (axis < -7) return 2
+                if (axis < -1) return 4
+                if (axis < 2) return 5
+                return axis < 6 ? 4 : axis < 10 ? 3 : axis < 13 ? 2 : 1
+            case 'frame_projector':
+                if (y < 8 && x >= 4 && x < 12) return 8
+                return y >= 12 ? 3 : 4
+            case 'flux_probe':
+                if (y < 4) return 2
+                return (x < 3 || x >= 13 || y >= 12) ? 4 : 3
+            default:
+                throw new GradleException("Unknown tool: $family")
+        }
+    }
+    def depths = (0..<16).collect { y -> (0..<16).collect { x -> thickness(x, y) } }
+    boolean[][] covered = new boolean[16][16]
+    def parts = []
+    def face = { u, v, u2, v2 -> [uv:[u,v,u2,v2], texture:'#layer0'] }
+    for (int y = 0; y < 16; y++) {
+        for (int x = 0; x < 16; x++) {
+            int depth = depths[y][x]
+            if (depth == 0 || covered[y][x]) continue
+            int endX = x + 1
+            while (endX < 16 && !covered[y][endX] && depths[y][endX] == depth) endX++
+            int endY = y + 1
+            while (endY < 16 && (x..<endX).every { !covered[endY][it] && depths[endY][it] == depth }) endY++
+            for (int row = y; row < endY; row++) Arrays.fill(covered[row], x, endX, true)
+            def faces = [south:face(x,y,endX,endY), north:face(endX,y,x,endY)]
+            if (x == 0 || (y..<endY).any { depths[it][x-1] < depth })
+                faces.west = face(x,y,x+1,endY)
+            if (endX == 16 || (y..<endY).any { depths[it][endX] < depth })
+                faces.east = face(endX-1,y,endX,endY)
+            if (y == 0 || (x..<endX).any { depths[y-1][it] < depth })
+                faces.up = face(x,y,endX,y+1)
+            if (endY == 16 || (x..<endX).any { depths[endY][it] < depth })
+                faces.down = face(x,endY-1,endX,endY)
+            parts.add([from:[x,16-endY,8-depth/2], to:[endX,16-y,8+depth/2], faces:faces])
+        }
+    }
+    def pose = { rotation, translation, scale -> [rotation:rotation, translation:translation, scale:[scale,scale,scale]] }
+    def display = [
+        ground:pose([0,0,0],[0,2,0],0.48),
+        fixed:pose([0,180,0],[0,0,0],1),
+        head:pose([0,180,0],[0,13,7],1)
+    ]
+    ['righthand':1, 'lefthand':-1].each { hand, side ->
+        boolean diagonal = family in ['phase_blade','resonance_drill']
+        boolean meter = family == 'flux_probe'
+        display["thirdperson_$hand"] = pose([0,-90*side,diagonal ? 52*side : 0],
+                [0,meter ? 2 : 4,0.5],meter ? 0.58 : 0.82)
+        display["firstperson_$hand"] = pose([0,(meter ? -24 : -78)*side,diagonal ? 24*side : 0],
+                [1, meter ? 2 : 3,1],meter ? 0.56 : 0.68)
+    }
+    [gui_light:'front', ambientocclusion:false, textures:[particle:'#layer0'], display:display, elements:parts]
+}

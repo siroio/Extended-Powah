@@ -8,6 +8,7 @@ apply from: 'gradle/coolants.gradle'
 apply from: 'gradle/factory-models.gradle'
 apply from: 'gradle/beamline-models.gradle'
 apply from: 'gradle/gear-sprites.gradle'
+apply from: 'gradle/tool-models.gradle'
 apply from: 'gradle/field-gear.gradle'
 def generateTechnology = tasks.register('generateTechnology') {
     def catalog = file('src/main/resources/extendedpowah-progression.json')
@@ -20,6 +21,7 @@ def generateTechnology = tasks.register('generateTechnology') {
     inputs.file file('gradle/factory-models.gradle')
     inputs.file file('gradle/beamline-models.gradle')
     inputs.file file('gradle/gear-sprites.gradle')
+    inputs.file file('gradle/tool-models.gradle')
     inputs.file file('gradle/field-gear.gradle')
     inputs.dir templates
     inputs.property 'minecraft', mc
