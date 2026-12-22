@@ -30,7 +30,7 @@ final class Extraction {
     static final List<Mineral> MINERALS = List.copyOf(DATA.ores);
     static final List<Route> ROUTES = MINERALS.stream().flatMap(m -> m.inputs.stream().map(id -> new Route(id, m))).toList();
     static final List<String> ITEMS = items();
-    private static final List<Flux> POWER = RANKS.stream().map(rank -> Beamline.flux(rank.energy)).toList();
+    private static final List<Flux> POWER = RANKS.stream().map(rank -> new Flux(TEN.pow(rank.energy), TEN.pow(rank.energy - 8))).toList();
     private static final List<BigInteger> PACKETS = RANKS.stream().map(rank -> TEN.pow(rank.roll)).toList();
     private static final List<BigInteger> FACTORS = RANKS.stream().map(rank -> TEN.pow(rank.factor)).toList();
 

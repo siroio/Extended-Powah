@@ -11,6 +11,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.Container;
 
+import java.math.BigInteger;
+
 import static java.math.BigInteger.valueOf;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
 
@@ -51,7 +53,7 @@ final class Factory {
         return result;
     }
 
-    static java.math.BigInteger capacity(GridMachine machine) {
+    static BigInteger capacity(GridMachine machine) {
         var base = Industry.capacity(machine.spec());
         return machine.resonant ? base.max(valueOf(Long.MAX_VALUE)).multiply(valueOf(Resonator.PASSES)) : base;
     }
@@ -115,14 +117,18 @@ final class Factory {
             return;
         }
         var spec = machine.spec();
+        var fee = Industry.fee(spec.family());
+        var budget = Throughput.affordable(fee, machine.grid.stored().energy()).min(capacity(machine));
+        if (budget.signum() == 0) {
+            machine.control.status = "power";
+            return;
+        }
         if (storage instanceof ResourceVault vault) {
-            var fee = Industry.fee(spec.family());
-            var available = machine.grid.stored().energy();
-            var used = vault.process(input, output, capacity(machine).min(available.divide(fee)));
+            var used = vault.process(input, output, budget);
             if (used.signum() == 0 && vault.count(ResourceVault.key(input)).signum() > 0)
                 machine.control.status = "full";
             if (used.signum() > 0) {
-                machine.grid.spend(new Flux(used.multiply(fee), java.math.BigInteger.ZERO));
+                machine.grid.spend(new Flux(Throughput.cost(fee, used), BigInteger.ZERO));
                 displayTicks = WORK_DISPLAY_TICKS;
                 machine.setChanged();
             }
@@ -130,19 +136,24 @@ final class Factory {
         }
         int yield = output.getCount();
         var result = output.copyWithCount(1);
-        long max = Math.min(machine.resonant ? Long.MAX_VALUE : Industry.limit(spec), Long.MAX_VALUE / yield);
+        long max = Long.MAX_VALUE / yield;
         int passes = machine.resonant ? Resonator.PASSES : 1;
-        for (int pass = 0; pass < passes; pass++) {
-            long available = storage.extract(input, max, true);
+        var processed = BigInteger.ZERO;
+        var paid = BigInteger.ZERO;
+        for (int pass = 0; pass < passes && processed.compareTo(budget) < 0; pass++) {
+            long request = budget.subtract(processed).min(valueOf(max)).longValueExact();
+            long available = storage.extract(input, request, true);
             if (available <= 0) return;
             long space = storage.insert(result, Math.multiplyExact(available, yield), true);
-            long offer = Industry.batches(spec, machine.grid.stored().energy(), yield, available, space, machine.resonant);
+            long offer = Math.min(available, space / yield);
             if (offer <= 0) { machine.control.status = "full"; return; }
             long taken = storage.extract(input, offer, false);
             if (taken <= 0) return;
             displayTicks = WORK_DISPLAY_TICKS;
-            var fee = Industry.fee(spec.family()).multiply(valueOf(taken));
-            machine.grid.spend(new Flux(fee, java.math.BigInteger.ZERO));
+            processed = processed.add(valueOf(taken));
+            var total = Throughput.cost(fee, processed);
+            machine.grid.spend(new Flux(total.subtract(paid), BigInteger.ZERO));
+            paid = total;
             pending = BuiltInRegistries.ITEM.getKey(output.getItem()).toString();
             remaining = Math.multiplyExact(taken, yield);
             machine.setChanged();

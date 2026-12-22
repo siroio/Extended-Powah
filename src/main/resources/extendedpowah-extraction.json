@@ -1,16 +1,16 @@
 {
   "ranks": [
-    {"energy":7,"roll":9,"lanes":1,"order":0,"factor":6},
-    {"energy":18,"roll":12,"lanes":2,"feed":"minecraft:raw_iron","order":9,"factor":10},
-    {"energy":22,"roll":15,"lanes":3,"feed":"minecraft:copper_ingot","order":12,"factor":14},
-    {"energy":28,"roll":18,"lanes":4,"feed":"minecraft:redstone","order":15,"factor":18},
-    {"energy":40,"roll":21,"lanes":5,"feed":"minecraft:gold_ingot","order":18,"factor":21},
-    {"energy":60,"roll":24,"lanes":6,"feed":"minecraft:diamond","order":21,"factor":24},
-    {"energy":76,"roll":27,"lanes":8,"feed":"extendedpowah:iron_dust","order":24,"factor":27},
-    {"energy":88,"roll":30,"lanes":10,"feed":"extendedpowah:copper_foil","order":27,"factor":30},
-    {"energy":96,"roll":32,"lanes":12,"feed":"extendedpowah:superconductor","order":30,"factor":32},
-    {"energy":108,"roll":34,"lanes":14,"feed":"extendedpowah:photonic_wafer","order":32,"factor":34},
-    {"energy":124,"roll":36,"lanes":16,"feed":"minecraft:netherite_scrap","order":34,"factor":36}
+    {"energy":11,"roll":9,"lanes":1,"order":0,"factor":6},
+    {"energy":22,"roll":12,"lanes":2,"feed":"minecraft:raw_iron","order":9,"factor":10},
+    {"energy":26,"roll":15,"lanes":3,"feed":"minecraft:copper_ingot","order":12,"factor":14},
+    {"energy":32,"roll":18,"lanes":4,"feed":"minecraft:redstone","order":15,"factor":18},
+    {"energy":44,"roll":21,"lanes":5,"feed":"minecraft:gold_ingot","order":18,"factor":21},
+    {"energy":64,"roll":24,"lanes":6,"feed":"minecraft:diamond","order":21,"factor":24},
+    {"energy":80,"roll":27,"lanes":8,"feed":"extendedpowah:iron_dust","order":24,"factor":27},
+    {"energy":92,"roll":30,"lanes":10,"feed":"extendedpowah:copper_foil","order":27,"factor":30},
+    {"energy":100,"roll":32,"lanes":12,"feed":"extendedpowah:superconductor","order":30,"factor":32},
+    {"energy":112,"roll":34,"lanes":14,"feed":"extendedpowah:photonic_wafer","order":32,"factor":34},
+    {"energy":128,"roll":36,"lanes":16,"feed":"minecraft:netherite_scrap","order":34,"factor":36}
   ],
   "pool": [
     {"item":"minecraft:raw_iron","band":1,"min":0},
