@@ -25,7 +25,8 @@ final class Beamline {
         OBSERVATORY("planck_observatory"),
         EXTRACTOR("vacuum_extractor"), AMPLIFIER("ore_amplifier"),
         FIELD_CELL("field_cell"), CONTROL("spacetime_controller"),
-        UNIVERSE("universe_seed"), RECOMBINER("particle_recombiner");
+        UNIVERSE("universe_seed"), RECOMBINER("particle_recombiner"),
+        FIELD_REFINERY("field_refinery");
 
         final String id;
 
@@ -42,7 +43,8 @@ final class Beamline {
             "vacuum_bubble", "expanded_domain", "inflaton_mode",
             "planck_clock", "planck_ruler", "planck_metric",
             "sideband_photon", "drift_electron", "secondary_muon", "relic_bubble", "metric_fluctuation",
-            "casimir_plate", "stellar_nucleus");
+            "casimir_plate", "stellar_nucleus",
+            "antipacket", "am_lens", "binary_mass", "gw_lens", "vacuum_film", "ve_lens", "confluence_core");
 
     private static final List<String> MATERIALS = List.of("minecraft:iron_ingot", "minecraft:gold_ingot",
             "minecraft:copper_ingot", "minecraft:glass", "minecraft:redstone", "minecraft:quartz",

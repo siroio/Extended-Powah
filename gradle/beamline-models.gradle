@@ -488,6 +488,25 @@ ext.beamlineModels = { register, write ->
     }
     specimen('stellar_nucleus')
 
+    base()
+    for (i in [2,7,12]) {
+        box('steel',i,3,3,i+2,14,13)
+        box(i==7 ? 'light':'violet',i-.3,5,2,i+2.3,12,14)
+    }
+    box('copper',1,14,1,15,16,15)
+    box('light',4,15,4,12,16,12)
+    publish('field_refinery')
+    ['antipacket','am_lens','binary_mass','gw_lens','vacuum_film','ve_lens','confluence_core'].eachWithIndex { id, index ->
+        def skin = ['violet','violet','gold','gold','light','light','copper'][index]
+        for (i in [2,11]) {
+            box('steel',i,2,6,i+3,14,10,'z')
+            if (index%2 == 1 || index==6) box(skin,2,i,6,14,i+3,10,'z')
+        }
+        box(skin,5,5,5,11,11,11,'z')
+        for (i in 0..(index.intdiv(2))) box('light',4+2*i,7,4,5+2*i,9,12)
+        specimen(id)
+    }
+
     box('violet',5,5,5,11,11,11,'z')
     for (i in [2.8,11.2]) {
         box('light',i,2.8,7,i+2,13.2,9,'z')

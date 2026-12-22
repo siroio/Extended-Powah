@@ -113,3 +113,9 @@ Sneak-use a flux probe on a machine with a comparator in your off hand. Choose m
 各設備の制御盤で設定を変更すると、その操作者の管理対象になります。制御盤を開き直して64ブロック以内のロード済み登録設備を巡回。全運転と全停止は登録済みのみ。緑と橙は画面を開いてから20 tickごとに記録したFE生産・消費のビット長。送電は除外。資源庫の自動搬出は指定品のみ、優先方角から時計回り、確保量を超えた分を移動します。
 
 Changing a local setting enrolls that machine. Reopen to browse your loaded devices within 64 blocks. Batch control only affects enrolled devices. Green and amber bars show bit lengths of FE produced and spent per 20 ticks while viewing, excluding grid transfers. Vault auto-export uses a single item filter, clockwise face priority and a minimum reserve.
+
+## 0.31 場分離炉 / Field refinery
+
+直下に場蓄積セル。内部6枠に投入、出力6枠から搬出。各工程で増強倍率分のDEを消費。信号1/2は東西に鉄ブロック、3/4は黒曜石、5/6は遮光ガラス、7はヒッグスコア。偶数信号でAM、GW、VEを各16倍量生成。7は光子以上のセルで3種各8倍量を消費。冷却容器や格子、スペクトルは前段に戻せます。
+
+Use internal slots above a field cell. Each step spends one scaled DE. Place matching east/west iron blocks (signals 1/2), obsidian (3/4), tinted glass (5/6) or Higgs cores (7). Even signals return 16 scaled AM, GW or VE. Signal 7 spends eight of each at Photon scale or above. Recycle cartridges, lattices and spectra.

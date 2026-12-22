@@ -44,6 +44,7 @@ final class QuantumChecks {
         FrontierChecks.verify(helper);
         CompressionChecks.verify(helper);
         FieldChecks.verify(helper);
+        RefineryChecks.verify(helper);
         CosmicChecks.verify(helper);
         HarvestChecks.verify(helper);
         EnergyChecks.verify(helper);
