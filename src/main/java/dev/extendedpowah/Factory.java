@@ -38,11 +38,16 @@ final class Factory {
         remaining = pending.isEmpty() ? 0 : Math.max(0, QuantumKey.readLong(tag, "factoryCount"));
     }
 
-    static ItemStack recipe(ServerLevel level, String family, ItemStack input) {
+    static ItemStack recipe(ServerLevel level, Technology.Spec spec, ItemStack input) {
+        String family = spec.family();
         if (input.isEmpty() || !input.getComponentsPatch().isEmpty()) return ItemStack.EMPTY;
         String id = BuiltInRegistries.ITEM.getKey(input.getItem()).toString();
         var recipe = Industry.recipe(family, id);
-        if (recipe != null) return new ItemStack(MachineEntity.item(recipe.output()), recipe.count());
+        if (recipe != null) {
+            var part = Components.ITEMS.get(recipe.output());
+            if (part != null && spec.rank() < part.minimum()) return ItemStack.EMPTY;
+            return new ItemStack(MachineEntity.item(recipe.output()), recipe.count());
+        }
         if (!family.equals("electric_smelter")) return ItemStack.EMPTY;
         var output = MachineEntity.smelt(level, input);
         return output.getComponentsPatch().isEmpty() ? output : ItemStack.EMPTY;
@@ -107,7 +112,7 @@ final class Factory {
         for (int slot = 0; slot < (remote ? 1 : source.getContainerSize()); slot++) {
             var input = source.getItem(slot);
             if (input.isEmpty()) continue;
-            var output = recipe(level, machine.spec().family(), input);
+            var output = recipe(level, machine.spec(), input);
             if (output.isEmpty()) continue;
             var before = machine.grid.stored().energy();
             process(machine, storage, input.copyWithCount(1), output);

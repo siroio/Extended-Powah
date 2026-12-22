@@ -23,7 +23,7 @@ class IndustryTest {
             }
             var photon = Technology.byId(family + "_photon");
             assertSame(photon, Technology.upgrade("extendedpowah:" + family + "_nitro"));
-            assertSame(photon, Technology.upgrade(photon.line().start()));
+            assertNull(Technology.upgrade(photon.line().start()));
             assertEquals(1_000_000, Industry.batches(photon, TEN.pow(25), 1, Long.MAX_VALUE, Long.MAX_VALUE));
         }
     }

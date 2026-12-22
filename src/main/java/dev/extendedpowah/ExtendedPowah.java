@@ -96,6 +96,7 @@ public final class ExtendedPowah {
         GearTuning.register(bus);
         GearItems.register(bus);
         ITEMS.registerItem("quantum_key", QuantumKey::new);
+        for (var part : Components.PARTS) ITEMS.registerSimpleItem(part.id());
         for (var product : Industry.PRODUCTS) ITEMS.registerSimpleItem(product.id());
         ITEMS.registerSimpleBlockItem(PRISM);
         ITEMS.registerSimpleBlockItem(BUS);

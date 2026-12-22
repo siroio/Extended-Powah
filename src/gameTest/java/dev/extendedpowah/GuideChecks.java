@@ -71,6 +71,7 @@ final class GuideChecks {
                 "Each optical and recycling step must be visible");
         helper.assertTrue(pages.stream().filter(page -> page.id().startsWith("cosmos/")).count() == 3,
                 "All spacetime programs must be searchable");
+        expected += 17 * 6 - 16;
         helper.assertTrue(pages.size() == expected && pages.stream().map(RecipeGuide::id).distinct().count() == expected,
                 "Each assembly path, process, collision and orb recipe needs its own page");
         helper.assertTrue(pages.stream().allMatch(page -> !page.output().isEmpty() && !page.machines().isEmpty()

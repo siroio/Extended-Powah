@@ -39,7 +39,7 @@ class TechnologyTest {
             var stage = Technology.STAGES.get(tier - 1);
             if (tier > 5) {
                 var crystal = Technology.byId("crystal_" + stage.id());
-                assertEquals("extendedpowah:" + cores.get(tier - 6), crystal.catalyst());
+                assertTrue(Components.ITEMS.get(crystal.catalyst()).inputs().contains("extendedpowah:" + cores.get(tier - 6)));
                 assertEquals(1, crystal.catalystCount());
                 assertTrue(stage.power() > Technology.STAGES.get(tier - 2).power());
                 assertTrue(stage.exponent() > Technology.STAGES.get(tier - 2).exponent());
@@ -81,7 +81,7 @@ class TechnologyTest {
             var source = Technology.upgrade(input);
             assertNotNull(source, input);
             assertEquals("plasma_source_" + stage.id(), source.id());
-            assertEquals("extendedpowah:crystal_block_" + stage.id(), source.catalyst());
+            assertTrue(Components.ITEMS.get(source.catalyst()).inputs().contains("extendedpowah:crystal_block_" + stage.id()));
             assertEquals(4, source.catalystCount());
             assertEquals(1, source.count());
             input = "extendedpowah:" + source.id();
@@ -95,7 +95,7 @@ class TechnologyTest {
             var recipe = Technology.upgrade(input);
             assertNotNull(recipe, input);
             assertEquals("coolant_bucket_" + stage.id(), recipe.id());
-            assertEquals("extendedpowah:crystal_" + stage.id(), recipe.catalyst());
+            assertTrue(Components.ITEMS.get(recipe.catalyst()).inputs().contains("extendedpowah:crystal_" + stage.id()));
             assertEquals(4, recipe.catalystCount());
             assertEquals(1, recipe.inputCount());
             assertEquals(1, recipe.count());

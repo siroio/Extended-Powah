@@ -97,17 +97,16 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
                     List.of(stack("extendedpowah:dirac_core", 1)), stack(id, 1),
                     price(Beamline.SYNTHESIS), List.of(), 0, 0));
         }
-        for (var spec : Technology.ASSEMBLY) pages.add(assembly(spec, spec.input(), spec.id()));
-        for (var spec : Technology.ALL) {
-            if (spec.workshop() == null) continue;
-            var input = "extendedpowah:" + spec.id();
-            var upgrade = Technology.upgrade(input);
-            if (upgrade != null) pages.add(assembly(upgrade, input, "from_" + spec.id()));
-        }
+        for (var spec : Technology.ASSEMBLY)
+            pages.add(assembly(spec, spec.input(), spec.input().endsWith("_nitro") && spec.input().startsWith("extendedpowah:")
+                    ? "from_" + spec.input().substring(14) : spec.id()));
         for (var recipe : Industry.RECIPES) {
             if (!MachineEntity.hasItem(recipe.input()) || !MachineEntity.hasItem(recipe.output())) continue;
+            var part = Components.ITEMS.get(recipe.output());
+            var machines = family(recipe.machine());
+            if (part != null) machines = machines.subList(part.minimum(),machines.size());
             pages.add(new RecipeGuide(recipe.machine() + "/" + recipe.input().replace(':', '/'),
-                    List.of(stack(recipe.input(), 1)), family(recipe.machine()), stack(recipe.output(), recipe.count()),
+                    List.of(stack(recipe.input(), 1)), machines, stack(recipe.output(), recipe.count()),
                     Industry.fee(recipe.machine()) + " FE", List.of(), 0, 0));
         }
         pages.add(collision("quantum_ore", "quark_core", Flux.KEI));
@@ -122,6 +121,8 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
         try (var reader = new InputStreamReader(RecipeGuide.class.getResourceAsStream(
                 "/assets/extendedpowah/guide/energizing.json"), StandardCharsets.UTF_8)) {
             var recipes = new Gson().fromJson(reader, new TypeToken<Map<String, Orb>>() {});
+            for (var part : Components.PARTS) if (part.station().equals("orb"))
+                recipes.put(part.id(),new Orb(part.energy(),part.count(),part.inputs()));
             var orbs = Stream.concat(Stream.of(stack("powah:energizing_orb", 1)), family("energizing_orb").stream()).toList();
             recipes.forEach((id, recipe) -> pages.add(new RecipeGuide("orb/" + id,
                     recipe.ingredients().stream().map(item -> stack(item, 1)).toList(), orbs,

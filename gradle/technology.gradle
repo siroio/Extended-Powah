@@ -13,6 +13,8 @@ apply from: 'gradle/field-gear.gradle'
 apply from: 'gradle/tool-catalog.gradle'
 def generateTechnology = tasks.register('generateTechnology') {
     def catalog = file('src/main/resources/extendedpowah-progression.json')
+    def componentFile = file('src/main/resources/extendedpowah-components.json')
+    inputs.file componentFile
     def atlas = file('src/main/tech-glyphs.json')
     def industrial = file('src/main/resources/extendedpowah-industry.json')
     def templates = file('src/main/templates')
@@ -76,7 +78,17 @@ def generateTechnology = tasks.register('generateTechnology') {
         }
 
         def industry = parse(industrial)
-        industry.products.each { part ->
+        def components = parse(componentFile)
+        def ranks = catalogData.workshop + catalogData.stages
+        def machines = catalogData.families.collectEntries { [(it.id):it] }
+        components.parts.each { part ->
+            def machine = machines[part.station]
+            def rank = ranks[Math.max(0,part.rank-1)]
+            def amount = " ×" + part.count
+            part.hint = (machine ? "${rank.ja}以上の${machine.ja}" : part.station == 'orb' ? 'Powah! エナジャイジング' : '作業台') + amount
+            part.enHint = (machine ? "${rank.en} ${machine.en} or higher" : part.station == 'orb' ? 'Powah! Energizing' : 'Crafting table') + amount
+        }
+        (industry.products + components.parts).each { part ->
             String id = part.id
             write("$assets/models/item/$id",[parent:'minecraft:item/generated',textures:[layer0:"extendedpowah:item/$id"]])
             if (mc != '1.21.1') write("$assets/items/$id", [model:[type:'minecraft:model', model:"extendedpowah:item/$id"]])
@@ -159,6 +171,21 @@ def generateTechnology = tasks.register('generateTechnology') {
         fieldRecipe('spacetime_controller', 1, ['LAL','PCP','NQN'],
                 [L:'photonic_lattice', A:'axion_condensate', P:'field_probe', C:'superconductor',
                  N:'neutralino_relic', Q:'quark_plasma'])
+        components.parts.each { part ->
+            if (part.station == 'table') {
+                def keys = [:]
+                part.inputs.eachWithIndex { v, i -> keys['ABCDEFGH'.substring(i,i+1)] = mc == '1.21.1' ? [item:v] : v }
+                int width = keys.size() == 4 ? 2 : 3
+                def rows = keys.keySet().toList().collate(width).collect { it.join('').padRight(width) }
+                write("data/extendedpowah/recipe/${part.id}", [type:'minecraft:crafting_shaped', category:'misc',
+                        pattern:rows, key:keys, result:[id:"extendedpowah:${part.id}",count:part.count]])
+                unlock(part.id,'has_input',part.inputs.first())
+            } else if (part.station == 'orb') {
+                write("data/extendedpowah/recipe/energizing/${part.id}", [type:'powah:energizing', energy:part.energy,
+                        ingredients:part.inputs.collect { mc == '1.21.1' ? [item:it] : it },
+                        result:[id:"extendedpowah:${part.id}",count:part.count]])
+            }
+        }
         generateGear(catalogData, root, write, mc)
         catalogData.families.each { family ->
             if (family.kind == 'bulk_fluid') {
@@ -180,7 +207,7 @@ def generateTechnology = tasks.register('generateTechnology') {
                     String id = family.id + '_' + rank.id
                     def type = register(id, family.id, 0, rank.color, family.kind, false)
                     String key = "${type}.extendedpowah.$id"
-                    def ingredients = [I:'minecraft:iron_ingot', R:'minecraft:redstone',
+                    def ingredients = [I:'minecraft:iron_ingot', R:components.upgrades[id],
                             C:rank.capacitor, M:input, D:'powah:dielectric_casing']
                     write("data/extendedpowah/recipe/$id", [
                         type:!gear && index == 0 ? 'minecraft:crafting_shaped' : 'extendedpowah:factory_upgrade', category:'misc',

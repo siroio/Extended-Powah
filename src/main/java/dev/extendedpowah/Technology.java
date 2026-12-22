@@ -31,8 +31,6 @@ final class Technology {
     }
     record Workshop(String id, String capacitor, long limit) {}
     private record Catalog(List<Stage> stages, List<Family> families, List<Workshop> workshop) {}
-    private static final List<String> TRACES = List.of("sideband_photon", "drift_electron", "secondary_muon",
-            "relic_bubble", "metric_fluctuation");
     private static final Catalog CATALOG = load();
     static final List<Stage> STAGES = List.copyOf(CATALOG.stages());
     private static final List<BigInteger> THERMAL_FACTORS = STAGES.stream().map(s -> TEN.pow(s.thermalExponent())).toList();
@@ -41,17 +39,7 @@ final class Technology {
             .filter(spec -> spec.workshop() == null && spec.line().crafting() == null)
             .sorted(java.util.Comparator.comparingInt(spec -> spec.gear() ? 2 : spec.tier() > GRAVITON ? 1 : 0)).toList();
     private static final Map<String, Spec> BY_ID = ALL.stream().collect(Collectors.toUnmodifiableMap(Spec::id, Function.identity()));
-    private static final Map<String, Spec> BY_INPUT = assemblyInputs();
-
-    private static Map<String, Spec> assemblyInputs() {
-        var inputs = ASSEMBLY.stream().collect(Collectors.toMap(Spec::input, Function.identity()));
-        for (var spec : ALL) {
-            if (spec.workshop() == CATALOG.workshop().getLast()) {
-                inputs.put("extendedpowah:" + spec.id(), inputs.get(spec.line().start()));
-            }
-        }
-        return Map.copyOf(inputs);
-    }
+    private static final Map<String, Spec> BY_INPUT = ASSEMBLY.stream().collect(Collectors.toUnmodifiableMap(Spec::input,Function.identity()));
 
     private static Stream<Spec> variants(Family family) {
         var stages = (family.bulkFluid() ? IntStream.of(GRAVITON) : IntStream.rangeClosed(1, STAGES.size()))
@@ -85,6 +73,8 @@ final class Technology {
         double rating() { return workshop == null ? line.ratings().get(tier - 1) : line.workshopRatings().get(workshopIndex()); }
         double gearGrade() { return workshop == null ? tier : (workshopIndex() + 1.0) / (CATALOG.workshop().size() + 1.0); }
         String rankId() { return workshop == null ? stage().id() : workshop.id(); }
+        int rank() { return workshop == null ? CATALOG.workshop().size() + tier - 1 : workshopIndex(); }
+        String component() { return Components.UPGRADES.get(id()); }
         boolean gear() { return kind().equals("gear"); }
         boolean manufactured() { return line.materials() != null && (!kind().equals("factory") || tier > 1); }
         String family() { return line.id(); }
@@ -100,19 +90,14 @@ final class Technology {
                 if (index == 0) return gear() ? line.workshopStart() : line.start();
                 return "extendedpowah:" + family() + "_" + CATALOG.workshop().get(index - 1).id();
             }
+            if (tier == 1 && (gear() || kind().equals("factory"))) return "extendedpowah:" + family() + "_nitro";
             return tier == 1 || line.bulkFluid() ? line.start() : "extendedpowah:" + family() + "_" + STAGES.get(tier - 2).id();
         }
         String catalyst() {
             if (workshop != null) return workshop.capacitor();
             if (line.crafting() != null) return line.crafting().item();
             if (line.bulkFluid()) return "extendedpowah:fluid_pipe_graviton";
-            if (gear() && tier > GRAVITON) return "extendedpowah:" + TRACES.get(tier - GRAVITON - 1);
-            return switch (family()) {
-                case "crystal" -> stage().seed() == null ? stage().material() : stage().seed();
-                case "plasma_source" -> "extendedpowah:crystal_block_" + stage().id();
-                case "capacitor", "coolant_bucket" -> "extendedpowah:crystal_" + stage().id();
-                default -> "extendedpowah:capacitor_" + stage().id();
-            };
+            return component();
         }
         int minimumCoil() { return manufactured() || tier > GRAVITON ? tier - 1 : 0; }
         int catalystCount() {

@@ -31,11 +31,11 @@ final class FactoryChecks {
         var iron = new ItemStack(Items.IRON_INGOT);
         var casing = new ItemStack(MachineEntity.item("powah:dielectric_casing"));
         for (var family : java.util.List.of("electric_smelter", "impact_crusher", "rolling_mill", "centrifuge", "laser_etcher")) {
-            var input = new ItemStack(MachineEntity.item(Technology.byId(family + "_photon").input()));
+            var input = new ItemStack(MachineEntity.item(Technology.byId(family + "_starter").input()));
             for (String rank : java.util.List.of("starter", "basic", "hardened", "blazing", "niotic", "spirited", "nitro")) {
                 var id = family + "_" + rank;
                 var capacitor = new ItemStack(MachineEntity.item("powah:capacitor_" + (rank.equals("starter") ? "basic_tiny" : rank)));
-                var grid = CraftingInput.of(3, 3, java.util.List.of(iron, new ItemStack(Items.REDSTONE), iron,
+                var grid = CraftingInput.of(3, 3, java.util.List.of(iron, new ItemStack(MachineEntity.item(Technology.byId(id).component())), iron,
                         capacitor, input, capacitor, iron, casing, iron));
                 var match = recipes.getRecipeFor(RecipeType.CRAFTING, grid, level).orElseThrow();
                 var result = GameTests.assemble(helper, match.value(), grid);
@@ -54,7 +54,7 @@ final class FactoryChecks {
         verifyCrafting(helper, pos);
         for (var recipe : Industry.RECIPES) {
             if (recipe.input().startsWith("mekanism:") && !net.neoforged.fml.ModList.get().isLoaded("mekanism")) continue;
-            var item = Factory.recipe(level, recipe.machine(), new ItemStack(MachineEntity.item(recipe.input())));
+            var item = Factory.recipe(level, Technology.byId(recipe.machine()+"_planck"), new ItemStack(MachineEntity.item(recipe.input())));
             helper.assertTrue(item.is(MachineEntity.item(recipe.output())) && item.getCount() == recipe.count(),
                     "Missing production route " + recipe);
         }

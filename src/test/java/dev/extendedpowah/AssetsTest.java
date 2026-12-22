@@ -155,6 +155,7 @@ class AssetsTest {
                 "particle_accelerator", "photon_collector", "quantum_pipe", "magnetic_coil", "quark_core", "higgs_core",
                 "tachyon_particle", "tachyon_core", "assembly_matrix"));
         Technology.ALL.forEach(spec -> ids.add(spec.id()));
+        Components.PARTS.forEach(part -> ids.add(part.id()));
         Industry.PRODUCTS.forEach(product -> ids.add(product.id()));
         ids.addAll(List.of("positron_trap", "antiproton_trap", "vacuum_resonator"));
         ids.addAll(Beamline.ITEMS);
@@ -163,7 +164,7 @@ class AssetsTest {
         for (var station : Beamline.Station.values()) ids.add(station.id);
         ids.addAll(List.of("flavor_detector", "matter_bus", "field_conduit", "field_probe", "cosmic_anchor"));
         for (var upgrade : LineUpgrade.values()) ids.add(upgrade.id);
-        assertEquals(665, ids.size());
+        assertEquals(971, ids.size());
         for (var id : ids) {
             var model = json("models/item/" + id);
             boolean block = getClass().getResource(ASSETS + "blockstates/" + id + ".json") != null;

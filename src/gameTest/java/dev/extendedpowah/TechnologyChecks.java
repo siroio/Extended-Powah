@@ -158,6 +158,7 @@ final class TechnologyChecks {
                 "particle_accelerator", "photon_collector", "quantum_pipe", "magnetic_coil", "quark_core", "higgs_core",
                 "tachyon_particle", "tachyon_core", "assembly_matrix"));
         Technology.ALL.forEach(spec -> ids.add(spec.id()));
+        Components.PARTS.forEach(part -> ids.add(part.id()));
         Industry.PRODUCTS.forEach(product -> ids.add(product.id()));
         ids.addAll(List.of("positron_trap", "antiproton_trap", "vacuum_resonator"));
         ids.addAll(Beamline.ITEMS);

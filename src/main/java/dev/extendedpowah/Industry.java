@@ -18,7 +18,9 @@ final class Industry {
 
     private static final Catalog DATA = load();
     static final List<Product> PRODUCTS = List.copyOf(DATA.products());
-    static final List<Recipe> RECIPES = List.copyOf(DATA.recipes());
+    static final List<Recipe> RECIPES = java.util.stream.Stream.concat(DATA.recipes().stream(),
+            Components.PARTS.stream().filter(Components.Part::processed)
+                    .map(p -> new Recipe(p.station(),p.inputs().getFirst(),p.item(),p.count()))).toList();
     private static final Map<String, Map<String, Recipe>> BY_MACHINE = RECIPES.stream().collect(
             Collectors.groupingBy(Recipe::machine, Collectors.toUnmodifiableMap(Recipe::input, Function.identity())));
     private static final List<BigInteger> CAPACITY = java.util.stream.IntStream.range(0, Technology.STAGES.size())

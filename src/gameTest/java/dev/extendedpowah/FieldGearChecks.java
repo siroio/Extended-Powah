@@ -51,7 +51,7 @@ final class FieldGearChecks {
             }
             part.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Arc"));
             var capacitor = new ItemStack(MachineEntity.item(spec.catalyst()));
-            var grid = CraftingInput.of(3, 3, java.util.List.of(iron, new ItemStack(Items.REDSTONE), iron,
+            var grid = CraftingInput.of(3, 3, java.util.List.of(iron, new ItemStack(MachineEntity.item(spec.component())), iron,
                     capacitor, part, capacitor, iron, casing, iron));
             var match = recipes.getRecipeFor(RecipeType.CRAFTING, grid, level).orElseThrow();
             var result = GameTests.assemble(helper, match.value(), grid);

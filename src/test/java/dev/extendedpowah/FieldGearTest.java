@@ -43,7 +43,7 @@ class FieldGearTest {
                 var spec = Technology.byId(family + "_" + stage.id());
                 assertEquals("gear", spec.kind());
                 assertSame(spec, Technology.upgrade(spec.input()));
-                assertEquals("extendedpowah:" + (tier <= 5 ? "capacitor_" + stage.id() : traces.get(tier - 6)), spec.catalyst());
+                assertTrue(Components.ITEMS.get(spec.catalyst()).inputs().contains("extendedpowah:" + (tier <= 5 ? "capacitor_" + stage.id() : traces.get(tier - 6))));
                 assertEquals(tier <= 5 ? 0 : tier - 1, spec.minimumCoil());
                 assertEquals(1, spec.count());
                 assertFalse(spec.manufactured());
