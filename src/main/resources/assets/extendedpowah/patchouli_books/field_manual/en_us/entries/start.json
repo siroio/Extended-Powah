@@ -12,6 +12,11 @@
     {
       "type": "patchouli:text",
       "text": "Use the key in the air. In the Quantum Vacuum, shelter under a roof every 30 seconds or equip the key as a Curios charm. Mine quantum ore and use the key in your hand again to return. The emergency return command is /quantumreturn."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Batch power",
+      "text": "Per machine and tick, the first 64 inputs pay base FE. Higher rates apply only to extra inputs, across all resonator passes.$(br2)A crusher spends 2,097,408,000 FE on 756 inputs. Check peak FE/t and throughput in its menu."
     }
   ]
 }

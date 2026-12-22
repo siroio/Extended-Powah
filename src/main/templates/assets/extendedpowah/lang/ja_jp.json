@@ -213,6 +213,8 @@
   "console.extendedpowah.external": "外付け容器を検出。取り外すと内蔵枠だけを使います。",
   "console.extendedpowah.network": "先頭枠を見本にして、隣接倉庫内で連続加工します。",
   "console.extendedpowah.matrix": "左上から本体、触媒の順。北と東の投射台でも組立可能。",
+  "guide.extendedpowah.base_rate": "毎tick最初の64個の単価",
+  "guide.extendedpowah.extra_rate": "65個目から超過分は累進",
   "console.extendedpowah.peak": "最大 約%1$s FE/t",
   "console.extendedpowah.progressive": "累進 65+",
   "console.extendedpowah.rate": "累進　%1$s 個/t　最大 約%2$s FE/t",

@@ -194,6 +194,11 @@ record RecipeGuide(String id, List<ItemStack> inputs, List<ItemStack> machines, 
                 captions.add(new Label(4, 56 + row * 12, Component.literal(fields.toString())));
             }
         }
+        var spec = machines.isEmpty() ? null : ExtendedPowah.spec(machines.getFirst().getItem());
+        if (spec != null && spec.kind().equals("factory")) {
+            captions.add(new Label(4, 40, Component.translatable("guide.extendedpowah.base_rate")));
+            captions.add(new Label(4, 52, Component.translatable("guide.extendedpowah.extra_rate")));
+        }
         if (harvest()) {
             String mode = id.substring(0, id.indexOf('/'));
             var initial = Extraction.RANKS.getFirst();

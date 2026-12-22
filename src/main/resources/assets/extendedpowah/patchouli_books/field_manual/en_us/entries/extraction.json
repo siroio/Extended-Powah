@@ -25,6 +25,11 @@
       "type": "patchouli:text",
       "title": "Beyond gravity",
       "text": "At Lv.10 the extractor draws up to 16 different materials per run. In the artificial universe both machines deliver 16 times more at the same cost. Transfer your stock via the vault."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Energy per run",
+      "text": "Both machines need 10^11 FE and 10^3 Q at Lv.0, rising to 10^128 FE and 10^120 Q at Lv.10. Check the cost at your selected level in the menu.$(br2)External FE supplies no quarks. Use a combined pipe to carry both."
     }
   ]
 }

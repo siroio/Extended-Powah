@@ -213,6 +213,8 @@
   "console.extendedpowah.external": "External storage attached. Remove it to use only local slots.",
   "console.extendedpowah.network": "Slot 1 selects a recipe in adjacent storage.",
   "console.extendedpowah.matrix": "Base then catalyst in slots 1–2 or on the north and east projectors.",
+  "guide.extendedpowah.base_rate": "Base FE for inputs 1-64/t",
+  "guide.extendedpowah.extra_rate": "Higher rates from 65/t",
   "console.extendedpowah.peak": "Max ~%1$s FE/t",
   "console.extendedpowah.progressive": "Tiered 65+",
   "console.extendedpowah.rate": "Tiered  %1$s inputs/t   Max ~%2$s FE/t",
