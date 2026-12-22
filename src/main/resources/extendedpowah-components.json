@@ -3330,7 +3330,7 @@
         "extendedpowah:capacitor_axion",
         "extendedpowah:sideband_photon",
         "extendedpowah:photonic_wafer",
-        "extendedpowah:casimir_plate"
+        "extendedpowah:phonon_crystal"
       ]
     },
     {
@@ -3384,7 +3384,7 @@
         "extendedpowah:capacitor_axion",
         "extendedpowah:sideband_photon",
         "extendedpowah:photonic_wafer",
-        "extendedpowah:casimir_plate"
+        "extendedpowah:phonon_crystal"
       ]
     },
     {
@@ -3438,7 +3438,7 @@
         "extendedpowah:capacitor_axion",
         "extendedpowah:sideband_photon",
         "extendedpowah:photonic_wafer",
-        "extendedpowah:casimir_plate"
+        "extendedpowah:phonon_crystal"
       ]
     },
     {
@@ -3606,7 +3606,7 @@
         "extendedpowah:capacitor_neutralino",
         "extendedpowah:drift_electron",
         "extendedpowah:photonic_wafer",
-        "extendedpowah:casimir_plate"
+        "extendedpowah:phonon_crystal"
       ]
     },
     {
@@ -3660,7 +3660,7 @@
         "extendedpowah:capacitor_neutralino",
         "extendedpowah:drift_electron",
         "extendedpowah:photonic_wafer",
-        "extendedpowah:casimir_plate"
+        "extendedpowah:phonon_crystal"
       ]
     },
     {
@@ -3714,7 +3714,7 @@
         "extendedpowah:capacitor_neutralino",
         "extendedpowah:drift_electron",
         "extendedpowah:photonic_wafer",
-        "extendedpowah:casimir_plate"
+        "extendedpowah:phonon_crystal"
       ]
     },
     {
@@ -3882,7 +3882,7 @@
         "extendedpowah:capacitor_gravitino",
         "extendedpowah:secondary_muon",
         "extendedpowah:photonic_wafer",
-        "extendedpowah:casimir_plate"
+        "extendedpowah:phonon_crystal"
       ]
     },
     {
@@ -3936,7 +3936,7 @@
         "extendedpowah:capacitor_gravitino",
         "extendedpowah:secondary_muon",
         "extendedpowah:photonic_wafer",
-        "extendedpowah:casimir_plate"
+        "extendedpowah:phonon_crystal"
       ]
     },
     {
@@ -3990,7 +3990,7 @@
         "extendedpowah:capacitor_gravitino",
         "extendedpowah:secondary_muon",
         "extendedpowah:photonic_wafer",
-        "extendedpowah:casimir_plate"
+        "extendedpowah:phonon_crystal"
       ]
     },
     {
@@ -4158,7 +4158,7 @@
         "extendedpowah:capacitor_inflaton",
         "extendedpowah:relic_bubble",
         "extendedpowah:photonic_wafer",
-        "extendedpowah:casimir_plate"
+        "extendedpowah:phonon_crystal"
       ]
     },
     {
@@ -4212,7 +4212,7 @@
         "extendedpowah:capacitor_inflaton",
         "extendedpowah:relic_bubble",
         "extendedpowah:photonic_wafer",
-        "extendedpowah:casimir_plate"
+        "extendedpowah:phonon_crystal"
       ]
     },
     {
@@ -4266,7 +4266,7 @@
         "extendedpowah:capacitor_inflaton",
         "extendedpowah:relic_bubble",
         "extendedpowah:photonic_wafer",
-        "extendedpowah:casimir_plate"
+        "extendedpowah:phonon_crystal"
       ]
     },
     {

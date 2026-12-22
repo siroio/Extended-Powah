@@ -81,7 +81,7 @@ def build():
             if i >= 7:
                 extra.append(EP+["superconductor","copper_foil","photonic_wafer"][n%3])
             if i >= 12:
-                extra.append(EP+["neutron_lamella","quark_plasma","casimir_plate"][n%3])
+                extra.append(EP+["neutron_lamella","quark_plasma","casimir_plate" if i == 16 else "phonon_crystal"][n%3])
             table(n,2 if low else 1,*paths,cap,*extra)
         for family in DATA["families"]:
             if family["kind"] == "bulk_fluid" or low and family["kind"] not in ("gear","factory"):
