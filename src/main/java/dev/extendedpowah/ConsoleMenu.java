@@ -32,7 +32,7 @@ final class ConsoleMenu extends AbstractContainerMenu {
             "dense_signal", "dense_star", "dense_seed", "dense_done",
             "dense_owner", "dense_start", "dense_fields", "dense_shard",
             "dense_empty", "dense_full", "dense_pipe", "dense_send",
-            "dense_ready");
+            "dense_ready", "dense_low");
     final Layout layout;
     final int playerStart;
     final SimpleContainerData readings = new SimpleContainerData(38);
