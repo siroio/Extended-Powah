@@ -51,13 +51,13 @@ final class CosmicChecks {
             var output = device.inventory.auxiliary;
             output.clearContent();
             for (int i = 0; i < recipe.inputs.size(); i++) input.setItem(i, ItemBatch.stack(recipe.inputs.get(i)));
-            int before = bank.stored(FieldBank.Channel.DEGENERACY);
+            int before = bank.stored(FieldBank.Channel.DEGENERACY).intValueExact();
             if (recipe == CosmicProgram.CASIMIR) {
                 bank.receive(NEGATIVE, FieldBank.CELL_LIMIT - 3);
                 helper.assertTrue(LineOperations.run(level, device, true).status().equals("negative_full")
-                        && bank.stored(FieldBank.Channel.DEGENERACY) == before && !input.isEmpty(),
+                        && bank.stored(FieldBank.Channel.DEGENERACY).intValueExact() == before && !input.isEmpty(),
                         "Extraction needs room for all four negative units");
-                bank.debit(NEGATIVE, bank.stored(NEGATIVE));
+                bank.debit(NEGATIVE, bank.stored(NEGATIVE).intValueExact());
             }
             for (int side : CosmicProgram.SIDES) {
                 var probe = CosmicRig.probe(center, side);
@@ -89,7 +89,7 @@ final class CosmicChecks {
                         "The seed supplies exactly one operation and retains its unused FE and quarks");
             } else device.grid.credit(recipe.cost);
             for (int i = 0; i < output.getContainerSize(); i++) output.setItem(i, new ItemStack(Items.STONE, 64));
-            helper.assertTrue(LineOperations.run(level, device, true).status().equals("full") && bank.stored(FieldBank.Channel.DEGENERACY) == before
+            helper.assertTrue(LineOperations.run(level, device, true).status().equals("full") && bank.stored(FieldBank.Channel.DEGENERACY).intValueExact() == before
                     && device.grid.stored().equals(recipe.cost) && !input.isEmpty(), "Output blockage is atomic across all resources");
             output.clearContent();
             helper.assertTrue(menu.clickMenuButton(player, 1) && menu.program() == recipe && menu.readings.get(18) == before
@@ -97,9 +97,9 @@ final class CosmicChecks {
                     && device.grid.stored().equals(recipe.cost), "The screen previews both live and target values without spending");
             helper.assertTrue(menu.clickMenuButton(player, 0) && input.isEmpty() && device.grid.stored().equals(Flux.EMPTY)
                     && ItemStack.matches(output.getItem(0), ItemBatch.stack(recipe.product))
-                    && bank.stored(FieldBank.Channel.DEGENERACY) == before - recipe.required(FieldBank.Channel.DEGENERACY),
+                    && bank.stored(FieldBank.Channel.DEGENERACY).intValueExact() == before - recipe.required(FieldBank.Channel.DEGENERACY).intValueExact(),
                     "A matched program spends each input exactly once " + recipe);
-            helper.assertTrue(bank.stored(NEGATIVE) == switch (recipe) { case CASIMIR -> 4; case STAR -> 3; case COSMOS -> 0; },
+            helper.assertTrue(bank.stored(NEGATIVE).intValueExact() == switch (recipe) { case CASIMIR -> 4; case STAR -> 3; case COSMOS -> 0; },
                     "Casimir extraction funds both higher programs");
         }
         var state = device.contents();
@@ -151,19 +151,19 @@ final class CosmicChecks {
         helper.assertTrue(LineOperations.run(cosmos, star, true).status().equals("star_fields")
                 && input.getItem(1).getCount() == 8, "A single missing field unit blocks ignition without consuming fuel");
         bank.receive(FieldBank.Channel.GRAVITY, 1);
-        bank.receive(NEGATIVE, bank.capacity - 7);
+        bank.receive(NEGATIVE, bank.capacity.subtract(java.math.BigInteger.valueOf(7)));
         helper.assertTrue(LineOperations.run(cosmos, star, true).status().equals("star_full"),
                 "Ignition needs room for all eight units of negative energy");
-        bank.debit(NEGATIVE, bank.stored(NEGATIVE));
+        bank.debit(NEGATIVE, bank.stored(NEGATIVE).intValueExact());
         helper.assertTrue(LineOperations.run(cosmos, star, false).status().equals("ready")
-                && star.grid.stored().equals(Flux.EMPTY) && bank.stored(NEGATIVE) == 0, "Inspection cannot ignite the star");
+                && star.grid.stored().equals(Flux.EMPTY) && bank.stored(NEGATIVE).intValueExact() == 0, "Inspection cannot ignite the star");
         helper.assertTrue(!player.getAdvancements().getOrStartProgress(ignition).isDone(),
                 "Failed ignitions and preview checks do not complete the quest");
         helper.assertTrue(LineOperations.run(cosmos, star, true).status().equals("success")
-                && star.grid.stored().equals(Beamline.flux(1200)) && bank.stored(NEGATIVE) == 8
+                && star.grid.stored().equals(Beamline.flux(1200)) && bank.stored(NEGATIVE).intValueExact() == 8
                 && input.isEmpty(), "One ignition produces the full FE, Q and negative energy output");
         for (var channel : ArtificialStar.FIELDS)
-            helper.assertTrue(bank.stored(channel) == 0, "Ignition spends four units of " + channel);
+            helper.assertTrue(bank.stored(channel).intValueExact() == 0, "Ignition spends four units of " + channel);
         input.setItem(0, ItemBatch.stack(new Beamline.Part("stellar_nucleus")));
         helper.assertTrue(LineOperations.run(cosmos, star, true).status().equals("buffered")
                 && !input.isEmpty(), "A second star cannot accumulate in the buffer");

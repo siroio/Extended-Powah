@@ -92,7 +92,7 @@
   "block.extendedpowah.field_conduit": "Field Conduit",
   "block.extendedpowah.field_conduit.hint": "Links pulsars, Dirac cores and the last three observatories to a field cell. Limit 4096 conduits.",
   "block.extendedpowah.field_cell": "Field Cell",
-  "block.extendedpowah.field_cell.hint": "Stores 4096 per field. Connect conduits and power with redstone. Shift-use to collect now.",
+  "block.extendedpowah.field_cell.hint": "Stores 4096 per field. Sneak-use Photon, Graviton and Planck capacitors in order to expand. Connect conduits and power with redstone. Shift-use to collect now.",
   "line.extendedpowah.field_limit": "Network exceeds 4096 conduits. No fields moved.",
   "line.extendedpowah.field_ready": "Ready to collect. Shift-use or apply a redstone signal.",
   "line.extendedpowah.field_disconnected": "Connect a field conduit to a source.",

@@ -36,6 +36,19 @@ final class MachineControls {
         var level = event.getLevel();
         if (!(level.getBlockState(event.getPos()).getBlock() instanceof MachineBlock block)) return;
         var item = event.getItemStack();
+        if (event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND && event.getEntity().isShiftKeyDown()
+                && level.getBlockEntity(event.getPos()) instanceof MachineEntity source && source.fields != null
+                && source.fields.tier() < 3 && item.is(MachineEntity.item(GearTuning.CAPACITORS.get(2 + source.fields.tier())))) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            if (event.getEntity() instanceof ServerPlayer player && !player.isSpectator() && player.getAbilities().mayBuild
+                    && player.mayInteract((ServerLevel) level, event.getPos()) && source.fields.expand()) {
+                item.consume(1, player);
+                source.setChanged();
+                player.sendSystemMessage(Component.literal("×" + compact(source.fields.scale(1))), true);
+            }
+            return;
+        }
         if (event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND
                 && level.getBlockEntity(event.getPos()) instanceof MachineEntity target && target.inventory != null) {
             boolean shift = event.getEntity().isShiftKeyDown();

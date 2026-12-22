@@ -30,7 +30,7 @@ final class ConsoleMenu extends AbstractContainerMenu {
             "need_neutron_reflector", "need_coherence_array", "need_seed", "star_dimension", "star_fields", "star_fuel", "star_full");
     final Layout layout;
     final int playerStart;
-    final SimpleContainerData readings = new SimpleContainerData(26);
+    final SimpleContainerData readings = new SimpleContainerData(38);
     private final MachineEntity machine;
     private final SimpleContainer projections = new SimpleContainer(4);
     private long nextRefresh;
@@ -110,7 +110,11 @@ final class ConsoleMenu extends AbstractContainerMenu {
         var cell = CosmicRig.cell(level, center);
         readings.set(17, machine.program.ordinal());
         for (var channel : FieldBank.CHANNELS)
-            readings.set(18 + channel.ordinal(), cell == null ? 0 : cell.fields.stored(channel));
+            {
+                var stored = cell == null ? BigInteger.ZERO : cell.fields.stored(channel);
+                readings.set(18 + channel.ordinal(), stored.min(BigInteger.valueOf(32767)).intValue());
+                measure(26 + 2 * channel.ordinal(), stored);
+            }
         for (int side : CosmicProgram.SIDES) {
             readings.set(side < 0 ? 15 : 16, CosmicRig.actual(level, center, side));
             readings.set(side < 0 ? 24 : 25, cell == null ? 0 : machine.program.target(cell.fields, side));

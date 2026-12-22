@@ -42,19 +42,21 @@ final class FieldNetwork {
             }
         }
         if (sources.isEmpty()) return new LineOperations.Result("field_disconnected");
-        int total = 0;
+        boolean movedAny = false;
         for (var source : sources) {
             if (!execute) {
                 for (var channel : FieldBank.CHANNELS)
-                    if (source.fields.stored(channel) > 0 && cell.fields.stored(channel) < cell.fields.capacity)
+                    if (source.fields.stored(channel).signum() > 0 && cell.fields.fits(channel, java.math.BigInteger.ONE))
                         return new LineOperations.Result("field_ready");
                 continue;
             }
-            int moved = source.fields.transferTo(cell.fields);
-            if (moved > 0) source.setChanged();
-            total += moved;
+            if (source.fields.transferTo(cell.fields).signum() > 0) {
+                source.setChanged();
+                movedAny = true;
+                if (cell.fields.full()) break;
+            }
         }
-        if (total == 0) return new LineOperations.Result("field_idle");
+        if (!movedAny) return new LineOperations.Result("field_idle");
         cell.setChanged();
         return new LineOperations.Result("success");
     }

@@ -66,6 +66,8 @@ final class CompressionRig {
         if (!batch.take(mode.fuel)) return new Result("compression_fuel");
         for (var cell : check.cells)
             if (!cell.grid.stored().covers(mode.ignition)) return new Result("compression_bank", cell.getBlockPos(), null, null);
+        var charge = device.fields.scale(1 << (mode.tier - 6));
+        if (!device.fields.fits(FieldBank.Channel.DEGENERACY, charge)) return new Result("full");
         if (!execute) return new Result("ready");
         for (var cell : check.cells) {
             cell.grid.spend(mode.ignition);
@@ -73,7 +75,7 @@ final class CompressionRig {
         }
         batch.commit();
         device.grid.credit(mode.output);
-        device.fields.receive(FieldBank.Channel.DEGENERACY, 1 << (mode.tier - 6));
+        device.fields.receive(FieldBank.Channel.DEGENERACY, charge);
         device.setChanged();
         if (level.getGameTime() >= device.nextLineFlash) {
             device.nextLineFlash = level.getGameTime() + Degeneracy.PERIOD;

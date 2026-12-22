@@ -21,36 +21,36 @@ enum CosmicProgram {
     final Flux cost;
     final List<Part> inputs;
     final Part product;
-    private final int[] fields;
+    private final BigInteger[] fields;
 
     CosmicProgram(int radius, int fe, int q, int de, int am, int gw, int ve, int sc, int ne, Part product, Part... inputs) {
         this.radius = radius;
         this.cost = new Flux(BigInteger.TEN.pow(fe), BigInteger.TEN.pow(q));
         this.inputs = List.of(inputs);
         this.product = product;
-        this.fields = new int[]{de, am, gw, ve, sc, ne};
+        this.fields = java.util.stream.IntStream.of(de, am, gw, ve, sc, ne).mapToObj(BigInteger::valueOf).toArray(BigInteger[]::new);
     }
 
-    int required(FieldBank.Channel channel) { return fields[channel.ordinal()]; }
+    BigInteger required(FieldBank.Channel channel) { return fields[channel.ordinal()]; }
 
     int target(FieldBank bank, int side) {
-        int pressure = 3 * bank.stored(DEGENERACY) + 5 * bank.stored(ANTIMATTER) + bank.stored(GRAVITY);
-        int phase = 2 * bank.stored(VACUUM) + 7 * bank.stored(CURVATURE) + 4 * bank.stored(NEGATIVE);
+        int pressure = 3 * bank.residue(DEGENERACY) + 5 * bank.residue(ANTIMATTER) + bank.residue(GRAVITY);
+        int phase = 2 * bank.residue(VACUUM) + 7 * bank.residue(CURVATURE) + 4 * bank.residue(NEGATIVE);
         return 1 + (side < 0 ? pressure + 2 * phase + radius : phase + 3 * pressure + radius / 2) % 15;
     }
 
     boolean supplied(FieldBank bank) {
         for (var channel : FieldBank.CHANNELS)
-            if (bank.stored(channel) < required(channel)) return false;
+            if (bank.stored(channel).compareTo(required(channel)) < 0) return false;
         return true;
     }
 
     boolean hasRoom(FieldBank bank) {
-        return this != CASIMIR || bank.stored(NEGATIVE) <= bank.capacity - product.count();
+        return this != CASIMIR || bank.fits(NEGATIVE, bank.scale(product.count()));
     }
 
     void consume(FieldBank bank) {
-        for (var channel : FieldBank.CHANNELS) bank.debit(channel, required(channel));
-        if (this == CASIMIR) bank.receive(NEGATIVE, product.count());
+        if (!bank.exchange(fields, NEGATIVE, this == CASIMIR ? bank.scale(product.count()) : BigInteger.ZERO, true))
+            throw new IllegalStateException("Invalid field settlement");
     }
 }

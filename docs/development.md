@@ -95,3 +95,9 @@
 共振ドリルを主手に持ち、空中で Shift＋右クリック。制御4から左上で標準・広域・同一状態限定を切替。広域では面が5×5、鉱脈は制御4で32、5で64個まで。同一状態限定は向きなどが異なるブロックも残します。Shift採掘は常に単体です。
 
 Hold a resonance drill and sneak-use in air. At Control 4 use the top-left button to switch between standard, wide (5×5 or 32/64 connected ores) and exact block state. Sneak to mine one block.
+
+## 0.28 場の増強 / Field expansion
+
+場の発生源と場蓄積セルへ、光子→重力子→プランクのコンデンサを順に持って Shift＋右クリック。各段階の容量・生産倍率は 10^12、10^48、10^192。人工恒星はパルサー側の倍率で4場を消費し、発電量とNEも増加。縮退炉でDEを供給し、出力が詰まると燃料を残して停止します。
+
+Sneak-use photon, graviton and Planck capacitors in order on field sources and cells. Capacity and yield scale by 10^12, 10^48 and 10^192 respectively. Stellar ignition scales four field costs, power and NE with the pulsar. Feed DE from compression reactors and drain excess fields to avoid backpressure.

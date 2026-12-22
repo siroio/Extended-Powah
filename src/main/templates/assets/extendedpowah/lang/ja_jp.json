@@ -92,7 +92,7 @@
   "block.extendedpowah.field_conduit": "場エネルギー導管",
   "block.extendedpowah.field_conduit.hint": "縮退炉・ディラックコア・上位3施設を場蓄積セルへ接続。1網4096本まで。",
   "block.extendedpowah.field_cell": "場蓄積セル",
-  "block.extendedpowah.field_cell.hint": "6種を各4096単位保管。導管を接続し、赤石で回収。Shift＋右クリックで即時回収。",
+  "block.extendedpowah.field_cell.hint": "6種を各4096単位保管。光子→重力子→プランクのコンデンサをShift使用で増強。導管を接続し、赤石で回収。Shift＋右クリックで即時回収。",
   "line.extendedpowah.field_limit": "導管が4096本を超えています。回収を中断しました。",
   "line.extendedpowah.field_ready": "回収可能。Shift＋右クリックか赤石信号で回収します。",
   "line.extendedpowah.field_disconnected": "場エネルギー導管を発生源に接続してください。",

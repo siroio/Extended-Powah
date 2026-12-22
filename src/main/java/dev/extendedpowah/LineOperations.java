@@ -25,9 +25,9 @@ final class LineOperations {
         var result = run(level, device, execute);
         if (device.fields != null) {
             for (var channel : FieldBank.CHANNELS) {
-                int stored = device.fields.stored(channel);
-                if (stored > 0) player.sendSystemMessage(Component.translatable("field.extendedpowah.balance",
-                        channel.symbol, stored, device.fields.capacity));
+                var stored = device.fields.stored(channel);
+                if (stored.signum() > 0) player.sendSystemMessage(Component.translatable("field.extendedpowah.balance",
+                        channel.symbol, compact(stored), compact(device.fields.capacity)));
             }
         }
         var path = result.path;
@@ -166,14 +166,16 @@ final class LineOperations {
         for (var bank : check.cells()) {
             if (!bank.grid.stored().covers(recipe.cost)) return new Result("bank", bank.getBlockPos(), recipe, null);
         }
+        var channel = switch (recipe) {
+            case GRAVITINO -> FieldBank.Channel.GRAVITY;
+            case INFLATON -> FieldBank.Channel.VACUUM;
+            case PLANCK -> FieldBank.Channel.CURVATURE;
+            default -> null;
+        };
+        if (channel != null && !machine.fields.fits(channel, machine.fields.scale(4))) return new Result("full");
         var result = finish(level, machine, null, recipe, machine.inventory.destination(level), null, List.of(feed), execute);
         if (result.status.equals("success")) {
-            switch (recipe) {
-                case GRAVITINO -> machine.fields.receive(FieldBank.Channel.GRAVITY, 4);
-                case INFLATON -> machine.fields.receive(FieldBank.Channel.VACUUM, 4);
-                case PLANCK -> machine.fields.receive(FieldBank.Channel.CURVATURE, 4);
-                default -> {}
-            }
+            if (channel != null) machine.fields.receive(channel, machine.fields.scale(4));
             for (var bank : check.cells()) {
                 bank.grid.spend(recipe.cost);
                 bank.setChanged();
@@ -316,9 +318,10 @@ final class LineOperations {
             if (!fuel.take(List.of(new Beamline.Part("left_winding"), new Beamline.Part("right_winding"))))
                 return new Result("winding_fuel");
         } else if (!fuel.take(MatterSynthesis.FUEL)) return new Result("fuel");
+        if (!pulsar && !device.fields.fits(FieldBank.Channel.ANTIMATTER, device.fields.scale(4))) return new Result("full");
         if (!execute) return new Result("generate");
         fuel.commit();
-        if (!pulsar) device.fields.receive(FieldBank.Channel.ANTIMATTER, 4);
+        if (!pulsar) device.fields.receive(FieldBank.Channel.ANTIMATTER, device.fields.scale(4));
         device.grid.credit(pulsar ? Beamline.flux(128) : Beamline.GENERATION);
         device.setChanged();
         if (level.getGameTime() >= device.nextLineFlash) {

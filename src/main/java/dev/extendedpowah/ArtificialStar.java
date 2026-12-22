@@ -39,17 +39,17 @@ final class ArtificialStar {
         var cell = CosmicRig.cell(level, center);
         if (cell == null) return new Result("need_field_cell", center.below(), null, null);
         var bank = cell.fields;
-        for (var channel : FIELDS) if (bank.stored(channel) < 4) return new Result("star_fields");
-        if (bank.stored(NEGATIVE) > bank.capacity - YIELD) return new Result("star_full");
+        for (var channel : FIELDS) if (bank.stored(channel).compareTo(device.fields.scale(4)) < 0) return new Result("star_fields");
+        if (!bank.fits(NEGATIVE, device.fields.scale(YIELD))) return new Result("star_full");
         if (!fuel.take(FUEL)) return new Result("star_fuel");
         var fault = frame(level, center);
         if (fault != null) return fault;
         if (!execute) return new Result("ready");
         fuel.commit();
-        for (var channel : FIELDS) bank.debit(channel, 4);
-        bank.receive(NEGATIVE, YIELD);
+        for (var channel : FIELDS) bank.debit(channel, device.fields.scale(4));
+        bank.receive(NEGATIVE, device.fields.scale(YIELD));
         cell.setChanged();
-        device.grid.credit(OUTPUT);
+        device.grid.credit(OUTPUT.times(device.fields.scale(1)));
         device.setChanged();
         if (level.getGameTime() >= device.nextLineFlash) {
             device.nextLineFlash = level.getGameTime() + Degeneracy.PERIOD;

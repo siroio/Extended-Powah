@@ -63,9 +63,9 @@ final class ConsolePanel {
             int n = channel.ordinal();
             int x = n < 3 ? 11 : 172;
             int y = 81 + (n % 3) * 10;
-            int stored = menu.readings.get(18 + n);
-            int need = program.required(channel);
-            int color = stored < need ? GOLD : need == 0 ? MUTED : CYAN;
+            var stored = menu.amount(26 + 2*n);
+            var need = program.required(channel);
+            int color = java.math.BigInteger.valueOf(menu.readings.get(18+n)).compareTo(need) < 0 ? GOLD : need.signum() == 0 ? MUTED : CYAN;
             print(channel.symbol, x, y, color);
             print(stored + "/" + need, x + 18, y, color);
         }
