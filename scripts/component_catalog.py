@@ -15,11 +15,8 @@ data = build()
 assert data == json.loads((RES/"extendedpowah-components.json").read_text())
 LABELS.update({EP+r[0]:r[1] for r in rows})
 LABELS.update({EP+p["id"]:p["ja"] for p in data["parts"]})
-LABELS.update({r["capacitor"]:r["ja"]+"・キャパシタ" for r in RANKS[:7]})
-LABELS.update({"powah:dielectric_casing":"誘電ケーシング","powah:energizing_orb":"充電オーブ"})
-for f in DATA["families"]:
-    if f["start"].startswith("powah:") and f["start"] not in LABELS:
-        LABELS[f["start"]] = "ニトロ・"+f["ja"]
+LABELS.update(json.loads(Path(__file__).with_name("powah_ja.json").read_text()))
+
 
 @lru_cache(None)
 def font(n):
@@ -62,7 +59,7 @@ def card(key,i,station,items,qty,fee="",note="",bill=None):
     label(121,49,name+f"  ×{qty}",34,width=620)
     label(756,49,station,26,"#8de6ff",375)
     table=station.startswith("作業台")
-    w=2 if table and len(items)==4 else 3 if table else min(2,len(amounts))
+    w=2 if table and len(items)==4 else 3 if table else 3 if len(amounts)>4 else min(2,len(amounts))
     grid=items if table else list(amounts)
     for j in range(w*w):
         x=35+j%w*86+(3-w)*42
@@ -93,7 +90,7 @@ for p in data["parts"]:
 for p in data["parts"]:
     st=p["station"]
     i=p["rank"]
-    station="作業台" if st=="table" else "Powah! Energizing" if st=="orb" else next(f["ja"] for f in DATA["families"] if f["id"]==st)
+    station="作業台" if st=="table" else LABELS["powah:energizing_orb"] if st=="orb" else next(f["ja"] for f in DATA["families"] if f["id"]==st)
     note="同じ記号のマスには同じ素材を配置" if st=="table" else "オーブに各素材を入れて通電" if st=="orb" else RANKS[max(0,i-1)]["ja"]+"以上の加工機"
     card(p["id"],i,station,p["inputs"],p["count"],f'{p["energy"]:,} FE' if p["energy"] else "",note)
 for i,r in enumerate(RANKS):
@@ -119,6 +116,16 @@ for i,r in enumerate(RANKS):
         coil=tier-1 if bill or tier>5 else 0
         note=("最低コイル T"+str(coil) if coil else "標準コイル可")+("   /   位相同期 "+str(min(5,tier*2-5))+"層" if bill and tier>=3 else "")
         card(key,i,"量子組立炉"+("・実物搬入" if bill else ""),[prev]*(1 if tier==1 else qty)+[part]*n,qty,f"10^{e} FE  +  10^{e-4} Q",note,bill)
+LABELS.update({"minecraft:netherite_ingot":"ネザライトインゴット","minecraft:echo_shard":"残響の欠片",
+               "minecraft:copper_block":"銅ブロック","minecraft:netherite_block":"ネザライトブロック",
+               "minecraft:beacon":"ビーコン","minecraft:glowstone":"グロウストーン","ae2:singularity":"AE2 特異点",
+               "minecraft:piston":"ピストン","minecraft:smooth_stone":"滑らかな石","minecraft:crafting_table":"作業台"})
+for key,recipe in json.loads((ROOT/"src/main/energizing.json").read_text()).items():
+    if any(k.startswith("powah:") for k in recipe["ingredients"]):
+        tier,color=old[key][3],old[key][7]
+        card(key,tier+6,LABELS["powah:energizing_orb"],recipe["ingredients"],recipe["count"],
+             f'{recipe["energy"]:,} FE',"オーブに各素材を入れて通電")
+        old[key][7]=color
 assert len(rows)==len({r[0] for r in rows})==971
 index.write_text(source[:match.start(1)]+"[\n"+",\n".join("  "+json.dumps(r,ensure_ascii=False,separators=(",",":")) for r in rows)+"\n]"+source[match.end(1):])
 
