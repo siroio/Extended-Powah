@@ -39,5 +39,14 @@ final class FieldChecks {
         restored.applyComponentsFromItemStack(drop);
         helper.assertTrue(restored.fields.stored(DEGENERACY) == 4096 && restored.fields.stored(ANTIMATTER) == 4,
                 "Moving a cell preserves its fields");
+        for (var channel : FieldBank.CHANNELS) restored.fields.receive(channel, FieldBank.CELL_LIMIT);
+        level.setBlock(pos.east(), Blocks.AIR.defaultBlockState(), 2);
+        helper.assertTrue(LineOperations.run(level, restored, true).status().equals("field_idle")
+                && LineOperations.run(level, restored, false).status().equals("field_disconnected"),
+                "Saturated storage skips automatic searches but an explicit diagnostic still reports the cut");
+        restored.fields.debit(DEGENERACY, 1);
+        place(level, pos.east(), "field_conduit");
+        helper.assertTrue(LineOperations.run(level, restored, true).status().equals("success")
+                && pulsar.fields.stored(DEGENERACY) == 4, "A single free unit restarts collection immediately");
     }
 }

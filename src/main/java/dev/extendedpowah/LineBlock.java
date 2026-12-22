@@ -40,7 +40,7 @@ final class LineBlock extends MachineBlock {
                 machine.output(server);
             if (station == Beamline.Station.CONTROL && server.getGameTime() % 4 == 0)
                 CosmicRig.updateProbes(server, machine);
-            if (server.hasNeighborSignal(pos) && server.getGameTime() >= machine.nextLineCheck) {
+            if (server.getGameTime() >= machine.nextLineCheck && server.hasNeighborSignal(pos)) {
                 var result = LineOperations.run(server, machine, true);
                 if (station == Beamline.Station.FIELD_CELL) machine.nextLineCheck = server.getGameTime() + 10;
                 else if (!result.status().equals("success")) machine.nextLineCheck = server.getGameTime() + 4;

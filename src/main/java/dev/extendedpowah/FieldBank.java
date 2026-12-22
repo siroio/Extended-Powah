@@ -35,6 +35,11 @@ final class FieldBank {
         return amounts[channel.ordinal()];
     }
 
+    boolean full() {
+        for (int amount : amounts) if (amount < capacity) return false;
+        return true;
+    }
+
     int receive(Channel channel, int offered) {
         int accepted = Math.clamp(offered, 0, capacity - stored(channel));
         amounts[channel.ordinal()] += accepted;

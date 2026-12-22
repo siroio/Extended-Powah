@@ -15,6 +15,7 @@ final class FieldNetwork {
     private static final int MAX_CONDUITS = 4096;
 
     static LineOperations.Result collect(ServerLevel level, MachineEntity cell, boolean execute) {
+        if (execute && cell.fields.full()) return new LineOperations.Result("field_idle");
         var queue = new ArrayDeque<BlockPos>();
         var visited = new HashSet<BlockPos>();
         var sources = new ArrayList<MachineEntity>();
@@ -26,16 +27,18 @@ final class FieldNetwork {
             var current = queue.removeFirst();
             for (var face : SIDES) {
                 var pos = current.relative(face);
-                if (!level.isLoaded(pos)) continue;
+                if (visited.contains(pos) || !level.isLoaded(pos)) continue;
                 var state = level.getBlockState(pos);
                 if (state.is(ExtendedPowah.FIELD_CONDUIT.get())) {
-                    if (!visited.add(pos)) continue;
+                    visited.add(pos);
                     if (++conduits > MAX_CONDUITS)
                         return new LineOperations.Result("field_limit", pos, null, null);
                     queue.addLast(pos);
                 } else if (!current.equals(origin) && state.getBlock() instanceof LineBlock line && line.station != FIELD_CELL
-                        && visited.add(pos) && level.getBlockEntity(pos) instanceof MachineEntity source && source.fields != null)
+                        && level.getBlockEntity(pos) instanceof MachineEntity source && source.fields != null) {
+                    visited.add(pos);
                     sources.add(source);
+                }
             }
         }
         if (sources.isEmpty()) return new LineOperations.Result("field_disconnected");
