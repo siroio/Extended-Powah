@@ -8,7 +8,7 @@
       "type": "patchouli:spotlight",
       "item": "extendedpowah:resonance_drill_starter",
       "title": "作業台から始める",
-      "text": "鉄のツルハシを中央に置き、左右に基本型キャパシタ（小型）、四隅に鉄インゴット、上にレッドストーン、下に誘電体ケーシングを置く。$(br2)次は中央に完成品を置き、左右のキャパシタを更新。スターターから黒曜石を採掘できる。"
+      "text": "鉄のツルハシの上にスターター・場結合ハーネス、下に誘電体ケーシング、左右に小型の基本キャパシタ、四隅に鉄。以降は中央に前段装備を置き、部品とキャパシタを更新する。"
     },
     {
       "type": "patchouli:text",
@@ -24,7 +24,7 @@
       "type": "patchouli:spotlight",
       "item": "extendedpowah:resonance_drill_photon",
       "title": "光子からプランクへ",
-      "text": "量子組立炉で作れる装備は11系統。主手にニトロの装備か元の道具、副手に光子キャパシタを持つ。次は完成品と次段のキャパシタを組み合わせる。$(br2)名前とエンチャントを引き継ぐ。装備中の電力補給は不要。"
+      "text": "光子装備にはニトロ装備が必要。量子組立炉に前段装備と製品ごとの部品を1個ずつ入れる。"
     },
     {
       "type": "patchouli:spotlight",
@@ -60,7 +60,7 @@
       "type": "patchouli:spotlight",
       "item": "extendedpowah:metric_fluctuation",
       "title": "副産物で昇級する",
-      "text": "T6以降は巨大施設の第3工程の副産物を触媒に使う。コイルは前の段階以上が必要。$(br2)T6 側帯光子$(br)T7 ドリフト電子束$(br)T8 二次ミューオン$(br)T9 残留真空泡$(br)T10 計量揺らぎ$(br2)各1個。必要なFEとQはレシピ表示で確認しよう。"
+      "text": "T6以降は前段以上のコイルが必要。施設の第3工程で得た副産物は機能部品に使う。"
     },
     {
       "type": "patchouli:spotlight",

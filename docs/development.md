@@ -1,4 +1,6 @@
-# Extended Powah! 0.36.0 開発状況
+# Extended Powah! 0.37.0 開発状況
+
+0.37.0で[306部品](catalog/crafting/components.png)と552製品を接続。施設建設・前段コイル・セルを含む到達性試験に、極板を早く要求すると進行が止まる回帰例を追加しました。
 
 0.36.0では人工宇宙で恒星冠付きの種を覚醒できます。星織機2台をプランク級の量子複合管か万能管でつなぎ、通常の10^896 FEから5段階の真空増幅を3周。12 Uのうち1不可説不可説転FEにあたる10 Uを支払い、2 Uを残します。
 
@@ -16,7 +18,7 @@ Version 0.35 uses marginal FE rates across 85 processors. The first 64 inputs pe
 
 Version 0.34 adds reserve-aware ports, aggregate stored FE history, rule restoration and multi-material settlement. Only new Afterglow chunks receive terrain features.
 
-[導入手順](../README.md#導入) ・ [全665種の図鑑](catalog/README.md) ・ [ビルド手順](../README.md#開発とビルド)
+[導入手順](../README.md#導入) ・ [全971種の図鑑](catalog/README.md) ・ [ビルド手順](../README.md#開発とビルド)
 
 ## 今回の到達点
 

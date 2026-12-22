@@ -17,6 +17,14 @@
       "type": "patchouli:text",
       "title": "Batch power",
       "text": "Per machine and tick, the first 64 inputs pay base FE. Higher rates apply only to extra inputs, across all resonator passes.$(br2)A crusher spends 2,097,408,000 FE on 756 inputs. Check peak FE/t and throughput in its menu."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Place two copper ingots above redstone and a tiny basic capacitor for 8 Flux Blanks. Surround a grindstone with iron corners, a blank above, tiny basic capacitors on both sides and a dielectric casing below."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Energize a Photon Etched Waveguide, Dielectric Mesh, Crystal and glass. Use the resulting lens with a laminated board and other parts to craft a Photon Servo Core. Combine with a Nitro Impact Crusher in the matrix."
     }
   ]
 }

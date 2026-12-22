@@ -1,4 +1,15 @@
-# Extended Powah! 0.36.0
+# Extended Powah! 0.37.0
+
+## 0.37.0　磁束母材から光子の衝撃粉砕機まで
+
+スターターからプランクまで各18種、合計306種の部品を追加しました。作業台112製品と量子組立炉440製品に部品が必要です。無限水・無限溶岩の配合は従来通りです。
+
+1. 2×2の上段に銅インゴット2個、下段にレッドストーンと小型の基本キャパシタを置くとスターター・磁束母材が8個できます。スターター加工機は作業台の四隅に鉄、上に母材、左右に同じキャパシタ、下に誘電体ケーシング、中央に元の道具を置きます。衝撃粉砕機なら砥石です。
+2. 粉砕、精錬、圧延で薄帯を、遠心分離で絶縁織膜を、レーザーで微細導波路を作ります。前段階以上の機械を使えます。ニトロの加工機をそろえてから光子の部品に進みます。
+3. 光子の微細導波路、絶縁織膜、結晶とガラスをオーブで通電し、光子・位相レンズを作ります。基礎費用は640,000 FEです。作業台の上段にこのレンズ、光子の積層基板、微細導波路を並べ、中段に光子キャパシタ、グロウストーンダスト、精密銅箔を置くと光子・制御演算核ができます。
+4. 量子組立炉にニトロの衝撃粉砕機と光子・制御演算核を1個ずつ入れ、10^20 FEと10^16 Qで光子型に更新します。光子の装備にもニトロ装備が必要です。
+
+巨大施設の第3工程で得る主産物を二重巻線に、副産物を機能部品に使います。アクシオンからインフラトンまでの誘導回転子にはフォノン結晶を使い、カシミール極板を使うのはプランク段階です。ニュートラリーノ施設に必要なアクシオン超伝導コイルを先に用意できます。
 
 ## 0.36.0　1不可説不可説転FEで宇宙の種を覚醒
 
@@ -145,3 +156,11 @@ Put one Planck phase pipe south of the seed and one south of the first loom. Pow
 E = 7×2^122 = 37218383881977644441306597687849648128. At 40% recovery each cycle stores 4 U, where 1 U = 10^(E−1) FE. Signal 14 ships a partial batch. Signal 15 automatically sends all 12 U after three cycles. Up to 512 loaded Planck pipes are searched for one eligible receiver. Receivers hold 20 U and stop accepting at 10 U or above. A blocked route keeps the batch at its source.
 
 Check the second loom with an empty hand. At 8 U nothing is spent. At 12 U place a redstone block below it to pay exactly 10 U (10^E FE) once and retain 2 U for another seed. Stay within 48 blocks to earn the advancement. The awakened seed refills up to 10^2048 ordinary FE and 10^2044 Q under power, even after reinstallation.
+
+## Component production in 0.37.0
+
+Each of the 17 ranks adds 18 parts. The 112 workshop and 440 matrix upgrades consume specific parts. Start with two copper ingots over redstone and a tiny basic capacitor for eight Starter Flux Blanks. Place one above a grindstone, with iron in the corners, tiny basic capacitors on both sides and a dielectric casing below. This builds the first crusher. The five processing steps accept the preceding machine rank or better.
+
+Energize a Photon Etched Waveguide, Photon Dielectric Mesh, Photon Crystal and glass for a Photon Phase Lens (640,000 base FE). Place the lens, Photon Laminated Board and Photon Etched Waveguide above a Photon Capacitor, glowstone dust and copper foil. Combine the resulting Photon Servo Core with a Nitro Impact Crusher in the matrix for 10^20 FE and 10^16 Q. Nitro gear is also required for Photon gear.
+
+Use each facility's third output in windings and its trace in functional parts. Axion through Inflaton induction rotors use phonon crystals. Casimir plates enter this chain at Planck, after the Neutralino facility can be built.
