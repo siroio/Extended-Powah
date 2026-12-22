@@ -47,9 +47,10 @@ final class AwakeningChecks {
         expect(helper,level,loom,true,"dense_signal");
         level.setBlockAndUpdate(pos.south(),Blocks.REDSTONE_BLOCK.defaultBlockState());
         expect(helper,level,loom,true,"dense_seed");
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         var crown = loom.inventory.auxiliary.removeItem(0,1);
         MachineControls.crown(level,player,seed,crown);
-        helper.assertTrue(seed.growth == 4 && crown.isEmpty(),"Pay the crafted crown");
+        helper.assertTrue(seed.growth == 4 && crown.isEmpty(),"Pay the crafted crown " + seed.growth + " " + crown + " access=" + seed.control.allowed(player,seed));
         star.growth = 3;
         expect(helper,level,loom,true,"dense_star");
         star.growth = 4;

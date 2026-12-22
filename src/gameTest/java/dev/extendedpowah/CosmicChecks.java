@@ -129,7 +129,7 @@ final class CosmicChecks {
         helper.assertTrue(player.level() == cosmos && player.getAdvancements().getOrStartProgress(travel).isDone(),
                 "Entering the artificial universe completes the arrival quest");
         player.setPos(center.above().getCenter());
-        for (var pos : java.util.List.of(center, center.below(), center.east(), center.east(2), center.east().north()))
+        for (var pos : BlockPos.betweenClosed(center.offset(0,-1,-2),center.offset(3,1,1)))
             cosmos.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
         var star = place(cosmos, center, "pulsar_core");
         var input = star.inventory.input;
