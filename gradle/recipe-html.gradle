@@ -26,8 +26,8 @@ tasks.register('recipeHtml') {
         def entries = index.getText('UTF-8') =~ /(?s)const entries = (\[.*?\r?\n\])/
         if (!entries.find()) throw new GradleException('図鑑のアイテム一覧を読み取れません。')
         def recipes = json.parseText(entries.group(1))
-        if (recipes.size() != 665 || recipes.collect { it[0] }.toSet().size() != 665)
-            throw new GradleException('図鑑の665品に過不足または重複があります。')
+        if (recipes.size() != 971 || recipes.collect { it[0] }.toSet().size() != 971)
+            throw new GradleException('図鑑の971品に過不足または重複があります。')
         def originals = recipes.take(653)
         def machines = data.families.findAll { it.kind == 'factory' }
         output.withWriter('UTF-8') { writer ->
@@ -58,15 +58,17 @@ tasks.register('recipeHtml') {
                 }
                 body {
                     h1(pageTitle)
-                    h2('全665品目の入手方法')
-                    p('新規12品の製造と運転条件を先に掲載し、続けて従来の653品と加工工程を図解します。')
+                    h2('全971品目の入手方法')
+                    p('17段階の部品306種に続いて、製品と素材の作り方を掲載します。')
+                    image('crafting/components.png', '17段階の部品一覧')
+                    recipes.drop(665).each { item -> recipe(item) }
                     stellar.getText('UTF-8').split('## Factory operation')[0].readLines().each { line ->
                         if (line.startsWith('## ')) h2(line.substring(3))
                         else if (line && !line.startsWith('#')) p(line)
                     }
                     image('crafting/awakening.png', '種の覚醒後。12 Uから10 Uを支払い、受電機に2 Uが残る')
                     h2('場分離炉・星織機と残光海の12品')
-                    recipes.drop(653).each { item ->
+                    recipes.drop(653).take(12).each { item ->
                         recipe(item)
                     }
                     h2('手持ちクラフトと量子組立炉の配置')
@@ -125,12 +127,12 @@ tasks.register('recipeHtml') {
                     p('人工宇宙で恒星核をパルサーコアに入れて起動します。点火時に中心から48ブロック未満にいると進捗を達成します。')
                     h2('通常加工機・装備・制御盤の作業台レシピ')
                     p('通常装備は568～644番です。作業台でスターターからニトロに強化し、量子組立炉で光子に更新できます。')
-                    image('crafting/gear-workshop.png', 'スターターからニトロまでの現場装備7段階と性能')
+                    image('crafting/gear-workshop.png', 'スターターからニトロまでの現場装備7段階と部品')
                     originals.findAll { it[2].startsWith('作業台') }.each { item ->
                         recipe(item)
                     }
                     h2('アクシオンからプランクまで')
-                    image('crafting/upper-tiers.png', '上位5段階の結晶、触媒、電力、実物搬入数、最低コイル')
+                    image('crafting/upper-tiers.png', '上位5段階の結晶と主要機器の部品')
                     p('プランク加工機は量子資源庫と直結すると最大10^33個/t。投入先の空き、原料と電力の範囲で加工します。MEやQIOとの転送では相手側の上限が適用されます。')
                     h2('重力子以降の巨大施設と宇宙の種子')
                     p('空手で制御器を開き、構造検査で最初の不足箇所を調べます。量子転移鍵を手に持つと未完成の骨格が見えます。各図の鉄ブロック数には、コイル・セル・ランプ・制御器を含みません。')
@@ -155,8 +157,8 @@ tasks.register('recipeHtml') {
                     image('crafting/recovery-5.png', '信号5　計量揺らぎ ×1、反陽子トラップ ×1 → 真空共振器 ×2')
                     h2('現場装備と飛行')
                     image('crafting/tools.png', '共振ドリル、位相ブレード、骨格施工器、量子診断器の全17段階')
-                    p('458～567番の装備は、主手に元の道具か前段の装備（光子ならニトロも可）、副手に触媒を持って量子組立炉を右クリックします。T6以降の触媒には、対応する巨大施設の第3工程で回収した副産物を1個使います。')
-                    image('crafting/gear.png', '全10段階のツール・武器4種、Curiosアクセサリ3種、場制御防具4部位の性能')
+                    p('光子装備にはニトロ装備が必要です。前段装備と専用部品を1個ずつ入れます。')
+                    image('crafting/gear.png', '全10段階のツール・武器4種、Curiosアクセサリ3種、場制御防具4部位の部品')
                     image('crafting/field-armor.png', 'スターター、光子、プランクの場制御防具の着用例')
                     h2('装備強化')
                     p('全17段階の共振ドリルが全ブロックに採掘適正を持ちます。専用のドロップ条件や破壊制限は維持されます。')
@@ -166,7 +168,7 @@ tasks.register('recipeHtml') {
                     p('ヘルメットは強化画面の右上でHUDを切り替えてから装備します。制御Lv.2で工具情報、Lv.4で狙ったブロックの座標・面の軸・距離を表示します。')
                     p('制御Lv.2で3×3、Lv.4で同種の鉱脈を最大16個、Lv.5で最大32個まで掘れます。右上のボタンで切り替えます。Shiftを押している間は単体採掘です。')
                     h2('光子からプランクまでの加工機')
-                    p('各機種の光子型は、図の本体枠の道具を同じ機種のニトロ型に替えても作れます。この経路では蓄電と仕掛品を引き継げます。')
+                    p('光子型はニトロ型から更新し、蓄電と仕掛品を引き継ぎます。')
                     data.stages.eachWithIndex { stage, i ->
                         image("crafting/factory-${i + 1}.png", "T${i + 1} ${stage.ja}の加工機")
                     }

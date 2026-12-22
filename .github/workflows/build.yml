@@ -36,6 +36,6 @@ jobs:
       - if: matrix.minecraft == '1.21.1'
         uses: actions/upload-artifact@v7
         with:
-          name: extended-powah-recipes-665
+          name: extended-powah-recipes-971
           path: build/ExtendedPowah-Recipes-*.html
           if-no-files-found: error

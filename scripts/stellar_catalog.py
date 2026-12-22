@@ -220,11 +220,11 @@ def main():
     source = index.read_text(encoding="utf-8")
     match = re.search(r"const entries = (\[.*?\n\])",source,re.S)
     original = json.loads(match[1])
-    entries = original[:653]+[page(i,row,labels) for i,row in enumerate(rows,654)]
-    assert len(entries)==len({r[0] for r in entries})==665
+    entries = original[:653]+[page(i,row,labels) for i,row in enumerate(rows,654)]+original[665:]
+    assert len(entries)==len({r[0] for r in entries})==len(original)
     dump = "[\n"+",\n".join("  "+json.dumps(r,ensure_ascii=False,separators=(",",":")) for r in entries)+"\n]"
     (OUTPUT/"index.html").write_text(source[:match.start(1)]+dump+source[match.end(1):],encoding="utf-8")
-    print("665 items, 12 models and 12 recipe images")
+    print("stellar items, 12 models and 12 recipe images")
 
 
 if __name__=="__main__":
