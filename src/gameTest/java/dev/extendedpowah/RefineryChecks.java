@@ -32,9 +32,10 @@ final class RefineryChecks {
             var before = bank.stored(FieldBank.Channel.DEGENERACY);
             helper.assertTrue(FieldIndustry.run(level,machine,false).status().equals("ready")
                     && before.equals(bank.stored(FieldBank.Channel.DEGENERACY)), "Preview " + step + " " + FieldIndustry.run(level,machine,false).status() + " signal " + level.getBestNeighborSignal(pos));
-            helper.assertTrue(LineOperations.run(level,machine,true).status().equals("success")
+            var actual = LineOperations.run(level,machine,true).status();
+            helper.assertTrue(actual.equals("success")
                     && machine.inventory.input.isEmpty() && machine.grid.stored().equals(Flux.EMPTY)
-                    && machine.inventory.auxiliary.getItem(0).is(ItemBatch.stack(step.outputs.getFirst()).getItem()), "Refining " + step);
+                    && machine.inventory.auxiliary.getItem(0).is(ItemBatch.stack(step.outputs.getFirst()).getItem()), "Refining " + step + " " + actual + " " + machine.inventory + " " + machine.grid.stored());
             machine.inventory.auxiliary.clearContent();
         }
         helper.assertTrue(bank.stored(FieldBank.Channel.DEGENERACY).signum()==0,"Seven scaled debits");
