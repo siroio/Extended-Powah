@@ -1,4 +1,27 @@
-# Extended Powah! 0.34.0
+# Extended Powah! 0.35.0
+
+## 0.35.0　量産の必要電力
+
+加工機1台ごとに、1 tickで実際に使う原料数で料金を計算します。電気精錬炉は2,000、衝撃粉砕機は4,000、精密圧延機は8,000、遠心分離機は16,000、レーザー加工機は32,000 FEが1個の基礎単価です。
+
+各帯に入った分だけ基礎単価に倍率を掛けて合計します。上限個数 → 倍率の順に読みます。
+
+64 → 1倍　／　256 → 64倍　／　1,024 → 1,024倍　／　4,096 → 16,384倍
+
+10^6 → 10^6倍　／　10^9 → 10^16倍　／　10^12 → 10^36倍　／　10^15 → 10^62倍
+
+10^18 → 10^102倍　／　10^21 → 10^144倍　／　10^24 → 10^190倍　／　10^27 → 10^242倍
+
+10^30 → 10^302倍　／　10^30を超えた分 → 10^390倍。プランクの10^33個と共振器付きの16×10^33個まで同じ最終倍率です。
+
+衝撃粉砕機で65個なら、64×4,000＋1×256,000＝512,000 FE。21億FEなら756個を処理し2,592,000 FE残ります。ニトロの4,096個には204,521,728,000 FE、光子の100万個には3,983,820,521,728,000 FEが必要です。
+
+上位機でも同じ機種・同じ投入数なら同額です。通常枠、資源庫、ME、公開QIOの全経路に適用し、共振器の最大16回の転送も合算します。電力が足りる分だけ加工し、滞留した製品の再搬出は無料です。以前のワールドでも次の加工から適用されます。
+
+画面の最大FE/tは量子資源庫で上限まで加工するときの概算です。実投入数は直近のtickの値で、在庫、出力の空き、接続先の上限でも変わります。外部FEの1回の上限は2,147,483,647 FEです。量産時は専用ケーブルや量子複合管で送電してください。
+
+真空ゆらぎ抽出機と量子鉱石増幅機は各Lv.のFEが従来の1万倍です。Lv.0は1回10^11 FE＋10^3 Q、Lv.10は10^128 FE＋10^120 Q。Qと出力量、強化素材は従来どおりです。
+
 
 ## 工場運転と追加12品のレシピ
 
@@ -41,6 +64,17 @@
 研究｜主手に本、副手に量子合金で空中をShift＋右クリック。所持条件を満たし空き枠で報酬を受領。同じ持ち方で炉・星織機にShift＋右クリック。各レンズ・合流核の研究で該当工程、恒星冠の研究で星織機のFEとQが半減します。
 
 ## Factory operation and the 12 new recipes
+
+## Production power in 0.35.0
+
+Each processor bills the actual inputs in one tick. The base rates in FE per input are 2,000 for smelting, 4,000 for crushing, 8,000 for rolling, 16,000 for centrifuging and 32,000 for laser etching. Only the inputs in each band pay its multiplier. Each pair below gives the inclusive upper bound and multiplier.
+
+64 → 1 / 256 → 64 / 1,024 → 1,024 / 4,096 → 16,384 / 10^6 → 10^6 / 10^9 → 10^16 / 10^12 → 10^36 / 10^15 → 10^62 / 10^18 → 10^102 / 10^21 → 10^144 / 10^24 → 10^190 / 10^27 → 10^242 / 10^30 → 10^302. All additional inputs pay 10^390, including the 16× Planck batch.
+
+A crusher with 2,100,000,000 FE can process 756 inputs and retain 2,592,000 FE. Full Nitro and Photon batches require 204,521,728,000 and 3,983,820,521,728,000 FE respectively. The console shows recent throughput and approximate peak FE/t. Use dedicated power lines for high rates. The same prices apply across tiers, slots, vaults, ME and QIO. All resonator passes share one bill. Buffered outputs remain prepaid on upgrade.
+
+Extraction and amplification cost 10,000 times as much FE at every level. Each starts at 10^11 FE plus 10^3 Q and reaches 10^128 FE plus 10^120 Q. Quarks, yields and upgrades are unchanged.
+
 
 Factory control | Sneak-use a flux probe with an offhand comparator. Change a setting to enroll. Reopen to browse loaded machines you control within 64 blocks.
 

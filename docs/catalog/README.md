@@ -1,4 +1,4 @@
-# Extended Powah! 0.34.0 アイテム図鑑
+# Extended Powah! 0.35.0 アイテム図鑑
 
 [双極縮退炉の配置図と点火表](crafting/degeneracy.png) ・ [建設から最初の発電まで](../degeneracy.md)
 
@@ -24,7 +24,7 @@
 
 ## 場分離炉・星織機と残光海
 
-[工場の操作、研究と必要な在庫](../stellar-industry.md) ・ [実機画面と負荷試験](../stellar-tests.md)
+[工場の操作、研究と必要な在庫](../stellar-industry.md) ・ [旧版0.34.0の実機画面と負荷試験](../stellar-tests.md)
 
 | 番号 | アイテム | レシピ | 完成数 |
 | --- | --- | --- | --- |
@@ -47,7 +47,7 @@
 ./gradlew -Pmc=1.21.1 generateTechnology
 python3 scripts/stellar_catalog.py
 ./gradlew -Pmc=1.21.1 recipeHtml
-python3 scripts/check_catalog.py build/ExtendedPowah-Recipes-0.34.0.html
+python3 scripts/check_catalog.py build/ExtendedPowah-Recipes-0.35.0.html
 ```
 
 ## 真空からの資材調達
@@ -470,6 +470,8 @@ T6からT10まで、各施設の第3工程を1回完了すると主産物16個�
 生成機は配置自由で、空バケツが1個戻ります。設置後はそのバケツで右クリックしてくめます。木のツルハシで回収できます。[配置例](../infinite-fluids.png) のように隣の大釜へ自動供給でき、終盤には量子流体タンクと接続できます。
 
 ## 加工機のクラフト
+
+各図の原料1個のFEは毎tick最初の64個の基礎単価です。65個目以降は[累進料金表](../stellar-industry.md)を適用します。[抽出・増幅表](crafting/extraction.png)は `python3 scripts/harvest_chart.py` で再生成できます。
 
 作業台の中央には元の道具を置き、次の段階からは同じ機種の前段階を置きます。四隅は鉄インゴット、左右は各段階のキャパシタ、上はレッドストーンダスト、下は誘電体ケーシングです。強化すると蓄電量と排出待ちの製品が引き継がれます。
 

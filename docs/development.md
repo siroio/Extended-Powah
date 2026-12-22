@@ -1,6 +1,10 @@
-# Extended Powah! 0.34.0 開発状況
+# Extended Powah! 0.35.0 開発状況
 
-[工場の設定・研究・合流と恒星冠の費用 / Recipes and controls](stellar-industry.md) ・ [実機画面と128台の負荷試験](stellar-tests.md)
+0.35では加工機85台を実投入数に応じた累進制に変更。14帯の開始個数、倍率、累積費用を起動時に計算し、予算から帯内の個数を整数除算で求めます。抽出・増幅の全11段階はFEのみ1万倍です。[料金表と例](stellar-industry.md)
+
+Version 0.35 uses marginal FE rates across 85 processors. The first 64 inputs per machine per tick keep their base rate. Extraction and amplification keep their original Q costs and yields.
+
+[工場の設定・研究・合流と恒星冠の費用 / Recipes and controls](stellar-industry.md) ・ [旧版0.34.0の実機画面と128台の負荷試験](stellar-tests.md)
 
 0.34では外部配管の確保在庫、全設備の蓄電推移と規則復帰、資源庫の一括決済を追加。残光海の地形処理は新規チャンクに限り、既存チャンクには適用しません。
 

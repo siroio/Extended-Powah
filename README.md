@@ -1,10 +1,16 @@
 # Extended Powah!
 
+**0.35.0**　[量産の必要電力と全14帯の料金 / Production power](docs/stellar-industry.md) ・ [抽出と増幅の全レベル](docs/extraction.md)
+
+[加工機の実投入数と最大FE/t](docs/catalog/crafting/processing.png) ・ [工場制御盤の表示](docs/catalog/crafting/throughput.png)
+
+加工機は1台あたり毎tick最初の64個が基礎単価です。65個目から超過分だけ高くなります。衝撃粉砕機なら21億FEで756個、ニトロの4,096個で204,521,728,000 FE、光子の100万個で3,983,820,521,728,000 FE。機械画面に実投入数と最大FE/tの目安が出ます。抽出と増幅はLv.0で10^11 FE＋10^3 Qです。
+
 **0.34.0**　[工場制御・場分離炉・残光海・研究と追加12品のレシピ / Factory controls and recipes](docs/stellar-industry.md)
 
-量子診断器と副手のコンパレーターで機械をShift＋右クリックすると制御盤を開けます。研究は本と副手の量子合金で空中をShift＋右クリック。[実機画面と負荷試験](docs/stellar-tests.md)も参照してください。
+量子診断器と副手のコンパレーターで機械をShift＋右クリックすると制御盤を開けます。研究は本と副手の量子合金で空中をShift＋右クリック。[旧版0.34.0の実機画面と負荷試験](docs/stellar-tests.md)も参照してください。
 
-全665品のオフライン一覧は[GitHub Actions](https://github.com/siroio/Extended-Powah/actions/workflows/build.yml?query=branch%3Acodex%2Fstellar-industry)の成功した実行から `extended-powah-recipes-665` を取得し、展開してHTMLを開きます。画像をすべて埋め込んでいるため単一ファイルで読めます。Java 21で `./gradlew -Pmc=1.21.1 recipeHtml` を実行しても `build/ExtendedPowah-Recipes-0.34.0.html` を生成できます。[追加12品の画像生成手順](docs/catalog/README.md#場分離炉星織機と残光海)
+全665品のオフライン一覧は[GitHub Actions](https://github.com/siroio/Extended-Powah/actions/workflows/build.yml?query=branch%3Acodex%2Fstellar-industry)の成功した実行から `extended-powah-recipes-665` を取得し、展開してHTMLを開きます。画像をすべて埋め込んでいるため単一ファイルで読めます。Java 21で `./gradlew -Pmc=1.21.1 recipeHtml` を実行しても `build/ExtendedPowah-Recipes-0.35.0.html` を生成できます。[追加12品の画像生成手順](docs/catalog/README.md#場分離炉星織機と残光海)
 
 **0.26.0** で[人工恒星の発電と6件の新しい進捗](docs/spacetime.md)を追加しました。場制御ヘルメットを手に持って空中でShift＋右クリックすると、制御Lv.2で工具情報、Lv.4で測距のHUDを選べます。[ツール4種の全17段階](docs/catalog/crafting/tools.png)と各レシピも更新しました。
 
@@ -377,7 +383,7 @@ T3は1段、T4は3段、T5～T10は5段です。MEGA Cells と InsaneAE の導�
 
 各設備の光子型は下表の道具を主手、光子キャパシタを副手に持って量子組立炉を使うと作れます。グルーオン以降は旧型と同段階のキャパシタを起動材料にして6種を納入します。
 
-| 加工機と加工レシピ画像 | 光子型の更新元（ニトロ型も可） | 原料1個の消費FE | 加工例 |
+| 加工機と加工レシピ画像 | 光子型の更新元（ニトロ型も可） | 原料1個の基礎FE（最初の64個） | 加工例 |
 | --- | --- | ---: | --- |
 | [電気精錬炉](docs/catalog/process-electric_smelter.png) | かまど | 2,000 | かまどの通常レシピ、鉄粉・金粉・銅粉からインゴット |
 | [衝撃粉砕機](docs/catalog/process-impact_crusher.png) | 砥石 | 4,000 | 鉄の原石1個から鉄粉2個、古代の残骸からネザライトの欠片2個 |

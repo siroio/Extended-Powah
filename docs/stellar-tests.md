@@ -1,4 +1,6 @@
-# 0.34.0 実機検証
+# 旧版0.34.0 実機検証
+
+以下は料金改定前の記録です。0.35.0以降の消費量は[新しい料金表](stellar-industry.md)を参照してください。
 
 [製品のソース](https://github.com/siroio/Extended-Powah/tree/v0.34.0) ・ [両版のビルドと必須GameTest](https://github.com/siroio/Extended-Powah/actions/runs/51090927993) ・ [操作とレシピ](stellar-industry.md)
 
