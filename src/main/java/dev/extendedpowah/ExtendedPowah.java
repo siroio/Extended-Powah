@@ -220,7 +220,7 @@ public final class ExtendedPowah {
             if (spec != null && spec.component()!=null)
                 event.getToolTip().add(ConsoleMenu.label("component",new net.minecraft.world.item.ItemStack(
                         MachineEntity.item(spec.component())).getHoverName(),spec.workshop()!=null ? 1 : spec.catalystCount())
-                        .withStyle(ChatFormatting.YELLOW));
+                        .copy().withStyle(ChatFormatting.YELLOW));
             event.getToolTip().add(Component.translatable(item.getDescriptionId() + ".hint").withStyle(ChatFormatting.AQUA));
         }
     }
