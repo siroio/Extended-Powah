@@ -59,7 +59,7 @@ class IndustryTest {
     @Test
     void factoriesNeedRealInputsPowerAndWholeOutputSpaceEvenAtMaximumSpeed() {
         var spec = Technology.byId("impact_crusher_graviton");
-        var energy = TEN.pow(90);
+        var energy = TEN.pow(180);
         assertEquals(0, Industry.batches(spec, energy, 2, 0, 64));
         assertEquals(0, Industry.batches(spec, energy, 2, 10, 1));
         assertEquals(0, Industry.batches(spec, valueOf(3999), 2, 64, 64));

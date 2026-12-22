@@ -113,7 +113,7 @@ final class ConsoleChecks {
         var planck = place(level, center.above(6), "impact_crusher_planck");
         var vault = place(level, planck.getBlockPos().east(), "resource_vault").vault;
         var amount = java.math.BigInteger.TEN.pow(33);
-        var bill = amount.multiply(Industry.fee("impact_crusher"));
+        var bill = Throughput.cost(Industry.fee("impact_crusher"), amount);
         var ore = new ItemStack(Items.RAW_IRON);
         var dust = new ItemStack(MachineEntity.item("extendedpowah:iron_dust"), 2);
         vault.store("minecraft:raw_iron", amount, false);

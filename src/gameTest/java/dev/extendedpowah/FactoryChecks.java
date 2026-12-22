@@ -150,13 +150,14 @@ final class FactoryChecks {
             long trillion = 1_000_000_000_000L;
             storage.insert(raw, trillion + 1, false);
             level.setBlockAndUpdate(pos.west(), Blocks.REDSTONE_BLOCK.defaultBlockState());
-            machine.grid.setEnergy(TEN.pow(20));
+            var price = Throughput.cost(valueOf(4000), valueOf(trillion));
+            machine.grid.setEnergy(price.add(ONE));
             machine.tick(level);
             helper.assertTrue(barrel.getItem(0).getCount() == 1 && cells.counts.get(AEItemKey.of(raw)) == 1,
                     "Network mode must charge the ME grid for a trillion real inputs and leave the sample");
             helper.assertTrue(cells.counts.get(AEItemKey.of(MachineEntity.item("extendedpowah:iron_dust"))) == trillion * 2,
                     "ME must receive two trillion dust");
-            helper.assertTrue(machine.grid.stored().energy().equals(TEN.pow(20).subtract(valueOf(trillion * 4000))),
+            helper.assertTrue(machine.grid.stored().energy().equals(ONE),
                     "FE must scale with the actual batch");
             var job = new Fabrication(Technology.byId("reactor_photon"));
             for (var part : job.parts()) {

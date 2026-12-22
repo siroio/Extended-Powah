@@ -92,12 +92,12 @@ final class ResonanceChecks {
                 return count;
             }
         };
-        mill.grid.credit(Flux.POLARIZATION);
+        mill.grid.setEnergy(BigInteger.TEN.pow(180));
         mill.factory.process(mill, buffer, new ItemStack(Items.COPPER_INGOT),
                 new ItemStack(MachineEntity.item("extendedpowah:copper_foil"), 2));
         var count = BigInteger.valueOf(Long.MAX_VALUE / 2).multiply(BigInteger.valueOf(16));
         helper.assertTrue(buffer.inputs.equals(count) && buffer.outputs.equals(count.multiply(BigInteger.TWO))
-                && mill.grid.stored().energy().equals(Flux.POLARIZATION.energy().subtract(count.multiply(Industry.fee("rolling_mill")))),
+                && mill.grid.stored().energy().equals(BigInteger.TEN.pow(180).subtract(Throughput.cost(Industry.fee("rolling_mill"), count))),
                 "Sixteen full transfers must conserve materials and energy beyond a signed long");
         Resonator.remove(mill, player);
         Resonator.remove(mill, player);

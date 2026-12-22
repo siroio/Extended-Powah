@@ -34,7 +34,7 @@ class ResonanceTest {
     @Test
     void anUpgradedProcessorCanRunAtTheStorageApiLimitWithoutOverflowingItsOutput() {
         var press = Technology.byId("impact_crusher_graviton");
-        var energy = BigInteger.TEN.pow(72);
+        var energy = BigInteger.TEN.pow(180);
         assertEquals(Long.MAX_VALUE / 3, Industry.batches(press, energy, 3, Long.MAX_VALUE, Long.MAX_VALUE, true));
         assertEquals(Industry.limit(press), Industry.batches(press, energy, 3, Long.MAX_VALUE, Long.MAX_VALUE, false));
         assertEquals(0, Industry.batches(press, BigInteger.ZERO, 1, 100, 100, true));
