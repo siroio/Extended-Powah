@@ -73,15 +73,6 @@ final class AwakeningChecks {
             helper.assertTrue(loom.dense.stage() == i%5 && loom.dense.output().coefficient() == i/5*4
                     && loom.grid.stored().energy().equals(start.multiply(valueOf(3-(i+4)/5)))
                     && loom.grid.stored().particles().equals(initial.particles()), "Exchange " + i);
-            if (i==10) {
-                var two = loom.dense;
-                sink.dense = sink.dense.receive(two.output());
-                loom.dense = two.sent();
-                expect(helper,level,sink,true,"dense_low");
-                helper.assertTrue(sink.dense.input().coefficient()==8 && !seed.awakened,"Two rounds cannot awaken");
-                sink.dense = DenseFlux.EMPTY;
-                loom.dense = two;
-            }
         }
         for (var channel : java.util.List.of(ANTIMATTER,GRAVITY,VACUUM))
             helper.assertTrue(bank.stored(channel).signum()==0,"Spent 15 units " + channel);
@@ -99,11 +90,32 @@ final class AwakeningChecks {
         sink.control.owner = "other";
         expect(helper,level,loom,true,"dense_owner");
         sink.control.owner = "";
+        var branch = pipe.north().east(3);
+        place(level,pipe.north().east(),"phase_pipe_planck");
+        place(level,pipe.north().east(2),"universal_pipe_planck");
+        var other = place(level,branch,"star_loom");
+        level.setBlockAndUpdate(branch.above(),Blocks.BEACON.defaultBlockState());
+        var secondSeed = place(level,branch.south(),"universe_seed");
+        secondSeed.growth = 4;
         expect(helper,level,loom,false,"dense_send");
         helper.assertTrue(loom.dense.equals(before) && sink.dense.equals(DenseFlux.EMPTY),"Blocked routes keep charge");
         expect(helper,level,loom,true,"success");
         helper.assertTrue(loom.dense.equals(DenseFlux.EMPTY) && sink.dense.input().coefficient()==12,
                 "Loop delivers the complete batch once");
+        helper.assertTrue(other.dense.equals(DenseFlux.EMPTY),"Second eligible receiver gets no copy");
+        loom.grid.setEnergy(start.multiply(TWO));
+        for (var channel : java.util.List.of(ANTIMATTER,GRAVITY,VACUUM)) bank.receive(channel,10);
+        loom.inventory.input.setItem(0,ItemBatch.stack(new Beamline.Part("horizon_shard",10)));
+        for (int i=0; i<10; i++) expect(helper,level,loom,true,"success");
+        level.setBlockAndUpdate(pos.south().below(),Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(pos.south(),Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWER,14));
+        expect(helper,level,loom,true,"success");
+        expect(helper,level,loom,true,"dense_empty");
+        level.setBlockAndUpdate(branch.below(),Blocks.REDSTONE_BLOCK.defaultBlockState());
+        expect(helper,level,other,true,"dense_low");
+        helper.assertTrue(loom.dense.equals(DenseFlux.EMPTY) && other.dense.input().coefficient()==8
+                && sink.dense.input().coefficient()==12 && !secondSeed.awakened,"Funded receiver skipped, eight preserved");
         sink = move(helper,level,sink,"star_loom");
         expect(helper,level,sink,true,"dense_signal");
         level.setBlockAndUpdate(target.east(),Blocks.REDSTONE_BLOCK.defaultBlockState());
