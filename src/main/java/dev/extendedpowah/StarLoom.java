@@ -13,6 +13,8 @@ final class StarLoom {
     }
 
     static Result run(ServerLevel level, MachineEntity loom, boolean execute) {
+        if (!level.getServer().isSameThread() || loom.isRemoved() || !level.isLoaded(loom.getBlockPos())
+                || level.getBlockEntity(loom.getBlockPos()) != loom) return new Result("unloaded");
         var mode = VacuumAmplifier.mode(level,loom);
         if (mode != VacuumAmplifier.Mode.NORMAL) return VacuumAmplifier.run(level,loom,mode,execute);
         var center = loom.getBlockPos();

@@ -93,6 +93,17 @@ final class AwakeningChecks {
         place(level,pipe.north().above(),"phase_pipe_planck");
         place(level,pipe.north(),"universal_pipe_planck");
         var before = loom.dense;
+        var far = pos.offset(160000,0,0);
+        var offline = new MachineEntity(far,loom.getBlockState());
+        offline.setLevel(level);
+        offline.loadState(loom.contents());
+        expect(helper,level,offline,true,"unloaded");
+        helper.assertTrue(!level.isLoaded(far) && offline.dense.equals(before),"Offline buffers stay intact and unloaded");
+        var broken = loom.contents();
+        broken.putString("denseFlux",before.encode().replace(":12:",":-4:"));
+        offline.loadState(broken);
+        helper.assertTrue(offline.dense.equals(DenseFlux.EMPTY) && offline.grid.stored().equals(loom.grid.stored()),
+                "Corrupt dense data cannot affect the ordinary grid");
         sink.dense = DenseFlux.EMPTY.receive(before.output());
         expect(helper,level,loom,true,"dense_full");
         sink.dense = DenseFlux.EMPTY;
@@ -127,7 +138,9 @@ final class AwakeningChecks {
         expect(helper,level,other,true,"dense_low");
         helper.assertTrue(loom.dense.equals(DenseFlux.EMPTY) && other.dense.input().coefficient()==8
                 && sink.dense.input().coefficient()==12 && !secondSeed.awakened,"Funded receiver skipped, eight preserved");
+        var removed = sink;
         sink = move(helper,level,sink,"star_loom");
+        expect(helper,level,removed,true,"unloaded");
         expect(helper,level,sink,true,"dense_signal");
         level.setBlockAndUpdate(target.east(),Blocks.REDSTONE_BLOCK.defaultBlockState());
         expect(helper,level,sink,false,"dense_ready");
@@ -140,6 +153,8 @@ final class AwakeningChecks {
         seed = move(helper,level,seed,"universe_seed");
         expect(helper,level,seed,true,"success");
         helper.assertTrue(seed.grid.stored().equals(new Flux(TEN.pow(2048),TEN.pow(2044))),"Restored output");
+        seed = move(helper,level,seed,"universe_seed");
+        helper.assertTrue(seed.awakened && seed.grid.stored().equals(Beamline.flux(2048)),"Awakened charge survives a move");
         System.out.println("AWAKENING rounds=3 sent=12 paid=10 remaining="+sink.dense.input().coefficient()+" FE=10^2048 Q=10^2044");
     }
 }

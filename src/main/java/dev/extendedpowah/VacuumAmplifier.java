@@ -18,7 +18,8 @@ final class VacuumAmplifier {
     private static final Beamline.Part SHARD = new Beamline.Part("horizon_shard");
 
     static Mode mode(ServerLevel level, MachineEntity loom) {
-        if (loom.station() != STAR_LOOM || level.dimension() != QuantumTravel.COSMOS) return Mode.NORMAL;
+        if (loom.station() != STAR_LOOM || level.dimension() != QuantumTravel.COSMOS
+                || !level.isLoaded(loom.getBlockPos())) return Mode.NORMAL;
         var cap = level.getBlockState(loom.getBlockPos().above());
         return cap.is(Blocks.LODESTONE) ? Mode.SOURCE : cap.is(Blocks.BEACON) ? Mode.SINK : Mode.NORMAL;
     }
@@ -30,8 +31,6 @@ final class VacuumAmplifier {
 
     static Result run(ServerLevel level, MachineEntity loom, Mode mode, boolean execute) {
         var pos = loom.getBlockPos();
-        if (!level.getServer().isSameThread() || loom.isRemoved() || !level.isLoaded(pos)
-                || level.getBlockEntity(pos) != loom) return new Result("unloaded");
         for (var side : SIDES) if (!level.isLoaded(pos.relative(side))) return new Result("unloaded");
         int signal = level.getBestNeighborSignal(pos);
         if (mode == Mode.SINK) return awaken(level,loom,signal,execute);
