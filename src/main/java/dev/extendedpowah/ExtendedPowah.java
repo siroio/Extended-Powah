@@ -130,7 +130,11 @@ public final class ExtendedPowah {
                 .title(Component.translatable("itemGroup.extendedpowah"))
                 .icon(TACHYON::toStack)
                 .withSearchBar()
-                .displayItems(ITEMS.getEntries())
+                .displayItems((parameters, output) -> {
+                    var manual = FieldManual.stack();
+                    if (!manual.isEmpty()) output.accept(manual);
+                    ITEMS.getEntries().forEach(item -> output.accept(item.get()));
+                })
                 .build());
         BLOCKS.register(bus);
         ITEMS.register(bus);
@@ -145,6 +149,7 @@ public final class ExtendedPowah {
         bus.addListener(ExtendedPowah::creativeTab);
         bus.addListener(Transfer::register);
         NeoForge.EVENT_BUS.addListener(QuantumTravel::registerCommands);
+        NeoForge.EVENT_BUS.addListener(FieldManual::login);
         NeoForge.EVENT_BUS.addListener(PhotonPulse::playerTick);
         NeoForge.EVENT_BUS.addListener(FieldGear::tick);
         NeoForge.EVENT_BUS.addListener(ExtendedPowah::itemHint);

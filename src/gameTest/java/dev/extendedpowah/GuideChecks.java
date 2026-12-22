@@ -1,10 +1,47 @@
 package dev.extendedpowah;
 
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.fml.ModList;
 
 final class GuideChecks {
+    private static void checkManual(GameTestHelper helper, ServerPlayer player) {
+        var book = FieldManual.stack();
+        var inventory = player.getInventory();
+        if (!ModList.get().isLoaded("patchouli")) {
+            helper.assertTrue(book.isEmpty(), "The optional guide must not be required to log in");
+            return;
+        }
+        helper.assertTrue(!book.isEmpty() && book.is(MachineEntity.item("patchouli:guide_book"))
+                && !book.getComponentsPatch().isEmpty(), "The creative tab needs the Extended Powah manual");
+        int slot = inventory.findSlotMatchingItem(book);
+        helper.assertTrue(slot >= 0, "The first login must grant the field manual");
+        inventory.setItem(slot, ItemStack.EMPTY);
+        FieldManual.deliver(player);
+        helper.assertTrue(!inventory.contains(book), "Discarding the book must not grant another on login");
+
+        var data = player.getPersistentData();
+        data.remove(Player.PERSISTED_NBT_TAG);
+        for (int i = 0; i < 36; i++) inventory.setItem(i, new ItemStack(Items.STONE));
+        FieldManual.deliver(player);
+        for (int i = 0; i < 36; i++)
+            helper.assertTrue(inventory.getItem(i).is(Items.STONE), "Login may not displace an existing item");
+        inventory.setItem(8, ItemStack.EMPTY);
+        FieldManual.deliver(player);
+        helper.assertTrue(inventory.findSlotMatchingItem(book) == 8, "A full inventory must defer the award");
+        data.remove(Player.PERSISTED_NBT_TAG);
+        inventory.setItem(7, ItemStack.EMPTY);
+        FieldManual.deliver(player);
+        helper.assertTrue(inventory.getItem(7).isEmpty(), "A crafted copy must count as the first manual");
+        inventory.clearContent();
+    }
+
     static void checkCharm(GameTestHelper helper) {
         var wearer = GameTests.player(helper);
+        checkManual(helper, wearer);
         var inventory = top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(wearer).orElseThrow();
         helper.assertTrue(!PhotonPulse.shielded(wearer), "Empty slots must not block pulses");
         inventory.setEquippedCurio("charm", 0, MachineEntity.item("extendedpowah:quantum_key").getDefaultInstance());

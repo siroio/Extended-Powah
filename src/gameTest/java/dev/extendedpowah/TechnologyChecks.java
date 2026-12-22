@@ -154,10 +154,18 @@ final class TechnologyChecks {
         var registry = BuiltInRegistries.ITEM;
         var expected = registry.stream().filter(item -> ExtendedPowah.ID.equals(registry.getKey(item).getNamespace())).toList();
         var visible = tab.getDisplayItems().stream().map(ItemStack::getItem).toList();
-        helper.assertTrue(visible.size() == 653 && visible.size() == expected.size() && visible.containsAll(expected),
+        boolean patchouli = net.neoforged.fml.ModList.get().isLoaded("patchouli");
+        helper.assertTrue(expected.size() == 653 && visible.size() == expected.size() + (patchouli ? 1 : 0)
+                        && visible.containsAll(expected),
                 "Each registered item must be available once without operator permissions");
         var searchable = tab.getSearchTabDisplayItems().stream().map(ItemStack::getItem).toList();
         helper.assertTrue(searchable.containsAll(expected), "All Extended Powah items must be searchable");
+        if (patchouli) {
+            var manual = FieldManual.stack();
+            for (var stacks : java.util.List.of(tab.getDisplayItems(), tab.getSearchTabDisplayItems()))
+                helper.assertTrue(stacks.stream().filter(s -> ItemStack.isSameItemSameComponents(s, manual)).count() == 1,
+                        "The field manual must be visible and searchable exactly once");
+        }
     }
 
     private static void verifyModels(GameTestHelper helper, ServerLevel level, BlockPos pos) {

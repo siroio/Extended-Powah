@@ -19,7 +19,7 @@ def target = targets[mc]
 if (!target) throw new GradleException("Unsupported Minecraft version: $mc")
 
 group = 'dev.extendedpowah'
-version = '0.22.0'
+version = '0.23.0'
 base.archivesName = "extended-powah-$mc"
 layout.buildDirectory = file("build/$mc")
 java.toolchain.languageVersion = JavaLanguageVersion.of(target.java)
@@ -94,6 +94,7 @@ dependencies {
     }
     (requiredMods + selectedMods).each { name, id -> add('packFiles', "maven.modrinth:$name:$id") }
     compileOnly "maven.modrinth:jei:${target.jei}"
+    compileOnly "maven.modrinth:patchouli:${target.patchouli}"
     compileOnly "maven.modrinth:rei:${target.rei}"
     if (viewers.emi) compileOnly "maven.modrinth:emi:${viewers.emi.emi}"
     if (guides) runtimeOnly "maven.modrinth:patchouli:${target.patchouli}"

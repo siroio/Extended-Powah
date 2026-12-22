@@ -1,5 +1,7 @@
 # Extended Powah!
 
+**0.23.0** から、Patchouliを導入すると初回ログイン時に[粒子工学実験ノート](docs/catalog/crafting/field-manual.png)が届きます。既存ワールドも対象です。すでに所持していれば配布済みになり、空きがなければ次のログイン時に再試行します。再入手にはクラフトか専用クリエイティブタブを使えます。
+
 **0.22.0** で[他MODの配管](#他modの配管)から電力・アイテム・液体を送受信できる接続先を増やしました。量子資源庫は選んだ資材だけを外部へ搬出できます。[実機配線の画像](docs/transport.png)
 
 **0.21.1** で、水流や溶岩流に触れたケーブルが壊れる不具合を修正しました。[全6系統の配管](#6系統の配管)の全10段階に適用されます。設置済みの配管もそのまま使えます。[水流と溶岩流に接した配線の実機画像](docs/cable-flow.png)
@@ -651,7 +653,7 @@ IntelliJ IDEA でこのフォルダーを開き、Gradle プロジェクトと�
 
 [共有実行構成](.run) から対象版の `build`、`runClient`、`runGameTestServer` を実行できます。開発用の依存ファイルは Gradle が取得します。`runClient` の既定は JEI、MezzConfig、LambDynamicLights 付きです。追加分を外すには `-Pextras=false` を指定します。
 
-配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.22.0.html` に出力できます。815枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
+配布用のレシピ一覧は `./gradlew recipeHtml` で `build/ExtendedPowah-Recipes-0.23.0.html` に出力できます。815枚の画像を埋め込んだ単一ファイルで、オフラインでも閲覧できます。
 
 `modsZip` は `build/` に手元の導入用ZIPを作ります。標準は必須MOD入りです。`-Pintegrations=true` でPatchouliを追加し、`-Pviewer=jei`（標準）、`rei`、`emi`（1.21.1のみ）、`none` を選択できます。アドオン単体は `build` で作成できます。
 
