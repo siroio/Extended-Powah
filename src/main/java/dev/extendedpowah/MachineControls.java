@@ -31,6 +31,16 @@ final class MachineControls {
         stack.shrink(moved);
     }
 
+    static void crown(ServerLevel level, ServerPlayer player, MachineEntity seed, ItemStack item) {
+        if (level.dimension() != QuantumTravel.COSMOS || seed.station() != Beamline.Station.UNIVERSE
+                || seed.growth != 3 || !seed.control.allowed(player,seed)
+                || !item.is(MachineEntity.item("extendedpowah:stellar_crown"))) return;
+        seed.growth = 4;
+        item.consume(1,player);
+        seed.setChanged();
+        player.sendSystemMessage(Component.literal("10^1400 FE"),true);
+    }
+
     static void use(PlayerInteractEvent.RightClickBlock event) {
         if (FieldTools.use(event)) return;
         var level = event.getLevel();
@@ -80,14 +90,8 @@ final class MachineControls {
                 && item.is(MachineEntity.item("extendedpowah:stellar_crown"))) {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
-            if (level instanceof ServerLevel server && server.dimension().equals(QuantumTravel.COSMOS)
-                    && event.getEntity() instanceof ServerPlayer player && server.getBlockEntity(event.getPos()) instanceof MachineEntity seed
-                    && seed.control.allowed(player,seed) && seed.growth == 3) {
-                seed.growth = 4;
-                item.consume(1,player);
-                seed.setChanged();
-                player.sendSystemMessage(Component.literal("10^1400 FE"),true);
-            }
+            if (level instanceof ServerLevel server && event.getEntity() instanceof ServerPlayer player
+                    && server.getBlockEntity(event.getPos()) instanceof MachineEntity seed) crown(server, player, seed, item);
             return;
         }
         if (block instanceof LineBlock line) {

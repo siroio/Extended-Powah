@@ -191,6 +191,7 @@ final class CosmicChecks {
                 && loom.grid.stored().energy().equals(Beamline.flux(1200).energy().shiftRight(1))
                 && loom.inventory.auxiliary.getItem(0).is(MachineEntity.item("extendedpowah:stellar_crown")), "Researched crown");
         SettlementChecks.empty(helper,vaultForCrown,BulkCharge.CROWN);
+        AwakeningChecks.verify(helper,cosmos,player,loom,star,seed);
         QuantumTravel.useKey(player, true);
         QuantumTravel.travel(player, QuantumTravel.HORIZON);
         var sea = cosmos.getServer().getLevel(QuantumTravel.HORIZON);

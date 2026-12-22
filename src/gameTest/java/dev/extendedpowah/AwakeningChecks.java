@@ -1,0 +1,121 @@
+package dev.extendedpowah;
+
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+import static dev.extendedpowah.FieldBank.Channel.*;
+import static dev.extendedpowah.TechnologyChecks.place;
+import static java.math.BigInteger.*;
+
+final class AwakeningChecks {
+    private static void expect(GameTestHelper helper, ServerLevel level, MachineEntity machine, boolean commit, String status) {
+        var actual = LineOperations.run(level,machine,commit).status();
+        helper.assertTrue(actual.equals(status), "Dense expected " + status + " but got " + actual);
+    }
+
+    private static MachineEntity move(GameTestHelper helper, ServerLevel level, MachineEntity machine, String id) {
+        var pos = machine.getBlockPos();
+        var state = machine.getBlockState();
+        var data = machine.saveWithFullMetadata(level.registryAccess());
+        var saved = (MachineEntity) BlockEntity.loadStatic(pos,state,data,level.registryAccess());
+        var drop = Block.getDrops(state,level,pos,machine).getFirst();
+        level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
+        var restored = place(level,pos,id);
+        restored.applyComponentsFromItemStack(drop);
+        for (var copy : java.util.List.of(saved,restored))
+            helper.assertTrue(copy.dense.equals(machine.dense) && copy.awakened == machine.awakened
+                    && copy.grid.stored().equals(machine.grid.stored()), "Dense block and drop state " + id);
+        return restored;
+    }
+
+    static void verify(GameTestHelper helper, ServerLevel level, ServerPlayer player,
+                       MachineEntity loom, MachineEntity star, MachineEntity seed) {
+        var pos = loom.getBlockPos();
+        var pipe = pos.north();
+        var target = pipe.east();
+        level.getChunkAt(target);
+        level.getChunkAt(pos.south());
+        level.setBlockAndUpdate(pos.above(),Blocks.LODESTONE.defaultBlockState());
+        var sink = place(level,target,"star_loom");
+        level.setBlockAndUpdate(target.above(),Blocks.BEACON.defaultBlockState());
+        var cell = place(level,pos.below(),"field_cell");
+        var bank = cell.fields;
+        expect(helper,level,loom,true,"dense_signal");
+        level.setBlockAndUpdate(pos.south(),Blocks.REDSTONE_BLOCK.defaultBlockState());
+        expect(helper,level,loom,true,"dense_seed");
+        var crown = loom.inventory.auxiliary.removeItem(0,1);
+        MachineControls.crown(level,player,seed,crown);
+        helper.assertTrue(seed.growth == 4 && crown.isEmpty(),"Pay the crafted crown");
+        star.growth = 3;
+        expect(helper,level,loom,true,"dense_star");
+        star.growth = 4;
+        var start = DenseFlux.START.energy();
+        loom.grid.setEnergy(start.subtract(ONE));
+        expect(helper,level,loom,true,"dense_start");
+        loom.grid.setEnergy(start.multiply(valueOf(3)));
+        var initial = loom.grid.stored();
+        expect(helper,level,loom,true,"dense_fields");
+        for (var channel : java.util.List.of(ANTIMATTER,GRAVITY,VACUUM)) bank.receive(channel,15);
+        expect(helper,level,loom,true,"dense_shard");
+        loom.inventory.input.setItem(0,ItemBatch.stack(new Beamline.Part("horizon_shard",15)));
+        expect(helper,level,loom,false,"ready");
+        helper.assertTrue(loom.grid.stored().equals(initial) && loom.dense.equals(DenseFlux.EMPTY)
+                && bank.stored(GRAVITY).intValueExact() == 15 && loom.inventory.input.getItem(0).getCount() == 15,
+                "Missing inputs and diagnosis never spend");
+        for (int i=1; i<=15; i++) {
+            expect(helper,level,loom,true,"success");
+            if (i==2) loom = move(helper,level,loom,"star_loom");
+            helper.assertTrue(loom.dense.stage() == i%5 && loom.dense.output().coefficient() == i/5*4
+                    && loom.grid.stored().energy().equals(start.multiply(valueOf(3-(i+4)/5)))
+                    && loom.grid.stored().particles().equals(initial.particles()), "Exchange " + i);
+            if (i==10) {
+                var two = loom.dense;
+                sink.dense = sink.dense.receive(two.output());
+                loom.dense = two.sent();
+                expect(helper,level,sink,true,"dense_low");
+                helper.assertTrue(sink.dense.input().coefficient()==8 && !seed.awakened,"Two rounds cannot awaken");
+                sink.dense = DenseFlux.EMPTY;
+                loom.dense = two;
+            }
+        }
+        for (var channel : java.util.List.of(ANTIMATTER,GRAVITY,VACUUM))
+            helper.assertTrue(bank.stored(channel).signum()==0,"Spent 15 units " + channel);
+        helper.assertTrue(loom.inventory.input.isEmpty(),"Spent 15 shards");
+        place(level,pipe,"phase_pipe_inflaton");
+        expect(helper,level,loom,true,"dense_pipe");
+        place(level,pipe,"phase_pipe_planck");
+        place(level,pipe.above(),"universal_pipe_planck");
+        place(level,pipe.north().above(),"phase_pipe_planck");
+        place(level,pipe.north(),"universal_pipe_planck");
+        var before = loom.dense;
+        sink.dense = DenseFlux.EMPTY.receive(before.output());
+        expect(helper,level,loom,true,"dense_full");
+        sink.dense = DenseFlux.EMPTY;
+        sink.control.owner = "other";
+        expect(helper,level,loom,true,"dense_owner");
+        sink.control.owner = "";
+        expect(helper,level,loom,false,"dense_send");
+        helper.assertTrue(loom.dense.equals(before) && sink.dense.equals(DenseFlux.EMPTY),"Blocked routes keep charge");
+        expect(helper,level,loom,true,"success");
+        helper.assertTrue(loom.dense.equals(DenseFlux.EMPTY) && sink.dense.input().coefficient()==12,
+                "Loop delivers the complete batch once");
+        sink = move(helper,level,sink,"star_loom");
+        expect(helper,level,sink,true,"dense_signal");
+        level.setBlockAndUpdate(target.east(),Blocks.REDSTONE_BLOCK.defaultBlockState());
+        expect(helper,level,sink,false,"dense_ready");
+        helper.assertTrue(sink.dense.input().coefficient()==12 && !seed.awakened,"Diagnosis preserves 12 units");
+        expect(helper,level,sink,true,"success");
+        expect(helper,level,sink,true,"dense_done");
+        helper.assertTrue(sink.dense.input().coefficient()==2 && seed.awakened,"Exactly one awakening");
+        var quest = level.getServer().getAdvancements().get(ModIds.key("frontier/awakening"));
+        helper.assertTrue(quest != null && player.getAdvancements().getOrStartProgress(quest).isDone(),"Awakening recorded");
+        seed = move(helper,level,seed,"universe_seed");
+        expect(helper,level,seed,true,"success");
+        helper.assertTrue(seed.grid.stored().equals(new Flux(TEN.pow(2048),TEN.pow(2044))),"Restored output");
+        System.out.println("AWAKENING rounds=3 sent=12 paid=10 remaining="+sink.dense.input().coefficient()+" FE=10^2048 Q=10^2044");
+    }
+}
