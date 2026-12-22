@@ -9,7 +9,7 @@ import static dev.extendedpowah.TechnologyChecks.place;
 final class RefineryChecks {
     static void verify(GameTestHelper helper) {
         var level = helper.getLevel();
-        var pos = new BlockPos(8, 165, 8);
+        var pos = helper.absolutePos(new BlockPos(8, 225, 8));
         var machine = place(level,pos,"field_refinery");
         var bank = place(level,pos.below(),"field_cell").fields;
         bank.expand();
