@@ -1,4 +1,12 @@
 {
+  "control.extendedpowah.next": "Next >",
+  "control.extendedpowah.all_on": "Run all",
+  "control.extendedpowah.all_off": "Stop all",
+  "control.extendedpowah.priority": "First %s",
+  "control.extendedpowah.reserve": "Keep %s",
+  "control.extendedpowah.filter": "Filter",
+  "control.extendedpowah.made": "Produced",
+  "control.extendedpowah.spent": "Consumed",
   "control.extendedpowah.title": "Factory control",
   "control.extendedpowah.normal": "Normal",
   "control.extendedpowah.stop": "Stop",

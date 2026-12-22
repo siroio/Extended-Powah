@@ -15,6 +15,7 @@ final class Regulator {
     static final Direction[] SIDES = Direction.values();
     String owner = "";
     int mode, source, input, op, digits = 1, exponent;
+    int priority, reserve;
     boolean enabled;
     long sampleAt, activeUntil;
     String status = "";
@@ -24,6 +25,7 @@ final class Regulator {
         return player.isAlive() && !player.isSpectator() && player.getAbilities().mayBuild
                 && (owner.isEmpty() || owner.equals(id)) && (machine.owner.isEmpty() || machine.owner.equals(id))
                 && machine.getLevel() == player.level() && !machine.isRemoved()
+                && player.level().isLoaded(machine.getBlockPos()) && player.level().getBlockEntity(machine.getBlockPos()) == machine
                 && player.blockPosition().closerThan(machine.getBlockPos(), 64)
                 && player.mayInteract((ServerLevel) player.level(), machine.getBlockPos());
     }
@@ -75,6 +77,8 @@ final class Regulator {
 
     void save(CompoundTag tag) {
         if (owner.isEmpty()) return;
+        tag.putInt("priority",priority);
+        tag.putInt("reserve",reserve);
         tag.putString("operator", owner);
         tag.putInt("operation", mode);
         tag.putInt("senseSide", source);
@@ -85,6 +89,8 @@ final class Regulator {
     }
 
     void load(CompoundTag tag) {
+        priority = Math.clamp(QuantumKey.readLong(tag,"priority"), 0, 3);
+        reserve = Math.clamp(QuantumKey.readLong(tag,"reserve"), 0, 40);
         owner = MachineEntity.text(tag, "operator");
         mode = Math.clamp(QuantumKey.readLong(tag,"operation"), 0, MODES.length-1);
         source = Math.clamp(QuantumKey.readLong(tag,"senseSide"), 0, SIDES.length);

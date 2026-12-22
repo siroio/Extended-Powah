@@ -27,8 +27,11 @@ final class ControlScreen extends AbstractContainerScreen<ControlMenu> {
     @Override
     protected void containerTick() {
         super.containerTick();
-        for (int i = 0; i < ControlPanel.BUTTONS; i++)
-            ((Button)children().get(i)).setMessage(ControlPanel.button(menu, i));
+        for (int i = 0; i < ControlPanel.BUTTONS; i++) {
+            var button = (Button)children().get(i);
+            button.setMessage(ControlPanel.button(menu, i));
+            button.visible = i < 16 || menu.data.get(18) != 0;
+        }
     }
 
     private ControlPanel panel(GuiGraphics graphics, int left, int top) {

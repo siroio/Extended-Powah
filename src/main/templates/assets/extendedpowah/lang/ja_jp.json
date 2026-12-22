@@ -1,4 +1,12 @@
 {
+  "control.extendedpowah.next": "次へ >",
+  "control.extendedpowah.all_on": "全運転",
+  "control.extendedpowah.all_off": "全停止",
+  "control.extendedpowah.priority": "優先 %s",
+  "control.extendedpowah.reserve": "確保 %s",
+  "control.extendedpowah.filter": "搬出指定",
+  "control.extendedpowah.made": "生産",
+  "control.extendedpowah.spent": "消費",
   "control.extendedpowah.title": "工場制御盤",
   "control.extendedpowah.normal": "通常",
   "control.extendedpowah.stop": "停止",

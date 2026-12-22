@@ -133,14 +133,23 @@ final class ResourceVault implements MaterialStorage {
                 stock.count(id).toString()));
     }
 
+    BigInteger exportable() {
+        int reserve = device.control.reserve;
+        var locked = reserve == 0 ? BigInteger.ZERO : BigInteger.TEN.pow(reserve-1);
+        return stock.count(device.sample).subtract(locked).max(BigInteger.ZERO);
+    }
+
     String export(ServerLevel level) {
-        if (device.sample.isEmpty() || stock.count(device.sample).signum() == 0) return "ingredients";
-        for (var direction : Direction.Plane.HORIZONTAL) {
+        if (device.sample.isEmpty() || exportable().signum() == 0) return "ingredients";
+        var sides = java.util.List.of(Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST);
+        for (int i = 0; i < 4; i++) {
+            var direction = sides.get((i+device.control.priority)%4);
             var pos = device.getBlockPos().relative(direction);
+            if (!level.isLoaded(pos)) continue;
             var storage = MaterialStorage.external(level, pos, direction.getOpposite());
             if (storage == null) continue;
             var stack = MachineEntity.item(device.sample).getDefaultInstance();
-            long request = stock.count(device.sample).min(valueOf(Long.MAX_VALUE)).longValueExact();
+            long request = exportable().min(valueOf(Long.MAX_VALUE)).longValueExact();
             long added = storage.insert(stack, request, false);
             if (added <= 0) continue;
             take(device.sample, valueOf(added));

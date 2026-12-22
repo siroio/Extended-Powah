@@ -11,6 +11,7 @@ final class PowerGrid {
     static final BigInteger HIGGS_BOOST = TEN.pow(12);
     private Flux stored;
     private BigInteger multiplier;
+    BigInteger produced = ZERO, consumed = ZERO;
     private int coolant;
 
     PowerGrid() {
@@ -33,13 +34,14 @@ final class PowerGrid {
 
     void credit(Flux incoming) {
         stored = stored.plus(incoming);
+        produced = produced.add(incoming.energy());
     }
 
     Flux transfer(PowerGrid destination, Flux request) {
         if (destination == this) return Flux.EMPTY;
         var moved = new Flux(stored.energy().min(request.energy()), stored.particles().min(request.particles()));
         stored = stored.minus(moved);
-        destination.credit(moved);
+        destination.stored = destination.stored.plus(moved);
         return moved;
     }
 
@@ -68,7 +70,7 @@ final class PowerGrid {
         if (coolant < cost) return false;
         coolant -= cost;
         var pulse = (overdrive ? Flux.OVERDRIVE : Flux.NORMAL).times(boost);
-        press.stored = press.stored.plus(pulse.times(higgs ? multiplier.multiply(HIGGS_BOOST) : multiplier));
+        press.credit(pulse.times(higgs ? multiplier.multiply(HIGGS_BOOST) : multiplier));
         return true;
     }
 
@@ -84,6 +86,7 @@ final class PowerGrid {
 
     boolean spend(Flux cost) {
         if (!stored.covers(cost)) return false;
+        consumed = consumed.add(cost.energy());
         stored = stored.minus(cost);
         return true;
     }

@@ -19,7 +19,7 @@ import java.util.List;
 import static dev.extendedpowah.ConsoleInventory.Layout;
 
 final class ConsoleMenu extends AbstractContainerMenu {
-    private static final List<String> RESULTS = List.of("", "frame", "phase", "formula", "unpack", "drain",
+    static final List<String> RESULTS = List.of("", "frame", "phase", "formula", "unpack", "drain",
             "resonance", "job", "unloaded", "prism", "obstruction", "span", "lens", "receiver", "incoherent",
             "tower", "ingredients", "coolant", "electron", "positron", "power", "full", "ready", "success",
             "warehouse", "sample", "reagents", "pending", "buffered", "fuel", "field_isotope", "field_neutron",
