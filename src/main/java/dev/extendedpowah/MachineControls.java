@@ -63,6 +63,19 @@ final class MachineControls {
                 return;
             }
         }
+        if (block instanceof LineBlock tech && (tech.station == Beamline.Station.FIELD_REFINERY || tech.station == Beamline.Station.STAR_LOOM)
+                && item.is(net.minecraft.world.item.Items.BOOK) && event.getEntity().isShiftKeyDown()
+                && event.getEntity().getOffhandItem().is(ALLOY.get())) {
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            if (level instanceof ServerLevel server && event.getEntity() instanceof ServerPlayer player
+                    && server.getBlockEntity(event.getPos()) instanceof MachineEntity machine && machine.control.allowed(player,machine)) {
+                machine.research |= ResearchMenu.progress(player);
+                machine.setChanged();
+                player.sendSystemMessage(ControlMenu.label("applied",Integer.bitCount(machine.research)),true);
+            }
+            return;
+        }
         if (block instanceof LineBlock line && line.station == Beamline.Station.UNIVERSE
                 && item.is(MachineEntity.item("extendedpowah:stellar_crown"))) {
             event.setCanceled(true);

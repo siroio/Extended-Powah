@@ -33,6 +33,7 @@ final class StarLoom {
             product = new Part(crown ? "stellar_crown" : "horizon_key");
             power = Beamline.flux(crown ? 1200 : 960);
         }
+        if ((loom.research & 1024) != 0) power = new Flux(power.energy().shiftRight(1),power.particles().shiftRight(1));
         if (!output.give(List.of(product))) return new Result("full");
         if (!loom.grid.stored().covers(power)) return new Result("power");
         if (!execute) return new Result("ready");

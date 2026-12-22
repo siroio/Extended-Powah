@@ -42,6 +42,8 @@ public final class ExtendedPowah {
             () -> IMenuTypeExtension.create(VaultMenu::new));
     static final Supplier<MenuType<ControlMenu>> REGULATOR = MENUS.register("regulator",
             () -> IMenuTypeExtension.create(ControlMenu::new));
+    static final Supplier<MenuType<ResearchMenu>> RESEARCH = MENUS.register("research",
+            () -> IMenuTypeExtension.create(ResearchMenu::new));
     static final Supplier<MenuType<GearMenu>> TUNING = MENUS.register("gear_tuning",
             () -> IMenuTypeExtension.create(GearMenu::new));
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);

@@ -29,6 +29,12 @@ final class GearMenu extends AbstractContainerMenu {
     static void use(PlayerInteractEvent.RightClickItem event) {
         var player = event.getEntity();
         if (!player.isShiftKeyDown() || player.isSpectator() || event.getHand() != InteractionHand.MAIN_HAND) return;
+        if (player.getMainHandItem().is(net.minecraft.world.item.Items.BOOK) && player.getOffhandItem().is(ExtendedPowah.ALLOY.get())) {
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
+            if (player instanceof ServerPlayer server) ResearchMenu.open(server);
+            return;
+        }
         var spec = ExtendedPowah.spec(player.getMainHandItem().getItem());
         if (spec == null || !spec.gear()) return;
         event.setCancellationResult(InteractionResult.SUCCESS);
