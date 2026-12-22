@@ -15,14 +15,14 @@ final class GearScreen extends AbstractContainerScreen<GearMenu> {
     @Override
     protected void init() {
         super.init();
-        if (menu.drill()) {
+        if (menu.hasModes()) {
             addRenderableWidget(new Button(leftPos + 151, topPos + 5, 107, 18, GearPanel.modeName(menu),
                     button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, GearMenu.CHANGE_MODE), name -> name.get()) {
                 @Override
                 protected void extractContents(GuiGraphicsExtractor graphics, int x, int y, float partial) {
-                    active = menu.level(GearTuning.CONTROL) >= DrillMode.PLANE.level;
+                    active = menu.canSwitch();
                     setMessage(GearPanel.modeName(menu));
-                    panel(graphics, getX(), getY()).drill(menu, isHoveredOrFocused());
+                    panel(graphics, getX(), getY()).modeButton(menu, isHoveredOrFocused());
                 }
             });
         }

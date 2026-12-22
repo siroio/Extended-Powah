@@ -77,6 +77,7 @@ final class TuningChecks {
                 helper.assertTrue(damage[0] == 2 * gear.rating(), "Recalibration never duplicates a blade modifier");
             }
         }
+        verifyVisor(helper, player);
         var curios = CuriosApi.getCuriosInventory(player).orElseThrow();
         var necklace = new ItemStack(MachineEntity.item("extendedpowah:vitality_necklace_photon"));
         CONTROL.install(necklace, Technology.byId("vitality_necklace_photon"), 2);
@@ -88,6 +89,31 @@ final class TuningChecks {
         FieldGear.update(player, 10);
         helper.assertTrue(player.getAttributeValue(Attributes.MAX_HEALTH) == base, "Accessory control ends when removed");
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+    }
+
+    private static void verifyVisor(GameTestHelper helper, ServerPlayer player) {
+        for (var spec : Technology.ALL) {
+            if (!spec.family().equals("field_helmet")) continue;
+            var helmet = new ItemStack(MachineEntity.item("extendedpowah:" + spec.id()));
+            player.setItemInHand(InteractionHand.MAIN_HAND, helmet);
+            var menu = new GearMenu(1, player.getInventory(), spec);
+            helper.assertTrue(!menu.clickMenuButton(player, GearMenu.CHANGE_MODE) && Visor.selected(helmet) == Visor.OFF,
+                    "Helmets start with the HUD disabled and require control 2");
+            CONTROL.install(helmet, spec, 2);
+            helper.assertTrue(menu.clickMenuButton(player, GearMenu.CHANGE_MODE) && menu.visor() == Visor.TOOL,
+                    "Control 2 unlocks the tool module");
+            helper.assertTrue(menu.clickMenuButton(player, GearMenu.CHANGE_MODE) && menu.visor() == Visor.OFF,
+                    "Control 2 skips survey mode");
+            CONTROL.install(helmet, spec, 4);
+            helper.assertTrue(menu.clickMenuButton(player, GearMenu.CHANGE_MODE)
+                    && menu.clickMenuButton(player, GearMenu.CHANGE_MODE) && menu.visor() == Visor.SURVEY,
+                    "Control 4 unlocks the survey module");
+            var higher = FieldGear.upgrade(helmet, new ItemStack(MachineEntity.item("extendedpowah:field_helmet_planck")));
+            helper.assertTrue(Visor.selected(higher) == Visor.SURVEY && !higher.has(GearTuning.drillMode.get()),
+                    "The selected module is preserved independently from the drill");
+            CONTROL.install(helmet, spec, 1);
+            helper.assertTrue(Visor.selected(helmet) == Visor.OFF, "An underpowered visor stays off");
+        }
     }
 
     private static void verifyDrill(GameTestHelper helper, ServerPlayer player, Technology.Spec spec, ItemStack drill, GearMenu menu) {

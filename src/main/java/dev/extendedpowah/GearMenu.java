@@ -66,6 +66,12 @@ final class GearMenu extends AbstractContainerMenu {
     int capacitors(GearTuning track) { return data.get(2 + track.ordinal()); }
     int stock(GearTuning track) { return data.get(4 + track.ordinal()); }
     boolean drill() { return spec.family().equals("resonance_drill"); }
+    boolean helmet() { return spec.family().equals("field_helmet"); }
+    boolean hasModes() { return drill() || helmet(); }
+    boolean canSwitch() {
+        return hasModes() && level(GearTuning.CONTROL) >= (drill() ? DrillMode.PLANE.level : Visor.TOOL.level);
+    }
+    Visor visor() { return Visor.MODES.get(Math.clamp(data.get(7), 0, Visor.MODES.size() - 1)); }
     DrillMode mode() { return DrillMode.MODES.get(Math.clamp(data.get(7), 0, DrillMode.MODES.size()-1)); }
     boolean creative() { return data.get(6) != 0; }
 
@@ -104,6 +110,7 @@ final class GearMenu extends AbstractContainerMenu {
         }
         data.set(6, owner.getAbilities().instabuild ? 1 : 0);
         if (drill()) data.set(7, DrillMode.selected(held).ordinal());
+        if (helmet()) data.set(7, Visor.selected(held).ordinal());
     }
 
     @Override
@@ -117,9 +124,10 @@ final class GearMenu extends AbstractContainerMenu {
         if (!(player instanceof ServerPlayer) || !stillValid(player) || id < 0 || id > CHANGE_MODE) return false;
         refresh();
         if (id == CHANGE_MODE) {
-            if (!drill() || level(GearTuning.CONTROL) < DrillMode.PLANE.level) return false;
-            var next = mode().next(level(GearTuning.CONTROL));
-            held.set(GearTuning.drillMode.get(), next.ordinal());
+            if (!canSwitch()) return false;
+            int control = level(GearTuning.CONTROL);
+            if (drill()) held.set(GearTuning.drillMode.get(), mode().next(control).ordinal());
+            else held.set(GearTuning.visorMode.get(), visor().next(control).ordinal());
             owner.getInventory().setChanged();
             broadcastChanges();
             return true;

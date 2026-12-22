@@ -60,11 +60,12 @@ final class GearPanel {
     }
 
     static Component modeName(GearMenu menu) {
-        return label(menu.level(GearTuning.CONTROL) < DrillMode.PLANE.level ? "drill_locked" : "drill_" + menu.mode().id);
+        if (!menu.canSwitch()) return label("drill_locked");
+        return label(menu.drill() ? "drill_" + menu.mode().id : "visor_" + menu.visor().id);
     }
 
-    void drill(GearMenu menu, boolean hovered) {
-        int edge = menu.level(GearTuning.CONTROL) < DrillMode.PLANE.level ? FRAME : color(GearTuning.CONTROL);
+    void modeButton(GearMenu menu, boolean hovered) {
+        int edge = menu.canSwitch() ? color(GearTuning.CONTROL) : FRAME;
         rect(0, 0, 107, 18, edge);
         rect(1, 1, 105, 16, hovered ? FRAME : INK);
         var name = modeName(menu).getString();
@@ -133,7 +134,8 @@ final class GearPanel {
                 print(label("done").getString(), 18, y + 44, accent);
             }
         }
-        if (!menu.drill()) right(sum + " / 10", 254, 11, WHITE);
+        if (!menu.hasModes()) right(sum + " / 10", 254, 11, WHITE);
+        if (detail == null && menu.helmet()) detail = label("visor_hint");
         if (detail == null && menu.drill()) detail = label("drill_hint");
         if (detail == null) detail = label(sum == 10 ? "finished" : menu.creative() ? "creative" : "help");
         print(font.plainSubstrByWidth(detail.getString(), WIDTH - 22), 11, 199, MUTED);

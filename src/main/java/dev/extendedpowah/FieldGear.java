@@ -40,6 +40,8 @@ final class FieldGear {
         var spec = ExtendedPowah.spec(result.getItem());
         if (spec.family().equals("resonance_drill") && source.has(GearTuning.drillMode.get()))
             result.set(GearTuning.drillMode.get(), DrillMode.selected(source).ordinal());
+        if (spec.family().equals("field_helmet") && source.has(GearTuning.visorMode.get()))
+            result.set(GearTuning.visorMode.get(), Visor.selected(source).ordinal());
         for (var track : GearTuning.TRACKS) {
             int level = track.level(source);
             if (level > 0) track.install(result, spec, level);

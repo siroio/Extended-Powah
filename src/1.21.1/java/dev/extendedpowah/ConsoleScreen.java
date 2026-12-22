@@ -1,5 +1,6 @@
 package dev.extendedpowah;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -8,10 +9,20 @@ import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 @EventBusSubscriber(modid = ExtendedPowah.ID, value = Dist.CLIENT)
 public final class ConsoleScreen extends AbstractContainerScreen<ConsoleMenu> {
+    @SubscribeEvent
+    public static void visor(RegisterGuiLayersEvent event) {
+        event.registerAboveAll(ModIds.key("visor"), (graphics, partial) -> {
+            var client = Minecraft.getInstance();
+            GearHud.draw(client, graphics::fill,
+                    (text, x, y, color) -> graphics.drawString(client.font, text, x, y, color, false));
+        });
+    }
+
     @SubscribeEvent
     public static void register(RegisterMenuScreensEvent event) {
         event.register(ExtendedPowah.CONSOLE.get(), ConsoleScreen::new);
