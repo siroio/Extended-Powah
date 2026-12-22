@@ -21,6 +21,11 @@ final class Factory {
     private int displayTicks;
     private String pending = "";
     private long remaining;
+    BigInteger processed = BigInteger.ZERO;
+
+    static BigInteger peak(GridMachine machine) {
+        return Throughput.cost(Industry.fee(machine.spec().family()), capacity(machine));
+    }
 
     void save(CompoundTag tag) {
         if (remaining == 0) return;
@@ -62,7 +67,7 @@ final class Factory {
         var spec = machine.spec();
         player.sendSystemMessage(Component.translatable("message.extendedpowah.factory",
                 Industry.fee(spec.family()).toString(), capacity(machine).toString(),
-                machine.grid.stored().energy().toString()));
+                machine.grid.stored().energy().toString(), peak(machine).toString(), processed.toString()));
         if (remaining > 0) player.sendSystemMessage(Component.translatable("message.extendedpowah.backlog",
                 new ItemStack(MachineEntity.item(pending)).getHoverName(), remaining));
     }
@@ -128,6 +133,7 @@ final class Factory {
             if (used.signum() == 0 && vault.count(ResourceVault.key(input)).signum() > 0)
                 machine.control.status = "full";
             if (used.signum() > 0) {
+                processed = used;
                 machine.grid.spend(new Flux(Throughput.cost(fee, used), BigInteger.ZERO));
                 displayTicks = WORK_DISPLAY_TICKS;
                 machine.setChanged();
@@ -138,7 +144,7 @@ final class Factory {
         var result = output.copyWithCount(1);
         long max = Long.MAX_VALUE / yield;
         int passes = machine.resonant ? Resonator.PASSES : 1;
-        var processed = BigInteger.ZERO;
+        processed = BigInteger.ZERO;
         var paid = BigInteger.ZERO;
         for (int pass = 0; pass < passes && processed.compareTo(budget) < 0; pass++) {
             long request = budget.subtract(processed).min(valueOf(max)).longValueExact();

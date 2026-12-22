@@ -52,7 +52,9 @@ record ControlPanel(Font font, ConsolePanel.Fill fill, ConsolePanel.Text text) {
         int status = d.get(11);
         String key = ConsoleMenu.RESULTS.get(status);
         var reason = status <= ConsoleMenu.RESULTS.indexOf("job") ? ConsoleMenu.label(key) : LineOperations.message(key);
-        print((d.get(19)>0 ? "▶ " : "· ")+(status>0 ? reason.getString() : "—"),10,158,-1);
+        if (d.get(99) == 1 && key.equals("success")) {
+            print(ConsoleMenu.label("rate", ConsoleMenu.amount(d,102), ConsoleMenu.amount(d,100)).getString(),10,158,-1);
+        } else print((d.get(19)>0 ? "▶ " : "· ")+(status>0 ? reason.getString() : "—"),10,158,-1);
         int stopped = d.get(69), active = d.get(70), blocked = d.get(71);
         print(label("totals",stopped+active+blocked,active,stopped,blocked).getString(),10,172,0xffb9cbe1);
         int peak = 1;

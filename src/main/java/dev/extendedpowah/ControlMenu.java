@@ -12,7 +12,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
 
 final class ControlMenu extends AbstractContainerMenu {
-    final SimpleContainerData data = new SimpleContainerData(100);
+    final SimpleContainerData data = new SimpleContainerData(104);
     private final ServerPlayer operator;
     private final MachineEntity anchor;
     private MachineEntity target;
@@ -126,6 +126,11 @@ final class ControlMenu extends AbstractContainerMenu {
         data.set(17,delta.getZ());
         data.set(18,target.vault != null ? 1 : 0);
         data.set(19,c.state(level.getGameTime())==1 ? 1 : 0);
+        data.set(99,target.factory == null ? 0 : 1);
+        if (target.factory != null) {
+            ConsoleMenu.measure(data,100,Factory.peak(target));
+            ConsoleMenu.measure(data,102,target.factory.processed);
+        }
         history(level.getGameTime());
         summary(level.getGameTime());
         data.set(68,1 + FILTERS.indexOf(target.sample));

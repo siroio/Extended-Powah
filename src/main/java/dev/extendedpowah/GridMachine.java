@@ -172,6 +172,7 @@ abstract class GridMachine extends BlockEntity {
             var connected = block().connectedState(getBlockState(), level, worldPosition);
             if (connected != getBlockState()) level.setBlockAndUpdate(worldPosition, connected);
         }
+        if (factory != null) factory.processed = BigInteger.ZERO;
         if (!control.run(level, this, true)) return;
         if (spec() != null && spec().line().bulkFluid()) {
             FluidMachine.generate(level, this);

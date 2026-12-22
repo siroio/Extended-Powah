@@ -123,12 +123,20 @@ final class ConsoleMenu extends AbstractContainerMenu {
     }
 
     private void measure(int index, BigInteger value) {
+        measure(readings, index, value);
+    }
+
+    static void measure(SimpleContainerData readings, int index, BigInteger value) {
         var digits = value.toString();
         readings.set(index, Integer.parseInt(digits.substring(0, Math.min(4, digits.length()))));
         readings.set(index + 1, digits.length() - 1);
     }
 
     String amount(int index) {
+        return amount(readings, index);
+    }
+
+    static String amount(SimpleContainerData readings, int index) {
         var number = Integer.toString(readings.get(index));
         int exponent = readings.get(index + 1);
         return exponent < 4 ? number : number.charAt(0) + "." + number.substring(1) + "E" + exponent;
@@ -201,6 +209,10 @@ final class ConsoleMenu extends AbstractContainerMenu {
         readings.set(10, machine.inventory.destination(level) != machine.inventory.auxiliary
                 || machine.inventory.feed(level) != machine.inventory.input ? 1 : 0);
         if (layout == Layout.CONTROL) sampleFields(level);
+        if (layout == Layout.FACTORY) {
+            measure(26, Factory.peak(machine));
+            measure(28, machine.factory.processed);
+        }
         if (machine.station() == Beamline.Station.RECOMBINER) {
             int signal = level.getBestNeighborSignal(center);
             if (readings.get(15) != signal + 1) readings.set(4, 0);

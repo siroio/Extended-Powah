@@ -102,8 +102,12 @@ final class ConsolePanel {
         else {
             print("FE", 15, 26, CYAN);
             print(menu.amount(0), 32, 26, WHITE);
-            print("Q", 143, 26, GOLD);
-            print(menu.amount(2), 155, 26, WHITE);
+            if (layout == Layout.FACTORY) {
+                print(label("peak", menu.amount(26)).getString(), 103, 26, GOLD);
+            } else {
+                print("Q", 143, 26, GOLD);
+                print(menu.amount(2), 155, 26, WHITE);
+            }
         }
         rect(6, 38, 236, 72, DECK);
         if (layout == Layout.CONTROL) fields(menu);
@@ -121,7 +125,10 @@ final class ConsolePanel {
             } else if (layout != Layout.SOURCE) {
                 rect(86, 67, 76, 1, STEEL);
                 for (int i = 0; i < 5; i++) rect(157 + i, 63 + i, 1, 9 - 2 * i, CYAN);
-                if (!menu.canStart()) center(label("auto"), 124, 78, CYAN);
+                if (layout == Layout.FACTORY) {
+                    center(label("progressive"), 124, 51, GOLD);
+                    center(Component.literal(menu.amount(28) + "/t"), 124, 78, CYAN);
+                } else if (!menu.canStart()) center(label("auto"), 124, 78, CYAN);
             }
         }
         for (int i = 0; i < menu.slots.size(); i++) {
