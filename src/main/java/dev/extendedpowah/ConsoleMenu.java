@@ -192,6 +192,10 @@ final class ConsoleMenu extends AbstractContainerMenu {
                     : label("offset", readings.get(12), readings.get(13), readings.get(14)).copy();
             return prefix.append("\n").append(LineOperations.message(RESULTS.get(id)));
         }
+        if (layout == Layout.MATRIX && readings.get(31)>0 && (id == 0 || id == RESULTS.indexOf("formula"))) {
+            var spec = Technology.ASSEMBLY.get(readings.get(31)-1);
+            return label("component",new ItemStack(MachineEntity.item(spec.catalyst())).getHoverName(),spec.catalystCount());
+        }
         if (id > 0) return id <= RESULTS.indexOf("job") ? label(RESULTS.get(id)) : LineOperations.message(RESULTS.get(id));
         if (readings.get(10) > 0) return label("external");
         if (layout == Layout.FACTORY && readings.get(5) != 0) return label("network");
@@ -256,6 +260,10 @@ final class ConsoleMenu extends AbstractContainerMenu {
         }
         if (layout == Layout.MATRIX) {
             var job = machine.crafter.job;
+            var source = machine.inventory.feed(level);
+            var spec = Technology.upgrade(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(source.getItem(0).getItem()).toString());
+            readings.set(31, job == null && spec!=null && spec.component()!=null
+                    ? Technology.ASSEMBLY.indexOf(spec)+1 : 0);
             readings.set(7, job == null ? 0 : 1 + job.percent());
             if (job != null) measure(8, job.missing());
         }

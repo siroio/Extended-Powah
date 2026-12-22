@@ -1,4 +1,5 @@
 {
+  "console.extendedpowah.component": "Part   %1$s ×%2$s",
   "line.extendedpowah.dense_signal": "Supply redstone level 15",
   "line.extendedpowah.dense_star": "West: star with four ignitions",
   "line.extendedpowah.dense_seed": "Crowned seed east of source, south of sink",

@@ -204,6 +204,23 @@ public final class ExtendedPowah {
                 event.getToolTip().add(GearMenu.label("hint", GearTuning.OUTPUT.level(stack), GearTuning.CONTROL.level(stack))
                         .withStyle(ChatFormatting.GOLD));
             }
+            var part = Components.ITEMS.get(BuiltInRegistries.ITEM.getKey(item).toString());
+            if (part != null) {
+                int width = part.station().equals("table") ? (part.inputs().size()==4 ? 2 : 3) : 2;
+                for (int i=0; i<part.inputs().size(); i+=width) {
+                    var row = Component.literal("");
+                    for (int j=i; j<Math.min(i+width,part.inputs().size()); j++) {
+                        if (j>i) row.append(" · ");
+                        row.append(new net.minecraft.world.item.ItemStack(MachineEntity.item(part.inputs().get(j))).getHoverName());
+                    }
+                    event.getToolTip().add(row.withStyle(ChatFormatting.GRAY));
+                }
+                if (part.energy()>0) event.getToolTip().add(Component.literal(part.energy()+" FE").withStyle(ChatFormatting.GOLD));
+            }
+            if (spec != null && spec.component()!=null)
+                event.getToolTip().add(ConsoleMenu.label("component",new net.minecraft.world.item.ItemStack(
+                        MachineEntity.item(spec.component())).getHoverName(),spec.workshop()!=null ? 1 : spec.catalystCount())
+                        .withStyle(ChatFormatting.YELLOW));
             event.getToolTip().add(Component.translatable(item.getDescriptionId() + ".hint").withStyle(ChatFormatting.AQUA));
         }
     }
