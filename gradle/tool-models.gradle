@@ -56,8 +56,9 @@ ext.toolModel = { String family, List<String> shell ->
         boolean meter = family == 'flux_probe'
         display["thirdperson_$hand"] = pose([0,-90*side,diagonal ? 52*side : 0],
                 [0,meter ? 2 : 4,0.5],meter ? 0.58 : 0.82)
-        display["firstperson_$hand"] = pose([0,(meter ? -24 : -78)*side,diagonal ? 24*side : 0],
-                [1, meter ? 2 : 3,1],meter ? 0.56 : 0.68)
+        int yaw = diagonal ? (side == 1 ? 150 : -30) : (meter ? 14 : 26)
+        display["firstperson_$hand"] = pose([0,yaw,diagonal ? -6*side : 0],
+                [-1,4.5,-3],diagonal ? 0.46 : 0.42)
     }
     [gui_light:'front', ambientocclusion:false, textures:[particle:'#layer0'], display:display, elements:parts]
 }

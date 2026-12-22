@@ -67,7 +67,7 @@ class ToolModelTest {
     }
 
     @Test
-    void bothHandsHaveMirroredRotationsWithoutRotatingTheInventoryIcon() throws IOException {
+    void bothHandsKeepTheTipInFrameWithoutRotatingTheInventoryIcon() throws IOException {
         for (var tool : TOOLS) {
             var display = model("tools/" + tool).getAsJsonObject("display");
             assertFalse(display.has("gui"));
@@ -75,6 +75,30 @@ class ToolModelTest {
                 var left = display.getAsJsonObject(view + "_lefthand");
                 var right = display.getAsJsonObject(view + "_righthand");
                 assertEquals(left.get("scale"), right.get("scale"));
+                if (view.equals("firstperson")) {
+                    assertEquals(left.get("translation"), right.get("translation"));
+                    for (var pose : List.of(left, right)) {
+                        int side = pose == left ? -1 : 1;
+                        double yaw = Math.toRadians(side * pose.getAsJsonArray("rotation").get(1).getAsDouble());
+                        double roll = Math.toRadians(side * pose.getAsJsonArray("rotation").get(2).getAsDouble());
+                        double scale = pose.getAsJsonArray("scale").get(0).getAsDouble();
+                        var t = pose.getAsJsonArray("translation");
+                        for (var part : model("tools/" + tool).getAsJsonArray("elements")) {
+                            var box = part.getAsJsonObject();
+                            for (int corner = 0; corner < 8; corner++) {
+                                double[] v = new double[3];
+                                for (int i = 0; i < 3; i++)
+                                    v[i] = (box.getAsJsonArray((corner & (1 << i)) == 0 ? "from" : "to").get(i).getAsDouble() / 16 - .5) * scale;
+                                double u = Math.cos(roll) * v[0] - Math.sin(roll) * v[1];
+                                double x = side * (.56 + t.get(0).getAsDouble()/16) + Math.cos(yaw)*u + Math.sin(yaw)*v[2];
+                                double y = -.52 + t.get(1).getAsDouble()/16 + Math.sin(roll)*v[0] + Math.cos(roll)*v[1];
+                                double depth = .72 - t.get(2).getAsDouble()/16 + Math.sin(yaw)*u - Math.cos(yaw)*v[2];
+                                assertTrue(Math.abs(x) < 1.24 * depth && Math.abs(y) < .70 * depth, tool + " " + side + " " + x + " " + y + " " + depth);
+                            }
+                        }
+                    }
+                    continue;
+                }
                 for (int i : List.of(1, 2))
                     assertEquals(left.getAsJsonArray("rotation").get(i).getAsInt(),
                             -right.getAsJsonArray("rotation").get(i).getAsInt());
