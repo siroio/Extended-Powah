@@ -1,0 +1,158 @@
+import groovy.json.JsonSlurper
+import java.awt.Color
+import java.awt.Font
+import java.awt.RenderingHints
+import java.awt.image.BufferedImage
+import javax.imageio.IIOImage
+import javax.imageio.ImageIO
+import javax.imageio.ImageTypeSpecifier
+import javax.imageio.metadata.IIOMetadataNode
+
+tasks.register('toolCatalog') {
+    group = 'documentation'
+    description = '更新した工具のテクスチャを図鑑、個別レシピ、性能表に反映します。'
+    dependsOn 'generateTechnology'
+    def sprites = layout.buildDirectory.dir('generated/equipment/assets/extendedpowah/textures/item')
+    def catalog = file('docs/catalog')
+    def progression = file('src/main/resources/extendedpowah-progression.json')
+    doLast {
+        def data = new JsonSlurper().parse(progression, 'UTF-8')
+        def tiers = data.workshop + data.stages
+        def tools = ['resonance_drill', 'phase_blade', 'frame_projector', 'flux_probe']
+        def families = tools + ['gravity_ring', 'reach_bracelet', 'vitality_necklace', 'field_helmet',
+                                 'field_chestplate', 'field_leggings', 'field_boots']
+        def strips = [:]
+        def load = { String id ->
+            strips.computeIfAbsent(id) {
+                def strip = ImageIO.read(new File(sprites.get().asFile, id + '.png'))
+                if (strip.width != 16 || strip.height != 256) throw new GradleException("Expected 16 frames for $id")
+                strip
+            }
+        }
+        def draw = { g, String id, int x, int y, int size, int frame = 0 ->
+            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR)
+            g.drawImage(load(id), x, y, x + size, y + size, 0, 16 * frame, 16, 16 * (frame + 1), null)
+        }
+        def replace = { g, String id, int x, int y, int size, int color ->
+            g.color = new Color(color)
+            g.fillRect(x, y, size, size)
+            draw(g, id, x, y, size)
+        }
+        def page = { String path, int w, int h, Closure render ->
+            def file = new File(catalog, path + '.png')
+            def img = ImageIO.read(file)
+            if (img.width != w || img.height != h) throw new GradleException("Unexpected layout for $path")
+            def g = img.createGraphics()
+            render(g)
+            g.dispose()
+            ImageIO.write(img, 'png', file)
+        }
+        tools.each { tool ->
+            tiers.eachWithIndex { tier, rank ->
+                def id = tool + '_' + tier.id
+                def previous = rank ? tool + '_' + tiers[rank - 1].id : null
+                def item = new BufferedImage(256, 256, BufferedImage.TYPE_INT_ARGB)
+                def g = item.createGraphics()
+                draw(g, id, 0, 0, 256)
+                g.dispose()
+                ImageIO.write(item, 'png', new File(catalog, "items/${id}.png"))
+                if (rank < 7) {
+                    page("recipes/$id", 1720, 514) { card ->
+                        replace(card, id, 498, 182, 128, 0x203149)
+                        if (previous) {
+                            replace(card, previous, 153, 212, 80, 0x1c3046)
+                            replace(card, previous, 740, 108, 42, 0x0a1321)
+                        }
+                    }
+                } else {
+                    page("recipes/$id", 1720, 395) { card ->
+                        replace(card, id, 1220, 127, 96, 0x203149)
+                        if (rank == 7) replace(card, previous, 78, 175, 58, 0x192b40)
+                        else replace(card, previous, 62, 127, 96, 0x192b40)
+                    }
+                }
+            }
+        }
+        def table = { String name, ranks, int x, int spacing ->
+            page("crafting/$name", 1720, 1812) { g ->
+                tools.eachWithIndex { tool, row ->
+                    ranks.eachWithIndex { tier, col ->
+                        replace(g, tool + '_' + tier.id, x + spacing * col, 224 + 132 * row, 80,
+                                row % 2 ? 0x0e192a : 0x132136)
+                    }
+                }
+            }
+        }
+        table('gear-workshop', data.workshop, 396, 191)
+        table('gear', data.stages, 368, 134)
+        def sheet = new BufferedImage(1000, 824, BufferedImage.TYPE_INT_RGB)
+        def g = sheet.createGraphics()
+        g.color = new Color(0x0a1321)
+        g.fillRect(0, 0, sheet.width, sheet.height)
+        g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON)
+        g.font = new Font('Dialog', Font.BOLD, 17)
+        [tiers.take(9), tiers.drop(9)].eachWithIndex { group, index ->
+            int y = 412 * index
+            group.eachWithIndex { tier, col ->
+                int x = 118 + 98 * col
+                g.color = new Color(Integer.parseInt(tier.color, 16))
+                g.fillRect(x, y + 11, 94, 4)
+                g.color = new Color(0xe6edf7)
+                g.drawString(tier.en as String, x + (94 - g.fontMetrics.stringWidth(tier.en)).intdiv(2), y + 37)
+            }
+            tools.eachWithIndex { tool, row ->
+                int top = y + 48 + 88 * row
+                g.color = new Color(row % 2 ? 0x0e192a : 0x132136)
+                g.fillRect(8, top, 984, 88)
+                g.color = new Color(0xcadaef)
+                g.drawString(['Drill','Blade','Projector','Probe'][row], 23, top + 50)
+                group.eachWithIndex { tier, col -> draw(g, tool + '_' + tier.id, 125 + 98 * col, top + 4, 80) }
+            }
+        }
+        g.dispose()
+        ImageIO.write(sheet, 'png', new File(catalog, 'crafting/tools.png'))
+        def writer = ImageIO.getImageWritersByFormatName('gif').next()
+        def out = new ByteArrayOutputStream()
+        ImageIO.createImageOutputStream(out).withCloseable { stream ->
+            writer.output = stream
+            writer.prepareWriteSequence(null)
+            16.times { frame ->
+                def img = new BufferedImage(1000, 434, BufferedImage.TYPE_INT_RGB)
+                def canvas = img.createGraphics()
+                canvas.color = new Color(0x0a1321)
+                canvas.fillRect(0, 0, img.width, img.height)
+                canvas.font = new Font('Dialog', Font.BOLD, 17)
+                [0, 5, 7, 15, 16].eachWithIndex { rank, row ->
+                    def tier = tiers[rank]
+                    int y = 9 + 84 * row
+                    canvas.color = new Color(row % 2 ? 0x101c2b : 0x172637)
+                    canvas.fillRect(9, y, 982, 80)
+                    canvas.color = new Color(Integer.parseInt(tier.color, 16))
+                    canvas.fillRect(9, y, 4, 80)
+                    canvas.color = new Color(0xddeaf5)
+                    canvas.drawString(tier.ja as String, 25, y + 46)
+                    families.eachWithIndex { family, col ->
+                        draw(canvas, family + '_' + tier.id, 149 + 76 * col, y + 8, 64, frame)
+                    }
+                }
+                canvas.dispose()
+                def meta = writer.getDefaultImageMetadata(ImageTypeSpecifier.createFromRenderedImage(img), writer.defaultWriteParam)
+                def tree = meta.getAsTree(meta.nativeMetadataFormatName)
+                def ctrl = tree.getElementsByTagName('GraphicControlExtension').item(0)
+                ctrl.setAttribute('delayTime', '10')
+                if (frame == 0) {
+                    def extensions = tree.appendChild(new IIOMetadataNode('ApplicationExtensions'))
+                    def ext = extensions.appendChild(new IIOMetadataNode('ApplicationExtension'))
+                    ext.setAttribute('applicationID', 'NETSCAPE')
+                    ext.setAttribute('authenticationCode', '2.0')
+                    ext.userObject = [1, 0, 0] as byte[]
+                }
+                meta.setFromTree(meta.nativeMetadataFormatName, tree)
+                writer.writeToSequence(new IIOImage(img, null, meta), writer.defaultWriteParam)
+            }
+            writer.endWriteSequence()
+        }
+        writer.dispose()
+        new File(catalog, 'gear-animation.gif').bytes = out.toByteArray()
+    }
+}

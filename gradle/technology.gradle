@@ -10,6 +10,7 @@ apply from: 'gradle/beamline-models.gradle'
 apply from: 'gradle/gear-sprites.gradle'
 apply from: 'gradle/tool-models.gradle'
 apply from: 'gradle/field-gear.gradle'
+apply from: 'gradle/tool-catalog.gradle'
 def generateTechnology = tasks.register('generateTechnology') {
     def catalog = file('src/main/resources/extendedpowah-progression.json')
     def atlas = file('src/main/tech-glyphs.json')
