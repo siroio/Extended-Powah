@@ -96,12 +96,12 @@ final class AwakeningChecks {
         var far = pos.offset(160000,0,0);
         var offline = new MachineEntity(far,loom.getBlockState());
         offline.setLevel(level);
-        offline.loadState(loom.contents());
+        offline.restore(loom.contents());
         expect(helper,level,offline,true,"unloaded");
         helper.assertTrue(!level.isLoaded(far) && offline.dense.equals(before),"Offline buffers stay intact and unloaded");
         var broken = loom.contents();
         broken.putString("denseFlux",before.encode().replace(":12:",":-4:"));
-        offline.loadState(broken);
+        offline.restore(broken);
         helper.assertTrue(offline.dense.equals(DenseFlux.EMPTY) && offline.grid.stored().equals(loom.grid.stored()),
                 "Corrupt dense data cannot affect the ordinary grid");
         sink.dense = DenseFlux.EMPTY.receive(before.output());
