@@ -14,6 +14,7 @@ import dev.extendedpowah.Beamline.Station;
 import static dev.extendedpowah.PowerGrid.compact;
 
 final class LineOperations {
+    private static final Flux AWAKENED = Beamline.flux(2048);
     private static final Flux UNIVERSE = Beamline.flux(1000);
     private static final List<Process> LAYERS = List.of(Process.CORE, Process.LEFT, Process.RIGHT, Process.SUBSTRATE);
 
@@ -86,7 +87,7 @@ final class LineOperations {
         if (station == Station.UNIVERSE) {
             if (!execute) return new Result("universe");
             var stored = device.grid.stored();
-            var limit = device.growth == 0 ? UNIVERSE : Beamline.flux(1000 + device.growth*100);
+            var limit = device.awakened ? AWAKENED : device.growth == 0 ? UNIVERSE : Beamline.flux(1000 + device.growth*100);
             var refill = new Flux(limit.energy().subtract(stored.energy()).max(java.math.BigInteger.ZERO),
                     limit.particles().subtract(stored.particles()).max(java.math.BigInteger.ZERO));
             if (!refill.equals(Flux.EMPTY)) {

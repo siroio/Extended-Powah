@@ -30,6 +30,8 @@ abstract class GridMachine extends BlockEntity {
     CosmicProgram program;
     int research;
     int growth;
+    DenseFlux dense = DenseFlux.EMPTY;
+    boolean awakened;
     int sensorBits = -1;
     long nextLineCheck;
     long nextLineFlash;
@@ -199,6 +201,10 @@ abstract class GridMachine extends BlockEntity {
         control.load(tag);
         research = (int) QuantumKey.readLong(tag,"research") & 2047;
         growth = Math.clamp(QuantumKey.readLong(tag, "growth"), 0, 4);
+        if (station() == Beamline.Station.STAR_LOOM)
+            dense = DenseFlux.decode(MachineEntity.text(tag,"denseFlux"));
+        awakened = station() == Beamline.Station.UNIVERSE && growth == 4
+                && "cosmos-2048".equals(MachineEntity.text(tag,"awakening"));
         resonant = Resonator.supports(spec()) && Resonator.installed(tag);
         if (crafter != null) crafter.load(tag);
         if (factory != null) factory.load(tag);
@@ -241,6 +247,8 @@ abstract class GridMachine extends BlockEntity {
         control.save(tag);
         if (research != 0) tag.putInt("research",research);
         if (growth > 0) tag.putInt("growth",growth);
+        if (!dense.equals(DenseFlux.EMPTY)) tag.putString("denseFlux",dense.encode());
+        if (awakened) tag.putString("awakening","cosmos-2048");
         tag.putByteArray("energy", grid.stored().energy().toByteArray());
         tag.putByteArray("particles", grid.stored().particles().toByteArray());
         tag.putByteArray("multiplier", grid.multiplier().toByteArray());
