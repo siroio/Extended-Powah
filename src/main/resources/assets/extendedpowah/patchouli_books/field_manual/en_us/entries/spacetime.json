@@ -66,6 +66,82 @@
       "item": "extendedpowah:stellar_nucleus",
       "title": "Ignition",
       "text": "Supply one Stellar Nucleus, 8 neutron lamellae, 8 quark plasma and 4 each of DE, AM, GW and VE.$(br2)Drain all 10^1200 FE and 10^1196 Q before repeating. Allow 8 NE space per burn. Witness ignition within 48 blocks for the advancement."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Factory control | Sneak-use a flux probe with an offhand comparator. Change a setting to enroll. Reopen to browse loaded machines you control within 64 blocks."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Run and stop | Use Restore to end a batch override. Blue tracks total stored FE. Green and orange track production and use on the selected machine. Samples use a log scale every 20 ticks while open."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Vault | Set the reserve for the selected material. Pipes and automatic export can access only the surplus. Manual withdrawals and direct production costs can use the reserve."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Expansion | Sneak-use photon, graviton and Planck capacitors in order on sources and cells. Multipliers are 1, 10^12, 10^48 and 10^192. Each channel holds 4096 times the cell multiplier."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Field refinery | Craft MLM / PCP / MLM with superconducting coils M, neutron lamellae L, phase probes P and a field cell C. Put a second cell below the machine and fill the internal input slots."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Select by signal | Match east and west blocks. Use iron blocks for 1–2, obsidian for 3–4, tinted glass for 5–6 and Higgs cores for 7. Each spends 1 scaled DE. Steps 2, 4 and 6 add 16 scaled AM, GW and VE respectively."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "1 · Positron Bunch ×32 + Electron Bunch ×32 + Cold Cartridge ×4 → Antiparticle packet ×8 + Hot Cartridge ×4 / 10^96 FE + 10^48 Q"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "2 · Antiparticle packet ×8 + Iron-56 Sample ×16 → Antimatter lens + Photonic Lattice ×4 / 10^110 FE + 10^55 Q"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "3 · Neutron Degenerate Layer ×32 + Left-Handed Layer ×4 + Right-Handed Layer ×4 → Binary mass ×8 + Iron-56 Sample ×8 / 10^108 FE + 10^54 Q"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "4 · Binary mass ×8 + Quark Plasma ×16 → Gravitational lens + Muon Neutrino Spectrum ×4 / 10^124 FE + 10^62 Q"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "5 · Vacuum Resonator ×8 + Phonon Crystal ×32 + Photonic Lattice ×32 → Vacuum film ×8 + Cold Cartridge ×4 / 10^104 FE + 10^52 Q"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "6 · Vacuum film ×8 + Chiral Substrate ×16 → Vacuum lens + Phonon Crystal ×8 / 10^120 FE + 10^60 Q"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "7 · Antimatter lens + Gravitational lens + Vacuum lens + Gravitino Residue ×4 → Confluence core + Vacuum Resonator ×2 / 10^160 FE + 10^80 Q"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Focus 7 | Also spend 8 scaled units each of AM, GW and VE from a photon or higher cell. Supply 10^12 iron ingots and 10^16 quartz in one north or south vault, directly or via a matter bus."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Star loom | Craft MLM / PCP / MLM with superconducting coils M, Casimir plates L, phase probes P and a confluence core C. In the artificial universe place an ignited pulsar west and a universe seed east."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Horizon key | Weave a confluence core and a stellar nucleus with 10^960 FE and 10^956 Q. Each key grows the seed by one stage up to 3. Use in the Overworld to visit the Afterglow. Use again to return."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Afterglow | Under open sky weave 4 Casimir plates and a vacuum lens for 8 shards using 10^256 FE and 10^252 Q. Get 16 in a spire chunk at least 32 blocks from origin horizontally. Local strata drills yield eight times as much."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Stellar crown | Four ignitions and seed stage 3. Add 32 shards to the key ingredients. Pay 10^1200 FE and 10^1196 Q plus 10^16 diamonds and 10^20 quantum alloy from one north or south vault. Use the crown on a stage 3 seed for 10^1400 FE."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Research | Sneak-use a book in air with quantum alloy offhand. Meet the goal and claim with a free slot. Repeat on a machine to apply research. Lenses and focus halve the relevant refinery power costs. Crown halves all loom FE and Q."
     }
   ]
 }

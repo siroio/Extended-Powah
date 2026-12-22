@@ -1,6 +1,12 @@
-# Extended Powah! 0.26.0 開発状況
+# Extended Powah! 0.34.0 開発状況
 
-[導入手順](../README.md#導入) ・ [全653種の図鑑](catalog/README.md) ・ [ビルド手順](../README.md#開発とビルド)
+[工場の設定・研究・合流と恒星冠の費用 / Recipes and controls](stellar-industry.md)
+
+0.34では外部配管の確保在庫、全設備の蓄電推移と規則復帰、資源庫の一括決済を追加。残光海の地形処理は新規チャンクに限り、既存チャンクには適用しません。
+
+Version 0.34 adds reserve-aware ports, aggregate stored FE history, rule restoration and multi-material settlement. Only new Afterglow chunks receive terrain features.
+
+[導入手順](../README.md#導入) ・ [従来の653種の図鑑](catalog/README.md) ・ [ビルド手順](../README.md#開発とビルド)
 
 ## 今回の到達点
 

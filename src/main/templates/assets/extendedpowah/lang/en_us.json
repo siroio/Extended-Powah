@@ -1,4 +1,6 @@
 {
+  "control.extendedpowah.restore": "Restore",
+  "control.extendedpowah.totals": "Enrolled %s   Run %s   Stop %s   Blocked %s",
   "control.extendedpowah.power": "Alloy",
   "control.extendedpowah.tech_power": "Obtain alloy to start field research",
   "control.extendedpowah.cell": "Cell",
@@ -170,6 +172,8 @@
   "line.extendedpowah.need_neutron_reflector": "Missing neutron reflector",
   "line.extendedpowah.need_coherence_array": "Missing coherence array",
   "line.extendedpowah.need_seed": "Install a universe seed",
+  "line.extendedpowah.focus_stock": "Focus 7 | Side vault: 1E12 iron ingots, 1E16 quartz. 1E160 FE, 1E80 Q.",
+  "line.extendedpowah.crown_stock": "Crown | Side vault: 1E16 diamonds, 1E20 quantum alloy. Star 4, seed 3. 1E1200 FE, 1E1196 Q.",
   "line.extendedpowah.need_fields": "Not enough field energy",
   "line.extendedpowah.negative_full": "Free 4 NE in the field cell",
   "line.extendedpowah.feedback": "Match signals 2 blocks north of probes",

@@ -15,7 +15,19 @@ final class Regulator {
     static final Direction[] SIDES = Direction.values();
     String owner = "";
     int mode, source, input, op, digits = 1, exponent;
-    int priority, reserve;
+    int priority, reserve, override;
+    boolean running;
+
+    int state(long tick) {
+        if (!running || override == 1) return 0;
+        if (!status.isEmpty() && !status.equals("success") && !status.equals("ready") && !status.equals("job")) return 2;
+        return tick < activeUntil ? 1 : 0;
+    }
+
+    void report(long tick, String result) {
+        status = result;
+        if ("success".equals(result)) activeUntil = tick + 20;
+    }
     boolean enabled;
     long sampleAt, activeUntil;
     String status = "";
@@ -46,13 +58,14 @@ final class Regulator {
         if (input == 5) return BigInteger.valueOf(level.getBestNeighborSignal(pos));
         var entity = level.getBlockEntity(pos);
         if (!(entity instanceof GridMachine target)) return input == 2 && entity instanceof Container c ? count(c) : null;
+        if (!target.owner.isEmpty() && !target.owner.equals(owner)) return null;
         if (!target.control.owner.isEmpty() && !target.control.owner.equals(owner)) return null;
         return switch (input) {
             case 0 -> target.grid.stored().energy();
             case 1 -> target.grid.stored().particles();
             case 2 -> target.inventory == null ? null : count(target.inventory.input);
             case 3 -> target.inventory == null ? null : count(target.inventory.auxiliary);
-            case 4 -> level.getGameTime() < target.control.activeUntil ? BigInteger.ONE : BigInteger.ZERO;
+            case 4 -> target.control.state(level.getGameTime()) == 1 ? BigInteger.ONE : BigInteger.ZERO;
             case 6 -> target.vault == null || target.sample.isEmpty() ? null : target.vault.count(target.sample);
             default -> target.fields == null ? null : target.fields.stored(FieldBank.CHANNELS.get(input - 7));
         };
@@ -64,7 +77,14 @@ final class Regulator {
         return switch (op) { case 0 -> c >= 0; case 1 -> c < 0; case 2 -> c == 0; default -> c > 0; };
     }
 
+    boolean needsSignal() { return override == 0 && (mode == 0 || mode == 4); }
+
     boolean run(ServerLevel level, GridMachine machine, boolean normal) {
+        running = override == 0 ? evaluate(level, machine, normal) : override == 2 && !owner.isEmpty();
+        return running;
+    }
+
+    private boolean evaluate(ServerLevel level, GridMachine machine, boolean normal) {
         if (mode == 0) return normal;
         if (mode == 1 || owner.isEmpty()) return false;
         if (mode == 2) return true;
@@ -81,6 +101,7 @@ final class Regulator {
         tag.putInt("reserve",reserve);
         tag.putString("operator", owner);
         tag.putInt("operation", mode);
+        tag.putInt("override", override);
         tag.putInt("senseSide", source);
         tag.putInt("sense", input);
         tag.putInt("compare", op);
@@ -92,6 +113,7 @@ final class Regulator {
         priority = Math.clamp(QuantumKey.readLong(tag,"priority"), 0, 3);
         reserve = Math.clamp(QuantumKey.readLong(tag,"reserve"), 0, 40);
         owner = MachineEntity.text(tag, "operator");
+        override = Math.clamp(QuantumKey.readLong(tag,"override"), 0, 2);
         mode = Math.clamp(QuantumKey.readLong(tag,"operation"), 0, MODES.length-1);
         source = Math.clamp(QuantumKey.readLong(tag,"senseSide"), 0, SIDES.length);
         input = Math.clamp(QuantumKey.readLong(tag,"sense"), 0, INPUTS.length-1);

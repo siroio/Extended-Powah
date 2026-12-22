@@ -66,13 +66,15 @@ final class Assembly {
             return;
         }
         int grade = grade(level, center);
-        if (grade < job.minimumCoil() || !PhaseStation.locked(level, center, job.spec(), null)) return;
+        if (grade < job.minimumCoil()) { machine.control.status = "frame"; return; }
+        if (!PhaseStation.locked(level, center, job.spec(), null)) { machine.control.status = "phase"; return; }
         if (job.missing().signum() != 0) {
             boolean changed = AssemblyFeed.deliver(machine.inventory.feed(level), job, 0);
             changed |= AssemblyFeed.network(level, center, job);
             if (changed) machine.setChanged();
         }
-        if (!job.advance(grade, machine.crafter.tuning)) return;
+        if (!job.advance(grade, machine.crafter.tuning)) { machine.control.status = "ingredients"; return; }
+        machine.control.report(level.getGameTime(), "success");
         machine.setChanged();
         if (job.ready()) {
             machine.signal(level, QuantumShow.CONDENSE);
@@ -81,7 +83,7 @@ final class Assembly {
     }
 
     static void poll(ServerLevel level, MachineEntity machine) {
-        poll(level, machine, false);
+        machine.control.report(level.getGameTime(), poll(level, machine, false));
     }
 
     static String poll(ServerLevel level, MachineEntity machine, boolean pulse) {

@@ -6,18 +6,25 @@ import static dev.extendedpowah.Beamline.Part;
 import static dev.extendedpowah.LineOperations.Result;
 
 final class StarLoom {
+    static Flux price(MachineEntity loom, boolean sea, boolean crown) {
+        var power = Beamline.flux(sea ? 256 : crown ? 1200 : 960);
+        return (loom.research & 1024) == 0 ? power
+                : new Flux(power.energy().shiftRight(1),power.particles().shiftRight(1));
+    }
+
     static Result run(ServerLevel level, MachineEntity loom, boolean execute) {
         var center = loom.getBlockPos();
         var feed = new ItemBatch(loom.inventory.input);
         var output = new ItemBatch(loom.inventory.auxiliary);
         MachineEntity seed = null;
+        boolean crown = false;
         Part product;
         Flux power;
         if (level.dimension().equals(QuantumTravel.HORIZON)) {
             if (!PhotonPulse.openSky(level,center)) return new Result("obstruction");
             if (!feed.take(List.of(new Part("casimir_plate",4), new Part("ve_lens")))) return new Result("ingredients");
-            product = new Part("horizon_shard",8);
-            power = Beamline.flux(256);
+            product = new Part("horizon_shard",Afterglow.rich(level,center) ? 16 : 8);
+            power = price(loom,true,false);
         } else {
             if (!level.dimension().equals(QuantumTravel.COSMOS)) return new Result("star_dimension");
             if (!level.isLoaded(center.west()) || !level.isLoaded(center.east())) return new Result("unloaded");
@@ -26,16 +33,17 @@ final class StarLoom {
             if (!(level.getBlockEntity(center.east()) instanceof MachineEntity east)
                     || east.station() != Beamline.Station.UNIVERSE) return new Result("need_seed");
             seed = east;
-            boolean crown = loom.inventory.input.countItem(MachineEntity.item("extendedpowah:horizon_shard")) > 0;
+            crown = loom.inventory.input.countItem(MachineEntity.item("extendedpowah:horizon_shard")) > 0;
             if (crown && (star.growth < 4 || seed.growth < 3)) return new Result("locked");
             if (!feed.take(new Part("confluence_core")) || !feed.take(new Part("stellar_nucleus"))) return new Result("ingredients");
             if (crown && !feed.take(new Part("horizon_shard",32))) return new Result("ingredients");
             product = new Part(crown ? "stellar_crown" : "horizon_key");
-            power = Beamline.flux(crown ? 1200 : 960);
+            power = price(loom,false,crown);
         }
-        if ((loom.research & 1024) != 0) power = new Flux(power.energy().shiftRight(1),power.particles().shiftRight(1));
         if (!output.give(List.of(product))) return new Result("full");
         if (!loom.grid.stored().covers(power)) return new Result("power");
+        if (crown && !BulkCharge.CROWN.debit(HarvestMachine.vault(level,loom),execute))
+            return new Result("crown_stock");
         if (!execute) return new Result("ready");
         loom.grid.spend(power);
         feed.commit();

@@ -27,7 +27,8 @@ final class ConsoleMenu extends AbstractContainerMenu {
             "detuned", "bank", "locked", "ambiguous", "compression_core", "compression_sensor",
             "compression_cell", "compression_coil", "compression_mixed", "compression_phase", "compression_fuel", "compression_bank",
             "need_field_cell", "need_fields", "negative_full", "feedback", "probe_missing", "need_vacuum_cavity",
-            "need_neutron_reflector", "need_coherence_array", "need_seed", "star_dimension", "star_fields", "star_fuel", "star_full");
+            "need_neutron_reflector", "need_coherence_array", "need_seed", "star_dimension", "star_fields", "star_fuel", "star_full",
+            "focus_stock", "crown_stock", "missing_vault", "base", "select");
     final Layout layout;
     final int playerStart;
     final SimpleContainerData readings = new SimpleContainerData(38);

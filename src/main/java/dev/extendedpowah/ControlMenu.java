@@ -12,13 +12,33 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
 
 final class ControlMenu extends AbstractContainerMenu {
-    final SimpleContainerData data = new SimpleContainerData(74);
+    final SimpleContainerData data = new SimpleContainerData(100);
     private final ServerPlayer operator;
     private final MachineEntity anchor;
     private MachineEntity target;
     private final java.util.List<MachineEntity> nodes = new java.util.ArrayList<>();
     private java.math.BigInteger production, consumption;
-    private long refreshAt, nextPoint;
+    private long refreshAt, nextPoint, nextTotal;
+
+    private void summary(long tick) {
+        int[] states = new int[3];
+        var total = java.math.BigInteger.ZERO;
+        for (var node : nodes) {
+            if (node.control.owner.isEmpty()) continue;
+            states[node.control.state(tick)]++;
+            total = total.add(node.grid.stored().energy());
+        }
+        for (int i=0; i<3; i++) data.set(69+i,Math.min(32767,states[i]));
+        if (tick >= nextTotal) {
+            nextTotal = tick+20;
+            for (int i=72; i<95; i++) data.set(i,data.get(i+1));
+            data.set(95,Math.min(32767,total.bitLength()));
+        }
+        String amount = total.toString();
+        data.set(96,Integer.parseInt(amount.substring(0,Math.min(4,amount.length()))));
+        data.set(97,amount.length()-1);
+        data.set(98,target.control.override);
+    }
 
     private void discover() {
         nodes.add(anchor);
@@ -79,7 +99,8 @@ final class ControlMenu extends AbstractContainerMenu {
     private void refresh() {
         var level = (ServerLevel) operator.level();
         if (!stillValid(operator)) return;
-        if (!target.control.allowed(operator,target)) select(0);
+        if (target != anchor && !target.control.allowed(operator,target)) select(0);
+        nodes.removeIf(node -> node != anchor && !node.control.allowed(operator,node));
         refreshAt = level.getGameTime() + 5;
         var c = target.control;
         data.set(0,c.mode);
@@ -104,8 +125,9 @@ final class ControlMenu extends AbstractContainerMenu {
         data.set(16,delta.getY());
         data.set(17,delta.getZ());
         data.set(18,target.vault != null ? 1 : 0);
-        data.set(19,level.getGameTime() < c.activeUntil ? 1 : 0);
+        data.set(19,c.state(level.getGameTime())==1 ? 1 : 0);
         history(level.getGameTime());
+        summary(level.getGameTime());
         data.set(68,1 + FILTERS.indexOf(target.sample));
     }
 
@@ -143,9 +165,10 @@ final class ControlMenu extends AbstractContainerMenu {
                 refresh();
                 return true;
             }
-            case 14,15 -> {
+            case 14,15,19 -> {
                 for (var m : nodes) if (!m.control.owner.isEmpty() && m.control.allowed(operator,m)) {
-                    m.control.mode = id==14 ? 2 : 1;
+                    m.control.override = id==19 ? 0 : id==14 ? 2 : 1;
+                    m.control.sampleAt = 0;
                     m.setChanged();
                 }
                 refresh();
@@ -162,6 +185,7 @@ final class ControlMenu extends AbstractContainerMenu {
             }
             default -> { return false; }
         }
+        c.override = 0;
         c.owner = operator.getUUID().toString();
         c.sampleAt = 0;
         target.setChanged();

@@ -14,7 +14,8 @@ tasks.register('recipeHtml') {
     def pageTitle = "Extended Powah! ${version} レシピ一覧"
     def output = file("build/ExtendedPowah-Recipes-${version}.html")
     def powah = fileTree(catalog) { include 'powah/*.png' }
-    inputs.files(index, progression, powah)
+    def stellar = file('docs/stellar-industry.md')
+    inputs.files(index, progression, powah, stellar)
     inputs.files(fileTree(catalog) { include 'crafting/*.png', 'recipes/*.png', 'process-*.png' })
     inputs.property 'pageTitle', pageTitle
     outputs.file output
@@ -42,10 +43,16 @@ tasks.register('recipeHtml') {
                     meta(charset: 'utf-8')
                     meta(name: 'viewport', content: 'width=device-width, initial-scale=1')
                     title(pageTitle)
-                    style('img { max-width: 100%; height: auto }')
+                    style('body {margin: 2em auto; max-width: 72em; padding: 0 1em; font: 16px/1.7 sans-serif; color: #162b40} h2 {border-left: 5px solid #137f91; padding-left: .6em} img { max-width: 100%; height: auto }')
                 }
                 body {
                     h1(pageTitle)
+                    h2('全665品目の入手方法')
+                    p('新規12品の製造と運転条件を先に掲載し、続けて従来の653品と加工工程を図解します。')
+                    stellar.getText('UTF-8').split('## Factory operation')[0].readLines().each { line ->
+                        if (line.startsWith('## ')) h2(line.substring(3))
+                        else if (line && !line.startsWith('#')) p(line)
+                    }
                     h2('手持ちクラフトと量子組立炉の配置')
                     image('crafting/fluids.png', '無限水生成機と無限溶岩生成機の2×2レシピ')
                     image('crafting/assembly.png', '量子組立炉の層別配置図')

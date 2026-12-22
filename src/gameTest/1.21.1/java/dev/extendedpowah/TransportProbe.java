@@ -11,6 +11,10 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 final class TransportProbe {
+    static void reserve(net.minecraft.gametest.framework.GameTestHelper helper, MachineEntity vault) {
+        var port = new VaultPort(vault);
+        helper.assertTrue(port.getStackInSlot(1).getCount() == 54 && port.extractItem(1,64,true).getCount() == 54,"Reserve visibility");
+    }
     static int items(ServerLevel level, BlockPos pos, ItemStack stack, boolean extract, boolean simulate) {
         var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.WEST);
         if (handler == null) return 0;

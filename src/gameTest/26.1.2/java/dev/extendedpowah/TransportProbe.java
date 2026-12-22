@@ -13,6 +13,15 @@ import net.neoforged.neoforge.transfer.resource.Resource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 final class TransportProbe {
+    static void reserve(net.minecraft.gametest.framework.GameTestHelper helper, MachineEntity vault) {
+        var port = new VaultPort(vault);
+        var resource = port.getResource(1);
+        try (var tx = Transaction.openRoot()) {
+            helper.assertTrue(port.getAmountAsLong(1)==54 && port.extract(1,resource,64,tx)==54
+                    && port.getAmountAsLong(1)==0 && port.extract(1,resource,1,tx)==0,"Reserve inside transaction");
+        }
+        helper.assertTrue(port.getAmountAsLong(1)==54,"Aborted withdrawal restores the exportable amount");
+    }
     static int items(ServerLevel level, BlockPos pos, ItemStack stack, boolean extract, boolean simulate) {
         return move(level.getCapability(Capabilities.Item.BLOCK, pos, Direction.WEST),
                 ItemResource.of(stack), stack.getCount(), extract, simulate);

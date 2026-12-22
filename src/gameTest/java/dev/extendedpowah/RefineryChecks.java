@@ -12,6 +12,7 @@ final class RefineryChecks {
         var pos = helper.absolutePos(new BlockPos(8, 225, 8));
         var machine = place(level,pos,"field_refinery");
         var bank = place(level,pos.below(),"field_cell").fields;
+        var vault = place(level,pos.north(),"resource_vault").vault;
         bank.expand();
         bank.receive(FieldBank.Channel.DEGENERACY,bank.scale(7));
         level.setBlock(pos.above(), Blocks.REDSTONE_WIRE.defaultBlockState(), 2);
@@ -29,15 +30,21 @@ final class RefineryChecks {
             int slot = 0;
             for (var input : step.inputs) machine.inventory.input.setItem(slot++,ItemBatch.stack(input));
             machine.grid.credit(step.power);
+            if (signal == 7) {
+                machine.research = 1 << 6;
+                SettlementChecks.verify(helper,level,machine,vault,BulkCharge.FOCUS,"focus_stock");
+            }
             var before = bank.stored(FieldBank.Channel.DEGENERACY);
             helper.assertTrue(FieldIndustry.run(level,machine,false).status().equals("ready")
                     && before.equals(bank.stored(FieldBank.Channel.DEGENERACY)), "Preview " + step + " " + FieldIndustry.run(level,machine,false).status() + " signal " + level.getBestNeighborSignal(pos));
             var actual = LineOperations.run(level,machine,true).status();
             helper.assertTrue(actual.equals("success")
-                    && machine.inventory.input.isEmpty() && machine.grid.stored().equals(Flux.EMPTY)
+                    && machine.inventory.input.isEmpty() && machine.grid.stored().equals(signal == 7 ?
+                            new Flux(step.power.energy().shiftRight(1),step.power.particles().shiftRight(1)) : Flux.EMPTY)
                     && machine.inventory.auxiliary.getItem(0).is(ItemBatch.stack(step.outputs.getFirst()).getItem()), "Refining " + step + " " + actual + " " + machine.inventory + " " + machine.grid.stored());
             machine.inventory.auxiliary.clearContent();
         }
+        SettlementChecks.empty(helper,vault,BulkCharge.FOCUS);
         helper.assertTrue(bank.stored(FieldBank.Channel.DEGENERACY).signum()==0,"Seven scaled debits");
     }
 }

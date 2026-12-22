@@ -166,6 +166,7 @@ final class ResourceVault implements MaterialStorage {
     }
 
     static BigInteger production(ServerLevel level, Strata stratum) {
+        if (level.dimension().equals(QuantumTravel.HORIZON)) return stratum.yield().shiftLeft(3);
         return level.dimension().equals(QuantumTravel.COSMOS) ? stratum.yield().shiftLeft(4) : stratum.yield();
     }
 

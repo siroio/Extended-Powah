@@ -37,6 +37,12 @@ enum FieldIndustry {
         this.outputs = List.of(outputs);
     }
 
+    Flux price(MachineEntity device) {
+        int topic = this == FOCUS ? 6 : 3 + ordinal()/2;
+        return (device.research & (1 << topic)) == 0 ? power
+                : new Flux(power.energy().shiftRight(1),power.particles().shiftRight(1));
+    }
+
     static Result run(ServerLevel level, MachineEntity device, boolean execute) {
         var pos = device.getBlockPos();
         int signal = level.getBestNeighborSignal(pos);
@@ -66,10 +72,10 @@ enum FieldIndustry {
         var products = new ItemBatch(device.inventory.auxiliary);
         if (!feed.take(route.inputs)) return new Result("ingredients");
         if (!products.give(route.outputs)) return new Result("full");
-        int topic = signal == 7 ? 6 : 3 + (signal-1)/2;
-        var costPower = (device.research & (1 << topic)) == 0 ? route.power
-                : new Flux(route.power.energy().shiftRight(1),route.power.particles().shiftRight(1));
+        var costPower = route.price(device);
         if (!device.grid.stored().covers(costPower)) return new Result("power");
+        if (route == FOCUS && !BulkCharge.FOCUS.debit(HarvestMachine.vault(level,device),execute))
+            return new Result("focus_stock");
         if (!execute) return new Result("ready");
         if (!bank.exchange(cost,route.field,gain,true)) return new Result("need_fields");
         device.grid.spend(costPower);

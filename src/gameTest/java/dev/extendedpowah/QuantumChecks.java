@@ -46,6 +46,7 @@ final class QuantumChecks {
         FieldChecks.verify(helper);
         RefineryChecks.verify(helper);
         ResearchChecks.verify(helper);
+        ControlChecks.verify(helper);
         CosmicChecks.verify(helper);
         HarvestChecks.verify(helper);
         EnergyChecks.verify(helper);

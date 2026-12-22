@@ -23,6 +23,10 @@ final class LineOperations {
 
     static void inspect(ServerLevel level, MachineEntity device, ServerPlayer player, boolean execute) {
         var result = run(level, device, execute);
+        if (device.station() == Station.FIELD_REFINERY && level.getBestNeighborSignal(device.getBlockPos()) == 7)
+            player.sendSystemMessage(message("focus_stock"));
+        if (device.station() == Station.STAR_LOOM && level.dimension().equals(QuantumTravel.COSMOS))
+            player.sendSystemMessage(message("crown_stock"));
         if (device.fields != null) {
             for (var channel : FieldBank.CHANNELS) {
                 var stored = device.fields.stored(channel);
@@ -56,7 +60,14 @@ final class LineOperations {
         }
         var balance = device.grid.stored();
         player.sendSystemMessage(message("balance", compact(balance.energy()), compact(balance.particles())));
-        if ((result.status.equals("power") || result.status.equals("bank")) && device.station() != Station.DRILL) MachineControls.cost(player,
+        if (device.station() == Station.FIELD_REFINERY) {
+            int signal = level.getBestNeighborSignal(device.getBlockPos());
+            if (signal >= 1 && signal <= FieldIndustry.ROUTES.size())
+                MachineControls.cost(player,FieldIndustry.ROUTES.get(signal-1).price(device));
+        } else if (device.station() == Station.STAR_LOOM) {
+            boolean crown = device.inventory.input.countItem(MachineEntity.item("extendedpowah:horizon_shard")) > 0;
+            MachineControls.cost(player,StarLoom.price(device,level.dimension().equals(QuantumTravel.HORIZON),crown));
+        } else if ((result.status.equals("power") || result.status.equals("bank")) && device.station() != Station.DRILL) MachineControls.cost(player,
                 device.inputLimit() != null ? device.inputLimit() : result.process == null ? Beamline.SYNTHESIS : result.process.cost);
     }
 

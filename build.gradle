@@ -19,7 +19,7 @@ def target = targets[mc]
 if (!target) throw new GradleException("Unsupported Minecraft version: $mc")
 
 group = 'dev.extendedpowah'
-version = '0.33.0'
+version = '0.34.0'
 base.archivesName = "extended-powah-$mc"
 layout.buildDirectory = file("build/$mc")
 java.toolchain.languageVersion = JavaLanguageVersion.of(target.java)

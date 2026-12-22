@@ -129,7 +129,7 @@ final class CosmicChecks {
         helper.assertTrue(player.level() == cosmos && player.getAdvancements().getOrStartProgress(travel).isDone(),
                 "Entering the artificial universe completes the arrival quest");
         player.setPos(center.above().getCenter());
-        for (var pos : java.util.List.of(center, center.below()))
+        for (var pos : java.util.List.of(center, center.below(), center.east(), center.east(2), center.east().north()))
             cosmos.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
         var star = place(cosmos, center, "pulsar_core");
         var input = star.inventory.input;
@@ -176,16 +176,33 @@ final class CosmicChecks {
         loom.grid.credit(Beamline.flux(960));
         helper.assertTrue(LineOperations.run(cosmos,loom,true).status().equals("success") && seed.growth==1
                 && loom.inventory.auxiliary.getItem(0).is(MachineEntity.item("extendedpowah:horizon_key")), "Star loom expands a seed");
+        var vaultForCrown = place(cosmos,center.east().north(),"resource_vault").vault;
+        loom.inventory.auxiliary.clearContent();
+        loom.inventory.input.setItem(0,ItemBatch.stack(new Beamline.Part("confluence_core")));
+        loom.inventory.input.setItem(1,ItemBatch.stack(new Beamline.Part("stellar_nucleus")));
+        loom.inventory.input.setItem(2,ItemBatch.stack(new Beamline.Part("horizon_shard",32)));
+        loom.grid.credit(Beamline.flux(1200));
+        loom.research = 1024;
+        helper.assertTrue(StarLoom.run(cosmos,loom,true).status().equals("locked"),"Crown requires mature neighbors");
+        star.growth = 4;
+        seed.growth = 3;
+        SettlementChecks.verify(helper,cosmos,loom,vaultForCrown,BulkCharge.CROWN,"crown_stock");
+        helper.assertTrue(StarLoom.run(cosmos,loom,true).status().equals("success")
+                && loom.grid.stored().energy().equals(Beamline.flux(1200).energy().shiftRight(1))
+                && loom.inventory.auxiliary.getItem(0).is(MachineEntity.item("extendedpowah:stellar_crown")), "Researched crown");
+        SettlementChecks.empty(helper,vaultForCrown,BulkCharge.CROWN);
         QuantumTravel.useKey(player, true);
         QuantumTravel.travel(player, QuantumTravel.HORIZON);
         var sea = cosmos.getServer().getLevel(QuantumTravel.HORIZON);
         helper.assertTrue(sea != null && player.level() == sea && QuantumTravel.remote(sea), "Afterglow arrival");
+        sea.setBlock(player.blockPosition().east(3),Blocks.AIR.defaultBlockState(),2);
         var remote = place(sea,player.blockPosition().east(3),"star_loom");
         remote.inventory.input.setItem(0,ItemBatch.stack(new Beamline.Part("casimir_plate",4)));
         remote.inventory.input.setItem(1,ItemBatch.stack(new Beamline.Part("ve_lens")));
         remote.grid.credit(Beamline.flux(256));
         helper.assertTrue(LineOperations.run(sea,remote,true).status().equals("success")
                 && remote.inventory.auxiliary.getItem(0).getCount()==8,"Afterglow shards");
+        AfterglowChecks.verify(helper,sea);
         QuantumTravel.useKey(player);
         helper.assertTrue(!QuantumTravel.remote(player.level()),"Afterglow return");
     }

@@ -1,4 +1,6 @@
 {
+  "control.extendedpowah.restore": "規則復帰",
+  "control.extendedpowah.totals": "登録 %s   運転 %s   停止 %s   詰まり %s",
   "control.extendedpowah.power": "合金",
   "control.extendedpowah.tech_power": "量子合金を入手し、場へ進む",
   "control.extendedpowah.cell": "場",
@@ -170,6 +172,8 @@
   "line.extendedpowah.need_neutron_reflector": "中性子反射体が必要です",
   "line.extendedpowah.need_coherence_array": "コヒーレンス増幅器が必要です",
   "line.extendedpowah.need_seed": "宇宙の種子を設置してください",
+  "line.extendedpowah.focus_stock": "合流7｜側面の資源庫に鉄インゴット10¹²、ネザークォーツ10¹⁶。FE 10¹⁶⁰、Q 10⁸⁰。",
+  "line.extendedpowah.crown_stock": "恒星冠｜側面の資源庫にダイヤ10¹⁶、量子合金10²⁰。恒星4、種3、FE 10¹²⁰⁰、Q 10¹¹⁹⁶。",
   "line.extendedpowah.need_fields": "場エネルギーが不足しています",
   "line.extendedpowah.negative_full": "NEの空きが4単位必要です",
   "line.extendedpowah.feedback": "検出器の北2で目標信号を入力",

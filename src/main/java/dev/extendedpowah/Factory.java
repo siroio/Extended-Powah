@@ -66,7 +66,9 @@ final class Factory {
     }
 
     void tick(ServerLevel level, GridMachine machine) {
+        machine.control.status = "ingredients";
         runBatch(level, machine);
+        if (remaining > 0) machine.control.status = "full";
         var state = machine.getBlockState();
         boolean working = displayTicks > 0;
         if (working) displayTicks--;
@@ -77,7 +79,10 @@ final class Factory {
 
     private void runBatch(ServerLevel level, GridMachine machine) {
         var pos = machine.getBlockPos();
-        if (remaining == 0 && machine.grid.stored().energy().compareTo(Industry.fee(machine.spec().family())) < 0) return;
+        if (remaining == 0 && machine.grid.stored().energy().compareTo(Industry.fee(machine.spec().family())) < 0) {
+            machine.control.status = "power";
+            return;
+        }
         var source = machine.inventory.feed(level);
         boolean remote = level.hasNeighborSignal(pos);
         MaterialStorage storage = null;
@@ -87,7 +92,7 @@ final class Factory {
                 if (storage != null) break;
             }
         } else storage = new LocalStorage(source, machine.inventory.destination(level));
-        if (storage == null) return;
+        if (storage == null) { machine.control.status = "warehouse"; return; }
         if (remaining > 0) {
             flush(machine, storage);
             return;
@@ -97,7 +102,9 @@ final class Factory {
             if (input.isEmpty()) continue;
             var output = recipe(level, machine.spec().family(), input);
             if (output.isEmpty()) continue;
+            var before = machine.grid.stored().energy();
             process(machine, storage, input.copyWithCount(1), output);
+            if (machine.grid.stored().energy().compareTo(before) < 0) machine.control.report(level.getGameTime(), "success");
             return;
         }
     }
@@ -112,8 +119,10 @@ final class Factory {
             var fee = Industry.fee(spec.family());
             var available = machine.grid.stored().energy();
             var used = vault.process(input, output, capacity(machine).min(available.divide(fee)));
+            if (used.signum() == 0 && vault.count(ResourceVault.key(input)).signum() > 0)
+                machine.control.status = "full";
             if (used.signum() > 0) {
-                machine.grid.setEnergy(available.subtract(used.multiply(fee)));
+                machine.grid.spend(new Flux(used.multiply(fee), java.math.BigInteger.ZERO));
                 displayTicks = WORK_DISPLAY_TICKS;
                 machine.setChanged();
             }
@@ -128,12 +137,12 @@ final class Factory {
             if (available <= 0) return;
             long space = storage.insert(result, Math.multiplyExact(available, yield), true);
             long offer = Industry.batches(spec, machine.grid.stored().energy(), yield, available, space, machine.resonant);
-            if (offer <= 0) return;
+            if (offer <= 0) { machine.control.status = "full"; return; }
             long taken = storage.extract(input, offer, false);
             if (taken <= 0) return;
             displayTicks = WORK_DISPLAY_TICKS;
             var fee = Industry.fee(spec.family()).multiply(valueOf(taken));
-            machine.grid.setEnergy(machine.grid.stored().energy().subtract(fee));
+            machine.grid.spend(new Flux(fee, java.math.BigInteger.ZERO));
             pending = BuiltInRegistries.ITEM.getKey(output.getItem()).toString();
             remaining = Math.multiplyExact(taken, yield);
             machine.setChanged();

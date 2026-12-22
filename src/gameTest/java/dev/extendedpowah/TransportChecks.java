@@ -47,6 +47,7 @@ final class TransportChecks {
         helper.assertTrue(items(level, store, iron, true, true) == 64 && vault.vault.count(id).equals(valueOf(64)),
                 "A simulated withdrawal leaves the selected stock intact");
         vault.control.reserve = 2;
+        TransportProbe.reserve(helper,vault);
         place(level, origin, "item_pipe_photon");
         place(level, origin.east(), "universal_pipe_graviton");
         for (var port : java.util.List.of(store, origin, origin.east())) {
