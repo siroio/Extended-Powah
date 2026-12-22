@@ -57,7 +57,16 @@ final class AwakeningChecks {
         var start = DenseFlux.START.energy();
         loom.grid.setEnergy(start.subtract(ONE));
         expect(helper,level,loom,true,"dense_start");
-        loom.grid.setEnergy(start.multiply(valueOf(3)));
+        helper.assertTrue(loom.grid.stored().energy().equals(start.subtract(ONE)),"One FE short preserves the balance");
+        loom.grid.setEnergy(ZERO);
+        place(level,pos.south(),"phase_pipe_planck");
+        place(level,seed.getBlockPos().south(),"phase_pipe_planck");
+        expect(helper,level,seed,true,"success");
+        helper.assertTrue(seed.grid.stored().equals(Beamline.flux(1400)),"Crown still outputs ordinary FE and Q");
+        seed.output(level);
+        helper.assertTrue(loom.grid.stored().energy().equals(TEN.pow(1400)) && seed.grid.stored().equals(Flux.EMPTY),
+                "Crowned seed powers the loom through ordinary pipes");
+        level.setBlockAndUpdate(pos.south(),Blocks.REDSTONE_BLOCK.defaultBlockState());
         var initial = loom.grid.stored();
         expect(helper,level,loom,true,"dense_fields");
         for (var channel : java.util.List.of(ANTIMATTER,GRAVITY,VACUUM)) bank.receive(channel,15);
@@ -71,7 +80,7 @@ final class AwakeningChecks {
             expect(helper,level,loom,true,"success");
             if (i==2) loom = move(helper,level,loom,"star_loom");
             helper.assertTrue(loom.dense.stage() == i%5 && loom.dense.output().coefficient() == i/5*4
-                    && loom.grid.stored().energy().equals(start.multiply(valueOf(3-(i+4)/5)))
+                    && loom.grid.stored().energy().equals(initial.energy().subtract(start.multiply(valueOf((i+4)/5))))
                     && loom.grid.stored().particles().equals(initial.particles()), "Exchange " + i);
         }
         for (var channel : java.util.List.of(ANTIMATTER,GRAVITY,VACUUM))
@@ -103,7 +112,9 @@ final class AwakeningChecks {
         helper.assertTrue(loom.dense.equals(DenseFlux.EMPTY) && sink.dense.input().coefficient()==12,
                 "Loop delivers the complete batch once");
         helper.assertTrue(other.dense.equals(DenseFlux.EMPTY),"Second eligible receiver gets no copy");
-        loom.grid.setEnergy(start.multiply(TWO));
+        var afterDelivery = loom.grid.stored();
+        helper.assertTrue(afterDelivery.energy().equals(initial.energy().subtract(start.multiply(valueOf(3))))
+                && afterDelivery.particles().equals(initial.particles()),"Dense delivery does not touch FE or Q");
         for (var channel : java.util.List.of(ANTIMATTER,GRAVITY,VACUUM)) bank.receive(channel,10);
         loom.inventory.input.setItem(0,ItemBatch.stack(new Beamline.Part("horizon_shard",10)));
         for (int i=0; i<10; i++) expect(helper,level,loom,true,"success");
