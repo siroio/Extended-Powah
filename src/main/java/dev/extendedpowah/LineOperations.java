@@ -68,6 +68,7 @@ final class LineOperations {
         var pos = device.getBlockPos();
         var station = device.station();
         if (device.harvest != null) return new Result(device.harvest.run(level, device, execute));
+        if (station == Station.FIELD_REFINERY) return FieldIndustry.run(level,device,execute);
         if (station == Station.CONTROL) return CosmicRig.run(level, device, execute);
         if (station == Station.FIELD_CELL) return FieldNetwork.collect(level, device, execute);
         if (station == Station.UNIVERSE) {

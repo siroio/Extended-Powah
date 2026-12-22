@@ -148,6 +148,8 @@ def generateTechnology = tasks.register('generateTechnology') {
                 [A:'quantum_alloy', M:'magnetic_coil', P:'photon_capsule', O:'quantum_ore'])
         fieldRecipe('field_conduit', 32, ['AAA','BMB','AAA'],
                 [A:'quantum_alloy', B:'photonic_lattice', M:'magnetic_coil'])
+        fieldRecipe('field_refinery', 1, ['MLM','PCP','MLM'],
+                [M:'magnetic_coil', L:'neutron_lamella', P:'field_probe', C:'field_cell'])
         fieldRecipe('field_cell', 1, ['CMC','LPL','CMC'],
                 [C:'field_conduit', M:'magnetic_coil', L:'neutron_lamella', P:'phonon_crystal'])
         fieldRecipe('field_probe', 2, [' M ','CFC',' L '],
