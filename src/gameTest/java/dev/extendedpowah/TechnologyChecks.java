@@ -19,6 +19,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import owmii.powah.api.PowahAPI;
 
 import java.math.BigInteger;
+import java.util.List;
 
 final class TechnologyChecks {
     static MachineEntity place(ServerLevel level, BlockPos pos, String id) {
@@ -153,13 +154,27 @@ final class TechnologyChecks {
         tab.buildContents(new CreativeModeTab.ItemDisplayParameters(level.enabledFeatures(), false, level.registryAccess()));
         var registry = BuiltInRegistries.ITEM;
         var expected = registry.stream().filter(item -> ExtendedPowah.ID.equals(registry.getKey(item).getNamespace())).toList();
+        var ids = new java.util.ArrayList<>(List.of("quantum_key", "quantum_ore", "quantum_alloy", "cryogel", "photon_capsule",
+                "particle_accelerator", "photon_collector", "quantum_pipe", "magnetic_coil", "quark_core", "higgs_core",
+                "tachyon_particle", "tachyon_core", "assembly_matrix"));
+        Technology.ALL.forEach(spec -> ids.add(spec.id()));
+        Industry.PRODUCTS.forEach(product -> ids.add(product.id()));
+        ids.addAll(List.of("positron_trap", "antiproton_trap", "vacuum_resonator"));
+        ids.addAll(Beamline.ITEMS);
+        ids.add("beam_prism");
+        for (var station : Beamline.Station.values()) ids.add(station.id);
+        ids.addAll(List.of("flavor_detector", "matter_bus", "field_conduit", "field_probe", "cosmic_anchor"));
+        for (var upgrade : LineUpgrade.values()) ids.add(upgrade.id);
+        var registered = expected.stream().map(item -> registry.getKey(item).getPath()).collect(java.util.stream.Collectors.toSet());
+        helper.assertTrue(registered.size() == ids.size() && registered.equals(new java.util.HashSet<>(ids)),
+                "Registry must match the complete catalog without missing or duplicate IDs");
         var visible = tab.getDisplayItems().stream().map(ItemStack::getItem).toList();
         boolean patchouli = net.neoforged.fml.ModList.get().isLoaded("patchouli");
-        helper.assertTrue(expected.size() == 653 && visible.size() == expected.size() + (patchouli ? 1 : 0)
+        helper.assertTrue(visible.size() == expected.size() + (patchouli ? 1 : 0)
                         && visible.containsAll(expected),
                 "Each registered item must be available once without operator permissions");
         var searchable = tab.getSearchTabDisplayItems().stream().map(ItemStack::getItem).toList();
-        helper.assertTrue(searchable.containsAll(expected), "All Extended Powah items must be searchable");
+        helper.assertTrue(searchable.size() == visible.size() && searchable.containsAll(expected), "All Extended Powah items must be searchable");
         if (patchouli) {
             var manual = FieldManual.stack();
             for (var stacks : java.util.List.of(tab.getDisplayItems(), tab.getSearchTabDisplayItems()))
