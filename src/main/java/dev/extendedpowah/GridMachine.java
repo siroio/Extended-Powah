@@ -28,6 +28,7 @@ abstract class GridMachine extends BlockEntity {
     final HarvestMachine harvest;
     String sample = "";
     CosmicProgram program;
+    int research;
     int growth;
     int sensorBits = -1;
     long nextLineCheck;
@@ -195,6 +196,7 @@ abstract class GridMachine extends BlockEntity {
 
     void loadState(CompoundTag tag) {
         control.load(tag);
+        research = (int) QuantumKey.readLong(tag,"research") & 2047;
         growth = Math.clamp(QuantumKey.readLong(tag, "growth"), 0, 4);
         resonant = Resonator.supports(spec()) && Resonator.installed(tag);
         if (crafter != null) crafter.load(tag);
@@ -236,6 +238,7 @@ abstract class GridMachine extends BlockEntity {
     CompoundTag contents() {
         var tag = new CompoundTag();
         control.save(tag);
+        if (research != 0) tag.putInt("research",research);
         if (growth > 0) tag.putInt("growth",growth);
         tag.putByteArray("energy", grid.stored().energy().toByteArray());
         tag.putByteArray("particles", grid.stored().particles().toByteArray());
@@ -288,6 +291,7 @@ abstract class GridMachine extends BlockEntity {
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         var tag = new CompoundTag();
         control.save(tag);
+        if (research != 0) tag.putInt("research",research);
         if (growth > 0) tag.putInt("growth",growth);
         if (station() == Beamline.Station.PEDESTAL) {
             var image = net.minecraft.world.item.component.ItemContainerContents.fromItems(

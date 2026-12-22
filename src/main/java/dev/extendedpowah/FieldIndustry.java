@@ -66,10 +66,13 @@ enum FieldIndustry {
         var products = new ItemBatch(device.inventory.auxiliary);
         if (!feed.take(route.inputs)) return new Result("ingredients");
         if (!products.give(route.outputs)) return new Result("full");
-        if (!device.grid.stored().covers(route.power)) return new Result("power");
+        int topic = signal == 7 ? 6 : 3 + (signal-1)/2;
+        var costPower = (device.research & (1 << topic)) == 0 ? route.power
+                : new Flux(route.power.energy().shiftRight(1),route.power.particles().shiftRight(1));
+        if (!device.grid.stored().covers(costPower)) return new Result("power");
         if (!execute) return new Result("ready");
         if (!bank.exchange(cost,route.field,gain,true)) return new Result("need_fields");
-        device.grid.spend(route.power);
+        device.grid.spend(costPower);
         feed.commit();
         products.commit();
         device.setChanged();

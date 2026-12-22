@@ -125,3 +125,9 @@ Use internal slots above a field cell. Each step spends one scaled DE. Place mat
 人工宇宙に西からパルサー・星織機・宇宙の種の順に設置。恒星点火後、三場合流核と人工恒星核を織り、地平線の鍵を製造。鍵は地上で使用。残光海の空の下で別の星織機にカシミール板4と真空レンズを入れると残光片8。鍵または /quantumreturn で帰還。点火4回・鍵製造3回の後、同じ材料に残光片32を足して恒星冠を織り、宇宙の種に使用。
 
 In the artificial universe place a pulsar, star loom and universe seed from west to east. Ignite the star and weave a confluence core with a stellar nucleus. Use the resulting key in the Overworld. A second loom under open Afterglow sky turns four Casimir plates and one vacuum lens into eight shards. Return with a key or /quantumreturn. After four ignitions and three keys add 32 shards to the key inputs and apply the crown to the seed.
+
+## 0.33 研究 / Research
+
+主手に本、副手に量子合金を持って空中でShift＋右クリック。所持品を確認し、空き枠に報酬を受け取ると研究が進みます。既存の品も有効。研究結果は同じ持ち方で場分離炉または星織機にShift＋右クリックして適用。対応する系統の消費電力とQが半減します。取得済みの研究はプレイヤー別に保存。
+
+Sneak-use a book in air with quantum alloy in the off hand. Show the item and claim a reward with a free slot. Existing inventory counts. Sneak-use the same pair on a field refinery or star loom to apply learned efficiencies. Each unlocked branch halves FE and Q costs on its own routes. Progress is saved per player.
