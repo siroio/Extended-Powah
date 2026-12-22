@@ -89,3 +89,9 @@
 | 2 | 多数の組立炉が同じ倉庫を共有した際の負荷 | 複数人環境で倉庫の実在庫、停止と再開、1 tickの処理時間、長時間運転後のメモリを測定 |
 | 3 | 他の表示環境でも文字と演出が見やすいか | GUI倍率、言語、シェーダーの有無を変えて表示と描画負荷を比較 |
 | 4 | 大規模なMOD構成で加工速度がどう変わるか | AE2とQIOの在庫、受け入れ可能量、実際に完了した取引回数、1 tickの処理時間を分けて測定 |
+
+## 0.27 装備
+
+共振ドリルを主手に持ち、空中で Shift＋右クリック。制御4から左上で標準・広域・同一状態限定を切替。広域では面が5×5、鉱脈は制御4で32、5で64個まで。同一状態限定は向きなどが異なるブロックも残します。Shift採掘は常に単体です。
+
+Hold a resonance drill and sneak-use in air. At Control 4 use the top-left button to switch between standard, wide (5×5 or 32/64 connected ores) and exact block state. Sneak to mine one block.

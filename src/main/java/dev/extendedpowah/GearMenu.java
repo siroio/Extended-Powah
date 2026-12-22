@@ -15,10 +15,11 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 final class GearMenu extends AbstractContainerMenu {
+    static final int MODULE = 11;
     static final int CHANGE_MODE = 10;
     private final Player owner;
     private final ItemStack held;
-    private final SimpleContainerData data = new SimpleContainerData(8);
+    private final SimpleContainerData data = new SimpleContainerData(9);
     final Technology.Spec spec;
 
     static MutableComponent label(String key, Object... args) {
@@ -73,6 +74,7 @@ final class GearMenu extends AbstractContainerMenu {
     }
     Visor visor() { return Visor.MODES.get(Math.clamp(data.get(7), 0, Visor.MODES.size() - 1)); }
     DrillMode mode() { return DrillMode.MODES.get(Math.clamp(data.get(7), 0, DrillMode.MODES.size()-1)); }
+    int module() { return data.get(8); }
     boolean creative() { return data.get(6) != 0; }
 
     boolean canUpgrade(GearTuning track) {
@@ -109,6 +111,7 @@ final class GearMenu extends AbstractContainerMenu {
             data.set(4 + i, count(MachineEntity.item(track.material)));
         }
         data.set(6, owner.getAbilities().instabuild ? 1 : 0);
+        if (drill()) data.set(8, DrillMode.module(held));
         if (drill()) data.set(7, DrillMode.selected(held).ordinal());
         if (helmet()) data.set(7, Visor.selected(held).ordinal());
     }
@@ -121,25 +124,26 @@ final class GearMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        if (!(player instanceof ServerPlayer) || !stillValid(player) || id < 0 || id > CHANGE_MODE) return false;
+        if (!(player instanceof ServerPlayer) || !stillValid(player) || id < 0 || id > MODULE) return false;
         refresh();
-        if (id == CHANGE_MODE) {
+        if (id == MODULE) {
+            if (!drill() || level(GearTuning.CONTROL) < 4) return false;
+            held.set(GearTuning.drillModule.get(), (module() + 1) % 3);
+        } else if (id == CHANGE_MODE) {
             if (!canSwitch()) return false;
             int control = level(GearTuning.CONTROL);
             if (drill()) held.set(GearTuning.drillMode.get(), mode().next(control).ordinal());
             else held.set(GearTuning.visorMode.get(), visor().next(control).ordinal());
-            owner.getInventory().setChanged();
-            broadcastChanges();
-            return true;
+        } else {
+            var track = GearTuning.TRACKS.get(id / GearTuning.MAX);
+            int current = level(track);
+            if (id != track.button(current) || !canUpgrade(track)) return false;
+            if (!creative()) {
+                spend(MachineEntity.item(GearTuning.CAPACITORS.get(current)), 1);
+                spend(MachineEntity.item(track.material), GearTuning.cost(current));
+            }
+            track.install(held, spec, current + 1);
         }
-        var track = GearTuning.TRACKS.get(id / GearTuning.MAX);
-        int current = level(track);
-        if (id != track.button(current) || !canUpgrade(track)) return false;
-        if (!creative()) {
-            spend(MachineEntity.item(GearTuning.CAPACITORS.get(current)), 1);
-            spend(MachineEntity.item(track.material), GearTuning.cost(current));
-        }
-        track.install(held, spec, current + 1);
         owner.getInventory().setChanged();
         broadcastChanges();
         return true;

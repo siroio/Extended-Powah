@@ -38,6 +38,8 @@ final class FieldGear {
         if (source.has(DataComponents.CUSTOM_NAME)) result.set(DataComponents.CUSTOM_NAME, source.get(DataComponents.CUSTOM_NAME));
         if (source.has(DataComponents.ENCHANTMENTS)) result.set(DataComponents.ENCHANTMENTS, source.get(DataComponents.ENCHANTMENTS));
         var spec = ExtendedPowah.spec(result.getItem());
+        if (spec.family().equals("resonance_drill") && source.has(GearTuning.drillModule.get()))
+            result.set(GearTuning.drillModule.get(), DrillMode.module(source));
         if (spec.family().equals("resonance_drill") && source.has(GearTuning.drillMode.get()))
             result.set(GearTuning.drillMode.get(), DrillMode.selected(source).ordinal());
         if (spec.family().equals("field_helmet") && source.has(GearTuning.visorMode.get()))

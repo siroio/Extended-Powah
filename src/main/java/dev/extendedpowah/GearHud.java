@@ -23,7 +23,7 @@ final class GearHud {
             detail = label("visor_levels", GearTuning.OUTPUT.level(held), GearTuning.CONTROL.level(held)).getString();
             if (spec.family().equals("resonance_drill")) {
                 var mode = player.isShiftKeyDown() ? DrillMode.SINGLE : DrillMode.selected(held);
-                detail += "   " + label("drill_" + mode.id).getString();
+                detail += "   " + label(mode == DrillMode.PLANE && DrillMode.module(held) == 1 ? "drill_wide" : "drill_" + mode.id).getString();
             }
         } else {
             if (!(client.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) return;

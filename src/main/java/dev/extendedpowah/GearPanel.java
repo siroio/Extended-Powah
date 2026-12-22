@@ -61,6 +61,7 @@ final class GearPanel {
 
     static Component modeName(GearMenu menu) {
         if (!menu.canSwitch()) return label("drill_locked");
+        if (menu.drill() && menu.mode() == DrillMode.PLANE && menu.module() == 1) return label("drill_wide");
         return label(menu.drill() ? "drill_" + menu.mode().id : "visor_" + menu.visor().id);
     }
 
@@ -105,7 +106,7 @@ final class GearPanel {
         rect(10, 7, 34, 34, INK);
         var gear = MachineEntity.item("extendedpowah:" + menu.spec.id()).getDefaultInstance();
         icon.draw(gear, 11, 8, 2);
-        print(label("title").getString(), 54, 11, MUTED);
+        if (!menu.drill()) print(label("title").getString(), 54, 11, MUTED);
         print(font.plainSubstrByWidth(gear.getHoverName().getString(), 201), 54, 27, WHITE);
         int sum = 0;
         Component detail = null;

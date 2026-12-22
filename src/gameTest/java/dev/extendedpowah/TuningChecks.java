@@ -145,11 +145,22 @@ final class TuningChecks {
                         + level.getBlockState(pos.north()) + level.getBlockState(pos.west()));
         helper.assertTrue(menu.clickMenuButton(player, GearMenu.CHANGE_MODE) && menu.mode() == DrillMode.SINGLE,
                 "Vein mode stays locked until control 4");
+        helper.assertTrue(!menu.clickMenuButton(player, GearMenu.MODULE), "Expansion requires control four");
         CONTROL.install(drill, spec, 4);
+        helper.assertTrue(menu.clickMenuButton(player, GearMenu.MODULE) && menu.module() == 1, "Wide module");
+        level.setBlock(pos, stone, 2);
+        level.setBlock(pos.east(2), stone, 2);
+        menu.clickMenuButton(player, GearMenu.CHANGE_MODE);
+        player.gameMode.destroyBlock(pos);
+        DrillMode.finish(player);
+        helper.assertTrue(level.getBlockState(pos.east(2)).isAir() && level.getBlockState(pos.west()).is(Blocks.CHEST),
+                "Expanded face respects containers");
+        menu.clickMenuButton(player, GearMenu.CHANGE_MODE);
+        menu.clickMenuButton(player, GearMenu.CHANGE_MODE);
         helper.assertTrue(menu.clickMenuButton(player, GearMenu.CHANGE_MODE) && menu.clickMenuButton(player, GearMenu.CHANGE_MODE)
                 && menu.mode() == DrillMode.VEIN, "Control 4 unlocks ore veins");
         var higher = Factory.upgrade(drill, new ItemStack(MachineEntity.item("extendedpowah:resonance_drill_basic")));
-        helper.assertTrue(DrillMode.selected(higher) == DrillMode.VEIN, "The cutting mode survives a tier upgrade");
+        helper.assertTrue(DrillMode.module(higher) == 1 && DrillMode.selected(higher) == DrillMode.VEIN, "The cutting mode survives a tier upgrade");
         for (int i = 0; i < 4; i++) level.setBlock(pos.east(i), Blocks.DIAMOND_ORE.defaultBlockState(), 2);
         level.setBlock(pos.east(4), Blocks.IRON_ORE.defaultBlockState(), 2);
         player.setShiftKeyDown(true);

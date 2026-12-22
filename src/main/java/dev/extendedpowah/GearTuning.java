@@ -30,6 +30,7 @@ enum GearTuning {
     final String id;
     final String material;
     private Supplier<DataComponentType<Integer>> component;
+    static Supplier<DataComponentType<Integer>> drillModule;
     static Supplier<DataComponentType<Integer>> drillMode;
     static Supplier<DataComponentType<Integer>> visorMode;
 
@@ -43,6 +44,8 @@ enum GearTuning {
         for (var track : TRACKS)
             track.component = types.register("gear_" + track.id, () -> DataComponentType.<Integer>builder()
                     .persistent(Codec.intRange(0, MAX)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+        drillModule = types.register("drill_module", () -> DataComponentType.<Integer>builder()
+                .persistent(Codec.intRange(0, 2)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
         drillMode = types.register("drill_mode", () -> DataComponentType.<Integer>builder()
                 .persistent(Codec.intRange(0, DrillMode.MODES.size() - 1)).networkSynchronized(ByteBufCodecs.VAR_INT).build());
         visorMode = types.register("visor_mode", () -> DataComponentType.<Integer>builder()

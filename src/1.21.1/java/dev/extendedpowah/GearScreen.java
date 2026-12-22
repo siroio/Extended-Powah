@@ -8,6 +8,8 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 final class GearScreen extends AbstractContainerScreen<GearMenu> {
+    private Button moduleButton;
+
     GearScreen(GearMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         imageWidth = GearPanel.WIDTH;
@@ -17,11 +19,20 @@ final class GearScreen extends AbstractContainerScreen<GearMenu> {
     @Override
     protected void init() {
         super.init();
+        if (menu.drill()) {
+            moduleButton = addRenderableWidget(Button.builder(GearMenu.label("module_" + menu.module()), button ->
+                    minecraft.gameMode.handleInventoryButtonClick(menu.containerId, GearMenu.MODULE))
+                    .bounds(leftPos + 48, topPos + 5, 100, 18).build());
+        }
         if (menu.hasModes()) {
             addRenderableWidget(new Button(leftPos + 151, topPos + 5, 107, 18, GearPanel.modeName(menu),
                     button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, GearMenu.CHANGE_MODE), name -> name.get()) {
                 @Override
                 protected void renderWidget(GuiGraphics graphics, int x, int y, float partial) {
+                    if (menu.drill()) {
+                        moduleButton.active = menu.level(GearTuning.CONTROL) >= 4;
+                        moduleButton.setMessage(GearMenu.label("module_" + menu.module()));
+                    }
                     active = menu.canSwitch();
                     setMessage(GearPanel.modeName(menu));
                     panel(graphics, getX(), getY()).modeButton(menu, isHoveredOrFocused());

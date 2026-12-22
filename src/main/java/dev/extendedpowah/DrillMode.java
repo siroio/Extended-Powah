@@ -34,6 +34,10 @@ enum DrillMode {
         this.id = id;
     }
 
+    static int module(ItemStack tool) {
+        return GearTuning.CONTROL.level(tool) < 4 ? 0 : tool.getOrDefault(GearTuning.drillModule.get(), 0);
+    }
+
     static DrillMode selected(ItemStack stack) {
         int id = stack.getOrDefault(GearTuning.drillMode.get(), 0);
         if (id <= 0 || id >= MODES.size()) return SINGLE;
@@ -75,7 +79,8 @@ enum DrillMode {
     }
 
     private static void plane(ServerLevel level, ServerPlayer player, Cut cut) {
-        for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) {
+        int radius = module(cut.tool) == 1 ? 2 : 1;
+        for (int a = -radius; a <= radius; a++) for (int b = -radius; b <= radius; b++) {
             if (a == 0 && b == 0) continue;
             var pos = switch (cut.axis) {
                 case X -> cut.pos.offset(0, a, b);
@@ -91,7 +96,8 @@ enum DrillMode {
         var seen = new HashSet<BlockPos>();
         queue.add(cut.pos);
         seen.add(cut.pos);
-        int remaining = GearTuning.CONTROL.level(cut.tool) == 5 ? 31 : 15;
+        int remaining = (GearTuning.CONTROL.level(cut.tool) == 5 ? 32 : 16)
+                * (module(cut.tool) == 1 ? 2 : 1) - 1;
         while (!queue.isEmpty()) {
             var current = queue.removeFirst();
             for (var direction : SIDES) {
@@ -107,9 +113,10 @@ enum DrillMode {
         if (!level.isLoaded(pos) || !level.getWorldBorder().isWithinBounds(pos) || !player.mayInteract(level, pos)
                 || player.getMainHandItem() != cut.tool || player.distanceToSqr(pos.getCenter()) > 100) return false;
         var state = level.getBlockState(pos);
+        if (module(cut.tool) == 2 && !state.equals(cut.state)) return false;
         if (state.isAir() || state.hasBlockEntity() || !state.getFluidState().isEmpty()
                 || state.getDestroySpeed(level, pos) < 0 || !cut.tool.isCorrectToolForDrops(state)) return false;
-        if (cut.mode == VEIN && !state.is(cut.state.getBlock())) return false;
+        if ((cut.mode == VEIN || module(cut.tool) == 2) && !state.is(cut.state.getBlock())) return false;
         return player.gameMode.destroyBlock(pos) && level.getBlockState(pos).isAir();
     }
 }
