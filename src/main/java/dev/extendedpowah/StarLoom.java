@@ -13,6 +13,8 @@ final class StarLoom {
     }
 
     static Result run(ServerLevel level, MachineEntity loom, boolean execute) {
+        var mode = VacuumAmplifier.mode(level,loom);
+        if (mode != VacuumAmplifier.Mode.NORMAL) return VacuumAmplifier.run(level,loom,mode,execute);
         var center = loom.getBlockPos();
         var feed = new ItemBatch(loom.inventory.input);
         var output = new ItemBatch(loom.inventory.auxiliary);

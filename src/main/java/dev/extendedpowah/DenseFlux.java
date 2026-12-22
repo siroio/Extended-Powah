@@ -68,7 +68,7 @@ record DenseFlux(Amount work, Amount output, Amount input) {
     String encode() { return work.coefficient + "@" + work.exponent + ":" + output.coefficient + ":" + input.coefficient + "@" + UNIT; }
 
     static DenseFlux decode(String text) {
-        if (text.length() > 84 || text.isEmpty()) return EMPTY;
+        if (text.length() > 85 || text.isEmpty()) return EMPTY;
         var fields = text.split(":", -1);
         if (fields.length != 3) return EMPTY;
         var work = WORK.stream().filter(w -> fields[0].equals(w.coefficient + "@" + w.exponent)).findFirst();

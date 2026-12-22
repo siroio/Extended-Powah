@@ -1,0 +1,23 @@
+{
+  "parent": "extendedpowah:frontier/artificial_star",
+  "display": {
+    "icon": {
+      "id": "extendedpowah:universe_seed"
+    },
+    "title": {
+      "translate": "advancement.extendedpowah.awakening"
+    },
+    "description": {
+      "translate": "advancement.extendedpowah.awakening.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "awaken": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
