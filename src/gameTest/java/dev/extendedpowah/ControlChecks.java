@@ -43,6 +43,10 @@ final class ControlChecks {
         menu.clickMenuButton(player,15);
         helper.assertTrue(other.control.override==0,"Recheck ownership on every operation");
         var far = pos.offset(160000,0,0);
+        var unloaded = new MachineEntity(far,anchor.getBlockState());
+        unloaded.setLevel(level);
+        helper.assertTrue(!unloaded.control.allowed(player,unloaded) && unloaded.control.read(level,unloaded)==null,
+                "A detached target must not be probed or controlled");
         helper.assertTrue(!level.isLoaded(far) && ResourceVault.find(level,far)==null && !level.isLoaded(far),
                 "Absent chunks remain unloaded");
         player.setPos(pos.getCenter().add(20,0,0));

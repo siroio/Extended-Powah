@@ -202,11 +202,14 @@ final class AssemblyChecks {
         Assembly.tick(level, machine);
         helper.assertTrue(machine.crafter.job.work() == 0 && machine.crafter.job.missing().signum() == 0,
                 "A signal above 16 must pause work while retaining delivered materials");
+        helper.assertTrue(machine.control.status.equals("phase"),"Panel reports an assembly phase mismatch");
         control.setItem(0, setting);
         for (int i = 0; i < output.getContainerSize(); i++) output.setItem(i, new ItemStack(Items.STONE, 64));
         Assembly.tick(level, machine);
         Assembly.tick(level, machine);
         helper.assertTrue(machine.crafter.job.ready() && output.getItem(0).is(Items.STONE), "Full output must keep the finished product");
+        helper.assertTrue(machine.control.activeUntil > level.getGameTime() && machine.control.status.equals("full"),
+                "Assembly activity and blocked delivery must both reach the panel");
         output.clearContent();
         Assembly.poll(level, machine);
         Assembly.poll(level, machine);
