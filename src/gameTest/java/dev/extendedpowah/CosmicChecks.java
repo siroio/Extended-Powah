@@ -169,6 +169,24 @@ final class CosmicChecks {
                 && !input.isEmpty(), "A second star cannot accumulate in the buffer");
         helper.assertTrue(player.getAdvancements().getOrStartProgress(ignition).isDone(),
                 "Nearby observers complete the ignition quest");
+        var loom = place(cosmos,center.east(),"star_loom");
+        var seed = place(cosmos,center.east(2),"universe_seed");
+        loom.inventory.input.setItem(0,ItemBatch.stack(new Beamline.Part("confluence_core")));
+        loom.inventory.input.setItem(1,ItemBatch.stack(new Beamline.Part("stellar_nucleus")));
+        loom.grid.credit(Beamline.flux(960));
+        helper.assertTrue(LineOperations.run(cosmos,loom,true).status().equals("success") && seed.growth==1
+                && loom.inventory.auxiliary.getItem(0).is(MachineEntity.item("extendedpowah:horizon_key")), "Star loom expands a seed");
         QuantumTravel.useKey(player, true);
+        QuantumTravel.travel(player, QuantumTravel.HORIZON);
+        var sea = cosmos.getServer().getLevel(QuantumTravel.HORIZON);
+        helper.assertTrue(sea != null && player.level() == sea && QuantumTravel.remote(sea), "Afterglow arrival");
+        var remote = place(sea,player.blockPosition().east(3),"star_loom");
+        remote.inventory.input.setItem(0,ItemBatch.stack(new Beamline.Part("casimir_plate",4)));
+        remote.inventory.input.setItem(1,ItemBatch.stack(new Beamline.Part("ve_lens")));
+        remote.grid.credit(Beamline.flux(256));
+        helper.assertTrue(LineOperations.run(sea,remote,true).status().equals("success")
+                && remote.inventory.auxiliary.getItem(0).getCount()==8,"Afterglow shards");
+        QuantumTravel.useKey(player);
+        helper.assertTrue(!QuantumTravel.remote(player.level()),"Afterglow return");
     }
 }

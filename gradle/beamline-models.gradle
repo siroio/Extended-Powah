@@ -516,6 +516,26 @@ ext.beamlineModels = { register, write ->
     box('case',7,0,7,9,9,9)
     box('gold',8,1,7,12,3,9)
     specimen('cosmic_anchor')
+    base()
+    for (i in [2,12]) {
+        box('gold',i,3,2,i+2,16,14)
+        box('light',2,12,i,14,14,i+2)
+    }
+    box('violet',5,6,5,11,12,11,'y')
+    publish('star_loom')
+    box('light',7,1,6,9,14,10)
+    box('gold',9,2,6,13,4,10)
+    box('violet',4,8,5,12,16,11,'z')
+    specimen('horizon_key')
+    box('light',5,3,5,11,13,11,'z')
+    box('violet',6,0,6,10,16,10,'z')
+    specimen('horizon_shard')
+    for (i in [2,12]) {
+        box('gold',i,4,2,i+2,8,14)
+        box('gold',2,4,i,14,8,i+2)
+        for (j in [2,12]) box('light',i,7,j,i+2,14,j+2)
+    }
+    specimen('stellar_crown')
 
     for (i in [2,6,10]) {
         def y = i==6 ? 1 : 4
