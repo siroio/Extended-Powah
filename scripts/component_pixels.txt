@@ -100,53 +100,55 @@ etched_filament
 .....###
 
 bifilar_winding
-..........### .........#### ........#####
-.........#wsm# ........#wssm# .......#whecm#
-.......##smdd# ......##wcbmd# ......#wscaaa#
-.....##y#smdos# ....##wh#smdds# ....##y#scbays#
-...##whgg#d#yr# ...#w#ecg#m#yr# ...#whgr#sb#yr#
-..#ss#ecgr#dru# ..#scg#ecg#dru# ..#sceur#sa#ru#
-.#wms#bcegr#od# .#wcbeg#ecg#od# .#webceur#d#od#
-.#sddm#bcegr## .#sdbceg#ecg## .#sdbceur#dg##
-.#d#yro#bcer# .#d#gbceg#ec# .#c#hbcursdb#
-#ws#grdo#ba# #ws#rgbcega# #ws#ehbcerg#
-#sm#uddso## #scb#rgbca# #scb#ehbca#
-#ddm#dso# #dbcm#rg## #dbcg#eh##
-.#odmso# .#dcmso# .#dggco#
-..#####
+.........#### .........#### ........#####
+........#wssm# ........#wssm# .......#wsssm#
+......##smmdd# ......##scmdd# ......#scbmdd#
+.....#ws#doygm# .....#ws#doygm# .....#ms#doygm#
+....#whgw#sygr# ....#wehw#sygr# ....#wyhw#sygr#
+...#wecghm#mru# ...#wheyrm#mru# ...#wceysm#mru#
+..#wgrbcgsm#od# ..#wecygrec#od# ..#wygrbem#od#
+.#wswgrbcgd## .#wswegrbec## .#wshegrcbd##
+.#smswgrbcg# .#smswgrcba# .#scsygrbcb#
+#wmddswgrba# #wmdcswegba# #wmbcswycba#
+#sygdmswra# #sygcmswga# #sygcmswga#
+#mgrumdm## #mgrumbm## #mgrumbd##
+#doudmd# #doudmd# #doubcd#
+.#mssd# .#mscbd# .#msscd#
+..### ...### ...###
 
 thermal_fin
-..........## .........### ........####
-.......###ws## ......###wsm## .....###whsm##
-....###ws#sm##. ...###ws#ecm## ..###ws#hecm##
-.###ws#sm#cdysm# .##ws#ec#cb#ys# .##he#ec#cb#ys#
-#ws#sm#cd#bdrdd# #ws#ec#cb#adysm# #he#ec#cb#adysm#
-#sm#cd#bd#adyug# #ec#cb#ad#dygrd# #ec#cb#ad#dygrd#
-#cd#bd#ad#dmrur# #cb#ad#dyggroag# #cb#ad#dyggroag#
-#bd#ad#dmsm#go# #ad#dyggrodrggo# #ad#dyggrodheco#
-#ad#dmsm#d#yg# #dyggrodrggo## #dyggrodheco##
-#dmsm#d#yggr# #grudrggo### #grudheco###
-#s#d#yggruu# #drggoddo# #dhecoddo#
-#d#yggruu## #ggoddo# #ccoddo#
-.#gruu### .#ruoo# .#baoo#
-..####
+..........### .........#### ........#####
+.......###wsm# ......###wsem# .....###wsem#
+....###wsm#md# ...###wse#cmd# ..###wse#cmd#
+.###wsm#md#bd## .##wse#cmd#bd## .##wse#cmd#bd##
+#wsm#md#bd#odgs# #wse#cmd#bd#dgs# #wse#cmd#bd#ygs#
+#smd#cb#bd#omgr# #cmd#bd#od#omgr# #cmd#bd#og#omgr#
+#cbd#bd#om#sgro# #cbd#bd#om#sgro# #cbd#og#om#sgro#
+#abd#om#sm#gro# #abd#om#sm#gro# #abg#om#sm#gro#
+#odm#sm#gygru# #odm#sc#gygru# #ogm#sc#gygru#
+#osm#gygrrud# #osc#gygrrud# #osc#gygrrec#
+#gyygrruodd# #gyygrruocb# #gyygrrhecb#
+#grruoddm## #grruoecb## #grrhecba##
+#ruodmm## #ruoecb## #rhecba##
+.#ddd## .#cba## .#cba##
+..###
 
 laminated_board
 ....###########
-...#wssmmmmmmmd#
-..#sdddddoyrgdo# ..#sccecdoyrgdo# ..#sccedoyrydmo#
-..#mdygodocccdo# ..#moygobocccdo# ..#moygobocccdo#
-.#sodurcccdomdo# .#sodurcccdomdo# .#sodurcccdoceo#
-.#mdcddodddoygo# .#mebddodddoygo# .#mebododddoygo#
-#wsdcceeeodoru# #wsdcccceodoru# #wsygccceodoru#
-#mmmmmmmbccmm# #mmmmmmmbccmm# #mmmmmdobccmm#
-#oddddddddddo## #odccddccddco## #odccddccddco##
-#sygrmmmyygrsdo# #sygrmmmyygrsdo# #sygrmmmyygrsdo#
-#osssssmmmmmdm# #osssssmmmmmdm# #oscecscccmmdm#
-#ddoooooooddo# #ddoooooooddo# #ddoooooooddo#
-#ssmmmmmmmmdo# #ssmcmmcmmdom# #ssmbmecmmdom#
-.#dddddddddo# .#dddddddddo# .#dygrdddygr#
-.########### .########### .###########
+...#wmmdddddddo# ...#wmmdddddddo# ...#wmmddgddgdo#
+..#sooooooygoo# ..#scbdoooygoo# ..#scebooogroo#
+..#oygo###rudo# ..#oygo###rudo# ..#oygo###ecdo#
+.#moru#hecdodo# .#moru#hecdodo# .#moru#hecdoco#
+.#dooo#cbaoygo# .#docb#ecboygo# .#decb#ecboygo#
+#soocc####oru# #soocb####oru# #soocb####oru#
+#mygocceecoo# #mygoceeccoo# #mygocccecoo#
+#oruooooooood## #oruoobccoood## #oruoobccooyg##
+#msmmmmmmmmsmd# #msmmmmmmmmsmd# #msmmmmmmmmsmd#
+#oddrgdddrgdo# #oddrgdddrgdo# #oddrgdddrgdo#
+#smdddddddddm# #smccbddccbdm# #smbecbdbecbm#
+#odoooooooooo# #odoooooooooo# #odoogooogooo#
+.#smmmmmmmmd# .#smmmmmmmmd# .#scmmmmmmcd#
+..##########
 
 phase_lens
 .....######. ....######## ....###..###
@@ -184,38 +186,37 @@ ceramic_shell
 ......###
 
 induction_rotor
-......##### .....###### ....#######
-.....#wsec# ....#whecsm# ...#whecsym#
-.....#secb# ....#secbm# ...#secbgr#
-..##.#scba#..## .###.#scba#..## .###.#scba#.###
-.#ws##mbado##sm# #wss##mygdo##sm# #whe##mygdo#ysm#
-#wecb#dssdmecbd# #wecb#grryshecd# #wecb#drudshecd#
-#scbbdwygrdeba# #scbbgyhhygcba# #scbbdgyygdcba#
-.#baaosgrudaa# .#baarswsmraa# .#baaryhcrdaa#
-..##dmdrudmo## ..##drdmdrmo## ..##drbcerdo###
-.#wecbdoodwscb# .#wecbgrrgwscb# .#wecbduudwscb#
-#wecba#sba#ecba# #wecba#sba#ecba# #wegba#sba#ecba#
-#sba###cbm##cb# #sba##scbm##cb# #sga##scbm##cg#
-.##..#ecbd#.## .##..#ecbd#.## .##.#yeccbd#.##
-.....#ecbd# .....#ecbd# ....#ghecbd#
-.....#smd# .....#smd# ....#smmdd#
-......###
+......###### .....####### .....#######
+.....#wssmmd# ....#wssmmcd# ....#wsmmcbm#
+.....#sccbd# ....#whecbd# ....#whecbd#
+.....#mcbd# .....#scbd# .....#scbg#
+.....#mbao# .....#mbco# .....#mbgo#
+.....#oddm# .....#oddm# .....#odgm#
+....#wssmmd# ....#wssmmd# ....#wssmmd#
+....#myygmd# ....#myygmd# ....#myygmd#
+..##sdgruods## ..##cdgruodc## ..##cdgruodc##
+.#wscooddodmmd# .#wecooddodecm# .#wecooddodecm#
+#wsccbd##dmccmd# #weccbd##deccmd# #wegcbd##degcmd#
+#sccba#..#dmcbd# #eccba#..#meccd# #ecgbo#..#geccd#
+#cbad#....#dmbd# #cbmd#....#dcbd# #cbmd#....#dcbd#
+#dad#......#dd# #dmd#......#dm# #dmd#......#dm#
+.###........##
 
 charge_stack
-...###...### ..####...#### ..####.##.####
-..#wyg#.#wyg# .#wsyg#.#wsyg# .#wsyg#yg#wsyg#
-..#gru###gru## .#mgru###mgru# .#mgru#ru#mgru#
-.##uussmmruodd# .##uussmmruodd# .##uuccecruodd#
-#wsmmdddddmmsmd# #wsmeeeeeeemsmd# #wsmmddyddmmsmd#
-#sm#he#he#he#md# #sm#he#he#he#md# #smhe#he#he#hed#
-#md#ec#ec#ec#dd# #md#ec#ec#ec#dd# #mdec#ec#ec#ecd#
-#md#cc#cc#cc#dd# #ddmsmsmsmsmsdo# #ddcb#cb#cb#cbo#
-#md#cb#cb#cb#dd# #dgyyyyyyyyygro# #dgyyyyyyyyygro#
-#dd#ba#ba#ba#od# #md#he#he#he#dd# #mdhe#he#he#hed#
-#dd#aa#aa#aa#oo# #dd#cc#cc#cc#oo# #ddcc#cc#cc#cco#
-#wsmmdddddmmso# #dm#ba#ba#ba#mo# #dmba#ba#ba#bmo#
-#dssmmmmmmddo#
-.#do######od#
+...###...### ..####...#### ..####...####
+..#wyg#.#wyg# .#wsyg#.#wsyg# .#wsyg#.#wsyg#
+..#gru###gru# .#mgru###mgru# .#mgru#c#mgru#
+.##ruommmoru## .##ruocccoru## .##ruocbcoru##
+#wssmmmmmmmsmd# #wssmmmmmmmsmd# #wssmmmmmmmsmd#
+#md#he#he#he#md# #md#he#he#he#md# #mdhe#he#he#hed#
+#mo#ec#ec#ec#od# #mo#ec#ec#ec#od# #moec#ec#ec#ecd#
+#do#cb#cb#cb#od# #do#cb#cb#cb#od# #docb#cb#cb#cbd#
+#do#cb#cb#cb#od# #do#oo#oo#oo#od# #dooo#oo#oo#ood#
+#do#ba#ba#ba#od# #do#ec#ec#ec#od# #doec#ec#ec#ecd#
+#oo#aa#aa#aa#oo# #oo#cb#cb#cb#oo# #oocb#cb#cb#cbo#
+#md#ru#ru#ru#dm# #md#ru#ru#ru#dm# #mdru#ru#ru#rum#
+#smmdddddddmmd# #smmdddddddmmd# #smmdddddddmmd#
+.#ddooooooddo# .#ddocbbbcddo# .#ddocebecddo#
 ..##......##
 
 relay_array
@@ -238,19 +239,20 @@ relay_array
 
 pressure_valve
 ....######## ...########## ..############
-...#wheeeccm# ..#whecsygecm# .#wheccsygeccm#
-...#md####od# ..#scb#gr#cbd# .#scb##gr##cbd#
-....##sygr## ...###sygr### ..####sygr####
-......#gr# ......#gr# .....#mccm#
+...#wheecccm# ..#wheecygccm# .#wheecsygeccm#
+...#md####od# ..#sb##gr##bd# .#sb###gr###bd#
+....##wssm## ...###wssm### ..####wssm####
+......#gr# ......#gr# .....#scbm#
 .###.##ru##.### .###.##ru##.### .###.#sygr#.###
-#wsm#wssmmd#wsm# #wsy#wssmmd#wsy# #wsy#wheecm#wsy#
-#scdsmecbadsccd# #scgsmddmdmsccg# #scgsmyyyrmsccg#
-#cbdmheccbadcbd# #cbrmhehhecmcbr# #cbrmyhecyrmcbr#
-#badsecbbaodbad# #baruhecccbubar# #barmyecbyrubar#
-#mdomabbbaodmdo# #mdombbbbaomddo# #mdobgrrruomddo#
-#ddo#smmmdm#ddo# #ddo#sygrrm#ddo# #ddo#sygrrm#ddo#
-.###.#dddo#.###
-......###
+#wsm#wsssmd#wsm# #wsm#wsssmd#wsm# #wsm#wsssmd#wsm#
+#smdsmdooomsmdm# #scdsmdooomscdm# #scdsmdooomscdm#
+#mydmoyggrodmyd# #mgdmohecbodmgd# #mgdmoyegrodmgd#
+#cbdsoecbaosbcd# #cbdsoecbaosbcd# #cbdsogcbrosbcd#
+#mdodmbbaodmdod# #mdodmcbaodmdod# #mdodmcbaodmdod#
+#ddo#smmmmd#ddo# #dbo#smccmd#dbo# #dbo#smecmd#dbo#
+.###.#dddo#.### .###.#dbbo#.### .###.#dbbo#.###
+.....#smsd# .....#smsd# .....#sysd#
+......####
 
 routing_fork
 .####......#### .####......#### .####.####.####
@@ -273,17 +275,17 @@ routing_fork
 servo_core
 ....##.##.##
 ..##yg#yg#yg##
-.#wssmmmmmmsmd# .#wsecmddmcesd# .#wscegddgecsd#
-#ymdoooooooodmy# #ymdoooooooodmy# #ymdoooooooodmy#
-#gdobcccccbaodg# #gdoceeeeeccodg# #gdoehbbbbceodg#
-.#doceeeeeccod# .#dob#dddddcoo# .#dob#dddddcoo#
-#ymoceshwmbcomy# #ymocdwhesocbmy# #ymobdwhesobomy#
-#gdocesccmbcodg# #gdocdeccmocodg# #gdobdeccmobodg#
-.#docemmbbbcod# .#docdccbaocod# .#dobdccbaobod#
-#ymobccccccacmy# #ymoco#ooooecmy# #ymobo#ooooebmy#
-#gdobbbbbbaaodg# #gdobcceeeebodg# #gdoecbbbbceodg#
-.#mdoooooooood# .#mdoooooooood# .#mdoooooooood#
-..#smmdddddmd# ..#scbddddbcd# ..#sgbddddbgd#
+.#wssmmmmmmmsd# .#wsmdccbdmmsd# .#wscdmmmdccsd#
+#ymdoooooooodmy# #ymdoooooooodmy# #ymdoyr##yrodmy#
+#rdooddddddoodr# #rdooccbccboodr# #rdooru##ruoodr#
+.#do#weeesd#od# .#do#whheeb#od# .#do#whheeb#od#
+#ymodseccbd#omy# #ymodheeccb#omy# #ymochecccb#cmy#
+#rdo#sccbad#odr# #rdo#eccbbb#odr# #rdo#eccbbb#odr#
+.#do#mbbaad#od# .#do#ccbbbc#od# .#do#ccbbbm#od#
+#ymo#dddddd#omy# #ymo#bbbcce#omy# #ymocbbbcce#cmy#
+#rdooddddddoodr# #rdoobbbbcboodr# #rdoomd##dmoodr#
+.#mdoooooooodm# .#mdoooooooodm# .#mdoru##ruodm#
+..#smmdddddmd# ..#smdccbddmd# ..#scdmmmdccd#
 ..##gr#gr#gr##
 ....##.##.##
 

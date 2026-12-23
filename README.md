@@ -4,7 +4,7 @@
 
 薄帯は右の巻き芯と左下へ伸びる箔、織膜は折り返した布、積層基板は暗い配線面と横から見える層で区別できます。光子、アクシオンの段階で端子や導体の形が変わります。ID、レシピ、性能は0.37.0と同じです。
 
-[光子18種の新旧比較](docs/art/photon-comparison.png) ・ [3世代の拡大図](docs/art/generations.png) ・ [各版のゲーム画面](docs/catalog/README.md)
+[設計・参考資料](docs/art/README.md) ・ [光子18種の新旧比較](docs/art/photon-comparison.png) ・ [3世代の拡大図](docs/art/generations.png) ・ [各版のゲーム画面](docs/catalog/README.md)
 
 ![スターター・光子・プランク](docs/art/generations.png)
 
