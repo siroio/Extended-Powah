@@ -24,6 +24,10 @@ jobs:
           java-version: ${{ matrix.java }}
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew build runGameTestServer -Pmc=${{ matrix.minecraft }}
+      - name: Verify component textures and recipe artwork
+        run: |
+          python3 -m pip install Pillow
+          python3 scripts/check_component_art.py build/${{ matrix.minecraft }}/libs/*.jar
       - uses: actions/upload-artifact@v7
         with:
           name: extended-powah-${{ matrix.minecraft }}

@@ -1,5 +1,13 @@
 # Extended Powah!
 
+## 0.37.1　工業部品306種の新しいドット絵
+
+薄帯はロールと手前に広げた箔、織膜は折り返した布、積層基板は暗い配線面と横から見える層で区別できます。光子、アクシオンの段階で端子や導体の形が変わります。ID、レシピ、性能は0.37.0と同じです。
+
+[光子18種の新旧比較](docs/art/photon-comparison.png) ・ [3世代の拡大図](docs/art/generations.png) ・ [各版のゲーム画面](docs/catalog/README.md)
+
+![スターター・光子・プランク](docs/art/generations.png)
+
 ## 0.37.0　磁束母材から光子の衝撃粉砕機まで
 
 スターターからプランクまで各18種、合計306種の部品を追加しました。作業台112製品と量子組立炉440製品に部品が必要です。無限水・無限溶岩の配合は従来通りです。
@@ -31,7 +39,7 @@ Use a lodestone above the first Star Loom and a beacon above the second. Three c
 
 量子診断器と副手のコンパレーターで機械をShift＋右クリックすると制御盤を開けます。研究は本と副手の量子合金で空中をShift＋右クリック。[旧版0.34.0の実機画面と負荷試験](docs/stellar-tests.md)も参照してください。
 
-全971品のオフライン一覧は[GitHub Actions](https://github.com/siroio/Extended-Powah/actions/workflows/build.yml?query=branch%3Acodex%2Fstellar-industry)の成功した実行から `extended-powah-recipes-971` を取得し、展開してHTMLを開きます。画像をすべて埋め込んでいるため単一ファイルで読めます。Java 21で `./gradlew -Pmc=1.21.1 recipeHtml` を実行しても `build/ExtendedPowah-Recipes-0.37.0.html` を生成できます。[追加12品の画像生成手順](docs/catalog/README.md#場分離炉星織機と残光海)
+全971品のオフライン一覧は[GitHub Actions](https://github.com/siroio/Extended-Powah/actions/workflows/build.yml?query=branch%3Acodex%2Fstellar-industry)の成功した実行から `extended-powah-recipes-971` を取得し、展開してHTMLを開きます。画像をすべて埋め込んでいるため単一ファイルで読めます。Java 21で `./gradlew -Pmc=1.21.1 recipeHtml` を実行しても `build/ExtendedPowah-Recipes-0.37.1.html` を生成できます。[追加12品の画像生成手順](docs/catalog/README.md#場分離炉星織機と残光海)
 
 **0.26.0** で[人工恒星の発電と6件の新しい進捗](docs/spacetime.md)を追加しました。場制御ヘルメットを手に持って空中でShift＋右クリックすると、制御Lv.2で工具情報、Lv.4で測距のHUDを選べます。[ツール4種の全17段階](docs/catalog/crafting/tools.png)と各レシピも更新しました。
 
