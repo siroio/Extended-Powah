@@ -1,7 +1,12 @@
 {
-  "parent": "minecraft:block/cube_column",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "side": "extendedpowah:block/particle_accelerator",
-    "end": "extendedpowah:block/accelerator_top"
+    "particle": "extendedpowah:block/particle_accelerator",
+    "north": "extendedpowah:block/particle_accelerator",
+    "south": "extendedpowah:block/particle_accelerator",
+    "east": "powah:block/energy_discharger_comps",
+    "west": "powah:block/energy_discharger_comps",
+    "up": "extendedpowah:block/accelerator_top",
+    "down": "extendedpowah:block/accelerator_top"
   }
 }

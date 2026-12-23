@@ -1,7 +1,12 @@
 {
-  "parent": "minecraft:block/cube_column",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "side": "extendedpowah:block/photon_collector",
-    "end": "extendedpowah:block/collector_top"
+    "particle": "extendedpowah:block/photon_collector",
+    "north": "extendedpowah:block/photon_collector",
+    "south": "extendedpowah:block/photon_collector",
+    "east": "powah:block/solar_panel_top",
+    "west": "powah:block/solar_panel_top",
+    "up": "extendedpowah:block/collector_top",
+    "down": "extendedpowah:block/collector_top"
   }
 }

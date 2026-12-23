@@ -121,6 +121,12 @@ def generateTechnology = tasks.register('generateTechnology') {
             ])
             unlock(id, 'has_bucket', family.start)
         }
+        def endCaps = [
+            assembly_matrix:'energy_hopper_back',
+            magnetic_coil:'energized_steel_block',
+            photon_collector:'solar_panel_top',
+            particle_accelerator:'energy_discharger_comps'
+        ]
         def register = { String id, String family, int tier, String color, String kind, boolean needsDiamond = true ->
             boolean block = !(kind in ['item', 'portable', 'bucket', 'gear'])
             def path = (block ? 'block/' : 'item/') + id
@@ -128,7 +134,8 @@ def generateTechnology = tasks.register('generateTechnology') {
                 render(path, family, tier, color)
                 def model = "extendedpowah:$path"
                 write("$assets/blockstates/$id", [variants:['':[model:model]]])
-                write("$assets/models/$path", [parent:'minecraft:block/cube_all', textures:[all:model]])
+                write("$assets/models/$path", [parent:'minecraft:block/cube_column',
+                    textures:[side:model, end:"powah:block/${endCaps[family]}"]])
                 write("$assets/models/item/$id", [parent:model])
             }
             if (block) {

@@ -68,6 +68,57 @@ class PowahModelsTest {
     }
 
     @Test
+    void machineFacesKeepTheirOwnSymbolsAndUsePowahForFunctionalSurfaces() throws IOException {
+        var materials = Map.of("particle_accelerator", "energy_discharger_comps", "magnetic_coil", "energized_steel_block",
+                "photon_collector", "solar_panel_top", "assembly_matrix", "energy_hopper_back");
+        for (var family : materials.keySet()) {
+            var ids = new HashSet<String>();
+            ids.add(family);
+            if (!family.equals("assembly_matrix"))
+                for (var stage : Technology.STAGES) ids.add(family + "_" + stage.id());
+            for (var id : ids) {
+                var model = read("extendedpowah/models/block/" + id).getAsJsonObject();
+                var textures = model.getAsJsonObject("textures");
+                var material = "powah:block/" + materials.get(family);
+                var symbol = "extendedpowah:block/" + id;
+                assertEquals(symbol, read("extendedpowah/models/item/" + id).getAsJsonObject().get("parent").getAsString());
+                if (id.equals("photon_collector") || id.equals("particle_accelerator")) {
+                    assertEquals("minecraft:block/cube", model.get("parent").getAsString());
+                    for (var face : Set.of("east", "west")) assertEquals(material, textures.get(face).getAsString());
+                    for (var face : Set.of("north", "south")) assertEquals(symbol, textures.get(face).getAsString());
+                    var cap = id.equals("photon_collector") ? "collector_top" : "accelerator_top";
+                    for (var face : Set.of("up", "down")) assertEquals("extendedpowah:block/" + cap, textures.get(face).getAsString());
+                } else {
+                    assertEquals("minecraft:block/cube_column", model.get("parent").getAsString());
+                    assertEquals(symbol, textures.get("side").getAsString());
+                    assertEquals(material, textures.get("end").getAsString());
+                }
+            }
+        }
+    }
+
+    @Test
+    void plasmaChamberKeepsTwoInwardFacingLinersAndAnAnimatedCore() throws IOException {
+        for (var stage : Technology.STAGES) {
+            var id = "plasma_source_" + stage.id();
+            var model = read("extendedpowah/models/block/" + id).getAsJsonObject();
+            var body = model.getAsJsonObject("children").getAsJsonObject("body");
+            var textures = body.getAsJsonObject("textures");
+            assertEquals("powah:block/magmator_inside", textures.get("lining").getAsString());
+            assertEquals("extendedpowah:block/" + id, textures.get("plasma").getAsString());
+            var liners = new HashSet<String>();
+            for (var part : body.getAsJsonArray("elements")) {
+                var element = part.getAsJsonObject();
+                for (var face : element.getAsJsonObject("faces").entrySet()) {
+                    if (face.getValue().getAsJsonObject().get("texture").getAsString().equals("#lining"))
+                        liners.add(element.getAsJsonArray("from").get(1).getAsInt() + ":" + face.getKey());
+                }
+            }
+            assertEquals(Set.of("2:up", "12:down"), liners);
+        }
+    }
+
+    @Test
     void storageAndConduitsOverrideTheTextureSlotUsedByTheInstalledPowahVersion() throws IOException {
         for (var stage : Technology.STAGES) {
             for (var id : Set.of("energy_cell_" + stage.id(), "ender_cell_" + stage.id(),
@@ -91,7 +142,6 @@ class PowahModelsTest {
         int count = 0;
         for (var spec : Technology.ALL) {
             if (spec.gear() || spec.kind().equals("bucket") || spec.kind().equals("factory")) continue;
-            if (Set.of("photon_collector", "particle_accelerator", "magnetic_coil").contains(spec.family())) continue;
             String type = spec.kind().equals("portable") || spec.kind().equals("item") ? "item" : "block";
             String path = "extendedpowah/models/" + type + "/" + spec.id();
             var json = read(path);
@@ -107,7 +157,12 @@ class PowahModelsTest {
             }
             count++;
         }
-        assertEquals(243, count);
+        for (var id : Set.of("assembly_matrix", "photon_collector", "particle_accelerator", "magnetic_coil")) {
+            verify(read("extendedpowah/blockstates/" + id));
+            verify(read("extendedpowah/models/item/" + id));
+            count++;
+        }
+        assertEquals(277, count);
     }
 
     @Test

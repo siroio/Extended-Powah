@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_column",
   "textures": {
-    "all": "extendedpowah:block/magnetic_coil"
+    "end": "powah:block/energized_steel_block",
+    "side": "extendedpowah:block/magnetic_coil"
   }
 }

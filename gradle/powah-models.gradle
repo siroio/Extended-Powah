@@ -22,13 +22,18 @@ ext.generatePowahModels = { catalog, File root, write, String mc ->
     def plasmaChamber = { String id ->
         def parts = []
         for (int y : [0,14]) parts.add(box([0,y,0],[16,y+2,16],'housing'))
-        for (int y : [2,12]) parts.add(box([2,y,2],[14,y+2,14],'heater'))
+        for (int y : [2,12]) {
+            def heater = box([2,y,2],[14,y+2,14],'heater')
+            heater.faces[y == 2 ? 'up' : 'down'].texture = '#lining'
+            parts.add(heater)
+        }
         for (int x : [0,13]) for (int z : [0,13])
             parts.add(box([x,2,z],[x+3,14,z+3],'housing'))
         parts.add(box([3.25,4,3.25],[12.75,12,12.75],'plasma') + [shade:false])
         for (int y : [5,10]) parts.add(box([2.5,y,2.5],[13.5,y+1,13.5],'housing'))
         [parent:'minecraft:block/block', textures:[housing:'powah:block/furnator_side',
-            heater:'powah:block/thermo_generator_heater', plasma:"extendedpowah:block/$id", particle:'#heater'], elements:parts]
+            heater:'powah:block/thermo_generator_heater', lining:'powah:block/magmator_inside',
+            plasma:"extendedpowah:block/$id", particle:'#heater'], elements:parts]
     }
     def reactor = { String housing ->
         def body = box([0,0,0], [16,16,16], 'housing')
