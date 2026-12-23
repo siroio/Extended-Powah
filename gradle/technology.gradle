@@ -241,7 +241,7 @@ def generateTechnology = tasks.register('generateTechnology') {
                 en[key + '.hint'] = family.enHint
                 if (family.kind == 'gear') gearHints(ja, en, key, family, family.ratings[index])
                 if (family.kind == 'bucket') {
-                    generateCoolant(root, write, stage, id)
+                    generateCoolant(root, write, stage, id, index >= 5)
                     def fluid = "coolant_${stage.id}"
                     for (String prefix : ['', 'flowing_'])
                         coolants["extendedpowah:${prefix}${fluid}".toString()] = [temperature:stage.powahCoolant]

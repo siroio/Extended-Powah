@@ -32,21 +32,19 @@ class PowahModelsTest {
     }
 
     @Test
-    void theFivePortableFamiliesHaveOneSurfaceAndNoChargeBadges() throws IOException {
+    void portablePowahMaterialsHaveOneSurfaceAndNoChargeBadges() throws IOException {
         for (var stage : Technology.STAGES) {
             assertNull(getClass().getResource("/assets/extendedpowah/textures/item/mark_" + stage.id() + ".png"));
-            for (var family : Set.of("crystal", "capacitor", "battery", "ender_gate", "coolant_bucket")) {
+            for (var family : Set.of("crystal", "capacitor", "battery", "ender_gate")) {
                 var id = family + "_" + stage.id();
                 var textures = read("extendedpowah/models/item/" + id).getAsJsonObject().getAsJsonObject("textures");
                 assertEquals(Set.of("layer0"), textures.keySet(), id);
                 var surface = textures.get("layer0").getAsString();
                 assertEquals("extendedpowah:item/" + id, surface);
-                if (!family.equals("coolant_bucket")) {
-                    var finish = finishes.get(surface);
-                    assertNotNull(finish, id);
-                    assertTrue(finish.get("source").getAsString().startsWith("powah:item/" + family + "_"));
-                    assertEquals(Technology.byId(id).tier(), finish.get("tier").getAsInt(), id);
-                }
+                var finish = finishes.get(surface);
+                assertNotNull(finish, id);
+                assertTrue(finish.get("source").getAsString().startsWith("powah:item/" + family + "_"));
+                assertEquals(Technology.byId(id).tier(), finish.get("tier").getAsInt(), id);
             }
         }
     }

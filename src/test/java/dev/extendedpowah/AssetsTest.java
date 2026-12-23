@@ -88,6 +88,44 @@ class AssetsTest {
     }
 
     @Test
+    void onlyTheLiquidSurfaceCoversTheVanillaBucket() throws IOException {
+        for (var stage : Technology.STAGES) {
+            var id = "coolant_bucket_" + stage.id();
+            var model = json("models/item/" + id);
+            assertEquals("minecraft:item/generated", model.get("parent").getAsString());
+            var layers = model.getAsJsonObject("textures");
+            assertEquals(2, layers.size());
+            assertEquals("minecraft:item/bucket", layers.get("layer0").getAsString());
+            assertEquals("extendedpowah:item/" + id, layers.get("layer1").getAsString());
+            if (getClass().getResource(ASSETS + "items/battery_photon.json") != null)
+                assertEquals("extendedpowah:item/" + id, json("items/" + id).getAsJsonObject("model").get("model").getAsString());
+            var image = ImageIO.read(getClass().getResource(ASSETS + "textures/item/" + id + ".png"));
+            int tint = Integer.parseInt(stage.color(), 16);
+            boolean highlight = false;
+            for (int frame = 0; frame < 16; frame++) {
+                int colored = 0;
+                for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) {
+                    int pixel = image.getRGB(x, frame * 16 + y);
+                    boolean liquid = switch (y) {
+                        case 2, 5 -> x >= 5 && x <= 10;
+                        case 3, 4 -> x >= 3 && x <= 12;
+                        default -> false;
+                    };
+                    if (!liquid) assertEquals(0, pixel, id);
+                    else {
+                        assertEquals(255, pixel >>> 24);
+                        if ((pixel & 0xffffff) == tint) colored++;
+                        if ((pixel & 0xffffff) == 0xf4ffff) highlight = true;
+                    }
+                }
+                assertTrue(colored >= 12, id);
+            }
+            assertEquals(Technology.byId(id).tier() > Technology.GRAVITON, highlight, id);
+            assertEquals(Math.min(15, 10 + Technology.byId(id).tier()), json("dynamiclights/item/" + id).get("luminance").getAsInt());
+        }
+    }
+
+    @Test
     void coolantAndAcceleratorTexturesMoveInsideAFixedSilhouette() throws IOException {
         for (var stage : Technology.STAGES) {
             for (var family : List.of("item/coolant_bucket", "block/magnetic_coil", "block/photon_collector",
