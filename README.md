@@ -1,10 +1,10 @@
 # Extended Powah!
 
-## 0.37.3　工業部品6種の形を更新
+## 0.37.4　全306部品と冷却液の見た目を更新
 
-磁束母材は側面の帯、二重巻線は右に伸びる銅線、熱交換フィンは縦板4枚と銅管が目印です。積層基板の配線、誘導回転子の羽根、差圧弁の丸ハンドルも全17ティアで更新しました。ID・配合・性能は0.37.2と同じです。
+全17ティアの部品18種を描き直しました。アクシオンからプランクまでの90種では、導体やレンズに短い反射が走ります。冷却液10種は標準のバケツに液面だけを重ねます。Powah! のモデルや表面を参照する製品は277種です。ID・配合・性能は0.37.3と同じです。
 
-[設計・参考資料](docs/art/README.md) ・ [光子部品6種の新旧比較](docs/art/photon-comparison.png) ・ [3ティアの拡大図](docs/art/generations.png) ・ [各版のゲーム画面](docs/catalog/README.md)
+[設計・参考資料](docs/art/README.md) ・ [光子部品18種の新旧比較](docs/art/photon-comparison.png) ・ [3ティアの拡大図](docs/art/generations.png) ・ [各版のゲーム画面](docs/catalog/README.md) ・ [反射の見本](docs/art/motion.gif)
 
 ![スターター・光子・プランク](docs/art/generations.png)
 
@@ -39,7 +39,7 @@ Use a lodestone above the first Star Loom and a beacon above the second. Three c
 
 量子診断器と副手のコンパレーターで機械をShift＋右クリックすると制御盤を開けます。研究は本と副手の量子合金で空中をShift＋右クリック。[旧版0.34.0の実機画面と負荷試験](docs/stellar-tests.md)も参照してください。
 
-全971品のオフライン一覧は[GitHub Actions](https://github.com/siroio/Extended-Powah/actions/workflows/build.yml?query=branch%3Acodex%2Fstellar-industry)の成功した実行から `extended-powah-recipes-971` を取得し、展開してHTMLを開きます。画像をすべて埋め込んでいるため単一ファイルで読めます。Java 21で `./gradlew -Pmc=1.21.1 recipeHtml` を実行しても `build/ExtendedPowah-Recipes-0.37.3.html` を生成できます。[追加12品の画像生成手順](docs/catalog/README.md#場分離炉星織機と残光海)
+全971品のオフライン一覧は[GitHub Actions](https://github.com/siroio/Extended-Powah/actions/workflows/build.yml?query=branch%3Acodex%2Fstellar-industry)の成功した実行から `extended-powah-recipes-971` を取得し、展開してHTMLを開きます。画像をすべて埋め込んでいるため単一ファイルで読めます。Java 21で `./gradlew -Pmc=1.21.1 recipeHtml` を実行しても `build/ExtendedPowah-Recipes-0.37.4.html` を生成できます。[追加12品の画像生成手順](docs/catalog/README.md#場分離炉星織機と残光海)
 
 **0.26.0** で[人工恒星の発電と6件の新しい進捗](docs/spacetime.md)を追加しました。場制御ヘルメットを手に持って空中でShift＋右クリックすると、制御Lv.2で工具情報、Lv.4で測距のHUDを選べます。[ツール4種の全17段階](docs/catalog/crafting/tools.png)と各レシピも更新しました。
 
@@ -99,7 +99,7 @@ Powah! に序盤の流体供給とニトロ到達後の発電・加工設備を�
 
 プランクの熱発電機に同じ段階の[プラズマ熱源](#プラズマ熱源)と[超流動冷却液](#超流動冷却液)を組み合わせると、量子合金で強化する前から **10^656 FE/t** を発電できます。
 
-量子組立炉で10段階に更新できる機器・部材33系統のうち24系統、無限生成機2種、量子流体タンクの計243種に、インストール済みの Powah! のモデルやテクスチャを使います。Powah! のファイルをアドオンの JAR に同梱せず、ゲームの読み込み時に参照します。集光器・粒子加速器・超伝導コイルと基礎設備は専用の外観を維持しています。
+量子組立炉で10段階に更新できる機器・部材33系統のうち27系統、無限生成機2種、量子流体タンク、基礎機器4種の計277種が、導入済みの Powah! のモデルやテクスチャを参照します。集光器の受光面やコイルの端面に使用し、正面とティア別の発光模様を残しました。Minecraft や Powah! の元画像は同梱しません。
 
 Powah! の素材に付ける光のアニメーションは、クライアントのリソース読み込み時に生成します。標準解像度では16コマを補間して32 tickで一周します。高解像度パックではメモリ使用量を抑えるためにコマ数を減らし、256×256以上の正方形テクスチャには段階色のみを付けます。
 

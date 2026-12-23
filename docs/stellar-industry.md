@@ -1,6 +1,6 @@
-# Extended Powah! 0.37.3
+# Extended Powah! 0.37.4
 
-0.37.3では磁束母材、二重巻線、熱交換フィン、積層基板、誘導回転子、差圧弁の絵を全17ティアで変更しました。ほかの部品、ID、配合、性能は従来通りです。
+全17ティアの部品18種を描き直しました。アクシオンからプランクまでの90種では、導体やレンズに短い反射が走ります。冷却液10種は標準のバケツに液面だけを重ねます。Powah! のモデルや表面を参照する製品は277種です。ID・配合・性能は0.37.3と同じです。
 
 ## 0.37.0　磁束母材から光子の衝撃粉砕機まで
 
@@ -159,7 +159,7 @@ E = 7×2^122 = 37218383881977644441306597687849648128. At 40% recovery each cycl
 
 Check the second loom with an empty hand. At 8 U nothing is spent. At 12 U place a redstone block below it to pay exactly 10 U (10^E FE) once and retain 2 U for another seed. Stay within 48 blocks to earn the advancement. The awakened seed refills up to 10^2048 ordinary FE and 10^2044 Q under power, even after reinstallation.
 
-Version 0.37.3 updates six component designs across all 17 tiers. Look for the stripe on the ingot, the exposed wire on the winding and the copper pipe beneath four upright fins. Recipes and performance are unchanged.
+Version 0.37.4 redraws all 306 components. The top five tiers feature brief reflections on functional surfaces. All ten coolants use the Minecraft bucket with an animated liquid layer. A total of 277 products reference installed Powah! models or textures. IDs, recipes and stats are unchanged.
 
 ## Component production in 0.37.0
 
