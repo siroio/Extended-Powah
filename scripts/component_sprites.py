@@ -11,8 +11,12 @@ def colors(hexcode):
     def mix(target, amount):
         return tuple(round(v+(t-v)*amount) for v,t in zip(base,target))
     palette = {k:ImageColor.getrgb("#"+v) for k,v in METAL.items()}
-    palette.update(a=mix((25,10,66),.74), b=mix((19,21,71),.43), c=base,
-                   e=mix((225,255,255),.45), h=mix((250,255,255),.84))
+    palette.update(a=mix((25,10,66),.74), b=mix((19,21,71),.58 if hexcode in ("fff6bf","c9d0dc") else .43), c=base,
+                   e=mix((225,255,255),.60 if hexcode in ("9d8067","52698a") else .38), h=mix((250,255,255),.84))
+    if hexcode=="fff6bf":
+        palette.update(e=base,c=(254,225,96),b=(103,82,132),a=(44,36,83),g=(196,88,41),y=(255,178,84),h=(219,249,255))
+    if hexcode in ("ff8523","ffb042","ff7552"):
+        palette.update(g=(168,60,42),y=(255,218,135),r=(103,37,45),u=(63,26,52))
     return palette
 
 
