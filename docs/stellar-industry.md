@@ -1,6 +1,6 @@
-# Extended Powah! 0.37.2
+# Extended Powah! 0.37.3
 
-0.37.2では18種類の部品ごとに輪郭と材質を固定し、機能部の4色で17ティアを表します。図鑑と作業台・組立炉の画像も更新しました。ID・必要数・電力・性能は従来通りです。
+0.37.3では磁束母材、二重巻線、熱交換フィン、積層基板、誘導回転子、差圧弁の絵を全17ティアで変更しました。ほかの部品、ID、配合、性能は従来通りです。
 
 ## 0.37.0　磁束母材から光子の衝撃粉砕機まで
 
@@ -158,6 +158,8 @@ Put one Planck phase pipe south of the seed and one south of the first loom. Pow
 E = 7×2^122 = 37218383881977644441306597687849648128. At 40% recovery each cycle stores 4 U, where 1 U = 10^(E−1) FE. Signal 14 ships a partial batch. Signal 15 automatically sends all 12 U after three cycles. Up to 512 loaded Planck pipes are searched for one eligible receiver. Receivers hold 20 U and stop accepting at 10 U or above. A blocked route keeps the batch at its source.
 
 Check the second loom with an empty hand. At 8 U nothing is spent. At 12 U place a redstone block below it to pay exactly 10 U (10^E FE) once and retain 2 U for another seed. Stay within 48 blocks to earn the advancement. The awakened seed refills up to 10^2048 ordinary FE and 10^2044 Q under power, even after reinstallation.
+
+Version 0.37.3 updates six component designs across all 17 tiers. Look for the stripe on the ingot, the exposed wire on the winding and the copper pipe beneath four upright fins. Recipes and performance are unchanged.
 
 ## Component production in 0.37.0
 

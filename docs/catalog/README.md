@@ -1,12 +1,12 @@
-# Extended Powah! 0.37.2 アイテム図鑑
+# Extended Powah! 0.37.3 アイテム図鑑
 
 ## 部品 666～971
 
-[光子の新旧比較](../art/photon-comparison.png) ・ [スターター、光子、プランク](../art/generations.png)
+[光子部品6種の新旧比較](../art/photon-comparison.png) ・ [スターター、光子、プランク](../art/generations.png)
 
 ![17段階](crafting/components.png)
 
-Linuxで比較用のv0.37.1タグ、PillowとNoto Sans CJKを用意し、リポジトリのルートで順に実行します。
+Linuxで比較用のv0.37.2タグ、PillowとNoto Sans CJKを用意し、リポジトリのルートで順に実行します。
 
 ```sh
 python3 scripts/components.py
@@ -67,7 +67,7 @@ python3 scripts/check_component_art.py --baseline
 ./gradlew -Pmc=1.21.1 generateTechnology
 python3 scripts/stellar_catalog.py
 ./gradlew -Pmc=1.21.1 recipeHtml
-python3 scripts/check_catalog.py build/ExtendedPowah-Recipes-0.37.2.html
+python3 scripts/check_catalog.py build/ExtendedPowah-Recipes-0.37.3.html
 ```
 
 ## 真空からの資材調達
