@@ -83,9 +83,25 @@ def card(key,i,station,items,qty,fee="",note="",bill=None):
     label(443,410,note,21,"#bfdbec",686)
     save("recipes",key)
 
+def machine_icons():
+    screen=Image.open(ROOT/"docs/screenshots/1.21.1-machines.png").convert("RGB")
+    assert screen.size==(1440,810)
+    def slot(key,x,y):
+        left,top=480+54*x,126+54*y
+        screen.crop((left,top,left+48,top+48)).save(CAT/"items"/(key+".png"))
+    for j,family in enumerate(["coolant_bucket","magnetic_coil","photon_collector","particle_accelerator","plasma_source"]):
+        for i,rank in enumerate(RANKS[7:]):
+            x,y=(i,j) if i<9 else (j,5)
+            slot(family+"_"+rank["id"],x,y)
+    for x,key in enumerate(["magnetic_coil","photon_collector","particle_accelerator","assembly_matrix"],5):
+        slot(key,x,5)
+
+
+machine_icons()
+
 for p in data["parts"]:
     key=p["id"]
-    canvas=Image.open(RES/"assets/extendedpowah/textures/item"/(key+".png")).resize((128,128),Image.Resampling.NEAREST)
+    canvas=Image.open(RES/"assets/extendedpowah/textures/item"/(key+".png")).crop((0,0,16,16)).resize((128,128),Image.Resampling.NEAREST)
     save("items",key)
 for p in data["parts"]:
     st=p["station"]
@@ -118,9 +134,13 @@ for i,r in enumerate(RANKS):
         card(key,i,"量子組立炉"+("・実物搬入" if bill else ""),[prev]*(1 if tier==1 else qty)+[part]*n,qty,f"10^{e} FE  +  10^{e-4} Q",note,bill)
 LABELS.update({"minecraft:netherite_ingot":"ネザライトインゴット","minecraft:echo_shard":"残響の欠片",
                "minecraft:copper_block":"銅ブロック","minecraft:netherite_block":"ネザライトブロック",
-               "minecraft:beacon":"ビーコン","minecraft:glowstone":"グロウストーン","ae2:singularity":"AE2 特異点",
+               "minecraft:beacon":"ビーコン","minecraft:glowstone":"グロウストーン","ae2:singularity":"AE2 特異点","ae2:engineering_processor":"工学プロセッサ",
                "minecraft:piston":"ピストン","minecraft:smooth_stone":"滑らかな石","minecraft:crafting_table":"作業台"})
 for key,recipe in json.loads((ROOT/"src/main/energizing.json").read_text()).items():
+    if any(k.startswith("extendedpowah:magnetic_coil_") for k in recipe["ingredients"]) and not any(k.startswith("powah:") for k in recipe["ingredients"]):
+        row=old[key].copy()
+        card(key,row[3]+6,row[2],recipe["ingredients"],recipe["count"],row[5],"オーブに各素材を入れて通電")
+        old[key][:]=row
     if any(k.startswith("powah:") for k in recipe["ingredients"]):
         tier,color=old[key][3],old[key][7]
         card(key,tier+6,LABELS["powah:energizing_orb"],recipe["ingredients"],recipe["count"],

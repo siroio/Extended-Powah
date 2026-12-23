@@ -1,12 +1,12 @@
-# Extended Powah! 0.37.3 アイテム図鑑
+# Extended Powah! 0.37.4 アイテム図鑑
 
 ## 部品 666～971
 
-[光子部品6種の新旧比較](../art/photon-comparison.png) ・ [スターター、光子、プランク](../art/generations.png)
+[光子部品18種の新旧比較](../art/photon-comparison.png) ・ [スターター、光子、プランク](../art/generations.png) ・ [反射の見本](../art/motion.gif)
 
 ![17段階](crafting/components.png)
 
-Linuxで比較用のv0.37.2タグ、PillowとNoto Sans CJKを用意し、リポジトリのルートで順に実行します。
+Linuxで比較用のv0.37.3タグ、PillowとNoto Sans CJKを用意し、リポジトリのルートで順に実行します。
 
 ```sh
 python3 scripts/components.py
@@ -16,9 +16,9 @@ python3 scripts/component_review.py
 python3 scripts/check_component_art.py --baseline
 ```
 
-1.21.1　[クリエイティブ](../screenshots/1.21.1-creative.png) ・ [作業台](../screenshots/1.21.1-recipe.png) ・ [必要部品](../screenshots/1.21.1-matrix.png)
+1.21.1　[クリエイティブ](../screenshots/1.21.1-creative.png) ・ [作業台](../screenshots/1.21.1-recipe.png) ・ [必要部品](../screenshots/1.21.1-matrix.png) ・ [冷却液と機器](../screenshots/1.21.1-coolants.png) ・ [JEI](../screenshots/1.21.1-jei.png)
 
-26.1.2　[クリエイティブ](../screenshots/26.1.2-creative.png) ・ [作業台](../screenshots/26.1.2-recipe.png) ・ [必要部品](../screenshots/26.1.2-matrix.png)
+26.1.2　[クリエイティブ](../screenshots/26.1.2-creative.png) ・ [作業台](../screenshots/26.1.2-recipe.png) ・ [必要部品](../screenshots/26.1.2-matrix.png) ・ [冷却液と機器](../screenshots/26.1.2-coolants.png) ・ [JEI](../screenshots/26.1.2-jei.png)
 
 [双極縮退炉の配置図と点火表](crafting/degeneracy.png) ・ [建設から最初の発電まで](../degeneracy.md)
 
@@ -67,7 +67,7 @@ python3 scripts/check_component_art.py --baseline
 ./gradlew -Pmc=1.21.1 generateTechnology
 python3 scripts/stellar_catalog.py
 ./gradlew -Pmc=1.21.1 recipeHtml
-python3 scripts/check_catalog.py build/ExtendedPowah-Recipes-0.37.3.html
+python3 scripts/check_catalog.py build/ExtendedPowah-Recipes-0.37.4.html
 ```
 
 ## 真空からの資材調達
