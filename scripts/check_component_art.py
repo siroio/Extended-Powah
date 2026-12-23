@@ -28,8 +28,14 @@ for key,im in art.items():
     icon = Image.open(catalog/"items"/(key+".png"))
     assert icon.size==(128,128) and icon.tobytes()==im.resize(icon.size,0).tobytes(),key
 
+def check_copper(sprite, points):
+    copper = {"o":"69321e", "r":"ae512a", "g":"de7436", "y":"f8ab52"}
+    for x,y,c in points:
+        assert bytes(sprite.getpixel((x,y))) == bytes.fromhex(copper[c]+"ff"), (x,y)
+
+
 silhouettes = set()
-symmetric = {"ferrite_tile", "dielectric_mesh", "bifilar_winding", "thermal_fin",
+symmetric = {"ferrite_tile", "dielectric_mesh",
              "laminated_board", "phase_lens", "ceramic_shell", "charge_stack",
              "pressure_valve", "routing_fork", "servo_core"}
 for part, pattern in patterns():
@@ -43,6 +49,17 @@ for part, pattern in patterns():
             mask = sprite.getchannel("A")
             assert mask.tobytes() == expected, key
             pixels = [sprite.getpixel((i%16, i//16)) for i in range(256)]
+            if part == "bifilar_winding":
+                lead = [(13,9,"g"), (13,10,"r"), (14,11,"r"), (14,12,"g"), (14,13,"r"), (14,14,"o")]
+                check_copper(sprite, lead)
+                assert all(not mask.getpixel((15,y)) for y in range(11))
+            if part == "thermal_fin":
+                for x in (4,7,10,13):
+                    assert mask.crop((x-1,1,x+2,2)).tobytes() == bytes([0,255,0])
+                    assert bytes(sprite.getpixel((x,2))) == bytes.fromhex("dbdcd5ff")
+                    assert all(bytes(sprite.getpixel((x-4,y))) == bytes.fromhex("242326ff") for y in (6,7,8))
+                check_copper(sprite, [(2,10,"y"), (10,10,"y"), (13,9,"g")])
+                check_copper(sprite, [(x,11,"g") for x in range(3,10)])
             fixed.add(tuple(px for c,px in zip(pattern,pixels) if c not in "abce"))
             for c,color in zip("abce", TIERS[tier].split(), strict=True):
                 assert all(bytes(pixels[i]) == bytes.fromhex(color+"ff")
@@ -90,12 +107,18 @@ print("306 distinct 16px sprites and catalog icons, 858 recipe cards OK")
 
 if "--baseline" in sys.argv:
     path=DEST.relative_to(ROOT)
-    blob=subprocess.check_output(["git","archive","v0.37.1",str(path)],cwd=ROOT)
+    blob=subprocess.check_output(["git","archive","v0.37.2",str(path)],cwd=ROOT)
+    updated = {"flux_blank", "bifilar_winding", "thermal_fin", "laminated_board", "induction_rotor", "pressure_valve"}
+    expected = {part+"_"+rank["id"] for part in updated for rank in RANKS}
+    changed = set()
     with tarfile.open(fileobj=io.BytesIO(blob)) as tar:
         for name in art:
-            old=Image.open(tar.extractfile(str(path/(name+".png"))))
-            assert old.convert("RGBA").tobytes() not in unique,name
-    print("No matches against any v0.37.1 component")
+            old = tar.extractfile(str(path/(name+".png"))).read()
+            if old != (DEST/(name+".png")).read_bytes():
+                changed.add(name)
+                assert Image.open(io.BytesIO(old)).convert("RGBA").tobytes() not in unique, name
+    assert changed == expected and len(changed) == 102, changed ^ expected
+    print("v0.37.2 comparison OK, 102 changed, 204 identical")
 for file in sys.argv[1:]:
     if file=="--baseline":
         continue
