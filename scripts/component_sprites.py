@@ -1,46 +1,55 @@
+from pathlib import Path
 from PIL import Image, ImageColor
 from components import RES, PARTS, RANKS
 
 DEST = RES/"assets/extendedpowah/textures/item"
-SHAPES = [
-    "....bbbbbb../..bbttttttb./.btttwwttttb/bttttttttbbb/bbbbbbbbbssb/bssswwsssbb./.bsssssbb.../..bbbbb.....",
-    ".....w....../..t....tt.../....ttt..w../...twwtt..../.wtttsttts../.ttstttwttt./tttstwttsbst/ssssstsssss./..t.......t.",
-    "..tttttttt../.twwwwwwwwt./tttttttttttt/tsssssssssst/tsttttttttst/tstbssssbtst/tsttttttttst/tsssssssssst/tttttttttttt/.ssssssssss.",
-    "......tttt.../.....twwwwt../....twtssstt./...twtstttst/..twtstt.tst/.twtsts..tst/twtsts...tt./ttsts..../tsts...../sts......",
-    "....b..b..b./..btbtbtbtbt/.btbtbtbtbtb/tbtbtbtbtbt./btbtbtbtbtb./tbtbtbtbtbt./btbtbtbtbtb./tbtbtbtbtbt./.b..b..b....",
-    ".........ttw/......tttt.s/.....tw....s/.ttttt...tt./tt......tt../s..tttttt.../s.tw......tt/ttt...ttttt./.....tt...../.wtttt......",
-    "..bbbbbbbb../.bttttttttb./btwtstwtsttb/btwtstwtsttb/btwtstwtsttb/btwtstwtsttb/btwtstwtsttb/.bttttttttb./..bbbbbbbb../..t......t../.tt......tt.",
-    ".t..t..t..t./.w..w..w..w./.w..w..w..w./.t..t..t..t./.t..t..t..t./.s..s..s..s./bbbbbbbbbbbb/bttttttttttb/bbbbbbbbbbbb/..ss....ss..",
-    ".tttttttttt./.tbbbbbbbtb./.tbtwwwtbtb./.tbtbbbtbtb./.tbtbbbtbtb./.tbtttttbtb./.tbbbbbbbtb./.tttttttttt./.bbbbbbbbbb./.ssssssssss./.tttttttttt.",
-    "....bbbb..../..bbttttbb../.bttwwttttb./.btwwtttttb./btwwtttttttb/btwtttttttsb/bttttttttssb/btttttttsssb/.bttttssssb./.btsssssssb./..bbssssbb../....bbbb....",
-    "....tttt..../..ttwttttt../ttwwtttttttt/tbbttttttbbt/tstbbbbbbtst/tsttttttttst/.tssttttsst./.tttssssttt./..tbtssstb../...tbttbt.../....tbbt..../.....tt.....",
-    ".....tttt.../....twtt..../.tt.tts...../ttt.btbb..../.ttbbwwbbttt/..tbw..wbttt/tttbw..wbt../tttbbwwbbtt./....bbtb.ttt/.....stt.tt./....ttwt..../...tttt.....",
-    "...bb..bb.../..bbbbbbbb../..bwwwwwwb../..bttttttb../..bssssssb../..bttttttb../..bssssssb../..bttttttb../..bssssssb../..bttttttb../..bbbbbbbb..",
-    "..t......t../.t..t..t..t./t..t....t..t/t.t..ww..t.t/t.t..tt..t.t/.t..tbbt..t./..t..bb..t../.....bb...../.....bb...../....tbbt..../...tttttt...",
-    "....tttt..../...twtttt.../....bbbb..../.....bb...../bb..tttt..bb/bbtbtwwtbtbb/bbtbttttbtbb/bbtbtsstbtbb/bb..tttt..bb/.....bb...../....bbbb....",
-    "tt...tt...tt/wt...wt...wt/tt...tt...tt/.tt..tt..tt./..tt.tt.tt../...tttttt.../....bbbb..../....bwwb..../....bttb..../....bbbb..../.....tt...../.....tt.....",
-    "..b.b.b.b.../..b.b.b.b.../bbttttttttbb/..tbbbbbbt../bbtbwwwwbtbb/..tbwttwbt../bbtbwttwbtbb/..tbwwwwbt../bbtbbbbbbtbb/..tttttttt../..b.b.b.b.../..b.b.b.b...",
-    "ttt......ttt/twt......twt/tttb....bttt/.bttb..bttb./..bttbbttb../...btwwtb.../....twwt..../...bttttb.../..bttbbttb../.bttb..bttb./tttb....bttt/tst......tst",
-]
+METAL = dict(zip("#odmswurgy",("0c1024","1e2440","374563","657ea1","accee4","f8ffff","692e27","bf5827","ff9d36","ffe89b")))
 
 
-def sprite(shape, color):
-    rgb = ImageColor.getrgb("#"+color)
-    palette = {"b":(70,87,108),"t":rgb,"s":tuple(int(v*.53) for v in rgb),
-               "w":tuple((v+490)//3 for v in rgb)}
-    image = Image.new("RGBA",(16,16))
-    rows = shape.split("/")
-    pixels = {(x+2,y+(16-len(rows))//2):c for y,row in enumerate(rows) for x,c in enumerate(row) if c!="."}
-    for x,y in pixels:
-        for dx,dy in [(0,1),(0,-1),(1,0),(-1,0)]:
-            image.putpixel((x+dx,y+dy),(16,20,34,255))
-    for (x,y),c in pixels.items():
-        v = 34 if (x,y-1) not in pixels or (x-1,y) not in pixels else -24 if (x,y+1) not in pixels else 0
-        image.putpixel((x,y),tuple(min(255,max(0,k+v)) for k in palette[c])+(255,))
-    return image
+def colors(hexcode):
+    base = ImageColor.getrgb("#"+hexcode)
+    def mix(target, amount):
+        return tuple(round(v+(t-v)*amount) for v,t in zip(base,target))
+    palette = {k:ImageColor.getrgb("#"+v) for k,v in METAL.items()}
+    palette.update(a=mix((25,10,66),.74), b=mix((19,21,71),.43), c=base,
+                   e=mix((225,255,255),.45), h=mix((250,255,255),.84))
+    return palette
 
 
-if __name__ == "__main__":
-    for rank in RANKS:
-        for (key,_,_),shape in zip(PARTS,SHAPES,strict=True):
-            sprite(shape,rank['color']).save(DEST/(key+"_"+rank["id"]+".png"))
+def patterns():
+    art = Path(__file__).with_name("component_pixels.txt").read_text().strip().split("\n\n")
+    for (key,_,_),block in zip(PARTS,art,strict=True):
+        name,*lines = block.splitlines()
+        assert key == name
+        rows = []
+        for line in lines:
+            variants = line.split()
+            assert len(variants) in (1,2,3)
+            assert max(map(len,variants))<=16,(key,line)
+            rows.append([variants[min(i,len(variants)-1)].ljust(16,".") for i in range(3)])
+        assert len(rows)<=16
+        for i in range(3):
+            yield key,i,[r[i] for r in rows]
+
+
+def sprite(rows, color):
+    palette = colors(color)
+    im = Image.new("RGBA",(16,16))
+    y0 = (16-len(rows))//2
+    for y,row in enumerate(rows,y0):
+        for x,symbol in enumerate(row):
+            if symbol!=".":
+                im.putpixel((x,y),palette[symbol]+(255,))
+    return im
+
+
+def images():
+    for key,group,rows in patterns():
+        for i,rank in enumerate(RANKS):
+            if group == (i>=7)+(i>=12):
+                yield key+"_"+rank["id"],sprite(rows,rank["color"])
+
+
+if __name__=="__main__":
+    for name,im in images():
+        im.save(DEST/(name+".png"))
