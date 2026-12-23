@@ -49,15 +49,16 @@ def grid():
 
 def compare():
     path=DEST.relative_to(ROOT)
-    blob=subprocess.check_output(["git","archive","v0.37.1",str(path)],cwd=ROOT)
+    blob=subprocess.check_output(["git","archive","v0.37.2",str(path)],cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(blob)) as tar:
-        sheet("光子部品　/　新旧比較","各組の左が v0.37.1、右が v0.37.2。どちらも 16 × 16 px を 8 倍で表示。",(1472,1250))
-        for j,(k,ja,_) in enumerate(PARTS):
-            x,y=38+351*(j%4),148+218*(j//4)
+        sheet("光子部品　/　変更した6種","左が v0.37.2、右が v0.37.3。各アイコンを8倍で表示。",(768,820))
+        for j,index in enumerate((0,6,7,8,11,14)):
+            k,ja,_=PARTS[index]
+            x,y=38+351*(j%2),148+218*(j//2)
             name=k+"_photon"
             old=Image.open(tar.extractfile(str(path/(name+".png")))).convert("RGBA")
             pen.rounded_rectangle((x,y,x+339,y+205),10,"#203149")
-            label(x+18,y+28,f"{j+1:02}   {ja}",21)
+            label(x+18,y+28,f"{index+1:02}   {ja}",21)
             put(old,x+18,y+60,8)
             label(x+169,y+123,"→",26,"#82a2b9","mm")
             put(art[name],x+195,y+60,8)

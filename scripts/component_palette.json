@@ -8,6 +8,7 @@
     "dielectric_mesh": {"o":"64553d","r":"ad945f","g":"d8c185","y":"f7e6b5"},
     "etched_filament": {"o":"644725","g":"dead50"},
     "bifilar_winding": {"o":"69321e","r":"ae512a","g":"de7436","y":"f8ab52"},
+    "thermal_fin": {"o":"69321e","r":"ae512a","g":"de7436","y":"f8ab52"},
     "laminated_board": {"o":"132f24","r":"195736","g":"2c8054","y":"55a669","u":"a3702f","t":"e9b449"},
     "phase_lens": {"#":"273537","d":"657072","m":"839093","s":"b9c2bf","w":"eff7ef"},
     "ceramic_shell": {"#":"3c3537","d":"716969","m":"a8a09b","s":"d4d0c8","w":"f5f1dd"},
