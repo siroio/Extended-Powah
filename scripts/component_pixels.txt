@@ -47,21 +47,22 @@ ferrite_tile
 ..##########
 
 ribbon_foil
-.....#######
-...##wheccsm#
-..#whecbabecm# ..#whecbabecg# ..#wyecbabecg#
-.#wsecba##acbd# .#wsecba##acrd# .#wsgrba##acrd#
-.#seccba#.#bcd# .#seccba#.#bcd# .#segcba#.#bcd#
-.#eccbca##acbd# .#eccbca##acbd# .#ecgrca##acbd#
-.#cbbaacbbcbdo# .#cbbaacbbgbdo# .#cbgaacbbgbdo#
-..#cbbbbaaaod# ..#cbbbbaaaod# ..#cbbbbaaaod#
-..#cecbbo### ..#ceecbo### ..#yecbbo###
-.#wecccccbs# .#wecccccbg# .#wecbcccbg#
-.#eccceehhws# .#eccceehhws# .#eccceehhws#
-#heehhwecccbm# #heehhwecccbg# #heehhwecccbg#
-#bbccccbbbaaam# #bbccccbbbaaag# #bbccccbbbaarg#
-#smdddddddddds# #smccmmccmmdsm# #smgmmmccmmgms#
-.#############
+.....######..... .....######..... .....######.....
+....#wheecc##... ....#wheeyg##... ....#wheygc##...
+...#whecchwec#.. ...#whecchwec#.. ...#whegchwec#..
+..#wheccwsmmsc#. ..#wheccwsmmsc#. ..#wheccwsygsc#.
+..#eecbhsdooadm# ..#eecbhsduradm# ..#eecbhsduradm#
+..#ccbcsdo..#oc# ..#ccbcsdg..#oc# ..#cgbcsdg..#oc#
+..#bbaecbo..#ob# ..#bbaecbo..#ob# ..#bbaecbr..#ob#
+..#ababcbo##dbd# ..#ababcbo##dbd# ..#ababcbo##dbd#
+..#bccabccmmbao# ..#bccabccgybao# ..#bccabccgybao#
+.#cehecbaaaabm#. .#cehecbaaaabm#. .#cehecbaaaabm#.
+#hecchhecbaoo#.. #hecchhecbaoo#.. #hecchhecbaoo#..
+#ceeecccwca##... #ceeecccwca##... #ceeecccwca##...
+#mbbbbccecm#.... #mbbbbccecg#.... #mgbbbccedg#....
+.##aabbbcm#..... .##aabbbcm#..... .##aabbbcm#.....
+...##aabm#...... ...##aabm#...... ...##aabm#......
+.....####....... .....####....... .....####.......
 
 dielectric_mesh
 .......###

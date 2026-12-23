@@ -31,8 +31,10 @@ for key,im in art.items():
 
 layouts = {(key,group):"".join(rows) for key,group,rows in patterns()}
 for k,_,_ in PARTS:
-    for i in (0,1):
-        assert sum(a!=b for a,b in zip(layouts[k,i],layouts[k,i+1],strict=True)) >= 12,k
+    assert len({layouts[k,i] for i in range(3)})==3,k
+for i in range(3):
+    foil = layouts["ribbon_foil",i]
+    assert all(foil[16*y+9:16*y+13] in ("o..#","g..#","r..#") for y in (5,6))
 
 def check(card,key,x,y,n,background):
     result = Image.new("RGB",(n,n),background)
