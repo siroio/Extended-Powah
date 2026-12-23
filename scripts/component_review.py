@@ -49,9 +49,9 @@ def grid():
 
 def compare():
     path=DEST.relative_to(ROOT)
-    blob=subprocess.check_output(["git","archive","v0.37.0",str(path)],cwd=ROOT)
+    blob=subprocess.check_output(["git","archive","v0.37.1",str(path)],cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(blob)) as tar:
-        sheet("光子部品　/　新旧比較","各組の左が v0.37.0、右が v0.37.1。どちらも 16 × 16 px を 8 倍で表示。",(1472,1250))
+        sheet("光子部品　/　新旧比較","各組の左が v0.37.1、右が v0.37.2。どちらも 16 × 16 px を 8 倍で表示。",(1472,1250))
         for j,(k,ja,_) in enumerate(PARTS):
             x,y=38+351*(j%4),148+218*(j//4)
             name=k+"_photon"
@@ -65,7 +65,7 @@ def compare():
 
 
 def stages():
-    sheet("部品の発展　/　3 世代","左からスターター、光子、プランク。各段階の接続部、導体と筐体を比較。",(1504,1492))
+    sheet("部品の配色　/　3 ティア","左からスターター、光子、プランク。形と材質は共通で、機能部の色だけが変わります。",(1504,1492))
     for j,(k,ja,_) in enumerate(PARTS):
         x,y=33+484*(j%3),142+222*(j//3)
         pen.rounded_rectangle((x,y,x+470,y+210),10,"#203149")

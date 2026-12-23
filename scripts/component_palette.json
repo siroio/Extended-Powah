@@ -1,0 +1,39 @@
+{
+  "materials": {
+    "global": {"#":"242326","d":"47454a","m":"737275","s":"a6a7a3","w":"dbdcd5"},
+    "flux_blank": {"#":"373333","d":"5b5759","m":"908e8c","s":"bebcb7","w":"e1dfd9"},
+    "alloy_grit": {"#":"252329","d":"403d46","m":"5e5963","s":"87808c","w":"aca6b0"},
+    "ferrite_tile": {"#":"211f25","d":"353338","m":"484951","s":"686976","w":"939398"},
+    "ribbon_foil": {"o":"67331e","r":"ab5631","g":"d97f45","y":"f5ae68","u":"ffd397"},
+    "dielectric_mesh": {"o":"64553d","r":"ad945f","g":"d8c185","y":"f7e6b5"},
+    "etched_filament": {"o":"644725","g":"dead50"},
+    "bifilar_winding": {"o":"69321e","r":"ae512a","g":"de7436","y":"f8ab52"},
+    "laminated_board": {"o":"132f24","r":"195736","g":"2c8054","y":"55a669","u":"a3702f","t":"e9b449"},
+    "phase_lens": {"#":"273537","d":"657072","m":"839093","s":"b9c2bf","w":"eff7ef"},
+    "ceramic_shell": {"#":"3c3537","d":"716969","m":"a8a09b","s":"d4d0c8","w":"f5f1dd"},
+    "charge_stack": {"o":"60431d","g":"d7a756"},
+    "pressure_valve": {"o":"501b16","r":"942719","g":"d53a25","y":"f56d47"},
+    "routing_fork": {"o":"623c24","g":"efb751"},
+    "servo_core": {"o":"5d391c","g":"e5ad4e"},
+    "field_harness": {"y":"e4b45d"}
+  },
+  "tiers": {
+    "starter":"563521 875738 b18458 e3bf8b",
+    "basic":"535558 909598 d0d3cf eceee7",
+    "hardened":"283548 405976 6381a1 9db5ce",
+    "blazing":"883018 c95716 f68722 ffc25c",
+    "niotic":"173776 1e5eaa 2a90ed 91cfff",
+    "spirited":"135036 159055 21c775 85efa4",
+    "nitro":"711619 b7221e ee3830 ff8981",
+    "photon":"126576 1ca1ad 41d5e3 abf4ef",
+    "gluon":"2e6721 5eaa32 8ae34d c3fa90",
+    "tachyon":"562b82 7741b1 b884f1 e1bbff",
+    "higgs":"925017 cf8322 ffb937 ffe682",
+    "graviton":"821937 b72950 f85280 ff9bb4",
+    "axion":"0d664d 16b588 35efb6 a2ffe0",
+    "neutralino":"242886 3b4aca 697eff b3c6ff",
+    "gravitino":"8f3032 c44537 ff7052 ffb997",
+    "inflaton":"862583 c14ac3 ee85fc ffc2fb",
+    "planck":"956a34 d7bc72 fff4b1 ffffe9"
+  }
+}
