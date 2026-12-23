@@ -6,7 +6,7 @@ import tarfile
 from pathlib import Path
 from zipfile import ZipFile
 from PIL import Image
-from component_sprites import images, patterns, DEST
+from component_sprites import images, patterns, DEST, TIERS
 from components import EP, RES, ROOT, PARTS, RANKS
 
 
@@ -22,19 +22,45 @@ for key,im in art.items():
     assert im.size == (16,16) and im.mode == "RGBA"
     assert set(im.getchannel("A").tobytes()) == {0,255},key
     l,t,r,b = im.getbbox()
-    assert min(r-l,b-t)>=14 and abs(l+r-16)<=2 and abs(t+b-16)<=2,key
-    assert len(im.getcolors()) >= 10,key
+    assert min(r-l,b-t)>=13,key
     original = Image.open(DEST/(key+".png"))
     assert original.mode=="RGBA" and original.size==im.size and original.tobytes()==im.tobytes(),key
     icon = Image.open(catalog/"items"/(key+".png"))
     assert icon.size==(128,128) and icon.tobytes()==im.resize(icon.size,0).tobytes(),key
 
-layouts = {(key,group):"".join(rows) for key,group,rows in patterns()}
-for k,_,_ in PARTS:
-    assert len({layouts[k,i] for i in range(3)})==3,k
-for i in range(3):
-    foil = layouts["ribbon_foil",i]
-    assert all(foil[16*y+9:16*y+13] in ("o..#","g..#","r..#") for y in (5,6))
+silhouettes = set()
+symmetric = {"ferrite_tile", "dielectric_mesh", "bifilar_winding", "thermal_fin",
+             "laminated_board", "phase_lens", "ceramic_shell", "charge_stack",
+             "pressure_valve", "routing_fork", "servo_core"}
+for part, pattern in patterns():
+    expected = bytes(0 if c == "." else 255 for c in pattern)
+    silhouettes.add(expected)
+    fixed = set()
+    for rank in RANKS:
+        tier = rank["id"]
+        key = part + "_" + tier
+        with Image.open(DEST/(key+".png")) as sprite:
+            mask = sprite.getchannel("A")
+            assert mask.tobytes() == expected, key
+            pixels = [sprite.getpixel((i%16, i//16)) for i in range(256)]
+            fixed.add(tuple(px for c,px in zip(pattern,pixels) if c not in "abce"))
+            for c,color in zip("abce", TIERS[tier].split(), strict=True):
+                assert all(bytes(pixels[i]) == bytes.fromhex(color+"ff")
+                           for i,ch in enumerate(pattern) if ch == c), key
+    assert len(fixed) == 1, part
+    if part in symmetric:
+        assert mask.transpose(0).tobytes() == expected, part
+    if part == "induction_rotor":
+        assert mask.transpose(2).tobytes() == expected
+    if part == "ferrite_tile":
+        for y in range(5,11):
+            for x in range(5,11):
+                assert bool(mask.getpixel((x,y))) == (x in (5,10) or y in (5,10))
+    if part == "dielectric_mesh":
+        for y in range(2,14):
+            for x in range(2,14):
+                assert bool(mask.getpixel((x,y))) == (x%4 in (1,2) or y%4 in (1,2))
+assert len(silhouettes) == 18
 
 def check(card,key,x,y,n,background):
     result = Image.new("RGB",(n,n),background)
@@ -64,12 +90,12 @@ print("306 distinct 16px sprites and catalog icons, 858 recipe cards OK")
 
 if "--baseline" in sys.argv:
     path=DEST.relative_to(ROOT)
-    blob=subprocess.check_output(["git","archive","v0.37.0",str(path)],cwd=ROOT)
+    blob=subprocess.check_output(["git","archive","v0.37.1",str(path)],cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(blob)) as tar:
         for name in art:
             old=Image.open(tar.extractfile(str(path/(name+".png"))))
             assert old.convert("RGBA").tobytes() not in unique,name
-    print("No matches against any v0.37.0 component")
+    print("No matches against any v0.37.1 component")
 for file in sys.argv[1:]:
     if file=="--baseline":
         continue
