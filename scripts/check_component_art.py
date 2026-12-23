@@ -159,3 +159,29 @@ for file in sys.argv[1:]:
             if name in animated: assert jar.read(meta)==(RES/meta).read_bytes()
             assert jar.read(str(path.relative_to(RES)))==path.read_bytes(),name
         print(file,"306 identical embedded PNGs")
+
+with Image.open(ROOT/"docs/art/motion.gif") as gif:
+    assert gif.n_frames==9
+    samples=[set() for _ in range(18)]
+    for f in range(gif.n_frames):
+        gif.seek(f)
+        assert gif.info["duration"]==(1600 if f==0 else 100)
+        frame=gif.convert("RGB")
+        for j,sample in enumerate(samples):
+            x,y=141+j%6*92,36+j//6*88
+            sample.add(frame.crop((x,y,x+80,y+80)).tobytes())
+    assert all(len(sample)==9 for sample in samples)
+
+with Image.open(ROOT/"docs/screenshots/1.21.1-machines.png") as screen:
+    buckets=[]
+    for i,rank in enumerate(RANKS[7:]):
+        left,top=(480+54*i,126) if i<9 else (480,396)
+        slot=screen.crop((left,top,left+48,top+48)).convert("RGB")
+        with Image.open(catalog/"items"/("coolant_bucket_"+rank["id"]+".png")) as icon:
+            assert slot.tobytes()==icon.convert("RGB").tobytes()
+        buckets.append(slot)
+    assert len({slot.tobytes() for slot in buckets})==10
+    changed={(x,y) for x in range(48) for y in range(48) if len({slot.getpixel((x,y)) for slot in buckets})>1}
+    assert changed=={(x,y) for x in range(48) for y in range(48)
+                     if 6<=y<18 and (15<=x<33 or 9<=y<15 and 9<=x<39)}
+print("18 GIF samples and 10 in-game coolant buckets OK")

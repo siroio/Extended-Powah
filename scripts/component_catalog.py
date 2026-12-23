@@ -189,3 +189,48 @@ for group,ranks,title in [("gear",RANKS[7:],"量子組立炉　/　前段装備�
                 label(135,y+59,LABELS[part].split("・")[-1],20,"#9fefff")
             paste(key,x,y,80)
     save("crafting",group)
+
+
+def overview(title,width,height):
+    global canvas,pen
+    canvas=Image.new("RGB",(width,height),"#101b2c")
+    pen=ImageDraw.Draw(canvas)
+    pen.rectangle((0,0,9,height),"#65e5dc")
+    label(43,46,title,32,width=width-320)
+    label(width-260,46,"EXTENDED POWAH!",21,"#8de6ff")
+
+
+overview("基礎設備と素材　/　001–014",1620,550)
+for i,row in enumerate(rows[:14]):
+    x,y=34+224*(i%7),98+222*(i//7)
+    pen.rectangle((x,y,x+208,y+206),"#20354c")
+    label(x+12,y+21,f"{i+1:03}",18,"#8de6ff")
+    paste(row[0],x+44,y+25,120)
+    label(x+12,y+175,row[1],22,width=184)
+save(".","index-1")
+
+overview("充放電・加工・配管・熱源・冷却液　/　080–154",1430,1790)
+for col,rank in enumerate(RANKS[7:12]):
+    label(538+181*col,116,rank["ja"],23,"#9fefff")
+for i in range(15):
+    y=150+i*108
+    group=rows[79+i*5:84+i*5]
+    pen.rectangle((32,y,1398,y+101),"#20354c" if i%2==0 else "#17283c")
+    label(50,y+51,f"{80+i*5:03}–{84+i*5:03}",20,"#8de6ff")
+    label(166,y+51,group[0][1].split("・",1)[1],24,width=342)
+    for col,row in enumerate(group):
+        paste(row[0],534+181*col,y+3,96)
+save(".","index-3")
+
+overview("超流動冷却液と熱発電機　/　強化前の出力",1520,681)
+for j,text in enumerate(["熱発電機","超流動冷却液","水源に対する倍率","同段階の出力（FE/t）","Powah! 冷却温度"]):
+    label(44,[200,347,465,530,595][j],text,25)
+for j,rank in enumerate(RANKS[7:12]):
+    x=417+220*j
+    label(x,104,rank["ja"],26,"#9fefff")
+    paste("thermo_generator_"+rank["id"],x,141,120)
+    paste("coolant_bucket_"+rank["id"],x,286,120)
+    label(x,465,"10^"+str([6,12,24,40,64][j]),26)
+    label(x,530,"10^"+str([20,38,70,112,176][j]),26,"#ffcf78")
+    label(x,595,"−"+str([200,240,260,270,273][j])+" °C",26)
+save(".","coolant")
