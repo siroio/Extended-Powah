@@ -1,22 +1,22 @@
 {
   "materials": {
-    "global": {"#":"242326","d":"47454a","m":"737275","s":"a6a7a3","w":"dbdcd5"},
-    "flux_blank": {"#":"373333","d":"5b5759","m":"908e8c","s":"bebcb7","w":"e1dfd9"},
+    "global": {"#":"211f25","d":"41414b","m":"71727b","s":"abaeae","w":"e4e5de"},
+    "flux_blank": {"#":"302b2e","d":"514d52","m":"898588","s":"bcbab8","w":"e7e5df"},
     "alloy_grit": {"#":"252329","d":"403d46","m":"5e5963","s":"87808c","w":"aca6b0"},
-    "ferrite_tile": {"#":"211f25","d":"353338","m":"484951","s":"686976","w":"939398"},
-    "ribbon_foil": {"o":"67331e","r":"ab5631","g":"d97f45","y":"f5ae68","u":"ffd397"},
+    "ferrite_tile": {"#":"1c191e","d":"37343e","m":"514d5c","s":"757280","w":"aaa5af"},
+    "ribbon_foil": {"o":"53261b","r":"984628","g":"d37039","y":"f4a956","u":"ffdd93"},
     "dielectric_mesh": {"o":"64553d","r":"ad945f","g":"d8c185","y":"f7e6b5"},
-    "etched_filament": {"o":"644725","g":"dead50"},
+    "etched_filament": {"o":"714022","g":"f2b955"},
     "bifilar_winding": {"o":"69321e","r":"ae512a","g":"de7436","y":"f8ab52"},
     "thermal_fin": {"o":"69321e","r":"ae512a","g":"de7436","y":"f8ab52"},
     "laminated_board": {"o":"132f24","r":"195736","g":"2c8054","y":"55a669","u":"a3702f","t":"e9b449"},
-    "phase_lens": {"#":"273537","d":"657072","m":"839093","s":"b9c2bf","w":"eff7ef"},
+    "phase_lens": {"#":"1b2024","d":"363743","m":"656e75","s":"afb5b5","w":"f2f6f2"},
     "ceramic_shell": {"#":"3c3537","d":"716969","m":"a8a09b","s":"d4d0c8","w":"f5f1dd"},
     "charge_stack": {"o":"60431d","g":"d7a756"},
     "pressure_valve": {"o":"501b16","r":"942719","g":"d53a25","y":"f56d47"},
-    "routing_fork": {"o":"623c24","g":"efb751"},
+    "routing_fork": {"o":"562e1f","g":"e8ad4d"},
     "servo_core": {"o":"5d391c","g":"e5ad4e"},
-    "field_harness": {"y":"e4b45d"}
+    "field_harness": {"r":"ae3221","y":"e4b45d"}
   },
   "tiers": {
     "starter":"563521 875738 b18458 e3bf8b",

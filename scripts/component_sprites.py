@@ -29,6 +29,48 @@ def images():
             yield key+"_"+tier, Image.frombytes("RGBA", (16, 16), b"".join(pixels[c] for c in pattern))
 
 
+UPPER = {"axion","neutralino","gravitino","inflaton","planck"}
+META = {"animation":{"frametime":2,"frames":[{"index":0,"time":32},*range(1,9)]}}
+
+
+def projection(part, x, y):
+    if part == "charge_stack":
+        return x//5, y, x
+    if part in {"field_harness","routing_fork","pressure_valve"}:
+        return y, abs(2*x-15), x
+    if part in {"bifilar_winding","thermal_fin","etched_filament","relay_array"}:
+        return x, y
+    if part in {"laminated_board","dielectric_mesh","servo_core","ceramic_shell"}:
+        return y, x if y%2 == 0 else -x
+    if part == "induction_rotor":
+        return (2*x-15)**2+(2*y-15)**2, x, y
+    return x+y, x
+
+
+def texture(name, image):
+    part,tier = name.rsplit("_",1)
+    if tier not in UPPER:
+        return image
+    pattern = dict(patterns())[part]
+    active = sorted((i for i,c in enumerate(pattern) if c in "abce"),
+                    key=lambda i: projection(part,i%16,i//16))
+    strip = Image.new("RGBA",(16,144))
+    strip.paste(image)
+    for step in range(8):
+        frame = image.copy()
+        for j,i in enumerate(active):
+            distance = abs(8*j//len(active)-step)
+            if distance <= 1:
+                point = i%16,i//16
+                weight = (32,11)[distance]
+                frame.putpixel(point,tuple(v+(255-v)*weight//100 for v in image.getpixel(point)))
+        strip.paste(frame,(0,16*(step+1)))
+    return strip
+
+
 if __name__ == "__main__":
-    for name, image in images():
-        image.save(DEST / (name + ".png"))
+    for name,image in images():
+        strip = texture(name,image)
+        strip.save(DEST/(name+".png"))
+        if strip.height > 16:
+            (DEST/(name+".png.mcmeta")).write_text(json.dumps(META)+"\n")

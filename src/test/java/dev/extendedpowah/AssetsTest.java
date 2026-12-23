@@ -222,6 +222,9 @@ class AssetsTest {
                     if (Technology.byId(id) != null || id.equals("assembly_matrix") || Industry.isProduct(id)) {
                         assertEquals(16 * 16, image.getHeight());
                         assertNotNull(getClass().getResource(file + ".mcmeta"));
+                    } else if (Components.ITEMS.containsKey("extendedpowah:" + id) && Components.ITEMS.get("extendedpowah:" + id).rank() >= 12) {
+                        assertEquals(16 * 9, image.getHeight());
+                        assertNotNull(getClass().getResource(file + ".mcmeta"));
                     } else assertEquals(16, image.getHeight());
                 }
             }

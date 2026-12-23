@@ -49,19 +49,18 @@ def grid():
 
 def compare():
     path=DEST.relative_to(ROOT)
-    blob=subprocess.check_output(["git","archive","v0.37.2",str(path)],cwd=ROOT)
+    blob=subprocess.check_output(["git","archive","v0.37.3",str(path)],cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(blob)) as tar:
-        sheet("光子部品　/　変更した6種","左が v0.37.2、右が v0.37.3。各アイコンを8倍で表示。",(768,820))
-        for j,index in enumerate((0,6,7,8,11,14)):
-            k,ja,_=PARTS[index]
-            x,y=38+351*(j%2),148+218*(j//2)
+        sheet("光子部品  /  全18種", "左  旧 v0.37.3     →     右  新 v0.37.4", (708, 975))
+        for j,(k,ja,_) in enumerate(PARTS):
+            x,y=13+230*(j%3),135+139*(j//3)
             name=k+"_photon"
             old=Image.open(tar.extractfile(str(path/(name+".png")))).convert("RGBA")
-            pen.rounded_rectangle((x,y,x+339,y+205),10,"#203149")
-            label(x+18,y+28,f"{index+1:02}   {ja}",21)
-            put(old,x+18,y+60,8)
-            label(x+169,y+123,"→",26,"#82a2b9","mm")
-            put(art[name],x+195,y+60,8)
+            label(x+109,y+14,f"{j+1:02}  {ja}",20,anchor="mm")
+            for dx,icon in [(5,old),(125,art[name])]:
+                pen.rectangle((x+dx,y+34,x+dx+87,y+121),"#8b8b8b")
+                put(icon,x+dx+4,y+38,5)
+            label(x+109,y+77,"→",22,"#92ddef","mm")
         save("photon-comparison")
 
 
@@ -76,7 +75,29 @@ def stages():
     save("generations")
 
 
+def motion():
+    global canvas, pen
+    frames=[]
+    parts=["bifilar_winding","thermal_fin","phase_lens","charge_stack","relay_array","servo_core"]
+    labels={key:ja for key,ja,_ in PARTS}
+    for f in range(9):
+        canvas=Image.new("RGB",(690,300),"#151f30")
+        pen=ImageDraw.Draw(canvas)
+        for row,(tier,name) in enumerate([("axion","アクシオン"),("neutralino","ニュートラリーノ"),("planck","プランク")]):
+            y=36+row*88
+            label(9,y+40,name,15)
+            for j,key in enumerate(parts):
+                x=141+j*92
+                if not row:
+                    label(x+40,22,labels[key],13,anchor="mm")
+                with Image.open(DEST/(key+"_"+tier+".png")) as src:
+                    put(src.crop((0,16*f,16,16*f+16)),x,y,5)
+        frames.append(canvas)
+    frames[0].save(OUT/"motion.gif",save_all=True,append_images=frames[1:],duration=[1600]+[100]*8,loop=0,disposal=2)
+
+
 if __name__ == "__main__":
+    motion()
     grid()
     compare()
     stages()
